@@ -86,6 +86,12 @@
 - 击败 PM2 后补充 Mothqueen 的真相；
 - 提示 Silkstorm 召唤物和 Gossamer 材料用途。
 
+### 当前实现（M4 第一批原型）
+- 击败 `boss_needlefang` 后、有空房屋即可入住，`CanTownNPCSpawn` 检查世界进度 `DownedNeedlefang`；
+- 对话围绕 Gossamer Reach 生态、蛾落之夜与狩猎提示；
+- 按钮：Shop + “Ecology Tips / 生态提示”；
+- 当前商店：`Gossamer Silk`（3 银）、`Moth Amber`（5 银）、火把、绳子；种子/移动饰品/提灯等后续补齐。
+
 ### 任务/解锁
 - 引导玩家在 Gossamer Reach 收集游丝和蛾珀；
 - 首次击败 `mini_needlewing_matriarch` 后获得额外对话/折扣；

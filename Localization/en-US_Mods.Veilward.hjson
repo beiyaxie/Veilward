@@ -113,6 +113,67 @@ Items: {
 		DisplayName: Mothlight Matron Mask
 		Tooltip: A vanity mask shaped like the Mothlight Matron.
 	}
+
+	NeedleFang: {
+		DisplayName: Needle Fang
+		Tooltip: A serrated fang dropped by The Needlefang. Used to craft P2 gear.
+	}
+
+	SerratedLure: {
+		DisplayName: Serrated Lure
+		Tooltip: Summons The Needlefang when used underground. Consumed on use.
+	}
+
+	Fangpiercer: {
+		DisplayName: Fangpiercer
+		Tooltip: A heavy broadsword with strong knockback.
+	}
+
+	NeedlefangRepeater: {
+		DisplayName: Needlefang Repeater
+		Tooltip: Rapidly fires piercing needle bolts.
+	}
+
+	NeedleShardStaff: {
+		DisplayName: Needle Shard Staff
+		Tooltip: Fires three crystal shards in a narrow spread.
+	}
+
+	BurrowFangStaff: {
+		DisplayName: Burrow Fang Staff
+		Tooltip: Summons a burrowing fang minion to fight for you.
+	}
+
+	TensionWire: {
+		DisplayName: Tension Wire
+		Tooltip: A returning melee wire that strikes enemies on the way out and back.
+	}
+
+	NeedlefangPendant: {
+		DisplayName: Needlefang Pendant
+		Tooltip: Increases melee and ranged critical strike chance by 6%.
+	}
+
+	NeedlefangMask: {
+		DisplayName: Needlefang Mask
+		Tooltip: Increases melee critical strike chance by 4%.
+	}
+
+	NeedlefangVisor: {
+		DisplayName: Needlefang Visor
+		Tooltip: Increases ranged critical strike chance by 4%.
+	}
+
+	NeedlefangBreastplate: {
+		DisplayName: Needlefang Breastplate
+		Tooltip: Increases melee and ranged damage by 4%.
+		SetBonus: Needlefang set: increases melee and ranged critical strike chance by 6%.
+	}
+
+	NeedlefangGreaves: {
+		DisplayName: Needlefang Greaves
+		Tooltip: Increases movement speed by 5%.
+	}
 }
 
 Projectiles: {
@@ -123,6 +184,11 @@ Projectiles: {
 	MothlingMinionProjectile.DisplayName: Mothling
 	MothScaleProjectile.DisplayName: Moth Scale
 	HomingLightOrbProjectile.DisplayName: Homing Light Orb
+	NeedleBoltProjectile.DisplayName: Needle Bolt
+	NeedleShardProjectile.DisplayName: Needle Shard
+	TensionWireProjectile.DisplayName: Tension Wire
+	NeedleRainProjectile.DisplayName: Needle Rain
+	BurrowFangMinionProjectile.DisplayName: Burrow Fang
 }
 
 NPCs: {
@@ -132,6 +198,31 @@ NPCs: {
 	GossamerMoth.DisplayName: Gossamer Moth
 	LanternMoth.DisplayName: Lantern Moth
 	GossamerStalker.DisplayName: Gossamer Stalker
+	TheNeedlefang.DisplayName: The Needlefang
+	NeedleGrub.DisplayName: Needle Grub
+
+	Mothkeeper: {
+		DisplayName: Mothkeeper
+
+		Chat: {
+			First: The moths of Gossamer Reach are not dangerous unless someone disturbs them.
+			Mothfall: When Mothfall comes, remember to gather plenty of Moth Amber and Mothfall Wings.
+		}
+
+		GuideButton: Ecology Tips
+		GuideText: Gossamer Reach moths and cocoons drop Gossamer Silk and Moth Amber. Watch for Stalkers at night, and Mothfall brings Lantern Moths.
+
+		TownNPCMood: {
+			Content: I am content.
+			NoHome: I hate not having a home.
+			FarFromHome: I am too far from home.
+			LoveSpace: I love having so much space.
+			DislikeCrowded: I dislike how crowded I am.
+			HateCrowded: I hate how crowded I am.
+			LikeNPC_Princess: I like {NPCName}.
+			Princess_LovesNPC: I like {NPCName}.
+		}
+	}
 
 	TheWeaver: {
 		DisplayName: The Weaver
@@ -162,6 +253,11 @@ Buffs: {
 		DisplayName: Mothling
 		Description: A Mothling fights alongside you.
 	}
+
+	BurrowFangMinionBuff: {
+		DisplayName: Burrow Fang
+		Description: A burrowing fang fights alongside you.
+	}
 }
 
 Tiles: {
@@ -187,13 +283,22 @@ Events: {
 		End: The Mothfall has settled.
 	}
 
-	BossAlreadyActive: The Mothlight Matron is already here.
+	BossAlreadyActive: A boss is already active.
 	LureNeedsBiome: The Gossamer Lure must be used in Gossamer Reach.
+	LureNeedsUnderground: The Serrated Lure must be used underground or in the cavern layer.
 }
 
-Status.MothlightMatronDefeated: The threads of Gossamer Reach flow again... The Weaver may now be willing to move in.
+Status: {
+	MothlightMatronDefeated: The threads of Gossamer Reach flow again... The Weaver may now be willing to move in.
+	NeedlefangDefeated: The caverns tremble as the Needlefang falls... Mothkeeper may now be willing to move in.
+}
+
 WorldGen.GossamerReach: Weaving Gossamer Reach...
-BossChecklist.MothlightMatron.SpawnInfo: Use a Gossamer Lure in Gossamer Reach.
+
+BossChecklist: {
+	MothlightMatron.SpawnInfo: Use a Gossamer Lure in Gossamer Reach.
+	TheNeedlefang.SpawnInfo: Use a Serrated Lure underground or in the cavern layer.
+}
 
 Configs: {
 	VeilwardServerConfig: {

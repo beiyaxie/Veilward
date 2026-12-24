@@ -20,7 +20,7 @@ namespace Veilward.Systems.Progression
 
 			try
 			{
-				Dictionary<string, object> extraData = new Dictionary<string, object>
+				Dictionary<string, object> matronData = new Dictionary<string, object>
 				{
 					["spawnItems"] = ModContent.ItemType<GossamerLure>(),
 					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.MothlightMatron.SpawnInfo"),
@@ -38,7 +38,22 @@ namespace Veilward.Systems.Progression
 					1.5f,
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedMothlightMatron),
 					ModContent.NPCType<MothlightMatron>(),
-					extraData);
+					matronData);
+
+				Dictionary<string, object> needlefangData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<SerratedLure>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.TheNeedlefang.SpawnInfo")
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"TheNeedlefang",
+					2.5f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedNeedlefang),
+					ModContent.NPCType<TheNeedlefang>(),
+					needlefangData);
 			}
 			catch (Exception exception)
 			{

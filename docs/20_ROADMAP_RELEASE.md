@@ -126,6 +126,18 @@
 
 验收：Pre-HM 物品预算 60～75 件，四个职业可用，完整测试通过。
 
+### 6.1 当前实现进度（M4 第一批）
+- [x] P2 `The Needlefang / 针牙` 原型（阶段转换、针雨、直线冲撞、钻地突进、针虫召唤、必掉针牙）；
+- [x] `Serrated Lure / 锯齿诱饵` 与多人召唤包；
+- [x] P2 装备闭环：5 武器（穿牙剑/针牙连弩/针晶法杖/钻牙法杖/张力丝）+ 针牙 4 件护甲 + 针牙坠饰；
+- [x] `Mothkeeper / 守蛾人` 城镇 NPC（P2 后入住、商店、对话、提示按钮）；
+- [x] Boss Checklist 注册 The Needlefang；
+- [x] `/vtest boss2|gear2|mothkeeper|progress2` 与本地化；
+- [ ] Spool Mimic / Spoolstone；
+- [ ] Loom Sanctum 结构生成与 Loom Altar；
+- [ ] Silkstorm 事件；
+- [ ] P2 奖杯/面具与平衡验收。
+
 ---
 
 ## 7. M5：Hardmode 完整内容

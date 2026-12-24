@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|boss|stalker|weaver|mothfall|progress|reach|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|boss|boss2|stalker|weaver|mothkeeper|mothfall|progress|progress2|reach|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -36,10 +36,12 @@ namespace Veilward.Commands
 			{
 				case "kit":
 					GiveItem(player, ModContent.ItemType<GossamerLure>(), 5);
+					GiveItem(player, ModContent.ItemType<SerratedLure>(), 5);
 					GiveItem(player, ModContent.ItemType<GossamerSilk>(), 30);
 					GiveItem(player, ModContent.ItemType<MothAmber>(), 10);
 					GiveItem(player, ModContent.ItemType<Veilbloom>(), 10);
 					GiveItem(player, ModContent.ItemType<MothlightDust>(), 10);
+					GiveItem(player, ModContent.ItemType<NeedleFang>(), 10);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -61,6 +63,20 @@ namespace Veilward.Commands
 					caller.Reply("P1 Mothlight Matron gear granted.", Color.LightGreen);
 					break;
 
+				case "gear2":
+					GiveItem(player, ModContent.ItemType<Fangpiercer>(), 1);
+					GiveItem(player, ModContent.ItemType<NeedlefangRepeater>(), 1);
+					GiveItem(player, ModContent.ItemType<NeedleShardStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<BurrowFangStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<TensionWire>(), 1);
+					GiveItem(player, ModContent.ItemType<NeedlefangPendant>(), 1);
+					GiveItem(player, ModContent.ItemType<NeedlefangMask>(), 1);
+					GiveItem(player, ModContent.ItemType<NeedlefangVisor>(), 1);
+					GiveItem(player, ModContent.ItemType<NeedlefangBreastplate>(), 1);
+					GiveItem(player, ModContent.ItemType<NeedlefangGreaves>(), 1);
+					caller.Reply("P2 Needlefang gear granted.", Color.LightGreen);
+					break;
+
 				case "boss":
 					int bossIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<MothlightMatron>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -68,6 +84,15 @@ namespace Veilward.Commands
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, bossIndex);
 					}
 					caller.Reply("Spawned Mothlight Matron.", Color.LightGreen);
+					break;
+
+				case "boss2":
+					int boss2Index = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<TheNeedlefang>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss2Index);
+					}
+					caller.Reply("Spawned The Needlefang.", Color.LightGreen);
 					break;
 
 				case "stalker":
@@ -88,6 +113,15 @@ namespace Veilward.Commands
 					caller.Reply("Spawned The Weaver.", Color.LightGreen);
 					break;
 
+				case "mothkeeper":
+					int mothkeeperIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<Mothkeeper>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, mothkeeperIndex);
+					}
+					caller.Reply("Spawned Mothkeeper.", Color.LightGreen);
+					break;
+
 				case "mothfall":
 					ModContent.GetInstance<MothfallSystem>().ForceStart();
 					caller.Reply("Forced Mothfall event to start.", Color.LightGreen);
@@ -96,6 +130,11 @@ namespace Veilward.Commands
 				case "progress":
 					ModContent.GetInstance<VeilwardWorld>().MarkMothlightMatronDefeated();
 					caller.Reply("Marked Mothlight Matron as defeated (Weaver unlocked).", Color.LightGreen);
+					break;
+
+				case "progress2":
+					ModContent.GetInstance<VeilwardWorld>().MarkNeedlefangDefeated();
+					caller.Reply("Marked The Needlefang as defeated (Mothkeeper unlocked).", Color.LightGreen);
 					break;
 
 				case "reach":

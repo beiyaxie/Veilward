@@ -113,6 +113,67 @@ Items: {
 		DisplayName: 蛾光之母面具
 		Tooltip: 形似蛾光之母的时装面具。
 	}
+
+	NeedleFang: {
+		DisplayName: 针牙
+		Tooltip: 针牙掉落的锯齿状獠牙，用于制作第二阶段装备。
+	}
+
+	SerratedLure: {
+		DisplayName: 锯齿诱饵
+		Tooltip: 在地下或洞穴层使用可召唤针牙。使用后消耗。
+	}
+
+	Fangpiercer: {
+		DisplayName: 穿牙剑
+		Tooltip: 沉重而强力的阔剑，击退较高。
+	}
+
+	NeedlefangRepeater: {
+		DisplayName: 针牙连弩
+		Tooltip: 快速连射可穿透的针弹。
+	}
+
+	NeedleShardStaff: {
+		DisplayName: 针晶法杖
+		Tooltip: 扇形连发三枚针晶碎片。
+	}
+
+	BurrowFangStaff: {
+		DisplayName: 钻牙法杖
+		Tooltip: 召唤一只钻牙牙虫为你作战。
+	}
+
+	TensionWire: {
+		DisplayName: 张力丝
+		Tooltip: 可回旋的丝线武器，去程与回程都会伤害敌人。
+	}
+
+	NeedlefangPendant: {
+		DisplayName: 针牙坠饰
+		Tooltip: 近战与远程暴击率 +6%。
+	}
+
+	NeedlefangMask: {
+		DisplayName: 针牙面甲
+		Tooltip: 近战暴击率 +4%。
+	}
+
+	NeedlefangVisor: {
+		DisplayName: 针牙护目镜
+		Tooltip: 远程暴击率 +4%。
+	}
+
+	NeedlefangBreastplate: {
+		DisplayName: 针牙胸甲
+		Tooltip: 近战与远程伤害 +4%。
+		SetBonus: 针牙套装：近战与远程暴击率 +6%。
+	}
+
+	NeedlefangGreaves: {
+		DisplayName: 针牙护胫
+		Tooltip: 移动速度 +5%。
+	}
 }
 
 Projectiles: {
@@ -123,6 +184,11 @@ Projectiles: {
 	MothlingMinionProjectile.DisplayName: 小飞蛾
 	MothScaleProjectile.DisplayName: 蛾鳞弹
 	HomingLightOrbProjectile.DisplayName: 追踪光点
+	NeedleBoltProjectile.DisplayName: 针弹
+	NeedleShardProjectile.DisplayName: 针晶碎片
+	TensionWireProjectile.DisplayName: 张力丝
+	NeedleRainProjectile.DisplayName: 针雨
+	BurrowFangMinionProjectile.DisplayName: 钻牙牙虫
 }
 
 NPCs: {
@@ -132,6 +198,31 @@ NPCs: {
 	GossamerMoth.DisplayName: 游丝蛾
 	LanternMoth.DisplayName: 提灯蛾
 	GossamerStalker.DisplayName: 游丝猎行者
+	TheNeedlefang.DisplayName: 针牙
+	NeedleGrub.DisplayName: 针虫
+
+	Mothkeeper: {
+		DisplayName: 守蛾人
+
+		Chat: {
+			First: 游丝原的飞蛾并不危险，除非有人打扰它们。
+			Mothfall: 蛾落之夜来临时，记得多收集蛾珀与蛾翼。
+		}
+
+		GuideButton: 生态提示
+		GuideText: 游丝原的飞蛾与丝茧会掉落游丝和蛾珀；夜晚留意猎行者，蛾落之夜则会带来提灯蛾。
+
+		TownNPCMood: {
+			Content: 这里很舒适。
+			NoHome: 我不喜欢没有家的日子。
+			FarFromHome: 我离家太远了。
+			LoveSpace: 我喜欢宽敞的空间。
+			DislikeCrowded: 我不太喜欢这么拥挤。
+			HateCrowded: 我讨厌这么拥挤。
+			LikeNPC_Princess: 我喜欢{NPCName}。
+			Princess_LovesNPC: 我喜欢{NPCName}。
+		}
+	}
 
 	TheWeaver: {
 		DisplayName: 织者
@@ -162,6 +253,11 @@ Buffs: {
 		DisplayName: 小飞蛾
 		Description: 一只小飞蛾与你并肩作战。
 	}
+
+	BurrowFangMinionBuff: {
+		DisplayName: 钻牙牙虫
+		Description: 一只钻牙牙虫与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -187,13 +283,22 @@ Events: {
 		End: 蛾落之夜平息了。
 	}
 
-	BossAlreadyActive: 蛾光之母已经出现。
+	BossAlreadyActive: 已有一个 Boss 正在战斗。
 	LureNeedsBiome: 必须在游丝原使用游丝诱饵。
+	LureNeedsUnderground: 必须在洞穴或地下层使用锯齿诱饵。
 }
 
-Status.MothlightMatronDefeated: 游丝原的丝线重新流动起来…… 织者现在可能愿意入住。
+Status: {
+	MothlightMatronDefeated: 游丝原的丝线重新流动起来…… 织者现在可能愿意入住。
+	NeedlefangDefeated: 洞穴深处传来震颤，针牙倒下了…… 守蛾人现在可能愿意入住。
+}
+
 WorldGen.GossamerReach: 正在编织游丝原……
-BossChecklist.MothlightMatron.SpawnInfo: 在游丝原使用游丝诱饵。
+
+BossChecklist: {
+	MothlightMatron.SpawnInfo: 在游丝原使用游丝诱饵。
+	TheNeedlefang.SpawnInfo: 在地下或洞穴层使用锯齿诱饵。
+}
 
 Configs: {
 	VeilwardServerConfig: {
