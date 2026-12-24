@@ -3,12 +3,18 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Veilward.Content.NPCs.Bosses;
+using Veilward.Systems.Progression;
 
 namespace Veilward
 {
 	public class Veilward : Mod
 	{
 		public const byte PacketSpawnMothlightMatron = 2;
+
+		public override void PostSetupContent()
+		{
+			BossChecklistIntegration.Register(this);
+		}
 
 		public override void HandlePacket(BinaryReader reader, int whoAmI)
 		{

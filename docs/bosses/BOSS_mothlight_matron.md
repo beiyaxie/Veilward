@@ -57,7 +57,8 @@ HP: 1,800（Normal 基准）
 - 饰品：`Mothlight Charm` 蛾光护符（最大生命 +20，防御 +2）；
 - 护甲：`Gossamer Armor` 游丝套（双头部：兜帽/风帽 + 长袍 + 护腿；套装：魔法与召唤伤害 +8%）；
 - 首次击败后解锁 `The Weaver` 入住条件并开启 Mothfall 触发资格；
-- 奖杯 10%、面具 14.29%（待实现）；宝藏袋按标准。
+- 奖杯 `Mothlight Matron Trophy`（可放置，10% / 1/10）、面具 `Mothlight Matron Mask`（时装，约 14.29% / 1/7）；
+- 已注册 Boss Checklist（`LogBoss`，含召唤物、召唤提示、收藏品）。
 
 ## 音乐 / 音效 / Lore
 - 音乐：当前使用原版 Boss1 占位；正式版替换为 Threads of Trial / Gossamer Morning 主题混合；
@@ -67,4 +68,4 @@ HP: 1,800（Normal 基准）
 ## 实现备注
 - 首个 Boss，教学优先，不加入无法反应的随机弹幕；
 - 命中判定、弱点节点和召唤必须多人同步；
-- 状态：已实现原型（待平衡与正式美术）。
+- 状态：已实现原型（待平衡与正式美术）；Boss Checklist 已注册。

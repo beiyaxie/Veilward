@@ -103,6 +103,16 @@ Items: {
 		DisplayName: Gossamer Leggings
 		Tooltip: Increases movement speed by 5%.
 	}
+
+	MothlightMatronTrophy: {
+		DisplayName: Mothlight Matron Trophy
+		Tooltip: A placeable trophy commemorating victory over the Mothlight Matron.
+	}
+
+	MothlightMatronMask: {
+		DisplayName: Mothlight Matron Mask
+		Tooltip: A vanity mask shaped like the Mothlight Matron.
+	}
 }
 
 Projectiles: {
@@ -159,6 +169,7 @@ Tiles: {
 	Mothwood.MapEntry: Mothwood
 	GossamerLeaves.MapEntry: Gossamer Leaves
 	MothlightNode.MapEntry: Mothlight Node
+	MothlightMatronTrophyTile.MapEntry: Mothlight Matron Trophy
 }
 
 Biomes: {
@@ -182,6 +193,7 @@ Events: {
 
 Status.MothlightMatronDefeated: The threads of Gossamer Reach flow again... The Weaver may now be willing to move in.
 WorldGen.GossamerReach: Weaving Gossamer Reach...
+BossChecklist.MothlightMatron.SpawnInfo: Use a Gossamer Lure in Gossamer Reach.
 
 Configs: {
 	VeilwardServerConfig: {

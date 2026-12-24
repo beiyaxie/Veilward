@@ -105,8 +105,9 @@
 - [x] `/vtest boss|stalker|weaver|mothfall|gear|progress|reach` 调试命令；
 - [x] 新增内容中英文本地化；
 - [x] 按常规化方向移除 Weave / Oath / Sigil 原型、UI、配置与测试物品，P1 武器/护甲/饰品改为常规效果；
-- [ ] Boss Checklist 注册；
-- [ ] 奖杯/面具与完整平衡/多人验收；
+- [x] Boss Checklist 注册（`LogBoss`，含召唤物 Gossamer Lure、召唤提示、奖杯/面具收藏品）；
+- [x] 奖杯（10%）与面具（1/7 ≈ 14.29%）掉落与放置/时装物品；
+- [ ] 完整平衡/多人验收；
 - [ ] 正式美术资源替换（当前为占位像素图）。
 
 ---

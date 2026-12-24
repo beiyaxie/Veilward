@@ -103,6 +103,16 @@ Items: {
 		DisplayName: 游丝护腿
 		Tooltip: 移动速度 +5%。
 	}
+
+	MothlightMatronTrophy: {
+		DisplayName: 蛾光之母奖杯
+		Tooltip: 可放置的奖杯，纪念击败蛾光之母。
+	}
+
+	MothlightMatronMask: {
+		DisplayName: 蛾光之母面具
+		Tooltip: 形似蛾光之母的时装面具。
+	}
 }
 
 Projectiles: {
@@ -159,6 +169,7 @@ Tiles: {
 	Mothwood.MapEntry: 蛾木
 	GossamerLeaves.MapEntry: 游丝叶
 	MothlightNode.MapEntry: 蛾光节点
+	MothlightMatronTrophyTile.MapEntry: 蛾光之母奖杯
 }
 
 Biomes: {
@@ -182,6 +193,7 @@ Events: {
 
 Status.MothlightMatronDefeated: 游丝原的丝线重新流动起来…… 织者现在可能愿意入住。
 WorldGen.GossamerReach: 正在编织游丝原……
+BossChecklist.MothlightMatron.SpawnInfo: 在游丝原使用游丝诱饵。
 
 Configs: {
 	VeilwardServerConfig: {
