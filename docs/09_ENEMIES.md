@@ -1,0 +1,178 @@
+# Veilward 敌人与 Mini-boss / 精英
+
+本文件定义 v1.0 的 6 个 Mini-boss / 精英和三个区域/事件中的普通敌人框架。具体数值与掉落概率在 `17_BALANCE_NUMBERS.md` / `13_DROPS_SPAWN_RATES.md` 中锁定。
+
+---
+
+## 1. Mini-boss / 精英（6）
+
+| 顺序 | ID | 英文名 | 中文名 | 阶段 | 出现/召唤 | 定位 |
+|---:|---|---|---|---|---|---|
+| M1 | `mini_gossamer_stalker` | Gossamer Stalker | 游丝猎行者 | Pre-HM | Gossamer Reach 夜晚/在丝巢使用诱饵 | 早期地面/墙面追击，教学 Pull/线节点 |
+| M2 | `mini_spool_mimic` | Spool Mimic | 线轴拟怪 | Pre-HM | 地下线轴箱/Unwoven 入口宝箱 | 拟态宝箱怪，教学 Sever 爆发 |
+| M3 | `mini_stitchbound_knight` | Stitchbound Knight | 缚线骑士 | HM | Unwoven Depths 特定房间/使用缝线徽记 | 中距离冲撞/盾牌，教学打断与拉倒 |
+| M4 | `mini_needlewing_matriarch` | Needlewing Matriarch | 针翼主母 | HM | Gossamer Reach 夜晚 / Silkstorm 事件 | 飞行弹幕，教学多目标织线 |
+| M5 | `mini_frayed_echo` | Frayed Echo | 散线残响 | Post-ML | The Tapestry 探索遭遇 | 镜像玩家动作，终局 Sigil 材料 |
+| M6 | `mini_loomguard_prime` | Loomguard Prime | 织机守卫原型 | Post-ML | Loom Sanctum 深层 | 高防构装体，终局装备材料 |
+
+### 1.1 Mini-boss 通用规则
+- 都不是主线必经；
+- 可重复挑战（或提供可重复召唤物），但首次击杀有固定关键奖励；
+- 关键掉落材料有保底/首次必掉；
+- 不包含最终 Boss 必需的唯一道具；
+- 在 Boss Checklist 中列为可选条目；
+- 至少有一个明确弱点或可交互场地机制；
+- 同屏敌人/弹幕数量受性能预算约束。
+
+### 1.2 各 Mini-boss 详细草案
+
+#### M1 Gossamer Stalker / 游丝猎行者
+- 生命值：Pre-HM Mini 级，约 Boss 的 50%～70%；
+- 攻击：丝线吐息（减速）、突进、墙面跳跃、吐丝固定；
+- 机制：场地中有 2～3 个织线节点，连接/切断可使其短暂失足；
+- 掉落：`Gossamer Silk`（必掉）、早期机动饰品/材料、Mothfall 线索；
+- 备注：允许不依赖 Weave 直接击杀。
+
+#### M2 Spool Mimic / 线轴拟怪
+- 出现：地下/Unwoven 入口的线轴箱，由玩家开启触发；
+- 攻击：弹跳、线轴碾压、喷出散线飞弹、短时间伪装；
+- 机制：被 Sever 引爆织痕时会吐出额外战利品或短暂破防；
+- 掉落：`Spoolstone`、Sigil 初期材料、`Spool Mimic Trophy`（可选）。
+
+#### M3 Stitchbound Knight / 缚线骑士
+- 出现：Unwoven Depths 房室或使用 `Stitchbound Sigil` 召唤；
+- 攻击：盾冲、缝线横扫、短距离瞬移、召唤针翼；
+- 机制：盾牌可由 Pull 拉偏或 Weave 连接后破防；
+- 掉落：`Frayed Silk`、中期 Sigil 材料、`Stitchbound Plate` 材料。
+
+#### M4 Needlewing Matriarch / 针翼主母
+- 出现：Gossamer Reach 夜间或 Silkstorm 事件；
+- 攻击：针翼风暴、俯冲、召唤 Needlewing Swarm、追踪毒针；
+- 机制：多只小型针翼可通过 Weave 连接传导伤害；
+- 掉落：`Moth Amber`、飞行饰品/材料、Silkstorm 召唤物线索。
+
+#### M5 Frayed Echo / 散线残响
+- 出现：The Tapestry 随机遭遇或使用 `Echo Shard` 召唤；
+- 攻击：复制玩家部分动作和武器弹幕、残影冲撞、短暂消失；
+- 机制：织线连接可识别真身/打断复制；
+- 掉落：`Tapestry Thread`、高阶 Sigil 材料、`Frayed Echo Core`。
+
+#### M6 Loomguard Prime / 织机守卫原型
+- 出现：Loom Sanctum 深层房间；
+- 攻击：多臂激光、齿轮撞击、场地扫描、过载；
+- 机制：利用场地节点打断护盾，Sever 使其进入过载破防；
+- 掉落：`Loom Core`、终局装备材料、`Loomguard Prime Relic/Trophy`。
+
+---
+
+## 2. 普通敌人：Gossamer Reach / 游丝原
+
+| ID/工作名 | 中文名 | 类型 | 行为/定位 | 主要掉落 |
+|---|---|---|---|---|
+| `enemy_gossamer_moth` | 游丝蛾 | 飞行 | 缓慢接近、洒落鳞粉减速 | 游丝、蛾翼 |
+| `enemy_thread_spider` | 丝线蜘蛛 | 地面/墙面 | 墙面移动、吐丝远程 | 游丝、蜘蛛丝 |
+| `enemy_cocoon_crawler` | 茧行虫 | 地面 | 蜷缩防御后冲撞 | 茧壳、游丝 |
+| `enemy_loomling_wisp` | 织灵光点 | 漂浮 | 远程光弹、可被织线牵引 | 幕花、微光粉 |
+| `enemy_needlewing` | 针翼蛾 | 飞行 | 快速俯冲/射针 | 针翼、蛾珀碎片 |
+| `enemy_mothwood_dryad` | 蛾木林精 | 地面/远程 | 治疗其他敌人、藤蔓束缚 | 蛾木、游丝草种子 |
+| `enemy_gossamer_slime` | 游丝史莱姆 | 地面 | 跳跃、留下粘性丝线 | 凝胶、游丝 |
+| `critter_mothling` | 小飞蛾 | 小动物 | 环境生物，可捕捉 | 小飞蛾/装饰 |
+| `critter_silk_rabbit` | 丝兔 | 小动物 | 环境生物 | 丝兔/装饰 |
+
+### 生成规则（草案）
+- 白天：Gossamer Moth、Thread Spider、Cocoon Crawler、Gossamer Slime；
+- 夜晚/蛾落之夜：Needlewing、Loomling Wisp、Mothwood Dryad 增加；
+- 击败 P1 后，Gossamer Reach 恢复明亮生态：敌对生成降低，小动物增加；
+- 生成数量受 `13_DROPS_SPAWN_RATES.md` 约束，禁止在 Boss 战中大量生成。
+
+---
+
+## 3. 普通敌人：Unwoven Depths / 散织深境
+
+| ID/工作名 | 中文名 | 类型 | 行为/定位 | 主要掉落 |
+|---|---|---|---|---|
+| `enemy_frayed_crawler` | 散线爬虫 | 地面 | 爬行/扑咬，低血量群居 | 散丝、碎布 |
+| `enemy_spool_slug` | 线轴蛞蝓 | 地面 | 留下减速痕迹、发射线团 | 线轴石、散丝 |
+| `enemy_stitch_hound` | 缝线猎犬 | 地面快速 | 追踪冲刺、跳跃扑咬 | 缝线、散丝 |
+| `enemy_frayed_wisp` | 散线幽光 | 漂浮 | 远程追踪弹、受击分裂 | 散线晶碎片 |
+| `enemy_thread_revenant` | 线魂亡者 | 地面/漂浮 | 中距离镰刀、短距离传送 | 散丝、少量散线晶 |
+| `enemy_frayed_bat` | 散线蝠 | 飞行 | 群体俯冲、短暂致盲 | 蛾翼/散丝 |
+| `enemy_needle_construct` | 针构装体 | 构装 | 远程针雨、近距离弹开 | 线轴石、金属线 |
+| `enemy_null_weaver` | 空织者 | 支援 | 干扰 UI/减速，优先击杀目标 | 散线晶、Sigil 材料 |
+| `critter_loose_thread` | 游散线头 | 小动物/环境 | 提供氛围与少量材料 | 游丝/装饰 |
+
+### 生成规则（草案）
+- 仅 Hardmode 激活后的 Unwoven Depths；
+- 地表明亮区域不刷；洞穴/块内刷；
+- 房间/结构内有固定放置敌人生成点；
+- 高威胁敌人（Null Weaver、Thread Revenant）生成率受限制；
+- 击败 H1 后一层开放，H2/H3/H4 逐层扩展敌人池。
+
+---
+
+## 4. 普通敌人：The Tapestry / 命织天幕
+
+| ID/工作名 | 中文名 | 类型 | 行为/定位 | 主要掉落 |
+|---|---|---|---|---|
+| `enemy_tapestry_moth` | 命织蛾 | 飞行 | 大范围鳞粉、远程弹 | 命织丝、星鳞 |
+| `enemy_star_threadling` | 星丝幼体 | 漂浮 | 追踪星丝、分裂 | 星纬碎片 |
+| `enemy_weft_phantom` | 纬线幽灵 | 漂浮/穿透 | 穿墙接近、短距传送 | 星纬、幻丝 |
+| `enemy_loomguard_drone` | 织机守卫机 | 构装飞行 | 激光/弹幕阵列 | 织机核心碎片、星纬 |
+| `enemy_frayed_seraph` | 散线天使 | 精英 | 高机动、圣光与散线弹 | 高阶 Sigil 材料 |
+| `enemy_unwoven_knight` | 未织骑士 | 地面 | 冲锋/盾击/战吼 | 高阶护甲材料 |
+| `enemy_star_spinner` | 星纺蛛 | 地面/墙面 | 布置星丝网、远程 | 星纬、命织丝 |
+| `critter_paper_moth` | 纸蛾 | 小动物/环境 | 氛围生物 | 装饰/Lore |
+
+### 生成规则（草案）
+- 仅 Post-Moon Lord 通过 Great Loom 传送门进入 The Tapestry 后；
+- 每块区域固定生成点 + 少量动态生成；
+- 击败 PM1 后解锁；PM2/PM3/PM4 扩展敌人池；
+- 不允许在最终 Boss 过场中生成。
+
+---
+
+## 5. 事件限定敌人
+
+### 5.1 Mothfall / 蛾落之夜
+- `enemy_mothfall_swarm`：蛾群，成群移动；
+- `enemy_lantern_moth`：携带光源的飞行敌人，击败给额外蛾珀；
+- `enemy_night_needlewing`：夜间针翼变体；
+- 规则：不刷 Boss 级敌人；环境事件，不覆盖 Boss 战。
+
+### 5.2 Silkstorm / 丝暴
+- `enemy_silkstorm_weaver`：吐丝远程敌人；
+- `enemy_silkstorm_needlewing`：高速飞行编队；
+- `enemy_silk_condenser`：固定丝茧，击破后减少波次压力；
+- 规则：事件波次可重复；奖励游丝/针翼材料。
+
+### 5.3 The Unraveling Tide / 散线潮汐
+- `enemy_tide_frayed`：近战浪潮；
+- `enemy_tide_spool`：滚动线轴；
+- `enemy_tide_weaver`：召唤/修复其他敌人；
+- `enemy_tide_herald_mini`：事件精英；
+- 规则：Hardmode 波次事件；服务器权威控制波次和计数；结束后关闭刷怪。
+
+### 5.4 Loomquake / 织机震荡
+- `enemy_quake_shard`：漂浮碎片；
+- `enemy_weft_wraith`：高速幻影；
+- `enemy_loom_echo`：复制玩家弹幕的构装体；
+- 规则：Post-ML 波次事件；场上有清晰安全区提示；奖励星纬/织机核心。
+
+### 5.5 Weft Trials / 纬线试炼
+- 不新增专属普通敌人为主；
+- 使用现有 Boss/Mini 的强化回响作为 5 个 Tier 的挑战对象；
+- 每 Tier 有固定主题和规则修正（例如：更快弹幕、额外织线节点、限时）；
+- 奖励非唯一主线必需，用于终局挑战和收藏。
+
+---
+
+## 6. 通用 AI / 性能 / 多人约束
+
+- 所有敌人必须实现服务器权威的 AI 状态和受击逻辑；
+- 生成、死亡、掉落同步使用 tModLoader 标准 NPC 同步；
+- 同屏数量上限、生成频率、弹幕密度写入 `13_DROPS_SPAWN_RATES.md`；
+- 普通敌人不能无限穿墙追踪玩家；
+- 远程敌人需要弹道可见/可预判；
+- 事件敌人必须在事件结束后清理或停止生成；
+- 不允许在玩家离开区域后继续消耗 AI 更新；
+- 对每类敌人至少测试：白天/夜晚、事件中、多人、Boss 战期间。
