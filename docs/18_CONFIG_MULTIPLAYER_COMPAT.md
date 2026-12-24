@@ -20,6 +20,8 @@ GenerateGossamerReach = true
 GossamerReachPatchCount = 2
 EnableMothfall = true
 MothfallChance = 0.12
+GenerateLoomSanctum = true
+EnableSilkstorm = true
 ```
 
 规划中（后续阶段扩展）：
@@ -27,7 +29,6 @@ MothfallChance = 0.12
 ```text
 GenerateUnwovenDepths = true
 UnwovenDepthsPatchCount = 2
-GenerateLoomSanctum = true
 GenerateTapestry = true
 BossMaterialDropMultiplier = 1.0
 ExtraDropMultiplier = 1.0
@@ -84,7 +85,9 @@ EnableWeftTrials = true
 WorldVersion
 DownedMothlightMatron
 DownedGossamerStalker
+DownedNeedlefang
 MothfallActive / MothfallTimeLeft / MothfallCooldownDays
+SilkstormActive / SilkstormWave / SilkstormWaveTimeLeft / SilkstormCooldownDays
 （后续）DefeatedMainBosses / DefeatedMinibosses / UnlockedNPCs / EventCooldowns / SanctumSectionsUnlocked / TapestryUnlocked / WeftTrialsRecords / WorldGenConfigSnapshot
 ```
 

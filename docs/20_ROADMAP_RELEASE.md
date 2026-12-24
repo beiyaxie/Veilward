@@ -133,10 +133,12 @@
 - [x] `Mothkeeper / 守蛾人` 城镇 NPC（P2 后入住、商店、对话、提示按钮）；
 - [x] Boss Checklist 注册 The Needlefang；
 - [x] `/vtest boss2|gear2|mothkeeper|progress2` 与本地化；
-- [ ] Spool Mimic / Spoolstone；
-- [ ] Loom Sanctum 结构生成与 Loom Altar；
-- [ ] Silkstorm 事件；
-- [ ] P2 奖杯/面具与平衡验收。
+- [x] `Spool Mimic / 线轴拟怪`（洞穴稀有生成、跳动冲撞、掉落线轴石/拟怪线轴/游丝）+ `Spoolstone / 线轴石`、`MimicSpool / 拟怪线轴`；
+- [x] `Loom Sanctum / 织机圣所` 基础结构生成（洞穴层砖石大厅、入口、平台、织机祭坛、宝箱、蛾光节点）+ `LoomAltar / 织机祭坛`（右键显示低语）+ 配置开关；
+- [x] `Silkstorm / 丝暴` 事件基础（`Silk Lure` 触发、3 波倒计时、丝暴针翼生成、状态提示、世界存档/同步、配置开关）；
+- [x] `/vtest mimic|silkstorm|sanctum` 与本地化；
+- [ ] P2 奖杯/面具与平衡验收；
+- [ ] Loom Sanctum 入口与深层结构细化（当前为基础大厅）。
 
 ---
 

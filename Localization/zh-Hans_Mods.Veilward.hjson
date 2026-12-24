@@ -174,6 +174,36 @@ Items: {
 		DisplayName: 针牙护胫
 		Tooltip: 移动速度 +5%。
 	}
+
+	Spoolstone: {
+		DisplayName: 线轴石
+		Tooltip: 在洞穴与织机圣所中发现的线轴状石材。
+	}
+
+	MimicSpool: {
+		DisplayName: 拟怪线轴
+		Tooltip: 线轴拟怪留下的奇异线轴。
+	}
+
+	SilkstormSpool: {
+		DisplayName: 丝暴线轴
+		Tooltip: 丝暴针翼掉落的高能线轴。
+	}
+
+	SilkLure: {
+		DisplayName: 丝暴诱饵
+		Tooltip: 在游丝原使用可开启丝暴事件。使用后消耗。
+	}
+
+	LoomSanctumBrickItem: {
+		DisplayName: 织机圣所砖
+		Tooltip: 可放置的织机圣所古砖。
+	}
+
+	LoomAltarItem: {
+		DisplayName: 织机祭坛
+		Tooltip: 可放置的古老织机祭坛。右键可查看其低语。
+	}
 }
 
 Projectiles: {
@@ -200,6 +230,8 @@ NPCs: {
 	GossamerStalker.DisplayName: 游丝猎行者
 	TheNeedlefang.DisplayName: 针牙
 	NeedleGrub.DisplayName: 针虫
+	SpoolMimic.DisplayName: 线轴拟怪
+	SilkstormNeedlewing.DisplayName: 丝暴针翼
 
 	Mothkeeper: {
 		DisplayName: 守蛾人
@@ -266,6 +298,12 @@ Tiles: {
 	GossamerLeaves.MapEntry: 游丝叶
 	MothlightNode.MapEntry: 蛾光节点
 	MothlightMatronTrophyTile.MapEntry: 蛾光之母奖杯
+	LoomSanctumBrick.MapEntry: 织机圣所砖
+
+	LoomAltar: {
+		MapEntry: 织机祭坛
+		Message: 古老织机发出低沉嗡鸣，命运的丝线仍在石下流动。
+	}
 }
 
 Biomes: {
@@ -286,6 +324,15 @@ Events: {
 	BossAlreadyActive: 已有一个 Boss 正在战斗。
 	LureNeedsBiome: 必须在游丝原使用游丝诱饵。
 	LureNeedsUnderground: 必须在洞穴或地下层使用锯齿诱饵。
+
+	Silkstorm: {
+		Start: 丝暴正在游丝原上空聚集！
+		WaveStart: 丝暴掀起了新一波攻势！
+		End: 丝暴平息了。
+		AlreadyActive: 丝暴已经正在进行。
+	}
+
+	SilkLureNeedsBiome: 必须在游丝原使用丝暴诱饵。
 }
 
 Status: {
@@ -293,7 +340,10 @@ Status: {
 	NeedlefangDefeated: 洞穴深处传来震颤，针牙倒下了…… 守蛾人现在可能愿意入住。
 }
 
-WorldGen.GossamerReach: 正在编织游丝原……
+WorldGen: {
+	GossamerReach: 正在编织游丝原……
+	LoomSanctum: 正在唤醒织机圣所……
+}
 
 BossChecklist: {
 	MothlightMatron.SpawnInfo: 在游丝原使用游丝诱饵。
@@ -322,6 +372,16 @@ Configs: {
 		MothfallChance: {
 			Label: 蛾落之夜触发概率
 			Tooltip: 每晚触发蛾落之夜的概率（默认 0.12）。
+		}
+
+		GenerateLoomSanctum: {
+			Label: 生成织机圣所
+			Tooltip: 创建新世界时在洞穴层生成织机圣所结构。
+		}
+
+		EnableSilkstorm: {
+			Label: 启用丝暴
+			Tooltip: 允许丝暴事件触发。
 		}
 	}
 }

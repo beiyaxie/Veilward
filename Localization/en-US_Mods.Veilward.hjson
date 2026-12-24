@@ -174,6 +174,36 @@ Items: {
 		DisplayName: Needlefang Greaves
 		Tooltip: Increases movement speed by 5%.
 	}
+
+	Spoolstone: {
+		DisplayName: Spoolstone
+		Tooltip: A spool-shaped stone found in the caverns and Loom Sanctum.
+	}
+
+	MimicSpool: {
+		DisplayName: Mimic Spool
+		Tooltip: A strange spool left behind by a Spool Mimic.
+	}
+
+	SilkstormSpool: {
+		DisplayName: Silkstorm Spool
+		Tooltip: A charged spool dropped by Silkstorm Needlewings.
+	}
+
+	SilkLure: {
+		DisplayName: Silk Lure
+		Tooltip: Starts the Silkstorm event when used in Gossamer Reach. Consumed on use.
+	}
+
+	LoomSanctumBrickItem: {
+		DisplayName: Loom Sanctum Brick
+		Tooltip: Placeable ancient brick from the Loom Sanctum.
+	}
+
+	LoomAltarItem: {
+		DisplayName: Loom Altar
+		Tooltip: Placeable ancient loom altar. Right-click it to read its message.
+	}
 }
 
 Projectiles: {
@@ -200,6 +230,8 @@ NPCs: {
 	GossamerStalker.DisplayName: Gossamer Stalker
 	TheNeedlefang.DisplayName: The Needlefang
 	NeedleGrub.DisplayName: Needle Grub
+	SpoolMimic.DisplayName: Spool Mimic
+	SilkstormNeedlewing.DisplayName: Silkstorm Needlewing
 
 	Mothkeeper: {
 		DisplayName: Mothkeeper
@@ -266,6 +298,12 @@ Tiles: {
 	GossamerLeaves.MapEntry: Gossamer Leaves
 	MothlightNode.MapEntry: Mothlight Node
 	MothlightMatronTrophyTile.MapEntry: Mothlight Matron Trophy
+	LoomSanctumBrick.MapEntry: Loom Sanctum Brick
+
+	LoomAltar: {
+		MapEntry: Loom Altar
+		Message: The ancient loom hums softly. Threads of fate still move beneath the stone.
+	}
 }
 
 Biomes: {
@@ -286,6 +324,15 @@ Events: {
 	BossAlreadyActive: A boss is already active.
 	LureNeedsBiome: The Gossamer Lure must be used in Gossamer Reach.
 	LureNeedsUnderground: The Serrated Lure must be used underground or in the cavern layer.
+
+	Silkstorm: {
+		Start: Silkstorm begins over Gossamer Reach!
+		WaveStart: The silkstorm surges with another wave!
+		End: The silkstorm has settled.
+		AlreadyActive: A Silkstorm is already active.
+	}
+
+	SilkLureNeedsBiome: The Silk Lure must be used in Gossamer Reach.
 }
 
 Status: {
@@ -293,7 +340,10 @@ Status: {
 	NeedlefangDefeated: The caverns tremble as the Needlefang falls... Mothkeeper may now be willing to move in.
 }
 
-WorldGen.GossamerReach: Weaving Gossamer Reach...
+WorldGen: {
+	GossamerReach: Weaving Gossamer Reach...
+	LoomSanctum: Raising the Loom Sanctum...
+}
 
 BossChecklist: {
 	MothlightMatron.SpawnInfo: Use a Gossamer Lure in Gossamer Reach.
@@ -322,6 +372,16 @@ Configs: {
 		MothfallChance: {
 			Label: Mothfall Chance
 			Tooltip: Chance per night for Mothfall to start (default 0.12).
+		}
+
+		GenerateLoomSanctum: {
+			Label: Generate Loom Sanctum
+			Tooltip: Generates a Loom Sanctum structure in the cavern layer when creating a new world.
+		}
+
+		EnableSilkstorm: {
+			Label: Enable Silkstorm
+			Tooltip: Allows the Silkstorm event to start.
 		}
 	}
 }

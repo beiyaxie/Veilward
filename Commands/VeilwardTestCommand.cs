@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|boss|boss2|stalker|weaver|mothkeeper|mothfall|progress|progress2|reach|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|boss|boss2|stalker|mimic|weaver|mothkeeper|mothfall|silkstorm|progress|progress2|reach|sanctum|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -42,6 +42,9 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<Veilbloom>(), 10);
 					GiveItem(player, ModContent.ItemType<MothlightDust>(), 10);
 					GiveItem(player, ModContent.ItemType<NeedleFang>(), 10);
+					GiveItem(player, ModContent.ItemType<SilkLure>(), 5);
+					GiveItem(player, ModContent.ItemType<Spoolstone>(), 10);
+					GiveItem(player, ModContent.ItemType<MimicSpool>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -104,6 +107,15 @@ namespace Veilward.Commands
 					caller.Reply("Spawned Gossamer Stalker.", Color.LightGreen);
 					break;
 
+				case "mimic":
+					int mimicIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<SpoolMimic>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, mimicIndex);
+					}
+					caller.Reply("Spawned Spool Mimic.", Color.LightGreen);
+					break;
+
 				case "weaver":
 					int weaverIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<TheWeaver>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -127,6 +139,11 @@ namespace Veilward.Commands
 					caller.Reply("Forced Mothfall event to start.", Color.LightGreen);
 					break;
 
+				case "silkstorm":
+					ModContent.GetInstance<SilkstormSystem>().ForceStart();
+					caller.Reply("Forced Silkstorm event to start.", Color.LightGreen);
+					break;
+
 				case "progress":
 					ModContent.GetInstance<VeilwardWorld>().MarkMothlightMatronDefeated();
 					caller.Reply("Marked Mothlight Matron as defeated (Weaver unlocked).", Color.LightGreen);
@@ -139,6 +156,10 @@ namespace Veilward.Commands
 
 				case "reach":
 					TryTeleportToGossamerReach(player, caller);
+					break;
+
+				case "sanctum":
+					TryTeleportToLoomSanctum(player, caller);
 					break;
 
 				case "help":
@@ -166,6 +187,28 @@ namespace Veilward.Commands
 			}
 
 			caller.Reply("No Gossamer Reach patch found nearby. Generate a new world to test worldgen.", Color.OrangeRed);
+		}
+
+		private static void TryTeleportToLoomSanctum(Player player, CommandCaller caller)
+		{
+			int minY = Math.Max(80, (int)(Main.maxTilesY * 0.30));
+			int maxY = Math.Min(Main.maxTilesY - 80, (int)(Main.maxTilesY * 0.62));
+			for (int x = 100; x < Main.maxTilesX - 100; x += 4)
+			{
+				for (int y = minY; y < maxY; y += 4)
+				{
+					Tile tile = Main.tile[x, y];
+					if (tile.HasTile && tile.TileType == ModContent.TileType<LoomAltar>())
+					{
+						player.Teleport(new Vector2(x * 16f, (y - 2) * 16f), TeleportationStyleID.TeleportationPotion);
+						player.velocity = Vector2.Zero;
+						caller.Reply($"Teleported to Loom Sanctum altar at ({x}, {y}).", Color.LightGreen);
+						return;
+					}
+				}
+			}
+
+			caller.Reply("No Loom Sanctum found. Generate a new world to test worldgen.", Color.OrangeRed);
 		}
 
 		private static void GiveItem(Player player, int type, int stack)

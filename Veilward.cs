@@ -11,6 +11,7 @@ namespace Veilward
 	{
 		public const byte PacketSpawnMothlightMatron = 2;
 		public const byte PacketSpawnNeedlefang = 3;
+		public const byte PacketStartSilkstorm = 4;
 
 		public override void PostSetupContent()
 		{
@@ -65,6 +66,25 @@ namespace Veilward
 				{
 					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);
 				}
+			}
+			else if (packetType == PacketStartSilkstorm)
+			{
+				if (Main.netMode != NetmodeID.Server)
+				{
+					return;
+				}
+
+				Player player = Main.player[whoAmI];
+				if (player == null || !player.active || player.dead)
+				{
+					return;
+				}
+				if (!player.InModBiome<Systems.Biomes.GossamerReachBiome>())
+				{
+					return;
+				}
+
+				ModContent.GetInstance<Systems.Events.SilkstormSystem>().ForceStart();
 			}
 		}
 	}

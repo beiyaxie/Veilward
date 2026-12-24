@@ -107,6 +107,11 @@
 - **Great Loom 核心室**：Post-ML 传送门，通向 The Tapestry / Great Loom；
 - **安全房**：可再生资源/存档安全点（可选）。
 
+### 4.4 当前实现（M4 第一批原型）
+- `LoomSanctumGenSystem` 在洞穴层生成约 72×40 的砖石大厅（`LoomSanctumBrick` + 普通石墙背景），带两侧入口、内部立柱/平台、中央 `LoomAltar`、宝箱（线轴石/游丝/织机入门/圣所砖/火把）与蛾光节点；
+- 配置项：`GenerateLoomSanctum`；
+- 后续再补充真正连接地表的入口、主厅/祭坛厅分区与深层通道。
+
 ### 4.3 进度门
 - 初始可进入入口/主厅；
 - 击败 P3 解锁祭坛厅/Oath Slot 1；

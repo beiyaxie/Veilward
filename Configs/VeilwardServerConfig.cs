@@ -18,5 +18,11 @@ namespace Veilward.Configs
 
 		[DefaultValue(0.12f)]
 		public float MothfallChance { get; set; }
+
+		[DefaultValue(true)]
+		public bool GenerateLoomSanctum { get; set; }
+
+		[DefaultValue(true)]
+		public bool EnableSilkstorm { get; set; }
 	}
 }
