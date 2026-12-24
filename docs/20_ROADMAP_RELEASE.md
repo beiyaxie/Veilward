@@ -8,10 +8,10 @@
 
 | 里程碑 | 目标版本 | 目标 | 状态 |
 |---|---|---|---|
-| M0 | 0.1.x | 完整设计文档 + 模板 + 项目基础结构 | 进行中 |
-| M1 | 0.1.x | 技术冒烟测试：最小内容可构建、加载、本地化、多人 | 未开始 |
-| M2 | 0.2.x | 核心机制原型：Weave + Oath/Sigil 基础 | 未开始 |
-| M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 未开始 |
+| M0 | 0.1.x | 完整设计文档 + 模板 + 项目基础结构 | 完成 |
+| M1 | 0.1.x | 技术冒烟测试：最小内容可构建、加载、本地化、多人 | 完成 |
+| M2 | 0.2.x | 核心机制原型：Weave + Oath/Sigil 基础 | 完成（原型已实机验证） |
+| M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 未开始 |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 未开始 |
 | M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 未开始 |
@@ -102,6 +102,22 @@
 - [ ] Boss 前摇清晰、可读、可公平击败；
 - [ ] 退出重进进度保持；
 - [ ] 2 人多人可完成该循环。
+
+### 5.1 当前实现进度（M3 第一批）
+- [x] `VeilwardServerConfig`：世界生成/蛾落之夜开关与概率；
+- [x] Gossamer Reach 基础 GenPass（近出生点 1～2 片，游丝草、蛾木树、游丝叶、织线节点、蛛网丝茧、宝箱）；
+- [x] 游丝原 ModBiome 与图块计数；
+- [x] P1 `Mothlight Matron` 原型（P1/P2 阶段、蛾鳞扇、追踪光点、丝巢俯冲、小飞蛾召唤、织线节点、必掉蛾光粉）；
+- [x] M1 `Gossamer Stalker` 夜间生成与掉落；
+- [x] 普通敌人 `Gossamer Moth` / 事件敌人 `Lantern Moth`；
+- [x] `The Weaver` 城镇 NPC（P1 后入住、商店、对话、引导按钮）；
+- [x] P1 装备闭环：5 武器 + Gossamer 护甲 4 件 + Mothlight Charm + Mothling Staff 召唤物；
+- [x] Mothfall 事件状态（概率/冷却/存档/状态提示）与事件掉落；
+- [x] `/vtest boss|stalker|weaver|mothfall|gear|progress|reach` 调试命令；
+- [x] 新增内容中英文本地化；
+- [ ] Boss Checklist 注册；
+- [ ] 奖杯/面具与完整平衡/多人验收；
+- [ ] 正式美术资源替换（当前为占位像素图）。
 
 ---
 

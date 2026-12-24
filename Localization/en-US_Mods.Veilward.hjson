@@ -21,13 +21,153 @@ Items: {
 		DisplayName: Test Oath Tablet
 		Tooltip: Opens the Oath / Sigil panel. Click a row to cycle unlocked options; saved with your character.
 	}
+
+	GossamerSilk: {
+		DisplayName: Gossamer Silk
+		Tooltip: Thin silk gathered in Gossamer Reach.
+	}
+
+	MothAmber: {
+		DisplayName: Moth Amber
+		Tooltip: Amber formed by moths and cocoons in Gossamer Reach.
+	}
+
+	Veilbloom: {
+		DisplayName: Veilbloom
+		Tooltip: A glowing flower found in Gossamer Reach.
+	}
+
+	MothlightDust: {
+		DisplayName: Mothlight Dust
+		Tooltip: Luminous dust dropped by the Mothlight Matron. Used to craft P1 gear.
+	}
+
+	StalkersThread: {
+		DisplayName: Stalker's Thread
+		Tooltip: Tough thread dropped by the Gossamer Stalker.
+	}
+
+	MothfallWing: {
+		DisplayName: Mothfall Wing
+		Tooltip: A moth wing gathered during Mothfall.
+	}
+
+	WeaversThread: {
+		DisplayName: Weaver's Thread
+		Tooltip: Basic weaving thread sold by The Weaver.
+	}
+
+	MothwoodItem: {
+		DisplayName: Mothwood
+		Tooltip: Placeable Mothwood block.
+	}
+
+	GossamerLure: {
+		DisplayName: Gossamer Lure
+		Tooltip: Summons the Mothlight Matron when used in Gossamer Reach. Consumed on use.
+	}
+
+	LoomPrimer: {
+		DisplayName: Loom Primer
+		Tooltip: Use to read a short Weave lesson.
+		ReadMessage: Weave: hit enemies with Weave weapons to apply Woven and build Loom Tension, then right-click with a Weave weapon to Sever nearby Woven enemies.
+	}
+
+	MothlightBlade: {
+		DisplayName: Mothlight Blade
+		Tooltip: A swift shortsword that weaves targets on hit.
+	}
+
+	MatronsSpindle: {
+		DisplayName: Matron's Spindle
+		Tooltip: Fires three stable spindles in a narrow spread.
+	}
+
+	LuminousCocoon: {
+		DisplayName: Luminous Cocoon
+		Tooltip: Launches a slow cocoon that bursts after a short delay.
+	}
+
+	MothlingStaff: {
+		DisplayName: Mothling Staff
+		Tooltip: Summons a Mothling to fight for you.
+	}
+
+	ThreadOfDawn: {
+		DisplayName: Thread of Dawn
+		Tooltip: Fires a weaving thread that applies Woven. Right click: Sever nearby Woven enemies (costs 20 Loom Tension).
+	}
+
+	MothlightCharm: {
+		DisplayName: Mothlight Charm
+		Tooltip: Increases maximum Loom Tension by 10 and extends Woven duration.
+	}
+
+	GossamerHood: {
+		DisplayName: Gossamer Hood
+		Tooltip: Increases magic critical strike chance by 4%.
+	}
+
+	GossamerCowl: {
+		DisplayName: Gossamer Cowl
+		Tooltip: Increases summon damage by 5%.
+	}
+
+	GossamerRobe: {
+		DisplayName: Gossamer Robe
+		Tooltip: Increases maximum mana by 20.
+		SetBonus: Gossamer set: magic hits apply Woven, and minions deal +15% damage to Woven targets.
+	}
+
+	GossamerLeggings: {
+		DisplayName: Gossamer Leggings
+		Tooltip: Increases movement speed by 5%.
+	}
 }
 
-Projectiles.TestWeaveBolt.DisplayName: Test Weave Bolt
+Projectiles: {
+	TestWeaveBolt.DisplayName: Test Weave Bolt
+	MatronSpindleProjectile.DisplayName: Matron's Spindle
+	LuminousCocoonProjectile.DisplayName: Luminous Cocoon
+	LuminousBurstProjectile.DisplayName: Luminous Burst
+	ThreadOfDawnProjectile.DisplayName: Thread of Dawn
+	MothlingMinionProjectile.DisplayName: Mothling
+	MothScaleProjectile.DisplayName: Moth Scale
+	HomingLightOrbProjectile.DisplayName: Homing Light Orb
+}
 
 NPCs: {
 	TestWeaveSpirit.DisplayName: Test Weave Spirit
 	TestWeaveDummy.DisplayName: Test Weave Dummy
+	MothlightMatron.DisplayName: Mothlight Matron
+	PegasusMothling.DisplayName: Pegasus Mothling
+	MothlightWeaveNode.DisplayName: Mothlight Weave Node
+	GossamerMoth.DisplayName: Gossamer Moth
+	LanternMoth.DisplayName: Lantern Moth
+	GossamerStalker.DisplayName: Gossamer Stalker
+
+	TheWeaver: {
+		DisplayName: The Weaver
+
+		Chat: {
+			First: Loomkeeper... you finally arrived. The threads of Gossamer Reach are flowing again.
+			Weave: Weaving is not brute force. It is knowing when to Pull and when to Sever.
+		}
+
+		GuideButton: Weave Tips
+		GuideText: Hit enemies with Weave weapons to apply Woven, then right-click to Sever nearby Woven targets. Defeat the Mothlight Matron and I will offer more help.
+
+		TownNPCMood: {
+			Content: I am content.
+			NoHome: I hate not having a home.
+			FarFromHome: I am too far from home.
+			LoveSpace: I love having so much space.
+			DislikeCrowded: I dislike how crowded I am.
+			HateCrowded: I hate how crowded I am.
+			LikeNPC_Princess: I like {NPCName}.
+			Princess_LovesNPC: I like {NPCName}.
+		}
+	}
 }
 
 Buffs: {
@@ -39,6 +179,27 @@ Buffs: {
 	Woven: {
 		DisplayName: Woven
 		Description: Marks the target with weave threads. Can be consumed by Sever.
+	}
+
+	MothlingMinionBuff: {
+		DisplayName: Mothling
+		Description: A Mothling fights alongside you.
+	}
+}
+
+Tiles: {
+	GossamerGrass.MapEntry: Gossamer Grass
+	Mothwood.MapEntry: Mothwood
+	GossamerLeaves.MapEntry: Gossamer Leaves
+	WeaveNode.MapEntry: Weave Node
+}
+
+Biomes: {
+	GossamerReach.DisplayName: Gossamer Reach
+
+	GossamerReachBiome: {
+		DisplayName: Gossamer Reach
+		TownNPCDialogueName: Gossamer Reach
 	}
 }
 
@@ -96,6 +257,19 @@ UI: {
 	}
 }
 
+Events: {
+	Mothfall: {
+		Start: Moths are falling over Gossamer Reach...
+		End: The Mothfall has settled.
+	}
+
+	BossAlreadyActive: The Mothlight Matron is already here.
+	LureNeedsBiome: The Gossamer Lure must be used in Gossamer Reach.
+}
+
+Status.MothlightMatronDefeated: The threads of Gossamer Reach flow again... The Weaver may now be willing to move in.
+WorldGen.GossamerReach: Weaving Gossamer Reach...
+
 Configs: {
 	VeilwardClientConfig: {
 		DisplayName: Veilward Client Config
@@ -108,6 +282,30 @@ Configs: {
 		ReducedWeaveParticles: {
 			Label: Reduced Weave Particles
 			Tooltip: Reduces Weave particle effects.
+		}
+	}
+
+	VeilwardServerConfig: {
+		DisplayName: Veilward Server Config
+
+		GenerateGossamerReach: {
+			Label: Generate Gossamer Reach
+			Tooltip: Generates Gossamer Reach patches when creating a new world.
+		}
+
+		GossamerReachPatchCount: {
+			Label: Gossamer Reach Patch Count
+			Tooltip: Number of Gossamer Reach patches per world (1-2).
+		}
+
+		EnableMothfall: {
+			Label: Enable Mothfall
+			Tooltip: Allows Mothfall to trigger naturally at night.
+		}
+
+		MothfallChance: {
+			Label: Mothfall Chance
+			Tooltip: Chance per night for Mothfall to start (default 0.12).
 		}
 	}
 }

@@ -19,6 +19,8 @@ namespace Veilward.Players
 		public int TensionDecayTimer { get; private set; }
 		public bool TestWeaveBuffActive { get; set; }
 		public bool HoldingWeaveItem { get; private set; }
+		public bool MothlightCharmEquipped { get; set; }
+		public bool GossamerArmorSet { get; set; }
 
 		public bool[] OathUnlocked { get; } = new bool[OathDefinitions.OathCount + 1];
 		public bool[] SigilUnlocked { get; } = new bool[OathDefinitions.SigilCount + 1];
@@ -165,6 +167,8 @@ namespace Veilward.Players
 		{
 			TestWeaveBuffActive = false;
 			HoldingWeaveItem = false;
+			MothlightCharmEquipped = false;
+			GossamerArmorSet = false;
 		}
 
 		public override void PostUpdateEquips()
@@ -172,6 +176,10 @@ namespace Veilward.Players
 			HoldingWeaveItem = Player.HeldItem?.ModItem is IWeaveItem;
 			MaxLoomTension = 100f;
 
+			if (MothlightCharmEquipped)
+			{
+				MaxLoomTension += 10f;
+			}
 			if (HasOath(OathId.Loom))
 			{
 				MaxLoomTension += 20f;

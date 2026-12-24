@@ -1,0 +1,190 @@
+using System;
+using System.IO;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+using Veilward.Configs;
+using Veilward.Systems.Progression;
+
+namespace Veilward.Systems.Events
+{
+	public class MothfallSystem : ModSystem
+	{
+		public const int DurationTicks = 60 * 60 * 3;
+		public const int CooldownDayCount = 3;
+
+		public bool Active { get; private set; }
+		public int TimeLeft { get; private set; }
+		public int CooldownDays { get; private set; }
+
+		private int _dayCounter;
+		private int _lastAttemptNight = -1;
+		private bool _wasDay;
+
+		public override void OnWorldUnload()
+		{
+			Active = false;
+			TimeLeft = 0;
+			CooldownDays = 0;
+			_dayCounter = 0;
+			_lastAttemptNight = -1;
+			_wasDay = false;
+		}
+
+		public override void SaveWorldData(TagCompound tag)
+		{
+			if (Active)
+			{
+				tag["mothfallActive"] = true;
+			}
+			if (TimeLeft > 0)
+			{
+				tag["mothfallTimeLeft"] = TimeLeft;
+			}
+			if (CooldownDays > 0)
+			{
+				tag["mothfallCooldownDays"] = CooldownDays;
+			}
+			if (_dayCounter > 0)
+			{
+				tag["mothfallDayCounter"] = _dayCounter;
+			}
+			if (_lastAttemptNight >= 0)
+			{
+				tag["mothfallLastAttemptNight"] = _lastAttemptNight;
+			}
+		}
+
+		public override void LoadWorldData(TagCompound tag)
+		{
+			Active = tag.GetBool("mothfallActive");
+			TimeLeft = tag.GetInt("mothfallTimeLeft");
+			CooldownDays = tag.GetInt("mothfallCooldownDays");
+			_dayCounter = tag.GetInt("mothfallDayCounter");
+			_lastAttemptNight = tag.ContainsKey("mothfallLastAttemptNight") ? tag.GetInt("mothfallLastAttemptNight") : -1;
+		}
+
+		public override void NetSend(BinaryWriter writer)
+		{
+			writer.Write((byte)(Active ? 1 : 0));
+			writer.Write((ushort)Math.Clamp(TimeLeft, 0, ushort.MaxValue));
+			writer.Write((ushort)Math.Clamp(CooldownDays, 0, ushort.MaxValue));
+		}
+
+		public override void NetReceive(BinaryReader reader)
+		{
+			Active = reader.ReadByte() != 0;
+			TimeLeft = reader.ReadUInt16();
+			CooldownDays = reader.ReadUInt16();
+		}
+
+		public override void PostUpdateEverything()
+		{
+			if (Main.gameMenu || Main.netMode == NetmodeID.MultiplayerClient)
+			{
+				return;
+			}
+
+			VeilwardServerConfig config = ModContent.GetInstance<VeilwardServerConfig>();
+
+			bool isDay = Main.dayTime;
+			if (isDay && !_wasDay)
+			{
+				_dayCounter++;
+				if (CooldownDays > 0)
+				{
+					CooldownDays--;
+				}
+			}
+			_wasDay = isDay;
+
+			if (!config.EnableMothfall)
+			{
+				if (Active)
+				{
+					EndMothfall(silent: true);
+				}
+				return;
+			}
+
+			if (Active)
+			{
+				TimeLeft--;
+				if (Main.dayTime || TimeLeft <= 0)
+				{
+					EndMothfall();
+				}
+				return;
+			}
+
+			if (Main.dayTime || Main.time > 30)
+			{
+				return;
+			}
+
+			if (_lastAttemptNight == _dayCounter || !ModContent.GetInstance<VeilwardWorld>().DownedMothlightMatron || CooldownDays > 0)
+			{
+				return;
+			}
+
+			_lastAttemptNight = _dayCounter;
+			float chance = Math.Clamp(config.MothfallChance, 0f, 1f);
+			if (Main.rand.NextFloat() < chance)
+			{
+				StartMothfall();
+			}
+		}
+
+		public void ForceStart()
+		{
+			if (Active)
+			{
+				return;
+			}
+			StartMothfall();
+		}
+
+		private void StartMothfall()
+		{
+			Active = true;
+			TimeLeft = DurationTicks;
+			CooldownDays = CooldownDayCount;
+			Notify("Mods.Veilward.Events.Mothfall.Start", new Color(237, 205, 108));
+			SyncState();
+		}
+
+		private void EndMothfall(bool silent = false)
+		{
+			Active = false;
+			TimeLeft = 0;
+			if (!silent)
+			{
+				Notify("Mods.Veilward.Events.Mothfall.End", new Color(180, 220, 214));
+			}
+			SyncState();
+		}
+
+		private void SyncState()
+		{
+			if (Main.netMode == NetmodeID.Server)
+			{
+				NetMessage.SendData(MessageID.WorldData);
+			}
+		}
+
+		private static void Notify(string key, Color color)
+		{
+			if (Main.netMode == NetmodeID.Server)
+			{
+				Terraria.Chat.ChatHelper.BroadcastChatMessage(NetworkText.FromKey(key), color, -1);
+			}
+			else
+			{
+				Main.NewText(Language.GetTextValue(key), color);
+			}
+		}
+	}
+}

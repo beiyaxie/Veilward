@@ -1,0 +1,28 @@
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ObjectData;
+
+namespace Veilward.Content.Tiles
+{
+	public class WeaveNode : ModTile
+	{
+		public override void SetStaticDefaults()
+		{
+			Main.tileSolid[Type] = false;
+			Main.tileBlockLight[Type] = false;
+			Main.tileFrameImportant[Type] = true;
+			Main.tileLavaDeath[Type] = false;
+
+			TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
+			TileObjectData.newTile.StyleHorizontal = true;
+			TileObjectData.newTile.CoordinateHeights = new[] { 16 };
+			TileObjectData.addTile(Type);
+
+			DustType = DustID.GemTopaz;
+			HitSound = SoundID.Item4;
+			AddMapEntry(new Color(237, 205, 108), CreateMapEntryName());
+		}
+	}
+}

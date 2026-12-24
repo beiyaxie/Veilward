@@ -39,7 +39,8 @@ namespace Veilward.Systems.Weave
 			}
 
 			bool alreadyWoven = target.GetGlobalNPC<VeilwardGlobalNPC>().WovenStacks > 0;
-			ApplyWoven(target, stacks, WovenDuration);
+			int duration = WovenDuration + (owner.GetModPlayer<VeilwardPlayer>().MothlightCharmEquipped ? 120 : 0);
+			ApplyWoven(target, stacks, duration);
 
 			if (owner.whoAmI == Main.myPlayer)
 			{

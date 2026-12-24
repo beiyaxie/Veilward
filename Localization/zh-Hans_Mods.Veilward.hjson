@@ -21,13 +21,153 @@ Items: {
 		DisplayName: 测试誓约石板
 		Tooltip: 打开誓约 / 符印面板。点击条目循环切换已解锁选项，选择会随角色保存。
 	}
+
+	GossamerSilk: {
+		DisplayName: 游丝
+		Tooltip: 在游丝原采集到的轻薄丝线。
+	}
+
+	MothAmber: {
+		DisplayName: 蛾珀
+		Tooltip: 游丝原蛾类与丝茧凝结的琥珀材料。
+	}
+
+	Veilbloom: {
+		DisplayName: 幕花
+		Tooltip: 生长在游丝原的发光花朵。
+	}
+
+	MothlightDust: {
+		DisplayName: 蛾光粉
+		Tooltip: 蛾光之母掉落的发光粉尘，用于制作第一阶段装备。
+	}
+
+	StalkersThread: {
+		DisplayName: 猎行者之丝
+		Tooltip: 游丝猎行者掉落的强韧丝线。
+	}
+
+	MothfallWing: {
+		DisplayName: 蛾落之翼
+		Tooltip: 在蛾落之夜中获得的蛾翼材料。
+	}
+
+	WeaversThread: {
+		DisplayName: 织者之线
+		Tooltip: 织者出售的基础织线材料。
+	}
+
+	MothwoodItem: {
+		DisplayName: 蛾木
+		Tooltip: 可放置的蛾木物块。
+	}
+
+	GossamerLure: {
+		DisplayName: 游丝诱饵
+		Tooltip: 在游丝原使用可召唤蛾光之母。使用后消耗。
+	}
+
+	LoomPrimer: {
+		DisplayName: 织机入门
+		Tooltip: 使用后阅读一段简短的织线教学。
+		ReadMessage: 织线：用织线武器命中敌人可施加织痕并积累织机张力，再按右键使用“切断”引爆附近带织痕的敌人。
+	}
+
+	MothlightBlade: {
+		DisplayName: 蛾光刃
+		Tooltip: 轻快的短剑，命中时施加织痕。
+	}
+
+	MatronsSpindle: {
+		DisplayName: 母蛾纺锤
+		Tooltip: 小幅扇形连发三枚轨迹稳定的纺锤。
+	}
+
+	LuminousCocoon: {
+		DisplayName: 光茧杖
+		Tooltip: 发射缓慢移动的光茧，短暂延迟后爆炸。
+	}
+
+	MothlingStaff: {
+		DisplayName: 小蛾法杖
+		Tooltip: 召唤一只小飞蛾为你作战。
+	}
+
+	ThreadOfDawn: {
+		DisplayName: 晨线
+		Tooltip: 发射施加织痕的织线弹。右键：切断附近带织痕的敌人（消耗 20 点织机张力）。
+	}
+
+	MothlightCharm: {
+		DisplayName: 蛾光护符
+		Tooltip: 最大织机张力 +10，并延长织痕持续时间。
+	}
+
+	GossamerHood: {
+		DisplayName: 游丝兜帽
+		Tooltip: 魔法暴击率 +4%。
+	}
+
+	GossamerCowl: {
+		DisplayName: 游丝风帽
+		Tooltip: 召唤伤害 +5%。
+	}
+
+	GossamerRobe: {
+		DisplayName: 游丝长袍
+		Tooltip: 最大魔力 +20。
+		SetBonus: 游丝套装：魔法命中施加织痕，召唤物对带织痕目标伤害 +15%。
+	}
+
+	GossamerLeggings: {
+		DisplayName: 游丝护腿
+		Tooltip: 移动速度 +5%。
+	}
 }
 
-Projectiles.TestWeaveBolt.DisplayName: 测试织线弹
+Projectiles: {
+	TestWeaveBolt.DisplayName: 测试织线弹
+	MatronSpindleProjectile.DisplayName: 母蛾纺锤弹
+	LuminousCocoonProjectile.DisplayName: 光茧弹
+	LuminousBurstProjectile.DisplayName: 光茧爆裂
+	ThreadOfDawnProjectile.DisplayName: 晨线弹
+	MothlingMinionProjectile.DisplayName: 小飞蛾
+	MothScaleProjectile.DisplayName: 蛾鳞弹
+	HomingLightOrbProjectile.DisplayName: 追踪光点
+}
 
 NPCs: {
 	TestWeaveSpirit.DisplayName: 测试织灵
 	TestWeaveDummy.DisplayName: 测试织线木桩
+	MothlightMatron.DisplayName: 蛾光之母
+	PegasusMothling.DisplayName: 天马小蛾
+	MothlightWeaveNode.DisplayName: 蛾光织线节点
+	GossamerMoth.DisplayName: 游丝蛾
+	LanternMoth.DisplayName: 提灯蛾
+	GossamerStalker.DisplayName: 游丝猎行者
+
+	TheWeaver: {
+		DisplayName: 织者
+
+		Chat: {
+			First: 守幕人……你终于来了。游丝原的命丝正在重新流动。
+			Weave: 织线不是蛮力，而是拉紧与切断的时机。
+		}
+
+		GuideButton: 织线提示
+		GuideText: 用织线武器命中敌人可施加织痕，再按右键“切断”引爆附近带织痕的目标。击败蛾光之母后，我可以为你提供更多帮助。
+
+		TownNPCMood: {
+			// Content: I am content.
+			// NoHome: I hate not having a home.
+			// FarFromHome: I am too far from home.
+			// LoveSpace: I love having so much space.
+			// DislikeCrowded: I dislike how crowded I am.
+			// HateCrowded: I hate how crowded I am.
+			// LikeNPC_Princess: I like {NPCName}.
+			// Princess_LovesNPC: I like {NPCName}.
+		}
+	}
 }
 
 Buffs: {
@@ -39,6 +179,27 @@ Buffs: {
 	Woven: {
 		DisplayName: 织痕
 		Description: 用织线标记目标，可被“切断”引爆。
+	}
+
+	MothlingMinionBuff: {
+		DisplayName: 小飞蛾
+		Description: 一只小飞蛾与你并肩作战。
+	}
+}
+
+Tiles: {
+	GossamerGrass.MapEntry: 游丝草
+	Mothwood.MapEntry: 蛾木
+	GossamerLeaves.MapEntry: 游丝叶
+	WeaveNode.MapEntry: 织线节点
+}
+
+Biomes: {
+	GossamerReach.DisplayName: 游丝原
+
+	GossamerReachBiome: {
+		DisplayName: 游丝原
+		TownNPCDialogueName: 游丝原
 	}
 }
 
@@ -96,6 +257,19 @@ UI: {
 	}
 }
 
+Events: {
+	Mothfall: {
+		Start: 蛾群正落向游丝原……
+		End: 蛾落之夜平息了。
+	}
+
+	BossAlreadyActive: 蛾光之母已经出现。
+	LureNeedsBiome: 必须在游丝原使用游丝诱饵。
+}
+
+Status.MothlightMatronDefeated: 游丝原的命丝重新流动起来…… 织者现在可能愿意入住。
+WorldGen.GossamerReach: 正在编织游丝原……
+
 Configs: {
 	VeilwardClientConfig: {
 		DisplayName: Veilward 客户端配置
@@ -108,6 +282,30 @@ Configs: {
 		ReducedWeaveParticles: {
 			Label: 减少织线粒子
 			Tooltip: 减少织线粒子效果。
+		}
+	}
+
+	VeilwardServerConfig: {
+		DisplayName: Veilward 服务端配置
+
+		GenerateGossamerReach: {
+			Label: 生成游丝原
+			Tooltip: 创建新世界时生成游丝原。
+		}
+
+		GossamerReachPatchCount: {
+			Label: 游丝原生成片数
+			Tooltip: 每个世界生成的游丝原片数（1～2）。
+		}
+
+		EnableMothfall: {
+			Label: 启用蛾落之夜
+			Tooltip: 允许蛾落之夜在夜晚自然触发。
+		}
+
+		MothfallChance: {
+			Label: 蛾落之夜触发概率
+			Tooltip: 每晚触发蛾落之夜的概率（默认 0.12）。
 		}
 	}
 }

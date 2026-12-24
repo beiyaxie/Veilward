@@ -1,0 +1,22 @@
+using System.ComponentModel;
+using Terraria.ModLoader.Config;
+
+namespace Veilward.Configs
+{
+	public class VeilwardServerConfig : ModConfig
+	{
+		public override ConfigScope Mode => ConfigScope.ServerSide;
+
+		[DefaultValue(true)]
+		public bool GenerateGossamerReach { get; set; }
+
+		[DefaultValue(2)]
+		public int GossamerReachPatchCount { get; set; }
+
+		[DefaultValue(true)]
+		public bool EnableMothfall { get; set; }
+
+		[DefaultValue(0.12f)]
+		public float MothfallChance { get; set; }
+	}
+}
