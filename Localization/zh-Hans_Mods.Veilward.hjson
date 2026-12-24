@@ -1,0 +1,47 @@
+Mods: {
+	Veilward: {
+		Items: {
+			TestWeaveWand: {
+				DisplayName: 测试织线法杖
+				Tooltip: Veilward M1 冒烟测试用的最小测试武器。
+			}
+			TestTonic: {
+				DisplayName: 测试织线药剂
+				Tooltip: 给予一个简短的测试织线增益。
+			}
+			TestSpiritLure: {
+				DisplayName: 测试织灵诱饵
+				Tooltip: 在鼠标位置生成一只测试织灵。
+			}
+		}
+		Projectiles: {
+			TestWeaveBolt: {
+				DisplayName: 测试织线弹
+			}
+		}
+		NPCs: {
+			TestWeaveSpirit: {
+				DisplayName: 测试织灵
+			}
+		}
+		Buffs: {
+			TestWeaveBuff: {
+				DisplayName: 测试织线增益
+				Description: 用于 Veilward M1 冒烟测试的简单测试增益。
+			}
+		}
+		Configs: {
+			VeilwardClientConfig: {
+				DisplayName: Veilward 客户端配置
+				ShowWeaveMeter: {
+					Label: 显示织机张力条
+					Tooltip: 在后续版本中控制织机张力条显示。
+				}
+				ReducedWeaveParticles: {
+					Label: 减少织线粒子
+					Tooltip: 在后续版本中减少织线粒子效果。
+				}
+			}
+		}
+	}
+}

@@ -1,3 +1,50 @@
 # This file will automatically update with entries for new content after a build and reload.
 # Please read https://github.com/tModLoader/tModLoader/wiki/Localization to learn more about localization and these files.
 
+Mods: {
+	Veilward: {
+		Items: {
+			TestWeaveWand: {
+				DisplayName: Test Weave Wand
+				Tooltip: A minimal test weapon for the Veilward M1 smoke test.
+			}
+			TestTonic: {
+				DisplayName: Test Weave Tonic
+				Tooltip: Grants a short test Weave buff.
+			}
+			TestSpiritLure: {
+				DisplayName: Test Spirit Lure
+				Tooltip: Spawns a test Weave Spirit at the cursor.
+			}
+		}
+		Projectiles: {
+			TestWeaveBolt: {
+				DisplayName: Test Weave Bolt
+			}
+		}
+		NPCs: {
+			TestWeaveSpirit: {
+				DisplayName: Test Weave Spirit
+			}
+		}
+		Buffs: {
+			TestWeaveBuff: {
+				DisplayName: Test Weave Buff
+				Description: A simple test buff for the Veilward M1 smoke test.
+			}
+		}
+		Configs: {
+			VeilwardClientConfig: {
+				DisplayName: Veilward Client Config
+				ShowWeaveMeter: {
+					Label: Show Weave Meter
+					Tooltip: Toggles the Weave meter display in future versions.
+				}
+				ReducedWeaveParticles: {
+					Label: Reduced Weave Particles
+					Tooltip: Reduces Weave particle effects in future versions.
+				}
+			}
+		}
+	}
+}
