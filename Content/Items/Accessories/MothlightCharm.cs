@@ -18,7 +18,8 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
-			player.GetModPlayer<Players.VeilwardPlayer>().MothlightCharmEquipped = true;
+			player.statLifeMax2 += 20;
+			player.statDefense += 2;
 		}
 
 		public override void AddRecipes()

@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Veilward.Systems.Weave;
 
 namespace Veilward.Content.Projectiles
 {
@@ -59,15 +58,6 @@ namespace Veilward.Content.Projectiles
 			Projectile.tileCollide = false;
 			Projectile.ignoreWater = true;
 			Projectile.alpha = 255;
-		}
-
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-		{
-			Player owner = Main.player[Projectile.owner];
-			if (owner != null && owner.active && owner.GetModPlayer<Players.VeilwardPlayer>().GossamerArmorSet)
-			{
-				WeaveHelper.OnWeaveHit(owner, target, 1, 3f);
-			}
 		}
 	}
 }

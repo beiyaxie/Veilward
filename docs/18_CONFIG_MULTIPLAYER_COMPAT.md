@@ -1,57 +1,52 @@
 # Veilward 配置、多人同步与兼容性
 
-> 状态：v0.1 技术规格草案。实现时必须遵守服务端权威与不破坏原版/其他模组的原则。
+> 状态：v0.2 常规化方向。已移除 Weave/Oath/Sigil 相关的客户端配置与玩家同步数据。
 
 ---
 
 ## 1. 配置系统
 
-使用 tModLoader `ModConfig`，区分客户端和服务器配置；所有配置项有本地化名称和说明。
+使用 tModLoader `ModConfig`，以服务端配置为主；核心玩法不依赖客户端配置。所有配置项有本地化名称和说明。
 
 ### 1.1 客户端配置（ClientSide）
-```text
-ShowWeaveMeter = true
-WeaveMeterStyle = Standard / Minimal / Off
-ThreadDisplayMode = All / OwnOnly / Off
-ThreadVisualOpacity = 0.65 (0.1~1.0)
-ReducedWeaveParticles = false
-ShowBossTitleCards = true
-BossHealthBarStyle = Vanilla / Veilward
-ShowWovenStacks = true
-ScreenShakeScale = 1.0 (0~1.0)
-```
-- 仅影响视觉/音频表现，不影响逻辑；
-- 避免强制开启造成性能问题或遮挡。
+v1.0 当前不需要客户端配置来支持核心玩法；后续如增加视觉/音效/粒子选项，仅影响本地表现，不影响逻辑和服务端结果。
 
 ### 1.2 服务器配置（ServerSide）
+
+已实现（`Configs/VeilwardServerConfig.cs`）：
+
 ```text
 GenerateGossamerReach = true
 GossamerReachPatchCount = 2
+EnableMothfall = true
+MothfallChance = 0.12
+```
+
+规划中（后续阶段扩展）：
+
+```text
 GenerateUnwovenDepths = true
 UnwovenDepthsPatchCount = 2
 GenerateLoomSanctum = true
 GenerateTapestry = true
-WorldGenConflictPolicy = Offset / Skip
 BossMaterialDropMultiplier = 1.0
 ExtraDropMultiplier = 1.0
 SpawnRateMultiplier = 1.0
-ReduceGrindMode = false
-AllowOathSwapOutsideBoss = true
-EnableMothfall = true
-MothfallChance = 0.12
 EnableSilkstorm = true
 EnableUnravelingTide = true
 EnableLoomquake = true
 EnableWeftTrials = true
 ```
-- 世界生成配置必须在创建世界时确定并保存；进入已有世界时按保存值；
+
+- 世界生成配置在创建世界时确定并保存（后续实现配置快照）；
 - 掉落/生成率配置影响服务器权威结果；
-- 配置范围有上下限，非法值回退默认。
+- 配置范围有上下限，非法值回退默认；
+- 多人服务器配置由主机/服务端控制。
 
 ### 1.3 配置交互
-- 重要配置在 `config.json` / 游戏内配置界面显示；
+- 重要配置在游戏内配置界面显示；
 - 修改后聊天栏/UI 提示生效条件；
-- 多人服务器配置由主机/服务端控制，客户端只读同步值。
+- 不再提供 ShowWeaveMeter / ReducedWeaveParticles 等已移除系统的配置。
 
 ---
 
@@ -60,67 +55,49 @@ EnableWeftTrials = true
 ### 2.1 权威原则
 - 服务器（主机）权威：
   - 世界进度/Boss 击杀；
-  - 事件波次/计时/奖励；
-  - 玩家 Oath/Sigil 解锁与装备限制；
-  - Weave 织痕/命丝/张力结算关键结果；
+  - 事件状态/计时/奖励；
   - NPC 入住/商店状态；
   - 掉落/保底记录；
-  - Weft Trials 记录；
+  - Boss 召唤与阶段状态；
+  - Weft Trials 记录（后续）；
 - 客户端：
   - 输入、视觉、音效、本地 UI；
-  - 对表现层预测，不决定关键结果；
+  - 不决定关键结果；
 - 单人模式沿用同一逻辑但无需发包。
 
 ### 2.2 同步数据与触发
 
-| 数据 | 方向 | 触发时机 | 备注 |
+| 数据 | 方向 | 触发时机 | 实现/备注 |
 |---|---|---|---|
-| Weave 织痕/命丝 | 服务器→客户端（必要时客户端请求→服务器确认） | 施加/移除/引爆 | 批量/节流，避免每帧发包 |
-| Loom Tension | 服务器→所有者客户端 | 变化超过阈值/周期 | 或由客户端本地计算+服务器校验 |
-| Oath/Sigil 装备 | 客户端→服务器→回广播 | 切换/登录/重生 | 战外/安全区才允许 |
-| Boss 阶段/节点 | 服务器→客户端 | 阶段转换/节点状态变化 | Boss 本体使用 `ModNPC` 同步 |
-| 事件状态 | 服务器→客户端 | 开始/波次/结束 | 含进度、倒计时 |
-| NPC 商店/入住 | 服务器→客户端 | 状态变化/打开商店 | 服务器校验购买 |
-| 世界进度标记 | 服务器权威保存 | Boss 击杀/解锁 | 写入世界存档 |
-| Weft Trials 记录 | 服务器→客户端 | 完成/失败 | 保存最佳记录 |
+| Boss 召唤请求 | 客户端→服务器 | 使用 Gossamer Lure | `ModPacket` → 服务器校验并 `NPC.NewNPC` + SyncNPC |
+| Boss 本体/弹幕/小怪 | 服务器→客户端 | 生成/受伤/AI | tModLoader 标准 NPC/Projectile 同步 |
+| 世界进度标记 | 服务器→客户端 | Boss 击杀/读档 | `ModSystem.SaveWorldData/NetSend` + `MessageID.WorldData` |
+| 事件状态 | 服务器→客户端 | 开始/结束/读档 | `MothfallSystem.NetSend/NetReceive` + 状态消息 |
+| NPC 商店/入住 | 服务器→客户端 | 状态变化/打开商店 | tModLoader 标准商店与城镇 NPC 同步 |
+| 掉落物 | 服务器→客户端 | 击杀掉落 | 标准 `Item.NewItem` / 掉落规则 |
+| 房间/Boss 进度 | 世界存档 | 保存/读取 | `TagCompound` 版本化字段 |
 
 ### 2.3 存档字段
 
-世界数据（按世界保存，带版本号）：
+世界数据（按世界保存，后续可增加版本号）：
 ```text
 WorldVersion
-DefeatedMainBosses
-DefeatedMinibosses
-UnlockedNPCs
-EventCounts / EventCooldowns
-SanctumSectionsUnlocked
-LoomAltarUnlocked
-TapestryUnlocked
-WeftTrialsRecords
-MothfallState
-PityCounters
-WorldGenConfigSnapshot
+DownedMothlightMatron
+DownedGossamerStalker
+MothfallActive / MothfallTimeLeft / MothfallCooldownDays
+（后续）DefeatedMainBosses / DefeatedMinibosses / UnlockedNPCs / EventCooldowns / SanctumSectionsUnlocked / TapestryUnlocked / WeftTrialsRecords / WorldGenConfigSnapshot
 ```
-玩家数据（按角色保存）：
-```text
-PlayerVersion
-UnlockedOaths
-UnlockedSigils
-EquippedOathSlots
-EquippedSigilSlots
-LoomTensionState (不需要持久化/可选)
-PersonalBossFirstKills (如需要)
-```
-- 数据版本号必须写入；
-- 读档缺少字段时使用安全默认值；
-- 改名/迁移需提供兼容处理。
+
+玩家数据：
+- 已取消 Oath/Sigil 解锁、装备槽位、Loom Tension 等自定义玩家持久化字段；
+- 角色装备、物品栏、Buff/进度按原版方式保存。
 
 ### 2.4 性能/安全
 - 避免每帧全图/全 NPC/全 Projectile 扫描；
 - 使用 `ModPacket` 时限制频率；
-- 服务器验证客户端购买/装备合法性；
-- 防止客户端伪造解锁/掉落；
-- 断线重连恢复状态；
+- 服务器验证召唤/购买等关键请求；
+- 防止客户端伪造 Boss 击杀/掉落；
+- 断线重连恢复世界状态；
 - 事件中退出重进不应重复发首次奖励。
 
 ---
@@ -130,12 +107,11 @@ PersonalBossFirstKills (如需要)
 - [ ] 2～4 人主机 + 客户端；
 - [ ] 专用服务器（tModLoaderServer）；
 - [ ] 客户端中途加入 Boss 战（检查阶段/血量/场地同步）；
-- [ ] 所有玩家同时触发 Oath/Sigil 切换限制；
+- [ ] 使用 Gossamer Lure 召唤 Boss 在多人下正常；
 - [ ] 事件波次 2 人/4 人缩放；
 - [ ] Boss 宝藏袋/材料多人分配；
 - [ ] 服务器重启后世界进度/NPC/商店/事件状态恢复；
-- [ ] 玩家退出重进后个人 Oath/Sigil 解锁保留；
-- [ ] 高延迟/丢包场景下 UI 不崩溃。
+- [ ] 高延迟/丢包场景下不崩溃。
 
 ---
 
@@ -144,7 +120,7 @@ PersonalBossFirstKills (如需要)
 ### 4.1 设计层
 - 不依赖其他模组；
 - 不修改其他模组内容；
-- 不全局改写原版武器/敌人/AI；
+- 不全局改写原版武器/敌人/AI（目前无 GlobalItem/GlobalProjectile 全局修改）；
 - 使用公开 tModLoader API；
 - 全局钩子只在必要且有明确标记时使用；
 - 所有全局效果可配置关闭。
@@ -152,7 +128,7 @@ PersonalBossFirstKills (如需要)
 ### 4.2 与其他模组
 | 模组类型 | 策略 |
 |---|---|
-| Boss Checklist | 主动集成，注册 Boss/事件顺序与召唤提示 |
+| Boss Checklist | 主动集成，注册 Boss/事件顺序与召唤提示（M3 后续实现） |
 | Recipe Browser | 标准配方自动兼容 |
 | Magic Storage | 标准物品/配方自动兼容 |
 | Quality of Terraria / QoL | 不冲突大量 QoL；避免全局钩子 |

@@ -67,7 +67,7 @@ namespace Veilward.Content.NPCs.Town
 			{
 				return Language.GetTextValue("Mods.Veilward.NPCs.TheWeaver.Chat.First");
 			}
-			return Language.GetTextValue("Mods.Veilward.NPCs.TheWeaver.Chat.Weave");
+			return Language.GetTextValue("Mods.Veilward.NPCs.TheWeaver.Chat.Exploring");
 		}
 
 		public override void SetChatButtons(ref string button, ref string button2)

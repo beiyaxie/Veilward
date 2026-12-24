@@ -316,7 +316,7 @@ namespace Veilward.Content.NPCs.Bosses
 					int existingNodes = 0;
 					for (int i = 0; i < Main.maxNPCs; i++)
 					{
-						if (Main.npc[i] != null && Main.npc[i].active && Main.npc[i].type == ModContent.NPCType<MothlightWeaveNode>())
+						if (Main.npc[i] != null && Main.npc[i].active && Main.npc[i].type == ModContent.NPCType<MothlightWeakPoint>())
 						{
 							existingNodes++;
 						}
@@ -327,7 +327,7 @@ namespace Veilward.Content.NPCs.Bosses
 						float offsetX = Main.rand.Next(120, 281) * (Main.rand.NextBool() ? 1f : -1f);
 						float offsetY = -Main.rand.Next(50, 150);
 						Vector2 spawnPosition = target.Center + new Vector2(offsetX, offsetY);
-						NPC.NewNPC(NPC.GetSource_FromAI(), (int)spawnPosition.X, (int)spawnPosition.Y, ModContent.NPCType<MothlightWeaveNode>());
+						NPC.NewNPC(NPC.GetSource_FromAI(), (int)spawnPosition.X, (int)spawnPosition.Y, ModContent.NPCType<MothlightWeakPoint>());
 					}
 				}
 
@@ -422,7 +422,7 @@ namespace Veilward.Content.NPCs.Bosses
 				{
 					continue;
 				}
-				if (other.type == ModContent.NPCType<PegasusMothling>() || other.type == ModContent.NPCType<MothlightWeaveNode>())
+				if (other.type == ModContent.NPCType<PegasusMothling>() || other.type == ModContent.NPCType<MothlightWeakPoint>())
 				{
 					other.active = false;
 				}

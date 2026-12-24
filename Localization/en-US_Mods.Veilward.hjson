@@ -2,26 +2,6 @@
 # Please read https://github.com/tModLoader/tModLoader/wiki/Localization to learn more about localization and these files.
 
 Items: {
-	TestWeaveWand: {
-		DisplayName: Test Weave Wand
-		Tooltip: Left click fires a weave bolt that applies Woven. Right click: Sever nearby Woven enemies (costs 20 Loom Tension).
-	}
-
-	TestTonic: {
-		DisplayName: Test Weave Tonic
-		Tooltip: Grants a short test Weave buff.
-	}
-
-	TestSpiritLure: {
-		DisplayName: Test Spirit Lure
-		Tooltip: Spawns a test Weave Spirit at the cursor.
-	}
-
-	TestOathTablet: {
-		DisplayName: Test Oath Tablet
-		Tooltip: Opens the Oath / Sigil panel. Click a row to cycle unlocked options; saved with your character.
-	}
-
 	GossamerSilk: {
 		DisplayName: Gossamer Silk
 		Tooltip: Thin silk gathered in Gossamer Reach.
@@ -54,7 +34,7 @@ Items: {
 
 	WeaversThread: {
 		DisplayName: Weaver's Thread
-		Tooltip: Basic weaving thread sold by The Weaver.
+		Tooltip: Basic material sold by The Weaver.
 	}
 
 	MothwoodItem: {
@@ -69,13 +49,13 @@ Items: {
 
 	LoomPrimer: {
 		DisplayName: Loom Primer
-		Tooltip: Use to read a short Weave lesson.
-		ReadMessage: Weave: hit enemies with Weave weapons to apply Woven and build Loom Tension, then right-click with a Weave weapon to Sever nearby Woven enemies.
+		Tooltip: Use to read exploration tips.
+		ReadMessage: Gather Gossamer Silk and Moth Amber in Gossamer Reach, then craft a Gossamer Lure (3 Gossamer Silk + 1 Moth Amber + 1 Cobweb). Use it in Gossamer Reach to summon the Mothlight Matron and craft P1 gear from Mothlight Dust.
 	}
 
 	MothlightBlade: {
 		DisplayName: Mothlight Blade
-		Tooltip: A swift shortsword that weaves targets on hit.
+		Tooltip: A swift shortsword with quick swings.
 	}
 
 	MatronsSpindle: {
@@ -95,12 +75,12 @@ Items: {
 
 	ThreadOfDawn: {
 		DisplayName: Thread of Dawn
-		Tooltip: Fires a weaving thread that applies Woven. Right click: Sever nearby Woven enemies (costs 20 Loom Tension).
+		Tooltip: Fires a piercing thread of dawn that hits multiple enemies.
 	}
 
 	MothlightCharm: {
 		DisplayName: Mothlight Charm
-		Tooltip: Increases maximum Loom Tension by 10 and extends Woven duration.
+		Tooltip: Increases maximum life by 20 and defense by 2.
 	}
 
 	GossamerHood: {
@@ -116,7 +96,7 @@ Items: {
 	GossamerRobe: {
 		DisplayName: Gossamer Robe
 		Tooltip: Increases maximum mana by 20.
-		SetBonus: Gossamer set: magic hits apply Woven, and minions deal +15% damage to Woven targets.
+		SetBonus: Gossamer set: increases magic and summon damage by 8%.
 	}
 
 	GossamerLeggings: {
@@ -126,7 +106,6 @@ Items: {
 }
 
 Projectiles: {
-	TestWeaveBolt.DisplayName: Test Weave Bolt
 	MatronSpindleProjectile.DisplayName: Matron's Spindle
 	LuminousCocoonProjectile.DisplayName: Luminous Cocoon
 	LuminousBurstProjectile.DisplayName: Luminous Burst
@@ -137,11 +116,9 @@ Projectiles: {
 }
 
 NPCs: {
-	TestWeaveSpirit.DisplayName: Test Weave Spirit
-	TestWeaveDummy.DisplayName: Test Weave Dummy
 	MothlightMatron.DisplayName: Mothlight Matron
 	PegasusMothling.DisplayName: Pegasus Mothling
-	MothlightWeaveNode.DisplayName: Mothlight Weave Node
+	MothlightWeakPoint.DisplayName: Mothlight Weak Point
 	GossamerMoth.DisplayName: Gossamer Moth
 	LanternMoth.DisplayName: Lantern Moth
 	GossamerStalker.DisplayName: Gossamer Stalker
@@ -150,12 +127,12 @@ NPCs: {
 		DisplayName: The Weaver
 
 		Chat: {
-			First: Loomkeeper... you finally arrived. The threads of Gossamer Reach are flowing again.
-			Weave: Weaving is not brute force. It is knowing when to Pull and when to Sever.
+			First: Welcome, traveler. The looms of Gossamer Reach have been quiet for a long time.
+			Exploring: You can often find silk and amber in the chests and cocoons of Gossamer Reach.
 		}
 
-		GuideButton: Weave Tips
-		GuideText: Hit enemies with Weave weapons to apply Woven, then right-click to Sever nearby Woven targets. Defeat the Mothlight Matron and I will offer more help.
+		GuideButton: Exploration Tips
+		GuideText: Gather Gossamer Silk and Moth Amber in Gossamer Reach, craft a Gossamer Lure, and use it in Gossamer Reach to awaken the Mothlight Matron. Defeat it and I can help you craft stronger gear.
 
 		TownNPCMood: {
 			Content: I am content.
@@ -171,16 +148,6 @@ NPCs: {
 }
 
 Buffs: {
-	TestWeaveBuff: {
-		DisplayName: Test Weave Buff
-		Description: A simple test buff for the Veilward M1 smoke test.
-	}
-
-	Woven: {
-		DisplayName: Woven
-		Description: Marks the target with weave threads. Can be consumed by Sever.
-	}
-
 	MothlingMinionBuff: {
 		DisplayName: Mothling
 		Description: A Mothling fights alongside you.
@@ -191,7 +158,7 @@ Tiles: {
 	GossamerGrass.MapEntry: Gossamer Grass
 	Mothwood.MapEntry: Mothwood
 	GossamerLeaves.MapEntry: Gossamer Leaves
-	WeaveNode.MapEntry: Weave Node
+	MothlightNode.MapEntry: Mothlight Node
 }
 
 Biomes: {
@@ -200,60 +167,6 @@ Biomes: {
 	GossamerReachBiome: {
 		DisplayName: Gossamer Reach
 		TownNPCDialogueName: Gossamer Reach
-	}
-}
-
-Oaths: {
-	Loom.DisplayName: Oath of the Loom
-	Moth.DisplayName: Oath of the Moth
-	Spindle.DisplayName: Oath of the Spindle
-	Warden.DisplayName: Oath of the Warden
-	Unraveler.DisplayName: Oath of the Unraveler
-	Mothkeeper.DisplayName: Oath of the Mothkeeper
-	Weaver.DisplayName: Oath of the Weaver
-	Frayed.DisplayName: Oath of the Frayed
-	Needle.DisplayName: Oath of the Needle
-	Warp.DisplayName: Oath of the Warp
-	Weft.DisplayName: Oath of the Weft
-	LastThread.DisplayName: Oath of the Last Thread
-}
-
-Sigils: {
-	Gossamer.DisplayName: Sigil of Gossamer
-	Needle.DisplayName: Sigil of the Needle
-	Cocoon.DisplayName: Sigil of the Cocoon
-	Loomstep.DisplayName: Sigil of Loomstep
-	Spindle.DisplayName: Sigil of the Spindle
-	Frayed.DisplayName: Sigil of the Frayed
-	Choir.DisplayName: Sigil of the Choir
-	Stitching.DisplayName: Sigil of Stitching
-	Herald.DisplayName: Sigil of the Herald
-	Spool.DisplayName: Sigil of the Spool
-	Warden.DisplayName: Sigil of the Warden
-	Ascendant.DisplayName: Sigil of the Ascendant
-	Mothqueen.DisplayName: Sigil of the Mothqueen
-	Starweft.DisplayName: Sigil of Starweft
-	Oracle.DisplayName: Sigil of the Oracle
-	Echo.DisplayName: Sigil of the Echo
-	Unwoven.DisplayName: Sigil of the Unwoven
-	Tapestry.DisplayName: Sigil of the Tapestry
-	Trials.DisplayName: Sigil of Trials
-	LastThread.DisplayName: Sigil of the Last Thread
-}
-
-UI: {
-	None: None
-	Close: Close
-	WeaveMeter: Loom Tension {0}/{1}
-	OathSlot: Oath Slot {0}: {1} (click to cycle)
-	SigilSlot: Sigil Slot {0}: {1} (click to cycle)
-
-	OathPanel: {
-		Title: Oath / Sigil Prototype
-		Oaths: Oaths
-		Sigils: Sigils
-		Hint: Click a row to cycle unlocked options. Saved with your character.
-		EffectsHint: Active now: Loom +20 max Tension | Moth +10% move speed | Warden +4 defense
 	}
 }
 
@@ -271,20 +184,6 @@ Status.MothlightMatronDefeated: The threads of Gossamer Reach flow again... The 
 WorldGen.GossamerReach: Weaving Gossamer Reach...
 
 Configs: {
-	VeilwardClientConfig: {
-		DisplayName: Veilward Client Config
-
-		ShowWeaveMeter: {
-			Label: Show Weave Meter
-			Tooltip: Toggles the Weave meter display.
-		}
-
-		ReducedWeaveParticles: {
-			Label: Reduced Weave Particles
-			Tooltip: Reduces Weave particle effects.
-		}
-	}
-
 	VeilwardServerConfig: {
 		DisplayName: Veilward Server Config
 

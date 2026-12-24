@@ -177,7 +177,7 @@ namespace Veilward.Systems.WorldGeneration
 			int grassType = ModContent.TileType<GossamerGrass>();
 			int woodType = ModContent.TileType<Mothwood>();
 			int leafType = ModContent.TileType<GossamerLeaves>();
-			int nodeType = ModContent.TileType<WeaveNode>();
+			int nodeType = ModContent.TileType<MothlightNode>();
 
 			int[] surfaceHeights = new int[width];
 			for (int i = 0; i < width; i++)

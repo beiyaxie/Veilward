@@ -9,17 +9,17 @@
 
 | 类别 | 目标数量 | 说明 |
 |---|---:|---|
-| 武器 / 工具 | 94 | 16 主线 Boss × 5 + 6 Mini × 1 + 探索/起始/事件武器 |
+| 武器 / 工具 | 110 | 16 主线 Boss × 5 + 6 Mini × 1 + 探索/起始/事件武器与变体 |
 | 护甲 | 35 | 10 条护甲路线（部分含职业头部分支） |
-| 饰品 / 移动装备 | 24 | 含早期移动、Boss 饰品、终局饰品、翅膀类 |
-| Oath / Sigil | 32 | 12 Oath + 20 Sigil |
+| 饰品 / 移动装备 | 36 | 含早期移动、Boss 饰品、终局饰品、翅膀类 |
+| Oath / Sigil | 0 | 已取消（2026-12-24 常规化决策；预算转投常规内容） |
 | Boss / Mini 材料与召唤物 | 38 | 16 Boss 材料 + 16 召唤物 + 6 Mini 材料 |
-| 消耗品 / 药水 / 食物 | 18 | 战斗、探索、制作、事件增益 |
+| 消耗品 / 药水 / 食物 | 20 | 战斗、探索、制作、事件增益 |
 | 事件 / 挑战奖励物品 | 20 | 非武器/防具的时装、材料、装饰、票券类 |
 | NPC 商店 / 任务 / 工作站 | 15 | 5 NPC 相关独特物品与工作站 |
 | 群落资源 / 矿石 / 种子 / 材料 | 18 | 3 群落核心材料 |
 | 放置物 / 奖杯 / 家具 / Lore / 时装 | 56 | 16 Boss 奖杯、16 面具、8 Lore、6 旗帜、10 家具/装饰 |
-| **合计** | **350** | 落在 345～360 目标区间内 |
+| **合计** | **348** | 落在 345～360 目标区间内 |
 
 > 完整数值表将在逐项实现前锁定；本表用于防止内容膨胀。
 
@@ -43,7 +43,7 @@
 
 ### 3.1 Pre-Hardmode
 
-| Boss | 主材料 | 召唤物 | 近战武器 | 远程武器 | 魔法武器 | 召唤武器 | 共享/Weave 武器 | 饰品/特殊 |
+| Boss | 主材料 | 召唤物 | 近战武器 | 远程武器 | 魔法武器 | 召唤武器 | 共享/特殊武器 | 饰品/特殊 |
 |---|---|---|---|---|---|---|---|---|
 | P1 Mothlight Matron | `Mothlight Dust` 蛾光粉 | `Gossamer Lure` 游丝诱饵 | `Mothlight Blade` 蛾光刃 | `Matron's Spindle` 母蛾纺锤 | `Luminous Cocoon` 光茧杖 | `Mothling Staff` 小蛾法杖 | `Thread of Dawn` 晨线 | `Mothlight Charm` 蛾光护符 |
 | P2 The Needlefang | `Needle Fang` 针牙 | `Serrated Lure` 锯齿诱饵 | `Fangpiercer` 穿牙剑 | `Needlefang Repeater` 针牙连弩 | `Needle Shard Staff` 针晶法杖 | `Burrow Fang Staff` 钻牙法杖 | `Tension Wire` 张力丝 | `Needlefang Pendant` 针牙坠饰 |
@@ -52,7 +52,7 @@
 
 ### 3.2 Hardmode
 
-| Boss | 主材料 | 召唤物 | 近战武器 | 远程武器 | 魔法武器 | 召唤武器 | 共享/Weave 武器 | 饰品/特殊 |
+| Boss | 主材料 | 召唤物 | 近战武器 | 远程武器 | 魔法武器 | 召唤武器 | 共享/特殊武器 | 饰品/特殊 |
 |---|---|---|---|---|---|---|---|---|
 | H1 Spindle Wraith | `Spindle Wraith Core` 纺锤幽核 | `Wraith Spindle` 幽影纺锤 | `Wraith Spindleblade` 幽影纺刃 | `Spindle Wraith Bow` 幽影弓 | `Wraith Spindle Staff` 幽影法杖 | `Spindle Wisp Staff` 纺锤灵杖 | `Wraith Thread` 幽丝 | `Wraith's Tension` 幽影张力 |
 | H2 The Spoolwyrm | `Spoolwyrm Scale` 线轴蠕鳞 | `Spoolwyrm Bait` 线轴蠕饵 | `Spoolwyrm Fangs` 线轴双牙 | `Spool Cannon` 线轴炮 | `Spoolwyrm Coil Staff` 线轴盘杖 | `Spoolworm Staff` 线虫法杖 | `Spool Chain` 线轴链 | `Spoolwyrm Sash` 线轴腰带 |
@@ -62,7 +62,7 @@
 
 ### 3.3 Post-Moon Lord
 
-| Boss | 主材料 | 召唤物 | 近战武器 | 远程武器 | 魔法武器 | 召唤武器 | 共享/Weave 武器 | 饰品/特殊 |
+| Boss | 主材料 | 召唤物 | 近战武器 | 远程武器 | 魔法武器 | 召唤武器 | 共享/特殊武器 | 饰品/特殊 |
 |---|---|---|---|---|---|---|---|---|
 | PM1 Loomguard Ascendant | `Ascendant Loomcore` 升格织核 | `Ascendant Sigil` 升格印记 | `Ascendant Loomblade` 升格织刃 | `Loomguard Repeater` 织卫连射 | `Ascendant Warp Staff` 升格经杖 | `Loomguard Sentinel Staff` 织卫法杖 | `Ascendant Thread` 升格之线 | `Loomguard Crest` 织卫纹章 |
 | PM2 Mothqueen Ascendant | `Mothqueen Scale` 蛾后鳞粉 | `Mothqueen Crown` 蛾后王冠 | `Mothqueen Talons` 蛾后之爪 | `Mothqueen Needlebow` 蛾后针弓 | `Mothqueen Wing Staff` 蛾后翼杖 | `Mothqueen Brood Staff` 蛾后虫群杖 | `Mothqueen Silk` 蛾后丝 | `Ascendant Mothwing` 升格蛾翼 |
@@ -120,7 +120,7 @@
 ## 5. 饰品与移动装备（24 件草案）
 
 ### Pre-Hardmode
-- `Mothlight Charm` 蛾光护符 — 基础 Weave 辅助；
+- `Mothlight Charm` 蛾光护符 — 生存辅助（最大生命 +20，防御 +2）；
 - `Needlefang Pendant` 针牙坠饰 — 远程/暴击；
 - `Loomstep Boots` 织步靴 — 早期移动；
 - `Oath Anchor` 誓约锚饰 — 切换/保存 Oath 辅助；
@@ -151,52 +151,14 @@
 
 ---
 
-## 6. Oath（12 个草案）
+## 6. Oath / Sigil（已取消）
 
-| ID | 英文名 | 中文名 | 定位 |
-|---|---|---|---|
-| `oath_loom` | Oath of the Loom | 织机誓约 | 平衡/织线通用 |
-| `oath_moth` | Oath of the Moth | 飞蛾誓约 | 机动/闪避 |
-| `oath_spindle` | Oath of the Spindle | 纺锤誓约 | 攻速/节奏 |
-| `oath_warden` | Oath of the Warden | 守望誓约 | 防御/团队 |
-| `oath_unraveler` | Oath of the Unraveler | 散线誓约 | 爆发/风险 |
-| `oath_mothkeeper` | Oath of the Mothkeeper | 守蛾誓约 | 召唤/辅助 |
-| `oath_weaver` | Oath of the Weaver | 织命誓约 | 技能循环 |
-| `oath_frayed` | Oath of the Frayed | 散线之誓 | 持续/异常 |
-| `oath_needle` | Oath of the Needle | 针誓约 | 暴击/单体 |
-| `oath_warp` | Oath of the Warp | 经线誓约 | 控场/位置 |
-| `oath_weft` | Oath of the Weft | 纬线誓约 | 连携/多目标 |
-| `oath_last_thread` | Oath of the Last Thread | 终线誓约 | 终局/高风险 |
+> 2026-12-24 决策：彻底常规化，Oath / Sigil 独立系统已移除。  
+> 原 32 件 Oath/Sigil 预算已转投武器、饰品、消耗品与常规内容，见第 1 节预算表。
 
----
+## 7. 已合并
 
-## 7. Sigil（20 个草案）
-
-| 阶段 | ID | 英文名 | 中文名 | 方向 |
-|---:|---|---|---|---|
-| Pre-HM | `sigil_gossamer` | Sigil of Gossamer | 游丝符印 | 织痕/织线 |
-| Pre-HM | `sigil_needle` | Sigil of the Needle | 针符印 | 暴击/穿甲 |
-| Pre-HM | `sigil_cocoon` | Sigil of the Cocoon | 茧符印 | 防御/恢复 |
-| Pre-HM | `sigil_loomstep` | Sigil of Loomstep | 织步符印 | 移动 |
-| HM | `sigil_spindle` | Sigil of the Spindle | 纺锤符印 | 攻速/张力 |
-| HM | `sigil_frayed` | Sigil of the Frayed | 散线符印 | 持续伤害 |
-| HM | `sigil_choir` | Sigil of the Choir | 唱诗符印 | 多目标/辅助 |
-| HM | `sigil_stitch` | Sigil of Stitching | 缝线符印 | 减伤/修复 |
-| HM | `sigil_herald` | Sigil of the Herald | 先驱符印 | Weave 触发 |
-| HM | `sigil_spool` | Sigil of the Spool | 线轴符印 | 召唤/弹幕 |
-| HM | `sigil_warden` | Sigil of the Warden | 守望符印 | 团队/防御 |
-| Post-ML | `sigil_ascendant` | Sigil of the Ascendant | 升格符印 | 综合强化 |
-| Post-ML | `sigil_mothqueen` | Sigil of the Mothqueen | 蛾后符印 | 飞行/机动 |
-| Post-ML | `sigil_starweft` | Sigil of Starweft | 星纬符印 | 魔法/星织 |
-| Post-ML | `sigil_oracle` | Sigil of the Oracle | 先知符印 | 预判/闪避 |
-| Post-ML | `sigil_echo` | Sigil of the Echo | 残响符印 | 复现/残影 |
-| Post-ML | `sigil_unwoven` | Sigil of the Unwoven | 未织符印 | 高风险爆发 |
-| Post-ML | `sigil_tapestry` | Sigil of the Tapestry | 命织符印 | 终局综合 |
-| Post-ML | `sigil_trials` | Sigil of Trials | 试炼符印 | Weft Trials 挑战 |
-| Post-ML | `sigil_last_thread` | Sigil of the Last Thread | 终线符印 | 终局防御/复活 |
-
----
-
+Oath/Sigil 章节不再维护；相关主题名保留用于美术/Lore，不构成独立系统。
 ## 8. 材料、消耗品与群落资源
 
 ### 8.1 群落资源
@@ -244,7 +206,7 @@
 - [ ] 逐项物品完整 ID 与显示名；
 - [ ] 每件武器的数值、弹幕 ID、使用时间；
 - [ ] 护甲每条路线的单件属性与套装效果；
-- [ ] 饰品与 Oath/Sigil 精确效果；
+- [ ] 饰品与常规特殊效果精确数值；
 - [ ] 配方与获取条件（写入 `11_RECIPES.md`）；
 - [ ] 掉落与生成率（写入 `13_DROPS_SPAWN_RATES.md`）；
 - [ ] 事件奖励和终局挑战奖励的完整映射。

@@ -6,7 +6,7 @@ using Terraria.ObjectData;
 
 namespace Veilward.Content.Tiles
 {
-	public class WeaveNode : ModTile
+	public class MothlightNode : ModTile
 	{
 		public override void SetStaticDefaults()
 		{

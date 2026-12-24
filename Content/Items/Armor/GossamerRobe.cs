@@ -31,7 +31,8 @@ namespace Veilward.Content.Items.Armor
 		public override void UpdateArmorSet(Player player)
 		{
 			player.setBonus = Language.GetTextValue("Mods.Veilward.Items.GossamerRobe.SetBonus");
-			player.GetModPlayer<Players.VeilwardPlayer>().GossamerArmorSet = true;
+			player.GetDamage(DamageClass.Magic) += 0.08f;
+			player.GetDamage(DamageClass.Summon) += 0.08f;
 		}
 
 		public override void AddRecipes()

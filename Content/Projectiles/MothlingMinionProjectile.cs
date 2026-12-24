@@ -3,7 +3,6 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Veilward.Content.Buffs;
-using Veilward.Systems.Weave;
 
 namespace Veilward.Content.Projectiles
 {
@@ -92,18 +91,6 @@ namespace Veilward.Content.Projectiles
 			}
 
 			return result;
-		}
-
-		public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-		{
-			Player owner = Main.player[Projectile.owner];
-			if (owner != null && owner.active && owner.GetModPlayer<Players.VeilwardPlayer>().GossamerArmorSet)
-			{
-				if (target.GetGlobalNPC<VeilwardGlobalNPC>().WovenStacks > 0)
-				{
-					modifiers.FinalDamage += 0.15f;
-				}
-			}
 		}
 	}
 }

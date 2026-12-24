@@ -10,7 +10,7 @@
 |---|---|---|---|
 | M0 | 0.1.x | 完整设计文档 + 模板 + 项目基础结构 | 完成 |
 | M1 | 0.1.x | 技术冒烟测试：最小内容可构建、加载、本地化、多人 | 完成 |
-| M2 | 0.2.x | 核心机制原型：Weave + Oath/Sigil 基础 | 完成（原型已实机验证） |
+| M2 | 0.2.x | ~~核心机制原型：Weave + Oath/Sigil~~ | 已取消（2026-12-24 常规化决策，代码已移除） |
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 未开始 |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 未开始 |
@@ -45,7 +45,6 @@
 - 1 个测试 Projectile；
 - 1 个测试普通 NPC；
 - 1 个简单配置项；
-- 简单 Oath/Sigil 数据结构骨架（不完整机制）；
 - 构建 `.tmod` 并进入游戏测试。
 
 验收：
@@ -60,24 +59,14 @@
 
 ---
 
-## 4. M2：核心机制原型
+## 4. M2：核心机制原型（已取消）
 
-目标：让 Weave + Oath/Sigil 基础可玩。
+> 2026-12-24 决策：彻底常规化，取消 Weave / Oath / Sigil 独立系统。原 M2 原型代码与测试内容已从仓库删除，不再维护。
 
-实现：
-- Weave：织痕、命丝、织机张力基础逻辑；
-- 1 把测试 Weave 武器；
-- 简单织线节点与 Pull/Sever 原型；
-- Oath/Sigil 数据框架、UI 面板雏形；
-- 基础网络同步；
-- 基础配置项。
-
-验收：
-- [ ] 不使用 Weave 也可正常战斗；
-- [ ] 织痕/命丝/张力行为可读；
-- [ ] 多人下不同步不崩溃；
-- [ ] Oath/Sigil 切换与保存正常；
-- [ ] 试玩反馈：核心机制已有“可玩性”。
+- ~~Weave 织痕 / 命丝 / 织机张力~~
+- ~~Oath / Sigil 面板与槽位~~
+- ~~Pull / Sever 原型与测试物品~~
+- ~~玩家 Oath/Sigil 同步与客户端配置~~
 
 ---
 
@@ -105,9 +94,9 @@
 
 ### 5.1 当前实现进度（M3 第一批）
 - [x] `VeilwardServerConfig`：世界生成/蛾落之夜开关与概率；
-- [x] Gossamer Reach 基础 GenPass（近出生点 1～2 片，游丝草、蛾木树、游丝叶、织线节点、蛛网丝茧、宝箱）；
+- [x] Gossamer Reach 基础 GenPass（近出生点 1～2 片，游丝草、蛾木树、游丝叶、蛾光节点、蛛网丝茧、宝箱）；
 - [x] 游丝原 ModBiome 与图块计数；
-- [x] P1 `Mothlight Matron` 原型（P1/P2 阶段、蛾鳞扇、追踪光点、丝巢俯冲、小飞蛾召唤、织线节点、必掉蛾光粉）；
+- [x] P1 `Mothlight Matron` 原型（P1/P2 阶段、蛾鳞扇、追踪光点、丝巢俯冲、小飞蛾召唤、蛾光弱点节点、必掉蛾光粉）；
 - [x] M1 `Gossamer Stalker` 夜间生成与掉落；
 - [x] 普通敌人 `Gossamer Moth` / 事件敌人 `Lantern Moth`；
 - [x] `The Weaver` 城镇 NPC（P1 后入住、商店、对话、引导按钮）；
@@ -115,6 +104,7 @@
 - [x] Mothfall 事件状态（概率/冷却/存档/状态提示）与事件掉落；
 - [x] `/vtest boss|stalker|weaver|mothfall|gear|progress|reach` 调试命令；
 - [x] 新增内容中英文本地化；
+- [x] 按常规化方向移除 Weave / Oath / Sigil 原型、UI、配置与测试物品，P1 武器/护甲/饰品改为常规效果；
 - [ ] Boss Checklist 注册；
 - [ ] 奖杯/面具与完整平衡/多人验收；
 - [ ] 正式美术资源替换（当前为占位像素图）。
@@ -126,14 +116,14 @@
 实现：
 - P2、P3、P4；
 - M2 Spool Mimic；
-- Loom Sanctum 结构与 Oath Altar；
+- Loom Sanctum 结构与 Loom Altar；
 - Mothkeeper NPC；
-- Oath Slot 1、前 3 个 Oath、前 4 个 Sigil；
+- Loom Sanctum 探索与 Pre-HM 装备；
 - Silkstorm 事件；
 - Gossamer/Unwoven 早期资源与配方；
 - Pre-HM 物品/装备补齐。
 
-验收：Pre-HM 物品预算 60～70 件，四个职业可用，完整测试通过。
+验收：Pre-HM 物品预算 60～75 件，四个职业可用，完整测试通过。
 
 ---
 
@@ -144,12 +134,12 @@
 - M3、M4；
 - Unwoven Depths 世界生成激活与敌人；
 - Spindlewright、Archivist NPC；
-- Oath Slot 2、Sigil Slot 2、HM Oath/Sigil；
+- HM 装备与饰品扩展；
 - Unraveling Tide 事件；
 - HM 装备/配方/掉落；
 - 月后入口准备（H5 + Moon Lord）。
 
-验收：HM 物品预算 110～135 件，全流程、多人、事件测试通过。
+验收：HM 物品预算 110～140 件，全流程、多人、事件测试通过。
 
 ---
 
@@ -160,7 +150,7 @@
 - M5、M6；
 - The Tapestry / Great Loom；
 - Returned NPC；
-- Sigil Slot 3、终局 Oath/Sigil；
+- 终局装备与挑战奖励；
 - Loomquake 事件；
 - Weft Trials 5 个 Tier；
 - 终局装备/掉落/结局状态。
@@ -175,7 +165,7 @@
 - 世界生成多尺寸/多样子测试与冲突处理；
 - 全量本地化 QA（en-US / zh-Hans）；
 - 性能优化：弹幕/粒子/扫描；
-- 平衡调整：DPS/TTK/Oath/Sigil；
+- 平衡调整：DPS/TTK/装备曲线；
 - 多人/专用服务器全流程测试；
 - Boss Checklist/Recipe Browser/Magic Storage/QoL 兼容测试；
 - 占位资源替换计划；

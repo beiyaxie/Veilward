@@ -3,11 +3,10 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Veilward.Content.NPCs.Bosses;
-using Veilward.Systems.Weave;
 
 namespace Veilward.Content.NPCs.Enemies
 {
-	public class MothlightWeaveNode : ModNPC
+	public class MothlightWeakPoint : ModNPC
 	{
 		public override void SetStaticDefaults()
 		{
@@ -62,7 +61,7 @@ namespace Veilward.Content.NPCs.Enemies
 
 				int bonusDamage = System.Math.Max(1, (int)(boss.lifeMax * 0.03f));
 				boss.SimpleStrikeNPC(bonusDamage, NPC.Center.X < boss.Center.X ? -1 : 1);
-				WeaveHelper.ApplyWoven(boss, 2, WeaveHelper.WovenDuration);
+				boss.AddBuff(BuffID.BrokenArmor, 300);
 				break;
 			}
 		}

@@ -24,14 +24,5 @@ namespace Veilward.Content.Projectiles
 		{
 			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 		}
-
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-		{
-			Player owner = Main.player[Projectile.owner];
-			if (owner != null && owner.active && owner.GetModPlayer<Players.VeilwardPlayer>().GossamerArmorSet)
-			{
-				// Gossamer set only enhances magic and summon hits; ranged spindle keeps its own identity.
-			}
-		}
 	}
 }

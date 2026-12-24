@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Veilward.Systems.Weave;
 
 namespace Veilward.Content.Projectiles
 {
@@ -14,7 +13,7 @@ namespace Veilward.Content.Projectiles
 			Projectile.height = 12;
 			Projectile.friendly = true;
 			Projectile.DamageType = DamageClass.Magic;
-			Projectile.penetrate = 2;
+			Projectile.penetrate = 3;
 			Projectile.timeLeft = 180;
 			Projectile.light = 0.5f;
 			Projectile.ignoreWater = true;
@@ -25,14 +24,6 @@ namespace Veilward.Content.Projectiles
 		{
 			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 			Lighting.AddLight(Projectile.Center, 0.75f, 0.65f, 0.35f);
-		}
-
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-		{
-			if (Projectile.owner >= 0 && Projectile.owner < Main.maxPlayers)
-			{
-				WeaveHelper.OnWeaveHit(Main.player[Projectile.owner], target, 1, 8f);
-			}
 		}
 	}
 }
