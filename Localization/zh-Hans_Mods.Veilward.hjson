@@ -26,7 +26,11 @@ Mods: {
 		}
 
 		Projectiles.TestWeaveBolt.DisplayName: 测试织线弹
-		NPCs.TestWeaveSpirit.DisplayName: 测试织灵
+
+		NPCs: {
+			TestWeaveSpirit.DisplayName: 测试织灵
+			TestWeaveDummy.DisplayName: 测试织线木桩
+		}
 
 		Buffs: {
 			TestWeaveBuff: {
@@ -45,6 +49,14 @@ Mods: {
 			Moth.DisplayName: 飞蛾誓约
 			Spindle.DisplayName: 纺锤誓约
 			Warden.DisplayName: 守望誓约
+			Unraveler.DisplayName: 散线誓约
+			Mothkeeper.DisplayName: 守蛾誓约
+			Weaver.DisplayName: 织命誓约
+			Frayed.DisplayName: 散线之誓
+			Needle.DisplayName: 针誓约
+			Warp.DisplayName: 经线誓约
+			Weft.DisplayName: 纬线誓约
+			LastThread.DisplayName: 终线誓约
 		}
 
 		Sigils: {
@@ -52,6 +64,22 @@ Mods: {
 			Needle.DisplayName: 针符印
 			Cocoon.DisplayName: 茧符印
 			Loomstep.DisplayName: 织步符印
+			Spindle.DisplayName: 纺锤符印
+			Frayed.DisplayName: 散线符印
+			Choir.DisplayName: 唱诗符印
+			Stitching.DisplayName: 缝线符印
+			Herald.DisplayName: 先驱符印
+			Spool.DisplayName: 线轴符印
+			Warden.DisplayName: 守望符印
+			Ascendant.DisplayName: 升格符印
+			Mothqueen.DisplayName: 蛾后符印
+			Starweft.DisplayName: 星纬符印
+			Oracle.DisplayName: 先知符印
+			Echo.DisplayName: 残响符印
+			Unwoven.DisplayName: 未织符印
+			Tapestry.DisplayName: 命织符印
+			Trials.DisplayName: 试炼符印
+			LastThread.DisplayName: 终线符印
 		}
 
 		UI: {
@@ -121,7 +149,11 @@ Items: {
 	}
 }
 
-// NPCs.TestWeaveSpirit.DisplayName: Test Weave Spirit
+NPCs: {
+	// TestWeaveDummy.DisplayName: Test Weave Dummy
+	// TestWeaveSpirit.DisplayName: Test Weave Spirit
+}
+
 // Projectiles.TestWeaveBolt.DisplayName: Test Weave Bolt
 
 Configs: {

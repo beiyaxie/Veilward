@@ -26,7 +26,11 @@ Mods: {
 		}
 
 		Projectiles.TestWeaveBolt.DisplayName: Test Weave Bolt
-		NPCs.TestWeaveSpirit.DisplayName: Test Weave Spirit
+
+		NPCs: {
+			TestWeaveSpirit.DisplayName: Test Weave Spirit
+			TestWeaveDummy.DisplayName: Test Weave Dummy
+		}
 
 		Buffs: {
 			TestWeaveBuff: {
@@ -45,6 +49,14 @@ Mods: {
 			Moth.DisplayName: Oath of the Moth
 			Spindle.DisplayName: Oath of the Spindle
 			Warden.DisplayName: Oath of the Warden
+			Unraveler.DisplayName: Oath of the Unraveler
+			Mothkeeper.DisplayName: Oath of the Mothkeeper
+			Weaver.DisplayName: Oath of the Weaver
+			Frayed.DisplayName: Oath of the Frayed
+			Needle.DisplayName: Oath of the Needle
+			Warp.DisplayName: Oath of the Warp
+			Weft.DisplayName: Oath of the Weft
+			LastThread.DisplayName: Oath of the Last Thread
 		}
 
 		Sigils: {
@@ -52,6 +64,22 @@ Mods: {
 			Needle.DisplayName: Sigil of the Needle
 			Cocoon.DisplayName: Sigil of the Cocoon
 			Loomstep.DisplayName: Sigil of Loomstep
+			Spindle.DisplayName: Sigil of the Spindle
+			Frayed.DisplayName: Sigil of the Frayed
+			Choir.DisplayName: Sigil of the Choir
+			Stitching.DisplayName: Sigil of Stitching
+			Herald.DisplayName: Sigil of the Herald
+			Spool.DisplayName: Sigil of the Spool
+			Warden.DisplayName: Sigil of the Warden
+			Ascendant.DisplayName: Sigil of the Ascendant
+			Mothqueen.DisplayName: Sigil of the Mothqueen
+			Starweft.DisplayName: Sigil of Starweft
+			Oracle.DisplayName: Sigil of the Oracle
+			Echo.DisplayName: Sigil of the Echo
+			Unwoven.DisplayName: Sigil of the Unwoven
+			Tapestry.DisplayName: Sigil of the Tapestry
+			Trials.DisplayName: Sigil of Trials
+			LastThread.DisplayName: Sigil of the Last Thread
 		}
 
 		UI: {
@@ -121,7 +149,11 @@ Items: {
 	}
 }
 
-NPCs.TestWeaveSpirit.DisplayName: Test Weave Spirit
+NPCs: {
+	TestWeaveDummy.DisplayName: Test Weave Dummy
+	TestWeaveSpirit.DisplayName: Test Weave Spirit
+}
+
 Projectiles.TestWeaveBolt.DisplayName: Test Weave Bolt
 
 Configs: {

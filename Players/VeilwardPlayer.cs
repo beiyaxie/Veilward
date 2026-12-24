@@ -69,6 +69,24 @@ namespace Veilward.Players
 			return true;
 		}
 
+		public void SetTension(float value)
+		{
+			LoomTension = Math.Clamp(value, 0f, MaxLoomTension);
+			TensionDecayTimer = 300;
+		}
+
+		public void UnlockAllPrototypeContent()
+		{
+			for (int i = 1; i <= OathDefinitions.OathCount; i++)
+			{
+				OathUnlocked[i] = true;
+			}
+			for (int i = 1; i <= OathDefinitions.SigilCount; i++)
+			{
+				SigilUnlocked[i] = true;
+			}
+		}
+
 		public void ReceiveNetworkState(float tension, byte oath0, byte oath1, byte sigil0, byte sigil1)
 		{
 			LoomTension = Math.Clamp(tension, 0f, MaxLoomTension);
