@@ -1,0 +1,163 @@
+# Veilward 事件、任务与世界状态
+
+> 状态：v0.1 事件/任务框架。所有事件必须可配置、可重复性明确，且不锁死主线。
+
+---
+
+## 1. 事件与挑战总览
+
+| 事件 | ID | 类型 | 解锁 | 重复 | 主要奖励 |
+|---|---|---|---|---|---|
+| Mothfall / 蛾落之夜 | `event_mothfall` | 环境事件 | 击败 P1 后 | 周期性 | 蛾珀/蛾翼/时装材料 |
+| Silkstorm / 丝暴 | `event_silkstorm` | 召唤事件 | 击败 P2 后 | 可重复 | 游丝/针翼材料/早期装备 |
+| The Unraveling Tide / 散线潮汐 | `event_unraveling_tide` | HM 波次事件 | 击败 H2 后 | 可重复 | 散线晶/Sigil 材料 |
+| Loomquake / 织机震荡 | `event_loomquake` | Post-ML 事件 | 击败 PM3 后 | 可重复 | 星纬/织机核心 |
+| Weft Trials / 纬线试炼 | `event_weft_trials` | 可重复挑战 | 击败 PM1 后 | 5 Tier 可重复 | 挑战奖励/时装/记录 |
+
+---
+
+## 2. 事件详细设计
+
+### 2.1 Mothfall / 蛾落之夜
+- 触发：击败 P1 后，Gossamer Reach 夜晚有约 12% 概率开始；冷却 ≥ 3 天；
+- 持续：3～4 分钟或直到黎明；
+- 内容：
+  - 增加 `Mothfall Swarm`、`Lantern Moth`、`Night Needlewing` 生成；
+  - 环境粒子/音乐切换；
+  - 不刷 Boss 级敌人；不影响 Boss 战；
+- 奖励：
+  - 敌人掉落 `Moth Amber`、`Mothfall Wing`、时装材料；
+  - 首次完成事件提示/记录；
+- 状态提示：
+  - 开始：“蛾群正落向游丝原……（Mothfall begins in Gossamer Reach）”
+  - 结束：“蛾落之夜平息了。”
+- 配置：可禁用/调整概率。
+
+### 2.2 Silkstorm / 丝暴
+- 触发：击败 P2 后合成 `Silk Lure`，在 Gossamer Reach 使用；
+- 结构：3 波敌人 + 可选 Mini-boss `Needlewing Matriarch`（若首次未击败可高概率出现）；
+- 波次：
+  1. Silkstorm Needlewing + Silkstorm Weaver；
+  2. 加入 Silk Condenser（优先击破降低压力）；
+  3. Needlewing Matriarch / 精英混合；
+- 参与条件：附近玩家均计入奖励；
+- 奖励：
+  - 每波保底 `Gossamer Silk` / `Moth Amber`；
+  - 最终波奖励 `Silkstorm Spool` 与材料；
+  - 首次奖励与重复奖励区分但不影响主线；
+- 冷却：1 个游戏日；可配置。
+
+### 2.3 The Unraveling Tide / 散线潮汐
+- 触发：击败 H2 后，在 Unwoven Depths 使用 `Tidecaller`（或自然触发，极低概率/仅未完成时）；
+- 结构：5 波敌人，波次间有短暂安全提示；
+- 敌人：`Tide Frayed`、`Tide Spool`、`Tide Weaver`，第 5 波出现 `Tide Herald` 精英；
+- 机制：场地出现 2～3 个织线节点，连接/切断可削弱波次；
+- 奖励：
+  - 每波保底 `Unraveled Crystal` / `Frayed Silk`；
+  - 完成奖励 `Tidebound Weft` + Sigil 材料；
+  - 首次完成额外奖励；
+- 冷却：1 个游戏日；服务器权威触发；
+- 失败/退出：事件结束，下次重新开始，不惩罚存档。
+
+### 2.4 Loomquake / 织机震荡
+- 触发：击败 PM3 后，在 Tapestry/Great Loom 使用 `Loom Pulse`；
+- 结构：4 波，高机动敌人 + 环境碎片；
+- 机制：
+  - 场地出现移动安全区提示；
+  - `Loom Echo` 会复制玩家当前武器弹幕，需要换位/打断；
+- 奖励：
+  - `Star Weft`、`Loom Core`、`Quake Thread`；
+  - 首次完成解锁挑战记录/装饰；
+- 冷却：1 天；可配置。
+
+### 2.5 Weft Trials / 纬线试炼
+- 解锁：击败 PM1 后，通过 `Trial Sigil` 或 Great Loom 核心室交互进入；
+- 结构：5 个 Tier，每 Tier 为 2～4 个 Boss/Mini 回响的连续战；
+- Tier 草案：
+  - Tier 1：P1/P2/P3 回响（基础规则）；
+  - Tier 2：H1/H2/H3 回响（+攻击频率/场地节点）；
+  - Tier 3：H4/H5/PM1 回响；
+  - Tier 4：PM2/PM3/PM4 回响；
+  - Tier 5：PM5/PM6 + 终局强化规则（可包含 PM7 简化回响，视平衡）；
+- 规则：
+  - 每 Tier 独立进入，可重复；
+  - 不与主线进度冲突，不消耗主线唯一物品；
+  - 限制场地/禁止逃课（离开场地视为失败/结束）；
+  - 失败可立即重试，无持久惩罚；
+- 奖励：
+  - 首次通过每 Tier 给予时装/装饰/Sigil 材料/记录；
+  - 重复通关提供少量材料和记录；
+  - Tier 5 给予终局展示性奖励，不影响后续主线；
+- 记录：保存最佳时间/最高 Tier，显示在 UI/状态消息。
+
+---
+
+## 3. 世界状态变化（Status Messages）
+
+每个关键解锁用本地化状态消息通知玩家：
+
+```text
+击败 P1：游丝原的命丝重新流动起来…… → 解锁 Mothfall/后续材料
+击败 P2：地下的织机低鸣…… → Loom Sanctum 可探索
+击败 P3：织机祭坛苏醒…… → Oath Slot 1
+击败 P4：散线正向深处蔓延…… → 准备进入 Hardmode
+进入 HM：散织深境开始活跃……
+击败 H1：纺锤匠注意到了你……
+击败 H2：潮汐的线头浮出水面…… → Tidecaller 可用
+击败 H3：记线人带着旧档案出现……
+击败 H4：深层织机的封印松动……
+击败 H5：大织机核心等待月光…… → 月后解锁 Tapestry
+Moon Lord + H5：大织机核心重新启动……
+击败 PM1：纬线试炼开启……
+击败 PM3：织机震荡的预兆出现……
+击败 PM4：第三符印槽位解锁……
+击败 PM5：一位归线者愿意入住……
+击败 PM7：命织重新合拢…… 世界进入重织状态
+```
+
+- 所有提示有中英文；
+- Boss Checklist 同步更新；
+- 关键解锁同时写入世界数据，重进保持。
+
+---
+
+## 4. NPC 任务/引导系统
+
+不设计冗长跑腿或低概率任务；任务以“里程碑 + 简短交互”为主：
+
+- The Weaver：
+  - 目标：击败 P1；了解 Weave；前往 Loom Sanctum；
+  - 奖励：早期材料/说明，不锁主线。
+- Mothkeeper：
+  - 目标：收集 Gossamer 材料/完成一次 Mothfall/Silkstorm；
+  - 奖励：商店解锁/折扣/装饰。
+- Spindlewright：
+  - 目标：制作第一个 Sigil/升级 Sigil；
+  - 奖励：解锁制作站/服务。
+- Archivist：
+  - 目标：发现/击败 Mini-boss、阅读 Lore；
+  - 奖励：隐藏线索/商店解锁/装饰。
+- Returned：
+  - 目标：完成特定 Weft Trials Tier/终局挑战；
+  - 奖励：终局时装/记录/额外对话。
+
+---
+
+## 5. 任务/事件技术要求
+
+- 所有事件波次、计时、计数、奖励发放由服务器权威处理；
+- 客户端显示事件 UI/进度/状态消息；
+- 事件开始/结束/波次切换有明确音效与提示；
+- 防止玩家在事件中利用退出重进重复领取首次奖励；
+- 事件结束后清理事件专属敌人、投射物和场地临时物体；
+- 配置允许禁用每个事件；禁用后不影响其他主线内容。
+
+---
+
+## 6. 待后续文档补全
+
+- [ ] 每个事件波次的敌人数量、生命/伤害倍率、奖励数量；
+- [ ] Weft Trials 每 Tier 完整 Boss 顺序/规则/奖励表；
+- [ ] 所有事件/任务的中英文文本；
+- [ ] 任务奖励与商店折扣具体数值；
+- [ ] 事件 UI/音乐/音效细节（写入 `15`）。
