@@ -2,7 +2,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Veilward.Content.Buffs;
+using Veilward.Systems.Weave;
 
 namespace Veilward.Content.Projectiles
 {
@@ -28,7 +28,10 @@ namespace Veilward.Content.Projectiles
 
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 		{
-			target.AddBuff(ModContent.BuffType<TestWeaveBuff>(), 300);
+			if (Projectile.owner >= 0 && Projectile.owner < Main.maxPlayers)
+			{
+				WeaveHelper.OnWeaveHit(Main.player[Projectile.owner], target, 1, 8f);
+			}
 		}
 	}
 }

@@ -6,45 +6,136 @@ Mods: {
 		Items: {
 			TestWeaveWand: {
 				DisplayName: Test Weave Wand
-				Tooltip: A minimal test weapon for the Veilward M1 smoke test.
+				Tooltip: Left click fires a weave bolt that applies Woven. Right click: Sever nearby Woven enemies (costs 20 Loom Tension).
 			}
+
 			TestTonic: {
 				DisplayName: Test Weave Tonic
 				Tooltip: Grants a short test Weave buff.
 			}
+
 			TestSpiritLure: {
 				DisplayName: Test Spirit Lure
 				Tooltip: Spawns a test Weave Spirit at the cursor.
 			}
-		}
-		Projectiles: {
-			TestWeaveBolt: {
-				DisplayName: Test Weave Bolt
+
+			TestOathTablet: {
+				DisplayName: Test Oath Tablet
+				Tooltip: Opens the Oath / Sigil prototype panel.
 			}
 		}
-		NPCs: {
-			TestWeaveSpirit: {
-				DisplayName: Test Weave Spirit
-			}
-		}
+
+		Projectiles.TestWeaveBolt.DisplayName: Test Weave Bolt
+		NPCs.TestWeaveSpirit.DisplayName: Test Weave Spirit
+
 		Buffs: {
 			TestWeaveBuff: {
 				DisplayName: Test Weave Buff
 				Description: A simple test buff for the Veilward M1 smoke test.
 			}
+
+			Woven: {
+				DisplayName: Woven
+				Description: Marks the target with weave threads. Can be consumed by Sever.
+			}
 		}
+
+		Oaths: {
+			Loom.DisplayName: Oath of the Loom
+			Moth.DisplayName: Oath of the Moth
+			Spindle.DisplayName: Oath of the Spindle
+			Warden.DisplayName: Oath of the Warden
+		}
+
+		Sigils: {
+			Gossamer.DisplayName: Sigil of Gossamer
+			Needle.DisplayName: Sigil of the Needle
+			Cocoon.DisplayName: Sigil of the Cocoon
+			Loomstep.DisplayName: Sigil of Loomstep
+		}
+
+		UI: {
+			None: None
+			Close: Close
+			WeaveMeter: Loom Tension {0}/{1}
+			OathSlot: Oath Slot {0}: {1} (click to cycle)
+			SigilSlot: Sigil Slot {0}: {1} (click to cycle)
+
+			OathPanel: {
+				Title: Oath / Sigil Prototype
+				Oaths: Oaths
+				Sigils: Sigils
+				Hint: Prototype: click a row to cycle unlocked options. Saved with your character.
+			}
+		}
+
 		Configs: {
 			VeilwardClientConfig: {
 				DisplayName: Veilward Client Config
+
 				ShowWeaveMeter: {
 					Label: Show Weave Meter
-					Tooltip: Toggles the Weave meter display in future versions.
+					Tooltip: Toggles the Weave meter display.
 				}
+
 				ReducedWeaveParticles: {
 					Label: Reduced Weave Particles
-					Tooltip: Reduces Weave particle effects in future versions.
+					Tooltip: Reduces Weave particle effects.
 				}
 			}
+		}
+	}
+}
+
+Buffs: {
+	TestWeaveBuff: {
+		DisplayName: Test Weave Buff
+		Description: Mods.Veilward.Buffs.TestWeaveBuff.Description
+	}
+
+	Woven: {
+		DisplayName: Woven
+		Description: Mods.Veilward.Buffs.Woven.Description
+	}
+}
+
+Items: {
+	TestOathTablet: {
+		DisplayName: Test Oath Tablet
+		Tooltip: ""
+	}
+
+	TestSpiritLure: {
+		DisplayName: Test Spirit Lure
+		Tooltip: ""
+	}
+
+	TestTonic: {
+		DisplayName: Test Tonic
+		Tooltip: ""
+	}
+
+	TestWeaveWand: {
+		DisplayName: Test Weave Wand
+		Tooltip: ""
+	}
+}
+
+NPCs.TestWeaveSpirit.DisplayName: Test Weave Spirit
+Projectiles.TestWeaveBolt.DisplayName: Test Weave Bolt
+
+Configs: {
+	VeilwardClientConfig: {
+		DisplayName: Veilward Client Config
+
+		ShowWeaveMeter: {
+			Label: Show Weave Meter
+			Tooltip: ""
+		}
+
+		ReducedWeaveParticles: {
+			Label: Reduced Weave Particles
+			Tooltip: ""
 		}
 	}
 }

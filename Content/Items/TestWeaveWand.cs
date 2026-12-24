@@ -2,11 +2,20 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Veilward.Content.Projectiles;
+using Veilward.Systems.Weave;
 
 namespace Veilward.Content.Items
 {
-	public class TestWeaveWand : ModItem
+	public class TestWeaveWand : ModItem, IWeaveItem
 	{
+		public int WovenStacksOnHit => 1;
+		public float TensionOnHit => 8f;
+
+		public override void SetStaticDefaults()
+		{
+			ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+		}
+
 		public override void SetDefaults()
 		{
 			Item.width = 24;
@@ -25,6 +34,21 @@ namespace Veilward.Content.Items
 			Item.UseSound = SoundID.Item20;
 			Item.rare = ItemRarityID.Blue;
 			Item.value = Item.buyPrice(silver: 20);
+		}
+
+		public override bool AltFunctionUse(Player player)
+		{
+			return true;
+		}
+
+		public override bool? UseItem(Player player)
+		{
+			if (player.altFunctionUse == 2)
+			{
+				WeaveHelper.TrySever(player);
+				return true;
+			}
+			return null;
 		}
 
 		public override void AddRecipes()
