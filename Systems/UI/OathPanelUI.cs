@@ -19,6 +19,8 @@ namespace Veilward.Systems.UI
 		private readonly UIText[] _oathTexts = new UIText[VeilwardPlayer.OathSlotCount];
 		private readonly UIText[] _sigilTexts = new UIText[VeilwardPlayer.SigilSlotCount];
 		private readonly UIText _hint;
+		private readonly UIText _effectsHint;
+		private readonly UIText _closeText;
 
 		public OathPanelUI()
 		{
@@ -62,12 +64,19 @@ namespace Veilward.Systems.UI
 
 			_hint = new UIText("", 0.75f);
 			_hint.HAlign = 0.5f;
-			_hint.Top.Set(328f, 0f);
+			_hint.Top.Set(326f, 0f);
 			_hint.TextOriginX = 0.5f;
 			_hint.TextOriginY = 0f;
 			_panel.Append(_hint);
 
-			CreateCloseButton();
+			_effectsHint = new UIText("", 0.7f);
+			_effectsHint.HAlign = 0.5f;
+			_effectsHint.Top.Set(350f, 0f);
+			_effectsHint.TextOriginX = 0.5f;
+			_effectsHint.TextOriginY = 0f;
+			_panel.Append(_effectsHint);
+
+			_closeText = CreateCloseButton();
 		}
 
 		private UIText CreateHeader(float top)
@@ -103,7 +112,7 @@ namespace Veilward.Systems.UI
 			text = rowText;
 		}
 
-		private void CreateCloseButton()
+		private UIText CreateCloseButton()
 		{
 			UIPanel close = new UIPanel();
 			close.Width.Set(140f, 0f);
@@ -114,12 +123,13 @@ namespace Veilward.Systems.UI
 			close.OnLeftClick += (evt, element) => ModContent.GetInstance<VeilwardUISystem>().CloseOathPanel();
 			_panel.Append(close);
 
-			UIText closeText = new UIText(Language.GetTextValue("Mods.Veilward.UI.Close"), 0.9f);
+			UIText closeText = new UIText("", 0.9f);
 			closeText.HAlign = 0.5f;
 			closeText.VAlign = 0.5f;
 			closeText.TextOriginX = 0.5f;
 			closeText.TextOriginY = 0.5f;
 			close.Append(closeText);
+			return closeText;
 		}
 
 		public override void OnActivate()
@@ -136,6 +146,8 @@ namespace Veilward.Systems.UI
 			_oathHeader.SetText(Language.GetTextValue("Mods.Veilward.UI.OathPanel.Oaths"));
 			_sigilHeader.SetText(Language.GetTextValue("Mods.Veilward.UI.OathPanel.Sigils"));
 			_hint.SetText(Language.GetTextValue("Mods.Veilward.UI.OathPanel.Hint"));
+			_effectsHint.SetText(Language.GetTextValue("Mods.Veilward.UI.OathPanel.EffectsHint"));
+			_closeText.SetText(Language.GetTextValue("Mods.Veilward.UI.Close"));
 
 			for (int i = 0; i < _oathTexts.Length; i++)
 			{

@@ -1,160 +1,100 @@
 # This file will automatically update with entries for new content after a build and reload.
 # Please read https://github.com/tModLoader/tModLoader/wiki/Localization to learn more about localization and these files.
 
-Mods: {
-	Veilward: {
-		Items: {
-			TestWeaveWand: {
-				DisplayName: Test Weave Wand
-				Tooltip: Left click fires a weave bolt that applies Woven. Right click: Sever nearby Woven enemies (costs 20 Loom Tension).
-			}
-
-			TestTonic: {
-				DisplayName: Test Weave Tonic
-				Tooltip: Grants a short test Weave buff.
-			}
-
-			TestSpiritLure: {
-				DisplayName: Test Spirit Lure
-				Tooltip: Spawns a test Weave Spirit at the cursor.
-			}
-
-			TestOathTablet: {
-				DisplayName: Test Oath Tablet
-				Tooltip: Opens the Oath / Sigil prototype panel.
-			}
-		}
-
-		Projectiles.TestWeaveBolt.DisplayName: Test Weave Bolt
-
-		NPCs: {
-			TestWeaveSpirit.DisplayName: Test Weave Spirit
-			TestWeaveDummy.DisplayName: Test Weave Dummy
-		}
-
-		Buffs: {
-			TestWeaveBuff: {
-				DisplayName: Test Weave Buff
-				Description: A simple test buff for the Veilward M1 smoke test.
-			}
-
-			Woven: {
-				DisplayName: Woven
-				Description: Marks the target with weave threads. Can be consumed by Sever.
-			}
-		}
-
-		Oaths: {
-			Loom.DisplayName: Oath of the Loom
-			Moth.DisplayName: Oath of the Moth
-			Spindle.DisplayName: Oath of the Spindle
-			Warden.DisplayName: Oath of the Warden
-			Unraveler.DisplayName: Oath of the Unraveler
-			Mothkeeper.DisplayName: Oath of the Mothkeeper
-			Weaver.DisplayName: Oath of the Weaver
-			Frayed.DisplayName: Oath of the Frayed
-			Needle.DisplayName: Oath of the Needle
-			Warp.DisplayName: Oath of the Warp
-			Weft.DisplayName: Oath of the Weft
-			LastThread.DisplayName: Oath of the Last Thread
-		}
-
-		Sigils: {
-			Gossamer.DisplayName: Sigil of Gossamer
-			Needle.DisplayName: Sigil of the Needle
-			Cocoon.DisplayName: Sigil of the Cocoon
-			Loomstep.DisplayName: Sigil of Loomstep
-			Spindle.DisplayName: Sigil of the Spindle
-			Frayed.DisplayName: Sigil of the Frayed
-			Choir.DisplayName: Sigil of the Choir
-			Stitching.DisplayName: Sigil of Stitching
-			Herald.DisplayName: Sigil of the Herald
-			Spool.DisplayName: Sigil of the Spool
-			Warden.DisplayName: Sigil of the Warden
-			Ascendant.DisplayName: Sigil of the Ascendant
-			Mothqueen.DisplayName: Sigil of the Mothqueen
-			Starweft.DisplayName: Sigil of Starweft
-			Oracle.DisplayName: Sigil of the Oracle
-			Echo.DisplayName: Sigil of the Echo
-			Unwoven.DisplayName: Sigil of the Unwoven
-			Tapestry.DisplayName: Sigil of the Tapestry
-			Trials.DisplayName: Sigil of Trials
-			LastThread.DisplayName: Sigil of the Last Thread
-		}
-
-		UI: {
-			None: None
-			Close: Close
-			WeaveMeter: Loom Tension {0}/{1}
-			OathSlot: Oath Slot {0}: {1} (click to cycle)
-			SigilSlot: Sigil Slot {0}: {1} (click to cycle)
-
-			OathPanel: {
-				Title: Oath / Sigil Prototype
-				Oaths: Oaths
-				Sigils: Sigils
-				Hint: Prototype: click a row to cycle unlocked options. Saved with your character.
-			}
-		}
-
-		Configs: {
-			VeilwardClientConfig: {
-				DisplayName: Veilward Client Config
-
-				ShowWeaveMeter: {
-					Label: Show Weave Meter
-					Tooltip: Toggles the Weave meter display.
-				}
-
-				ReducedWeaveParticles: {
-					Label: Reduced Weave Particles
-					Tooltip: Reduces Weave particle effects.
-				}
-			}
-		}
+Items: {
+	TestWeaveWand: {
+		DisplayName: Test Weave Wand
+		Tooltip: Left click fires a weave bolt that applies Woven. Right click: Sever nearby Woven enemies (costs 20 Loom Tension).
 	}
+
+	TestTonic: {
+		DisplayName: Test Weave Tonic
+		Tooltip: Grants a short test Weave buff.
+	}
+
+	TestSpiritLure: {
+		DisplayName: Test Spirit Lure
+		Tooltip: Spawns a test Weave Spirit at the cursor.
+	}
+
+	TestOathTablet: {
+		DisplayName: Test Oath Tablet
+		Tooltip: Opens the Oath / Sigil panel. Click a row to cycle unlocked options; saved with your character.
+	}
+}
+
+Projectiles.TestWeaveBolt.DisplayName: Test Weave Bolt
+
+NPCs: {
+	TestWeaveSpirit.DisplayName: Test Weave Spirit
+	TestWeaveDummy.DisplayName: Test Weave Dummy
 }
 
 Buffs: {
 	TestWeaveBuff: {
 		DisplayName: Test Weave Buff
-		Description: Mods.Veilward.Buffs.TestWeaveBuff.Description
+		Description: A simple test buff for the Veilward M1 smoke test.
 	}
 
 	Woven: {
 		DisplayName: Woven
-		Description: Mods.Veilward.Buffs.Woven.Description
+		Description: Marks the target with weave threads. Can be consumed by Sever.
 	}
 }
 
-Items: {
-	TestOathTablet: {
-		DisplayName: Test Oath Tablet
-		Tooltip: ""
-	}
-
-	TestSpiritLure: {
-		DisplayName: Test Spirit Lure
-		Tooltip: ""
-	}
-
-	TestTonic: {
-		DisplayName: Test Tonic
-		Tooltip: ""
-	}
-
-	TestWeaveWand: {
-		DisplayName: Test Weave Wand
-		Tooltip: ""
-	}
+Oaths: {
+	Loom.DisplayName: Oath of the Loom
+	Moth.DisplayName: Oath of the Moth
+	Spindle.DisplayName: Oath of the Spindle
+	Warden.DisplayName: Oath of the Warden
+	Unraveler.DisplayName: Oath of the Unraveler
+	Mothkeeper.DisplayName: Oath of the Mothkeeper
+	Weaver.DisplayName: Oath of the Weaver
+	Frayed.DisplayName: Oath of the Frayed
+	Needle.DisplayName: Oath of the Needle
+	Warp.DisplayName: Oath of the Warp
+	Weft.DisplayName: Oath of the Weft
+	LastThread.DisplayName: Oath of the Last Thread
 }
 
-NPCs: {
-	TestWeaveDummy.DisplayName: Test Weave Dummy
-	TestWeaveSpirit.DisplayName: Test Weave Spirit
+Sigils: {
+	Gossamer.DisplayName: Sigil of Gossamer
+	Needle.DisplayName: Sigil of the Needle
+	Cocoon.DisplayName: Sigil of the Cocoon
+	Loomstep.DisplayName: Sigil of Loomstep
+	Spindle.DisplayName: Sigil of the Spindle
+	Frayed.DisplayName: Sigil of the Frayed
+	Choir.DisplayName: Sigil of the Choir
+	Stitching.DisplayName: Sigil of Stitching
+	Herald.DisplayName: Sigil of the Herald
+	Spool.DisplayName: Sigil of the Spool
+	Warden.DisplayName: Sigil of the Warden
+	Ascendant.DisplayName: Sigil of the Ascendant
+	Mothqueen.DisplayName: Sigil of the Mothqueen
+	Starweft.DisplayName: Sigil of Starweft
+	Oracle.DisplayName: Sigil of the Oracle
+	Echo.DisplayName: Sigil of the Echo
+	Unwoven.DisplayName: Sigil of the Unwoven
+	Tapestry.DisplayName: Sigil of the Tapestry
+	Trials.DisplayName: Sigil of Trials
+	LastThread.DisplayName: Sigil of the Last Thread
 }
 
-Projectiles.TestWeaveBolt.DisplayName: Test Weave Bolt
+UI: {
+	None: None
+	Close: Close
+	WeaveMeter: Loom Tension {0}/{1}
+	OathSlot: Oath Slot {0}: {1} (click to cycle)
+	SigilSlot: Sigil Slot {0}: {1} (click to cycle)
+
+	OathPanel: {
+		Title: Oath / Sigil Prototype
+		Oaths: Oaths
+		Sigils: Sigils
+		Hint: Click a row to cycle unlocked options. Saved with your character.
+		EffectsHint: Active now: Loom +20 max Tension | Moth +10% move speed | Warden +4 defense
+	}
+}
 
 Configs: {
 	VeilwardClientConfig: {
@@ -162,12 +102,12 @@ Configs: {
 
 		ShowWeaveMeter: {
 			Label: Show Weave Meter
-			Tooltip: ""
+			Tooltip: Toggles the Weave meter display.
 		}
 
 		ReducedWeaveParticles: {
 			Label: Reduced Weave Particles
-			Tooltip: ""
+			Tooltip: Reduces Weave particle effects.
 		}
 	}
 }

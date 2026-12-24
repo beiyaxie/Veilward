@@ -1,173 +1,113 @@
 # This file will automatically update with entries for new content after a build and reload.
 # Please read https://github.com/tModLoader/tModLoader/wiki/Localization to learn more about localization and these files.
 
-Mods: {
-	Veilward: {
-		Items: {
-			TestWeaveWand: {
-				DisplayName: 测试织线法杖
-				Tooltip: 左键发射织线弹并施加织痕。右键：切断附近带织痕的敌人（消耗 20 点织机张力）。
-			}
-
-			TestTonic: {
-				DisplayName: 测试织线药剂
-				Tooltip: 给予一个简短的测试织线增益。
-			}
-
-			TestSpiritLure: {
-				DisplayName: 测试织灵诱饵
-				Tooltip: 在鼠标位置生成一只测试织灵。
-			}
-
-			TestOathTablet: {
-				DisplayName: 测试誓约石板
-				Tooltip: 打开誓约 / 符印原型面板。
-			}
-		}
-
-		Projectiles.TestWeaveBolt.DisplayName: 测试织线弹
-
-		NPCs: {
-			TestWeaveSpirit.DisplayName: 测试织灵
-			TestWeaveDummy.DisplayName: 测试织线木桩
-		}
-
-		Buffs: {
-			TestWeaveBuff: {
-				DisplayName: 测试织线增益
-				Description: 用于 Veilward M1 冒烟测试的简单测试增益。
-			}
-
-			Woven: {
-				DisplayName: 织痕
-				Description: 用织线标记目标，可被“切断”引爆。
-			}
-		}
-
-		Oaths: {
-			Loom.DisplayName: 织机誓约
-			Moth.DisplayName: 飞蛾誓约
-			Spindle.DisplayName: 纺锤誓约
-			Warden.DisplayName: 守望誓约
-			Unraveler.DisplayName: 散线誓约
-			Mothkeeper.DisplayName: 守蛾誓约
-			Weaver.DisplayName: 织命誓约
-			Frayed.DisplayName: 散线之誓
-			Needle.DisplayName: 针誓约
-			Warp.DisplayName: 经线誓约
-			Weft.DisplayName: 纬线誓约
-			LastThread.DisplayName: 终线誓约
-		}
-
-		Sigils: {
-			Gossamer.DisplayName: 游丝符印
-			Needle.DisplayName: 针符印
-			Cocoon.DisplayName: 茧符印
-			Loomstep.DisplayName: 织步符印
-			Spindle.DisplayName: 纺锤符印
-			Frayed.DisplayName: 散线符印
-			Choir.DisplayName: 唱诗符印
-			Stitching.DisplayName: 缝线符印
-			Herald.DisplayName: 先驱符印
-			Spool.DisplayName: 线轴符印
-			Warden.DisplayName: 守望符印
-			Ascendant.DisplayName: 升格符印
-			Mothqueen.DisplayName: 蛾后符印
-			Starweft.DisplayName: 星纬符印
-			Oracle.DisplayName: 先知符印
-			Echo.DisplayName: 残响符印
-			Unwoven.DisplayName: 未织符印
-			Tapestry.DisplayName: 命织符印
-			Trials.DisplayName: 试炼符印
-			LastThread.DisplayName: 终线符印
-		}
-
-		UI: {
-			None: 无
-			Close: 关闭
-			WeaveMeter: 织机张力 {0}/{1}
-			OathSlot: 誓约槽 {0}：{1}（点击切换）
-			SigilSlot: 符印槽 {0}：{1}（点击切换）
-
-			OathPanel: {
-				Title: 誓约 / 符印原型面板
-				Oaths: 誓约
-				Sigils: 符印
-				Hint: 原型阶段：点击条目切换已解锁选项，随角色保存。
-			}
-		}
-
-		Configs: {
-			VeilwardClientConfig: {
-				DisplayName: Veilward 客户端配置
-
-				ShowWeaveMeter: {
-					Label: 显示织机张力条
-					Tooltip: 切换织机张力条显示。
-				}
-
-				ReducedWeaveParticles: {
-					Label: 减少织线粒子
-					Tooltip: 减少织线粒子效果。
-				}
-			}
-		}
+Items: {
+	TestWeaveWand: {
+		DisplayName: 测试织线法杖
+		Tooltip: 左键发射织线弹并施加织痕。右键：切断附近带织痕的敌人（消耗 20 点织机张力）。
 	}
+
+	TestTonic: {
+		DisplayName: 测试织线药剂
+		Tooltip: 给予一个简短的测试织线增益。
+	}
+
+	TestSpiritLure: {
+		DisplayName: 测试织灵诱饵
+		Tooltip: 在鼠标位置生成一只测试织灵。
+	}
+
+	TestOathTablet: {
+		DisplayName: 测试誓约石板
+		Tooltip: 打开誓约 / 符印面板。点击条目循环切换已解锁选项，选择会随角色保存。
+	}
+}
+
+Projectiles.TestWeaveBolt.DisplayName: 测试织线弹
+
+NPCs: {
+	TestWeaveSpirit.DisplayName: 测试织灵
+	TestWeaveDummy.DisplayName: 测试织线木桩
 }
 
 Buffs: {
 	TestWeaveBuff: {
-		// DisplayName: Test Weave Buff
-		// Description: Mods.Veilward.Buffs.TestWeaveBuff.Description
+		DisplayName: 测试织线增益
+		Description: 用于 Veilward M1 冒烟测试的简单测试增益。
 	}
 
 	Woven: {
-		// DisplayName: Woven
-		// Description: Mods.Veilward.Buffs.Woven.Description
+		DisplayName: 织痕
+		Description: 用织线标记目标，可被“切断”引爆。
 	}
 }
 
-Items: {
-	TestOathTablet: {
-		// DisplayName: Test Oath Tablet
-		// Tooltip: ""
-	}
-
-	TestSpiritLure: {
-		// DisplayName: Test Spirit Lure
-		// Tooltip: ""
-	}
-
-	TestTonic: {
-		// DisplayName: Test Tonic
-		// Tooltip: ""
-	}
-
-	TestWeaveWand: {
-		// DisplayName: Test Weave Wand
-		// Tooltip: ""
-	}
+Oaths: {
+	Loom.DisplayName: 织机誓约
+	Moth.DisplayName: 飞蛾誓约
+	Spindle.DisplayName: 纺锤誓约
+	Warden.DisplayName: 守望誓约
+	Unraveler.DisplayName: 散线誓约
+	Mothkeeper.DisplayName: 守蛾誓约
+	Weaver.DisplayName: 织命誓约
+	Frayed.DisplayName: 散线之誓
+	Needle.DisplayName: 针誓约
+	Warp.DisplayName: 经线誓约
+	Weft.DisplayName: 纬线誓约
+	LastThread.DisplayName: 终线誓约
 }
 
-NPCs: {
-	// TestWeaveDummy.DisplayName: Test Weave Dummy
-	// TestWeaveSpirit.DisplayName: Test Weave Spirit
+Sigils: {
+	Gossamer.DisplayName: 游丝符印
+	Needle.DisplayName: 针符印
+	Cocoon.DisplayName: 茧符印
+	Loomstep.DisplayName: 织步符印
+	Spindle.DisplayName: 纺锤符印
+	Frayed.DisplayName: 散线符印
+	Choir.DisplayName: 唱诗符印
+	Stitching.DisplayName: 缝线符印
+	Herald.DisplayName: 先驱符印
+	Spool.DisplayName: 线轴符印
+	Warden.DisplayName: 守望符印
+	Ascendant.DisplayName: 升格符印
+	Mothqueen.DisplayName: 蛾后符印
+	Starweft.DisplayName: 星纬符印
+	Oracle.DisplayName: 先知符印
+	Echo.DisplayName: 残响符印
+	Unwoven.DisplayName: 未织符印
+	Tapestry.DisplayName: 命织符印
+	Trials.DisplayName: 试炼符印
+	LastThread.DisplayName: 终线符印
 }
 
-// Projectiles.TestWeaveBolt.DisplayName: Test Weave Bolt
+UI: {
+	None: 无
+	Close: 关闭
+	WeaveMeter: 织机张力 {0}/{1}
+	OathSlot: 誓约槽 {0}：{1}（点击切换）
+	SigilSlot: 符印槽 {0}：{1}（点击切换）
+
+	OathPanel: {
+		Title: 誓约 / 符印面板（原型）
+		Oaths: 誓约
+		Sigils: 符印
+		Hint: 点击条目可循环切换已解锁选项，选择会随角色保存。
+		EffectsHint: 当前已生效：织机誓约 张力上限 +20 ｜ 飞蛾誓约 移速 +10% ｜ 守望誓约 防御 +4
+	}
+}
 
 Configs: {
 	VeilwardClientConfig: {
-		// DisplayName: Veilward Client Config
+		DisplayName: Veilward 客户端配置
 
 		ShowWeaveMeter: {
-			// Label: Show Weave Meter
-			// Tooltip: ""
+			Label: 显示织机张力条
+			Tooltip: 切换织机张力条显示。
 		}
 
 		ReducedWeaveParticles: {
-			// Label: Reduced Weave Particles
-			// Tooltip: ""
+			Label: 减少织线粒子
+			Tooltip: 减少织线粒子效果。
 		}
 	}
 }
