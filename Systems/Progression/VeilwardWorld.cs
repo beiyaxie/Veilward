@@ -11,12 +11,14 @@ namespace Veilward.Systems.Progression
 		public bool DownedMothlightMatron { get; set; }
 		public bool DownedGossamerStalker { get; set; }
 		public bool DownedNeedlefang { get; set; }
+		public bool DownedLoomwarden { get; set; }
 
 		public override void OnWorldUnload()
 		{
 			DownedMothlightMatron = false;
 			DownedGossamerStalker = false;
 			DownedNeedlefang = false;
+			DownedLoomwarden = false;
 		}
 
 		public override void SaveWorldData(TagCompound tag)
@@ -33,6 +35,10 @@ namespace Veilward.Systems.Progression
 			{
 				tag["downedNeedlefang"] = true;
 			}
+			if (DownedLoomwarden)
+			{
+				tag["downedLoomwarden"] = true;
+			}
 		}
 
 		public override void LoadWorldData(TagCompound tag)
@@ -40,6 +46,7 @@ namespace Veilward.Systems.Progression
 			DownedMothlightMatron = tag.GetBool("downedMothlightMatron");
 			DownedGossamerStalker = tag.GetBool("downedGossamerStalker");
 			DownedNeedlefang = tag.GetBool("downedNeedlefang");
+			DownedLoomwarden = tag.GetBool("downedLoomwarden");
 		}
 
 		public override void NetSend(BinaryWriter writer)
@@ -57,6 +64,10 @@ namespace Veilward.Systems.Progression
 			{
 				flags |= 4;
 			}
+			if (DownedLoomwarden)
+			{
+				flags |= 8;
+			}
 			writer.Write(flags);
 		}
 
@@ -66,29 +77,35 @@ namespace Veilward.Systems.Progression
 			DownedMothlightMatron = (flags & 1) != 0;
 			DownedGossamerStalker = (flags & 2) != 0;
 			DownedNeedlefang = (flags & 4) != 0;
+			DownedLoomwarden = (flags & 8) != 0;
 		}
 
 		public void MarkMothlightMatronDefeated()
 		{
 			DownedMothlightMatron = true;
-			if (Main.netMode == NetmodeID.Server)
-			{
-				NetMessage.SendData(MessageID.WorldData);
-			}
+			SyncWorldData();
 		}
 
 		public void MarkGossamerStalkerDefeated()
 		{
 			DownedGossamerStalker = true;
-			if (Main.netMode == NetmodeID.Server)
-			{
-				NetMessage.SendData(MessageID.WorldData);
-			}
+			SyncWorldData();
 		}
 
 		public void MarkNeedlefangDefeated()
 		{
 			DownedNeedlefang = true;
+			SyncWorldData();
+		}
+
+		public void MarkLoomwardenDefeated()
+		{
+			DownedLoomwarden = true;
+			SyncWorldData();
+		}
+
+		private static void SyncWorldData()
+		{
 			if (Main.netMode == NetmodeID.Server)
 			{
 				NetMessage.SendData(MessageID.WorldData);

@@ -204,6 +204,72 @@ Items: {
 		DisplayName: Loom Altar
 		Tooltip: Placeable ancient loom altar. Right-click it to read its message.
 	}
+
+	NeedlefangTrophy: {
+		DisplayName: Needlefang Trophy
+		Tooltip: A placeable trophy commemorating victory over The Needlefang.
+	}
+
+	TheNeedlefangMask: {
+		DisplayName: The Needlefang Mask
+		Tooltip: A vanity mask shaped like The Needlefang.
+	}
+
+	WardensWeft: {
+		DisplayName: Warden's Weft
+		Tooltip: A woven core dropped by the Loomwarden. Used to craft P3 gear.
+	}
+
+	LoomSeal: {
+		DisplayName: Loom Seal
+		Tooltip: Summons the Loomwarden when used near a Loom Altar in the Loom Sanctum. Consumed on use.
+	}
+
+	WardensLoomblade: {
+		DisplayName: Warden's Loomblade
+		Tooltip: A heavy loom-forged blade with strong knockback.
+	}
+
+	SpindleVolley: {
+		DisplayName: Spindle Volley
+		Tooltip: Fires a fan of five spindles.
+	}
+
+	WardensWarp: {
+		DisplayName: Warden's Warp
+		Tooltip: Fires a piercing beam of warp energy.
+	}
+
+	LoomSentinelStaff: {
+		DisplayName: Loom Sentinel Staff
+		Tooltip: Summons a Loom Sentinel to fight for you.
+	}
+
+	LoomwardensThread: {
+		DisplayName: Loomwarden's Thread
+		Tooltip: Fires a large spinning thread that pierces multiple enemies.
+	}
+
+	OathAnchor: {
+		DisplayName: Oath Anchor
+		Tooltip: Increases defense by 3 and grants immunity to knockback.
+	}
+
+	LoomwardenHelm: {
+		DisplayName: Loomwarden Helm
+		Tooltip: Increases melee damage by 4%.
+	}
+
+	LoomwardenBreastplate: {
+		DisplayName: Loomwarden Breastplate
+		Tooltip: Increases melee damage by 4%.
+		SetBonus: Loomwarden set: increases defense by 6 and reduces damage taken by 5%.
+	}
+
+	LoomwardenGreaves: {
+		DisplayName: Loomwarden Greaves
+		Tooltip: Increases movement speed by 4%.
+	}
 }
 
 Projectiles: {
@@ -219,6 +285,13 @@ Projectiles: {
 	TensionWireProjectile.DisplayName: Tension Wire
 	NeedleRainProjectile.DisplayName: Needle Rain
 	BurrowFangMinionProjectile.DisplayName: Burrow Fang
+	LoomSpindleProjectile.DisplayName: Loom Spindle
+	LoomRayProjectile.DisplayName: Loom Ray
+	LoomShockwaveProjectile.DisplayName: Loom Shockwave
+	SpindleVolleyProjectile.DisplayName: Spindle Volley
+	WardensWarpProjectile.DisplayName: Warden's Warp
+	LoomThreadProjectile.DisplayName: Loomwarden's Thread
+	LoomSentinelMinionProjectile.DisplayName: Loom Sentinel
 }
 
 NPCs: {
@@ -232,6 +305,7 @@ NPCs: {
 	NeedleGrub.DisplayName: Needle Grub
 	SpoolMimic.DisplayName: Spool Mimic
 	SilkstormNeedlewing.DisplayName: Silkstorm Needlewing
+	Loomwarden.DisplayName: Loomwarden
 
 	Mothkeeper: {
 		DisplayName: Mothkeeper
@@ -290,6 +364,11 @@ Buffs: {
 		DisplayName: Burrow Fang
 		Description: A burrowing fang fights alongside you.
 	}
+
+	LoomSentinelMinionBuff: {
+		DisplayName: Loom Sentinel
+		Description: A Loom Sentinel fights alongside you.
+	}
 }
 
 Tiles: {
@@ -304,6 +383,8 @@ Tiles: {
 		MapEntry: Loom Altar
 		Message: The ancient loom hums softly. Threads of fate still move beneath the stone.
 	}
+
+	NeedlefangTrophyTile.MapEntry: Needlefang Trophy
 }
 
 Biomes: {
@@ -333,11 +414,13 @@ Events: {
 	}
 
 	SilkLureNeedsBiome: The Silk Lure must be used in Gossamer Reach.
+	LoomSealNeedsAltar: The Loom Seal must be used near a Loom Altar in the Loom Sanctum.
 }
 
 Status: {
 	MothlightMatronDefeated: The threads of Gossamer Reach flow again... The Weaver may now be willing to move in.
 	NeedlefangDefeated: The caverns tremble as the Needlefang falls... Mothkeeper may now be willing to move in.
+	LoomwardenDefeated: The Loom Sanctum falls silent... The Loomwarden's watch has ended.
 }
 
 WorldGen: {
@@ -348,6 +431,7 @@ WorldGen: {
 BossChecklist: {
 	MothlightMatron.SpawnInfo: Use a Gossamer Lure in Gossamer Reach.
 	TheNeedlefang.SpawnInfo: Use a Serrated Lure underground or in the cavern layer.
+	Loomwarden.SpawnInfo: Use a Loom Seal near a Loom Altar in the Loom Sanctum.
 }
 
 Configs: {

@@ -204,6 +204,72 @@ Items: {
 		DisplayName: 织机祭坛
 		Tooltip: 可放置的古老织机祭坛。右键可查看其低语。
 	}
+
+	NeedlefangTrophy: {
+		DisplayName: 针牙奖杯
+		Tooltip: 可放置的奖杯，纪念击败针牙。
+	}
+
+	TheNeedlefangMask: {
+		DisplayName: 针牙面具
+		Tooltip: 形似针牙的时装面具。
+	}
+
+	WardensWeft: {
+		DisplayName: 守望纬线
+		Tooltip: 织机守望者掉落的织造核心，用于制作第三阶段装备。
+	}
+
+	LoomSeal: {
+		DisplayName: 织机印记
+		Tooltip: 在织机圣所祭坛附近使用可召唤织机守望者。使用后消耗。
+	}
+
+	WardensLoomblade: {
+		DisplayName: 守幕织刃
+		Tooltip: 织机锻造的沉重织刃，击退较高。
+	}
+
+	SpindleVolley: {
+		DisplayName: 纺锤连射
+		Tooltip: 扇形连发五枚纺锤。
+	}
+
+	WardensWarp: {
+		DisplayName: 守望经线
+		Tooltip: 发射可穿透的经线能量束。
+	}
+
+	LoomSentinelStaff: {
+		DisplayName: 织机哨卫杖
+		Tooltip: 召唤一台织机哨卫为你作战。
+	}
+
+	LoomwardensThread: {
+		DisplayName: 守望之线
+		Tooltip: 发射可穿透多个敌人的大型旋转丝线。
+	}
+
+	OathAnchor: {
+		DisplayName: 誓约锚饰
+		Tooltip: 防御 +3，并免疫击退。
+	}
+
+	LoomwardenHelm: {
+		DisplayName: 守幕头盔
+		Tooltip: 近战伤害 +4%。
+	}
+
+	LoomwardenBreastplate: {
+		DisplayName: 守幕胸甲
+		Tooltip: 近战伤害 +4%。
+		SetBonus: 守幕套装：防御 +6，受到的伤害减少 5%。
+	}
+
+	LoomwardenGreaves: {
+		DisplayName: 守幕护胫
+		Tooltip: 移动速度 +4%。
+	}
 }
 
 Projectiles: {
@@ -219,6 +285,13 @@ Projectiles: {
 	TensionWireProjectile.DisplayName: 张力丝
 	NeedleRainProjectile.DisplayName: 针雨
 	BurrowFangMinionProjectile.DisplayName: 钻牙牙虫
+	LoomSpindleProjectile.DisplayName: 织机纺锤
+	LoomRayProjectile.DisplayName: 织机射线
+	LoomShockwaveProjectile.DisplayName: 织机震波
+	SpindleVolleyProjectile.DisplayName: 纺锤连射弹
+	WardensWarpProjectile.DisplayName: 守望经线
+	LoomThreadProjectile.DisplayName: 守望之线
+	LoomSentinelMinionProjectile.DisplayName: 织机哨卫
 }
 
 NPCs: {
@@ -232,6 +305,7 @@ NPCs: {
 	NeedleGrub.DisplayName: 针虫
 	SpoolMimic.DisplayName: 线轴拟怪
 	SilkstormNeedlewing.DisplayName: 丝暴针翼
+	Loomwarden.DisplayName: 织机守望者
 
 	Mothkeeper: {
 		DisplayName: 守蛾人
@@ -290,6 +364,11 @@ Buffs: {
 		DisplayName: 钻牙牙虫
 		Description: 一只钻牙牙虫与你并肩作战。
 	}
+
+	LoomSentinelMinionBuff: {
+		DisplayName: 织机哨卫
+		Description: 一台织机哨卫与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -304,6 +383,8 @@ Tiles: {
 		MapEntry: 织机祭坛
 		Message: 古老织机发出低沉嗡鸣，命运的丝线仍在石下流动。
 	}
+
+	NeedlefangTrophyTile.MapEntry: 针牙奖杯
 }
 
 Biomes: {
@@ -333,11 +414,13 @@ Events: {
 	}
 
 	SilkLureNeedsBiome: 必须在游丝原使用丝暴诱饵。
+	LoomSealNeedsAltar: 必须在织机圣所的织机祭坛附近使用织机印记。
 }
 
 Status: {
 	MothlightMatronDefeated: 游丝原的丝线重新流动起来…… 织者现在可能愿意入住。
 	NeedlefangDefeated: 洞穴深处传来震颤，针牙倒下了…… 守蛾人现在可能愿意入住。
+	LoomwardenDefeated: 织机圣所陷入沉寂…… 织机守望者的守望结束了。
 }
 
 WorldGen: {
@@ -348,6 +431,7 @@ WorldGen: {
 BossChecklist: {
 	MothlightMatron.SpawnInfo: 在游丝原使用游丝诱饵。
 	TheNeedlefang.SpawnInfo: 在地下或洞穴层使用锯齿诱饵。
+	Loomwarden.SpawnInfo: 在织机圣所的织机祭坛附近使用织机印记。
 }
 
 Configs: {

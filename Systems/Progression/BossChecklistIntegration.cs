@@ -4,8 +4,9 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Veilward.Content.Items.Consumables;
 using Veilward.Content.Items.Placeables;
-using Veilward.Content.Items.Vanity;
+using Veilward.Content.Items.Materials;
 using Veilward.Content.NPCs.Bosses;
+using Veilward.Content.Items.Vanity;
 
 namespace Veilward.Systems.Progression
 {
@@ -43,7 +44,12 @@ namespace Veilward.Systems.Progression
 				Dictionary<string, object> needlefangData = new Dictionary<string, object>
 				{
 					["spawnItems"] = ModContent.ItemType<SerratedLure>(),
-					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.TheNeedlefang.SpawnInfo")
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.TheNeedlefang.SpawnInfo"),
+					["collectibles"] = new List<int>
+					{
+						ModContent.ItemType<NeedlefangTrophy>(),
+						ModContent.ItemType<TheNeedlefangMask>()
+					}
 				};
 
 				bossChecklist.Call(
@@ -54,6 +60,21 @@ namespace Veilward.Systems.Progression
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedNeedlefang),
 					ModContent.NPCType<TheNeedlefang>(),
 					needlefangData);
+
+				Dictionary<string, object> loomwardenData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<LoomSeal>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.Loomwarden.SpawnInfo")
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"Loomwarden",
+					3.5f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedLoomwarden),
+					ModContent.NPCType<Loomwarden>(),
+					loomwardenData);
 			}
 			catch (Exception exception)
 			{
