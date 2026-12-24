@@ -13,6 +13,7 @@ namespace Veilward
 		public const byte PacketSpawnNeedlefang = 3;
 		public const byte PacketStartSilkstorm = 4;
 		public const byte PacketSpawnLoomwarden = 5;
+		public const byte PacketSpawnUnravelingHand = 6;
 
 		public override void PostSetupContent()
 		{
@@ -105,6 +106,29 @@ namespace Veilward
 				}
 
 				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 180, ModContent.NPCType<Loomwarden>());
+				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
+				{
+					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);
+				}
+			}
+			else if (packetType == PacketSpawnUnravelingHand)
+			{
+				if (Main.netMode != NetmodeID.Server)
+				{
+					return;
+				}
+
+				Player player = Main.player[whoAmI];
+				if (player == null || !player.active || player.dead)
+				{
+					return;
+				}
+				if (NPC.AnyNPCs(ModContent.NPCType<TheUnravelingHand>()))
+				{
+					return;
+				}
+
+				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 200, ModContent.NPCType<TheUnravelingHand>());
 				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
 				{
 					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);

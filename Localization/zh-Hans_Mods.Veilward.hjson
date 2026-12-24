@@ -270,6 +270,46 @@ Items: {
 		DisplayName: 守幕护胫
 		Tooltip: 移动速度 +4%。
 	}
+
+	UnraveledKnot: {
+		DisplayName: 散线结
+		Tooltip: 散线之手掉落的散乱线结，用于制作第四阶段装备。
+	}
+
+	FrayedOffering: {
+		DisplayName: 散线祭品
+		Tooltip: 在游丝原使用可召唤散线之手。使用后消耗。
+	}
+
+	HandOfSeverance: {
+		DisplayName: 断线之手
+		Tooltip: 缓慢但沉重的巨刃，击退极强。
+	}
+
+	FrayedBoltLauncher: {
+		DisplayName: 散线弩
+		Tooltip: 每次发射两枚散线弹。
+	}
+
+	UnravelingRay: {
+		DisplayName: 散线射线
+		Tooltip: 发射可穿透的高速散线射线。
+	}
+
+	HandshardSummon: {
+		DisplayName: 手骸召唤杖
+		Tooltip: 召唤一只小型手骸为你作战。
+	}
+
+	SeveringThread: {
+		DisplayName: 断线
+		Tooltip: 发射可穿透敌人的旋转切割丝线。
+	}
+
+	UnravelingBand: {
+		DisplayName: 散线指环
+		Tooltip: 魔法与召唤伤害 +8%。
+	}
 }
 
 Projectiles: {
@@ -292,6 +332,12 @@ Projectiles: {
 	WardensWarpProjectile.DisplayName: 守望经线
 	LoomThreadProjectile.DisplayName: 守望之线
 	LoomSentinelMinionProjectile.DisplayName: 织机哨卫
+	FrayedBoltProjectile.DisplayName: 散线弹
+	UnravelingRayProjectile.DisplayName: 散线射线弹
+	SeveringThreadProjectile.DisplayName: 断线
+	UnravelingSlamProjectile.DisplayName: 散线震击
+	FrayedRainProjectile.DisplayName: 散线雨
+	HandshardMinionProjectile.DisplayName: 手骸
 }
 
 NPCs: {
@@ -306,6 +352,8 @@ NPCs: {
 	SpoolMimic.DisplayName: 线轴拟怪
 	SilkstormNeedlewing.DisplayName: 丝暴针翼
 	Loomwarden.DisplayName: 织机守望者
+	TheUnravelingHand.DisplayName: 散线之手
+	Handshard.DisplayName: 手骸
 
 	Mothkeeper: {
 		DisplayName: 守蛾人
@@ -369,6 +417,11 @@ Buffs: {
 		DisplayName: 织机哨卫
 		Description: 一台织机哨卫与你并肩作战。
 	}
+
+	HandshardMinionBuff: {
+		DisplayName: 手骸
+		Description: 一只小型手骸与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -415,12 +468,14 @@ Events: {
 
 	SilkLureNeedsBiome: 必须在游丝原使用丝暴诱饵。
 	LoomSealNeedsAltar: 必须在织机圣所的织机祭坛附近使用织机印记。
+	FrayedOfferingNeedsBiome: 必须在游丝原使用散线祭品。
 }
 
 Status: {
 	MothlightMatronDefeated: 游丝原的丝线重新流动起来…… 织者现在可能愿意入住。
 	NeedlefangDefeated: 洞穴深处传来震颤，针牙倒下了…… 守蛾人现在可能愿意入住。
 	LoomwardenDefeated: 织机圣所陷入沉寂…… 织机守望者的守望结束了。
+	UnravelingHandDefeated: 散线之手化作飘散的丝线…… 血肉之墙前的织线主线已经完成。
 }
 
 WorldGen: {
@@ -432,6 +487,7 @@ BossChecklist: {
 	MothlightMatron.SpawnInfo: 在游丝原使用游丝诱饵。
 	TheNeedlefang.SpawnInfo: 在地下或洞穴层使用锯齿诱饵。
 	Loomwarden.SpawnInfo: 在织机圣所的织机祭坛附近使用织机印记。
+	TheUnravelingHand.SpawnInfo: 在游丝原使用散线祭品。
 }
 
 Configs: {

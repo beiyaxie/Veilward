@@ -86,6 +86,8 @@ WorldVersion
 DownedMothlightMatron
 DownedGossamerStalker
 DownedNeedlefang
+DownedLoomwarden
+DownedUnravelingHand
 MothfallActive / MothfallTimeLeft / MothfallCooldownDays
 SilkstormActive / SilkstormWave / SilkstormWaveTimeLeft / SilkstormCooldownDays
 （后续）DefeatedMainBosses / DefeatedMinibosses / UnlockedNPCs / EventCooldowns / SanctumSectionsUnlocked / TapestryUnlocked / WeftTrialsRecords / WorldGenConfigSnapshot

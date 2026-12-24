@@ -75,6 +75,21 @@ namespace Veilward.Systems.Progression
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedLoomwarden),
 					ModContent.NPCType<Loomwarden>(),
 					loomwardenData);
+
+				Dictionary<string, object> unravelingHandData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<FrayedOffering>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.TheUnravelingHand.SpawnInfo")
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"TheUnravelingHand",
+					4.5f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedUnravelingHand),
+					ModContent.NPCType<TheUnravelingHand>(),
+					unravelingHandData);
 			}
 			catch (Exception exception)
 			{

@@ -270,6 +270,46 @@ Items: {
 		DisplayName: Loomwarden Greaves
 		Tooltip: Increases movement speed by 4%.
 	}
+
+	UnraveledKnot: {
+		DisplayName: Unraveled Knot
+		Tooltip: A frayed knot dropped by The Unraveling Hand. Used to craft P4 gear.
+	}
+
+	FrayedOffering: {
+		DisplayName: Frayed Offering
+		Tooltip: Summons The Unraveling Hand when used in Gossamer Reach. Consumed on use.
+	}
+
+	HandOfSeverance: {
+		DisplayName: Hand of Severance
+		Tooltip: A huge slow blade with massive knockback.
+	}
+
+	FrayedBoltLauncher: {
+		DisplayName: Frayed Bolt Launcher
+		Tooltip: Fires a pair of frayed bolts.
+	}
+
+	UnravelingRay: {
+		DisplayName: Unraveling Ray
+		Tooltip: Fires a fast piercing ray of unraveling energy.
+	}
+
+	HandshardSummon: {
+		DisplayName: Handshard Summon
+		Tooltip: Summons a Handshard to fight for you.
+	}
+
+	SeveringThread: {
+		DisplayName: Severing Thread
+		Tooltip: Fires a spinning cutting thread that pierces enemies.
+	}
+
+	UnravelingBand: {
+		DisplayName: Unraveling Band
+		Tooltip: Increases magic and summon damage by 8%.
+	}
 }
 
 Projectiles: {
@@ -292,6 +332,12 @@ Projectiles: {
 	WardensWarpProjectile.DisplayName: Warden's Warp
 	LoomThreadProjectile.DisplayName: Loomwarden's Thread
 	LoomSentinelMinionProjectile.DisplayName: Loom Sentinel
+	FrayedBoltProjectile.DisplayName: Frayed Bolt
+	UnravelingRayProjectile.DisplayName: Unraveling Ray
+	SeveringThreadProjectile.DisplayName: Severing Thread
+	UnravelingSlamProjectile.DisplayName: Unraveling Slam
+	FrayedRainProjectile.DisplayName: Frayed Rain
+	HandshardMinionProjectile.DisplayName: Handshard
 }
 
 NPCs: {
@@ -306,6 +352,8 @@ NPCs: {
 	SpoolMimic.DisplayName: Spool Mimic
 	SilkstormNeedlewing.DisplayName: Silkstorm Needlewing
 	Loomwarden.DisplayName: Loomwarden
+	TheUnravelingHand.DisplayName: The Unraveling Hand
+	Handshard.DisplayName: Handshard
 
 	Mothkeeper: {
 		DisplayName: Mothkeeper
@@ -369,6 +417,11 @@ Buffs: {
 		DisplayName: Loom Sentinel
 		Description: A Loom Sentinel fights alongside you.
 	}
+
+	HandshardMinionBuff: {
+		DisplayName: Handshard
+		Description: A Handshard fights alongside you.
+	}
 }
 
 Tiles: {
@@ -415,12 +468,14 @@ Events: {
 
 	SilkLureNeedsBiome: The Silk Lure must be used in Gossamer Reach.
 	LoomSealNeedsAltar: The Loom Seal must be used near a Loom Altar in the Loom Sanctum.
+	FrayedOfferingNeedsBiome: The Frayed Offering must be used in Gossamer Reach.
 }
 
 Status: {
 	MothlightMatronDefeated: The threads of Gossamer Reach flow again... The Weaver may now be willing to move in.
 	NeedlefangDefeated: The caverns tremble as the Needlefang falls... Mothkeeper may now be willing to move in.
 	LoomwardenDefeated: The Loom Sanctum falls silent... The Loomwarden's watch has ended.
+	UnravelingHandDefeated: The frayed hand dissolves into drifting threads... Pre-Hardmode's main path is complete.
 }
 
 WorldGen: {
@@ -432,6 +487,7 @@ BossChecklist: {
 	MothlightMatron.SpawnInfo: Use a Gossamer Lure in Gossamer Reach.
 	TheNeedlefang.SpawnInfo: Use a Serrated Lure underground or in the cavern layer.
 	Loomwarden.SpawnInfo: Use a Loom Seal near a Loom Altar in the Loom Sanctum.
+	TheUnravelingHand.SpawnInfo: Use a Frayed Offering in Gossamer Reach.
 }
 
 Configs: {

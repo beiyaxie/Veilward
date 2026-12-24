@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|boss|boss2|boss3|stalker|mimic|weaver|mothkeeper|mothfall|silkstorm|progress|progress2|progress3|reach|sanctum|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|boss|boss2|boss3|boss4|stalker|mimic|weaver|mothkeeper|mothfall|silkstorm|progress|progress2|progress3|progress4|reach|sanctum|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -47,6 +47,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<MimicSpool>(), 5);
 					GiveItem(player, ModContent.ItemType<WardensWeft>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomSeal>(), 5);
+					GiveItem(player, ModContent.ItemType<UnraveledKnot>(), 10);
+					GiveItem(player, ModContent.ItemType<FrayedOffering>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -95,6 +97,16 @@ namespace Veilward.Commands
 					caller.Reply("P3 Loomwarden gear granted.", Color.LightGreen);
 					break;
 
+				case "gear4":
+					GiveItem(player, ModContent.ItemType<HandOfSeverance>(), 1);
+					GiveItem(player, ModContent.ItemType<FrayedBoltLauncher>(), 1);
+					GiveItem(player, ModContent.ItemType<UnravelingRay>(), 1);
+					GiveItem(player, ModContent.ItemType<HandshardSummon>(), 1);
+					GiveItem(player, ModContent.ItemType<SeveringThread>(), 1);
+					GiveItem(player, ModContent.ItemType<UnravelingBand>(), 1);
+					caller.Reply("P4 Unraveling Hand gear granted.", Color.LightGreen);
+					break;
+
 				case "boss":
 					int bossIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<MothlightMatron>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -120,6 +132,15 @@ namespace Veilward.Commands
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss3Index);
 					}
 					caller.Reply("Spawned Loomwarden.", Color.LightGreen);
+					break;
+
+				case "boss4":
+					int boss4Index = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<TheUnravelingHand>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss4Index);
+					}
+					caller.Reply("Spawned The Unraveling Hand.", Color.LightGreen);
 					break;
 
 				case "stalker":
@@ -181,6 +202,11 @@ namespace Veilward.Commands
 				case "progress3":
 					ModContent.GetInstance<VeilwardWorld>().MarkLoomwardenDefeated();
 					caller.Reply("Marked Loomwarden as defeated.", Color.LightGreen);
+					break;
+
+				case "progress4":
+					ModContent.GetInstance<VeilwardWorld>().MarkUnravelingHandDefeated();
+					caller.Reply("Marked The Unraveling Hand as defeated.", Color.LightGreen);
 					break;
 
 				case "reach":

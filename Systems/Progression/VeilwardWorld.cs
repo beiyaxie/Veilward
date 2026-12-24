@@ -12,6 +12,7 @@ namespace Veilward.Systems.Progression
 		public bool DownedGossamerStalker { get; set; }
 		public bool DownedNeedlefang { get; set; }
 		public bool DownedLoomwarden { get; set; }
+		public bool DownedUnravelingHand { get; set; }
 
 		public override void OnWorldUnload()
 		{
@@ -19,6 +20,7 @@ namespace Veilward.Systems.Progression
 			DownedGossamerStalker = false;
 			DownedNeedlefang = false;
 			DownedLoomwarden = false;
+			DownedUnravelingHand = false;
 		}
 
 		public override void SaveWorldData(TagCompound tag)
@@ -39,6 +41,10 @@ namespace Veilward.Systems.Progression
 			{
 				tag["downedLoomwarden"] = true;
 			}
+			if (DownedUnravelingHand)
+			{
+				tag["downedUnravelingHand"] = true;
+			}
 		}
 
 		public override void LoadWorldData(TagCompound tag)
@@ -47,6 +53,7 @@ namespace Veilward.Systems.Progression
 			DownedGossamerStalker = tag.GetBool("downedGossamerStalker");
 			DownedNeedlefang = tag.GetBool("downedNeedlefang");
 			DownedLoomwarden = tag.GetBool("downedLoomwarden");
+			DownedUnravelingHand = tag.GetBool("downedUnravelingHand");
 		}
 
 		public override void NetSend(BinaryWriter writer)
@@ -68,6 +75,10 @@ namespace Veilward.Systems.Progression
 			{
 				flags |= 8;
 			}
+			if (DownedUnravelingHand)
+			{
+				flags |= 16;
+			}
 			writer.Write(flags);
 		}
 
@@ -78,6 +89,7 @@ namespace Veilward.Systems.Progression
 			DownedGossamerStalker = (flags & 2) != 0;
 			DownedNeedlefang = (flags & 4) != 0;
 			DownedLoomwarden = (flags & 8) != 0;
+			DownedUnravelingHand = (flags & 16) != 0;
 		}
 
 		public void MarkMothlightMatronDefeated()
@@ -101,6 +113,12 @@ namespace Veilward.Systems.Progression
 		public void MarkLoomwardenDefeated()
 		{
 			DownedLoomwarden = true;
+			SyncWorldData();
+		}
+
+		public void MarkUnravelingHandDefeated()
+		{
+			DownedUnravelingHand = true;
 			SyncWorldData();
 		}
 

@@ -140,8 +140,10 @@
 - [x] P3 `Loomwarden / 织机守望者` 原型（阶段破绽、盾冲、织机射线、环形纺锤、落点震击、必掉守望纬线）；
 - [x] P3 装备闭环：`Warden's Weft`、`Loom Seal`、5 武器（守幕织刃/纺锤连射/守望经线/织机哨卫杖/守望之线）+ 守幕 3 件护甲 + 誓约锚饰；
 - [x] P3 Boss Checklist 注册与 `/vtest boss3|gear3|progress3`；
-- [ ] P4 `The Unraveling Hand / 散线之手` 与 Pre-HM 收尾；
-- [ ] P3 奖杯/面具、织机圣所入口与深层结构细化、平衡验收。
+- [x] P4 `The Unraveling Hand / 散线之手` 原型（阶段破绽、巨掌拍击、横扫、散线雨、手骸召唤、必掉散线结）；
+- [x] P4 装备闭环：`Frayed Offering`、5 武器（断线之手/散线弩/散线射线/手骸召唤杖/断线）+ 散线指环；
+- [x] P4 Boss Checklist 注册与 `/vtest boss4|gear4|progress4`；
+- [ ] P3/P4 奖杯/面具、织机圣所入口与深层结构细化、平衡验收与正式美术。
 
 ---
 
