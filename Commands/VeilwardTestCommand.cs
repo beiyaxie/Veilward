@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|boss|boss2|boss3|boss4|boss5|boss6|stalker|mimic|weaver|mothkeeper|spindlewright|mothfall|silkstorm|progress|progress2|progress3|progress4|progress5|progress6|reach|sanctum|depths|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|boss|boss2|boss3|boss4|boss5|boss6|boss7|stalker|mimic|weaver|mothkeeper|spindlewright|mothfall|silkstorm|progress|progress2|progress3|progress4|progress5|progress6|progress7|reach|sanctum|depths|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -55,6 +55,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<FrayedSilk>(), 10);
 					GiveItem(player, ModContent.ItemType<SpoolwyrmScale>(), 10);
 					GiveItem(player, ModContent.ItemType<SpoolwyrmBait>(), 5);
+					GiveItem(player, ModContent.ItemType<ChoirShard>(), 10);
+					GiveItem(player, ModContent.ItemType<HymnalOfFraying>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -137,6 +139,20 @@ namespace Veilward.Commands
 					caller.Reply("H2 Spoolwyrm gear granted.", Color.LightGreen);
 					break;
 
+				case "gear7":
+					GiveItem(player, ModContent.ItemType<ChoirbreakerBlade>(), 1);
+					GiveItem(player, ModContent.ItemType<Hymnbow>(), 1);
+					GiveItem(player, ModContent.ItemType<RequiemStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<ChoirlingStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<DissonantThread>(), 1);
+					GiveItem(player, ModContent.ItemType<FrayedChoirBell>(), 1);
+					GiveItem(player, ModContent.ItemType<FrayedMask>(), 1);
+					GiveItem(player, ModContent.ItemType<FrayedCirclet>(), 1);
+					GiveItem(player, ModContent.ItemType<FrayedRobe>(), 1);
+					GiveItem(player, ModContent.ItemType<FrayedLeggings>(), 1);
+					caller.Reply("H3 Frayed Choir gear granted.", Color.LightGreen);
+					break;
+
 				case "boss":
 					int bossIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<MothlightMatron>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -189,6 +205,15 @@ namespace Veilward.Commands
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss6Index);
 					}
 					caller.Reply("Spawned The Spoolwyrm.", Color.LightGreen);
+					break;
+
+				case "boss7":
+					int boss7Index = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<TheFrayedChoir>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss7Index);
+					}
+					caller.Reply("Spawned The Frayed Choir.", Color.LightGreen);
 					break;
 
 				case "stalker":
@@ -274,6 +299,11 @@ namespace Veilward.Commands
 				case "progress6":
 					ModContent.GetInstance<VeilwardWorld>().MarkSpoolwyrmDefeated();
 					caller.Reply("Marked The Spoolwyrm as defeated.", Color.LightGreen);
+					break;
+
+				case "progress7":
+					ModContent.GetInstance<VeilwardWorld>().MarkFrayedChoirDefeated();
+					caller.Reply("Marked The Frayed Choir as defeated.", Color.LightGreen);
 					break;
 
 				case "reach":

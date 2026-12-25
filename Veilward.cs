@@ -16,6 +16,7 @@ namespace Veilward
 		public const byte PacketSpawnUnravelingHand = 6;
 		public const byte PacketSpawnSpindleWraith = 7;
 		public const byte PacketSpawnSpoolwyrm = 8;
+		public const byte PacketSpawnFrayedChoir = 9;
 
 		public override void PostSetupContent()
 		{
@@ -177,6 +178,29 @@ namespace Veilward
 				}
 
 				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 240, ModContent.NPCType<TheSpoolwyrm>());
+				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
+				{
+					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);
+				}
+			}
+			else if (packetType == PacketSpawnFrayedChoir)
+			{
+				if (Main.netMode != NetmodeID.Server)
+				{
+					return;
+				}
+
+				Player player = Main.player[whoAmI];
+				if (player == null || !player.active || player.dead)
+				{
+					return;
+				}
+				if (NPC.AnyNPCs(ModContent.NPCType<TheFrayedChoir>()))
+				{
+					return;
+				}
+
+				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 240, ModContent.NPCType<TheFrayedChoir>());
 				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
 				{
 					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);

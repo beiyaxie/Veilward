@@ -466,6 +466,77 @@ Items: {
 		DisplayName: Spoolwyrm Mask
 		Tooltip: A vanity mask shaped like The Spoolwyrm.
 	}
+
+	ChoirShard: {
+		DisplayName: Choir Shard
+		Tooltip: A resonant shard dropped by The Frayed Choir. Used to craft H3 gear.
+	}
+
+	HymnalOfFraying: {
+		DisplayName: Hymnal of Fraying
+		Tooltip: Summons The Frayed Choir when used in the Unwoven Depths. Consumed on use.
+	}
+
+	ChoirbreakerBlade: {
+		DisplayName: Choirbreaker Blade
+		Tooltip: A broad blade that releases a sweeping slash wave.
+	}
+
+	Hymnbow: {
+		DisplayName: Hymnbow
+		Tooltip: Fires a fan of five resonant hymn arrows.
+	}
+
+	RequiemStaff: {
+		DisplayName: Requiem Staff
+		Tooltip: Fires a heavy piercing requiem bolt.
+	}
+
+	ChoirlingStaff: {
+		DisplayName: Choirling Staff
+		Tooltip: Summons a Choirling to fight for you.
+	}
+
+	DissonantThread: {
+		DisplayName: Dissonant Thread
+		Tooltip: Fires a seeking thread that chains between nearby enemies.
+	}
+
+	FrayedChoirBell: {
+		DisplayName: Frayed Choir Bell
+		Tooltip: Increases magic and summon damage by 10% and maximum mana by 20.
+	}
+
+	FrayedMask: {
+		DisplayName: Frayed Mask
+		Tooltip: Increases magic critical strike chance by 4%.
+	}
+
+	FrayedCirclet: {
+		DisplayName: Frayed Circlet
+		Tooltip: Increases summon damage by 4%.
+	}
+
+	FrayedRobe: {
+		DisplayName: Frayed Robe
+		Tooltip: Increases magic and summon damage by 5%.
+		SetBonus: Frayed set: increases magic and summon damage by 8%, magic critical strike chance by 8% and movement speed by 5%.
+	}
+
+	FrayedLeggings: {
+		DisplayName: Frayed Leggings
+		Tooltip: Increases maximum mana by 20 and movement speed by 5%.
+	}
+
+	FrayedChoirTrophy: {
+		DisplayName: Frayed Choir Trophy
+		Tooltip: A trophy shaped like The Frayed Choir.
+	}
+
+	FrayedChoirMask: {
+		DisplayName: Frayed Choir Mask
+		Tooltip: A vanity mask shaped like The Frayed Choir.
+	}
 }
 
 Projectiles: {
@@ -508,6 +579,14 @@ Projectiles: {
 	SpoolCoilBoltProjectile.DisplayName: Spool Coil Bolt
 	SpoolChainProjectile.DisplayName: Spool Chain
 	SpoolwormMinionProjectile.DisplayName: Spoolworm
+	ChoirSoundwaveProjectile.DisplayName: Soundwave Ring
+	ChoirNoteProjectile.DisplayName: Homing Note
+	ChoirChordProjectile.DisplayName: Resolving Chord
+	ChoirSlashProjectile.DisplayName: Choirbreaker Slash
+	HymnNoteArrowProjectile.DisplayName: Hymn Arrow
+	RequiemBoltProjectile.DisplayName: Requiem Bolt
+	DissonantThreadProjectile.DisplayName: Dissonant Thread
+	ChoirlingMinionProjectile.DisplayName: Choirling
 }
 
 NPCs: {
@@ -526,6 +605,8 @@ NPCs: {
 	Handshard.DisplayName: Handshard
 	SpindleWraith.DisplayName: Spindle Wraith
 	TheSpoolwyrm.DisplayName: The Spoolwyrm
+	TheFrayedChoir.DisplayName: The Frayed Choir
+	Choirling.DisplayName: Choirling
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -628,6 +709,11 @@ Buffs: {
 		DisplayName: Spoolworm
 		Description: A Spoolworm fights alongside you.
 	}
+
+	ChoirlingMinionBuff: {
+		DisplayName: Choirling
+		Description: A Choirling fights alongside you.
+	}
 }
 
 Tiles: {
@@ -651,6 +737,7 @@ Tiles: {
 	FrayedCrystalOre.MapEntry: Frayed Crystal Ore
 	SpoolwyrmTrophyTile.MapEntry: Spoolwyrm Trophy
 	SpindleWraithTrophyTile.MapEntry: Spindle Wraith Trophy
+	FrayedChoirTrophyTile.MapEntry: Frayed Choir Trophy
 }
 
 Biomes: {
@@ -689,6 +776,7 @@ Events: {
 	FrayedOfferingNeedsBiome: The Frayed Offering must be used in Gossamer Reach.
 	WraithSpindleNeedsUnderground: The Wraith Spindle must be used underground or in the cavern layer.
 	SpoolwyrmBaitNeedsBiome: The Spoolwyrm Bait must be used in the Unwoven Depths.
+	HymnalOfFrayingNeedsBiome: The Hymnal of Fraying must be used in the Unwoven Depths.
 }
 
 Status: {
@@ -698,6 +786,7 @@ Status: {
 	UnravelingHandDefeated: The frayed hand dissolves into drifting threads... Pre-Hardmode's main path is complete.
 	SpindleWraithDefeated: The wraith's spindle falls silent... Spindlewright may now be willing to move in.
 	SpoolwyrmDefeated: The great spool unwinds at last... The Unwoven Depths grow quieter.
+	FrayedChoirDefeated: The Frayed Choir's hymn finally falls silent... Something deeper in the Loom stirs.
 }
 
 WorldGen: {
@@ -713,6 +802,7 @@ BossChecklist: {
 	TheUnravelingHand.SpawnInfo: Use a Frayed Offering in Gossamer Reach.
 	SpindleWraith.SpawnInfo: Use a Wraith Spindle underground or in the cavern layer.
 	TheSpoolwyrm.SpawnInfo: Use Spoolwyrm Bait in the Unwoven Depths.
+	TheFrayedChoir.SpawnInfo: Use the Hymnal of Fraying in the Unwoven Depths.
 }
 
 Configs: {

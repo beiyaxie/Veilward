@@ -140,6 +140,26 @@ namespace Veilward.Systems.Progression
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedSpoolwyrm),
 					ModContent.NPCType<TheSpoolwyrm>(),
 					spoolwyrmData);
+
+				Dictionary<string, object> frayedChoirData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<HymnalOfFraying>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.TheFrayedChoir.SpawnInfo"),
+					["collectibles"] = new List<int>
+					{
+						ModContent.ItemType<FrayedChoirTrophy>(),
+						ModContent.ItemType<FrayedChoirMask>()
+					}
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"TheFrayedChoir",
+					8.0f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedFrayedChoir),
+					ModContent.NPCType<TheFrayedChoir>(),
+					frayedChoirData);
 			}
 			catch (Exception exception)
 			{

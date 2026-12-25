@@ -466,6 +466,77 @@ Items: {
 		DisplayName: 线轴蠕蛇面具
 		Tooltip: 形似线轴蠕蛇的时装面具。
 	}
+
+	ChoirShard: {
+		DisplayName: 唱诗碎片
+		Tooltip: 散线唱诗班掉落的共鸣碎片，用于制作 H3 装备。
+	}
+
+	HymnalOfFraying: {
+		DisplayName: 散线赞美诗
+		Tooltip: 在散织深境使用可召唤散线唱诗班。使用后消耗。
+	}
+
+	ChoirbreakerBlade: {
+		DisplayName: 破唱之刃
+		Tooltip: 挥砍时释放范围斩击波。
+	}
+
+	Hymnbow: {
+		DisplayName: 赞美诗弓
+		Tooltip: 呈扇形射出五支共鸣赞美诗箭。
+	}
+
+	RequiemStaff: {
+		DisplayName: 安魂法杖
+		Tooltip: 发射沉重的可穿透安魂弹。
+	}
+
+	ChoirlingStaff: {
+		DisplayName: 唱诗灵杖
+		Tooltip: 召唤一只唱诗灵为你作战。
+	}
+
+	DissonantThread: {
+		DisplayName: 不谐之线
+		Tooltip: 发射可追踪并在附近敌人间弹射的不谐丝线。
+	}
+
+	FrayedChoirBell: {
+		DisplayName: 散线唱铃
+		Tooltip: 魔法与召唤伤害 +10%，最大魔力 +20。
+	}
+
+	FrayedMask: {
+		DisplayName: 散线魔面
+		Tooltip: 魔法暴击率 +4%。
+	}
+
+	FrayedCirclet: {
+		DisplayName: 散线灵环
+		Tooltip: 召唤伤害 +4%。
+	}
+
+	FrayedRobe: {
+		DisplayName: 散线长袍
+		Tooltip: 魔法与召唤伤害 +5%。
+		SetBonus: 散线套装：魔法与召唤伤害 +8%，魔法暴击率 +8%，移动速度 +5%。
+	}
+
+	FrayedLeggings: {
+		DisplayName: 散线护腿
+		Tooltip: 最大魔力 +20，移动速度 +5%。
+	}
+
+	FrayedChoirTrophy: {
+		DisplayName: 散线唱诗班奖杯
+		Tooltip: 形似散线唱诗班的奖杯。
+	}
+
+	FrayedChoirMask: {
+		DisplayName: 散线唱诗班面具
+		Tooltip: 形似散线唱诗班的时装面具。
+	}
 }
 
 Projectiles: {
@@ -508,6 +579,14 @@ Projectiles: {
 	SpoolCoilBoltProjectile.DisplayName: 盘绕光弹
 	SpoolChainProjectile.DisplayName: 线轴锁链
 	SpoolwormMinionProjectile.DisplayName: 线虫
+	ChoirSoundwaveProjectile.DisplayName: 声波环
+	ChoirNoteProjectile.DisplayName: 追踪音符
+	ChoirChordProjectile.DisplayName: 收束弦
+	ChoirSlashProjectile.DisplayName: 破唱斩
+	HymnNoteArrowProjectile.DisplayName: 赞美诗箭
+	RequiemBoltProjectile.DisplayName: 安魂弹
+	DissonantThreadProjectile.DisplayName: 不谐之线
+	ChoirlingMinionProjectile.DisplayName: 唱诗灵
 }
 
 NPCs: {
@@ -526,6 +605,8 @@ NPCs: {
 	Handshard.DisplayName: 手骸
 	SpindleWraith.DisplayName: 纺锤幽影
 	TheSpoolwyrm.DisplayName: 线轴蠕蛇
+	TheFrayedChoir.DisplayName: 散线唱诗班
+	Choirling.DisplayName: 唱诗灵
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -628,6 +709,11 @@ Buffs: {
 		DisplayName: 线虫
 		Description: 一条线虫与你并肩作战。
 	}
+
+	ChoirlingMinionBuff: {
+		DisplayName: 唱诗灵
+		Description: 一只唱诗灵与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -651,6 +737,7 @@ Tiles: {
 	FrayedCrystalOre.MapEntry: 散线晶矿
 	SpoolwyrmTrophyTile.MapEntry: 线轴蠕蛇奖杯
 	SpindleWraithTrophyTile.MapEntry: 纺锤幽影奖杯
+	FrayedChoirTrophyTile.MapEntry: 散线唱诗班奖杯
 }
 
 Biomes: {
@@ -689,6 +776,7 @@ Events: {
 	FrayedOfferingNeedsBiome: 必须在游丝原使用散线祭品。
 	WraithSpindleNeedsUnderground: 必须在洞穴或地下层使用幽影纺锤。
 	SpoolwyrmBaitNeedsBiome: 必须在散织深境使用线轴蠕饵。
+	HymnalOfFrayingNeedsBiome: 必须在散织深境使用散线赞美诗。
 }
 
 Status: {
@@ -698,6 +786,7 @@ Status: {
 	UnravelingHandDefeated: 散线之手化作飘散的丝线…… 血肉之墙前的织线主线已经完成。
 	SpindleWraithDefeated: 幽影的纺锤停止了转动…… 纺锤匠现在可能愿意入住。
 	SpoolwyrmDefeated: 巨大的线轴终于停止了转动…… 散织深境恢复了片刻宁静。
+	FrayedChoirDefeated: 散线唱诗班的合唱终于停息…… 织机深处有什么东西正在苏醒。
 }
 
 WorldGen: {
@@ -713,6 +802,7 @@ BossChecklist: {
 	TheUnravelingHand.SpawnInfo: 在游丝原使用散线祭品。
 	SpindleWraith.SpawnInfo: 在洞穴或地下层使用幽影纺锤。
 	TheSpoolwyrm.SpawnInfo: 在散织深境使用线轴蠕饵。
+	TheFrayedChoir.SpawnInfo: 在散织深境使用散线赞美诗。
 }
 
 Configs: {
