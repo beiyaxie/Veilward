@@ -39,7 +39,7 @@
 ```text
 /vtest kit|gear..gear11|boss..boss11|progress..progress11
 /vtest stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned
-/vtest mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|reach|sanctum|depths|tapestry
+/vtest mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|status|reach|sanctum|depths|tapestry
 ```
 
 > 注：`gear11..16`、`boss11..16`、`progress11..16` 分别对应 PM2 / PM3 / PM4 / PM5 / PM6 / PM7。
@@ -81,7 +81,8 @@
 - 部分旧设计文档仍含历史 Weave 描述，但对应已实现的 Boss 文档均已重写为常规化版本；
 - 所有美术/音效仍为原型占位，平衡数值尚未经过完整实机验证；
 - PM2–PM7 召唤物已同时支持织机圣所祭坛与命织浮岛 `GreatLoomCore` 附近使用；
-- Weft Trials 试炼回响仅保护主线 Boss 本体不掉主线进度/掉落，Boss 召唤的小怪未单独屏蔽普通掉落（原型阶段可接受）；
+- Weft Trials 试炼期间生成的敌对 NPC（含 Boss 小怪）已通过 `SuppressLoot` 屏蔽普通掉落；
+- 内容预算：当前约 241 件 ModItem，距 v1.0 的 300～400 件目标仍需补充约 60 件常规物品（M7 后续批次）；
 - 多人/专用服务器完整实机验收与 Workshop 上传尚未执行。
 
 ## 5. 下一步（按顺序）

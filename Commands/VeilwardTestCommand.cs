@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -572,6 +572,36 @@ namespace Veilward.Commands
 					int weftTier = sub == "weft" ? 1 : sub[4] - '0';
 					ModContent.GetInstance<WeftTrialSystem>().ForceStart(weftTier);
 					caller.Reply($"Forced Weft Trial Tier {weftTier} to start.", Color.LightGreen);
+					break;
+
+				case "status":
+					VeilwardWorld statusWorld = ModContent.GetInstance<VeilwardWorld>();
+					WeftTrialSystem trialSystem = ModContent.GetInstance<WeftTrialSystem>();
+					string flags = string.Concat(
+						statusWorld.DownedMothlightMatron ? "P1 " : "",
+						statusWorld.DownedNeedlefang ? "P2 " : "",
+						statusWorld.DownedLoomwarden ? "P3 " : "",
+						statusWorld.DownedUnravelingHand ? "P4 " : "",
+						statusWorld.DownedSpindleWraith ? "H1 " : "",
+						statusWorld.DownedSpoolwyrm ? "H2 " : "",
+						statusWorld.DownedFrayedChoir ? "H3 " : "",
+						statusWorld.DownedStitchworkColossus ? "H4 " : "",
+						statusWorld.DownedUnravelingHerald ? "H5 " : "",
+						statusWorld.DownedLoomguardAscendant ? "PM1 " : "",
+						statusWorld.DownedMothqueenAscendant ? "PM2 " : "",
+						statusWorld.DownedSpindleOfStars ? "PM3 " : "",
+						statusWorld.DownedFrayedOracle ? "PM4 " : "",
+						statusWorld.DownedEchoOfTheUnraveler ? "PM5 " : "",
+						statusWorld.DownedUnwovenKing ? "PM6 " : "",
+						statusWorld.DownedUnraveler ? "PM7 " : "");
+					caller.Reply($"Progress: {(flags.Length == 0 ? "(none)" : flags.Trim())}", Color.LightYellow);
+					caller.Reply($"Weft Trials: active={trialSystem.Active} tier={trialSystem.Tier} highestCleared={trialSystem.HighestClearedTier}/5", Color.LightYellow);
+					for (int tier = 1; tier <= WeftTrialSystem.TierCount; tier++)
+					{
+						int best = trialSystem.GetBestTicks(tier);
+						caller.Reply($"  Tier {tier} best: {(best > 0 ? WeftTrialSystem.FormatTime(best) : "--:--")}", Color.LightYellow);
+					}
+					caller.Reply($"Events: Mothfall={ModContent.GetInstance<MothfallSystem>().Active} Silkstorm={ModContent.GetInstance<SilkstormSystem>().Active} Tide={ModContent.GetInstance<UnravelingTideSystem>().Active} Loomquake={ModContent.GetInstance<LoomquakeSystem>().Active}", Color.LightYellow);
 					break;
 
 				case "progress":

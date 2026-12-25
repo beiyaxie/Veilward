@@ -67,6 +67,7 @@ Use `/vtest` in chat (singleplayer host or server console with a player) for fas
 /vtest weaver | mothkeeper | spindlewright | archivist | returned
 /vtest mothfall | silkstorm | tide | loomquake
 /vtest weft | weft2 | weft3 | weft4 | weft5
+/vtest status
 /vtest reach | sanctum | depths | tapestry
 ```
 
