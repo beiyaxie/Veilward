@@ -186,3 +186,30 @@ TileID.Sets.Ore[Type] = true;
 ### 6.4 复测与安装提醒
 - 再次确认：tModLoader 运行时锁定 `Mods\Veilward.tmod`，必须完全关闭游戏后重新构建/覆盖；旧 `.tmod` 不包含 9N/9O/9P 修复。
 - 新世界生成后：`/vtest depths` 看亮色双矿与洞室宝箱；`/vtest tapestry` 看核心旁竞技场、命织花/星纬矿露头与宝箱；用斧头砍蛾木树；采挖命织花/命织石确认有掉落。
+
+---
+
+## 7. 追加反馈修复（9Q：Spelunker 近距离失效、矿石物品命名与核心保护）
+
+玩家在 9P 版本继续反馈：远处能看到 Spelunker 宝藏高亮，但一靠近高亮消失、矿石像和石块融为一体；挖出来的矿石物品名字没有“矿”字；能挖出命织丝但疑惑命织花和命织丝的关系；大织机核心/守卫柱挖掉仍消失且不掉落自身。
+
+### 7.1 Spelunker 靠近后高亮消失（真实原因）
+- Terraria 的 Spelunker 高亮实现（`TileDrawing`）是对可勘探图块设置 `tileLight.R >= 200`、`tileLight.G >= 170`，形成淡金色高亮；它只是**给图块光照设颜色下限**。
+- `/vtest cheat` 之前每帧执行 `Lighting.AddLight(Player.Center, 2.5f, 2.4f, 2.0f)` 并持续挂 `Shine`，靠近玩家时把周围所有图块光照直接推到接近白色 `(255,255,255)`，Spelunker 的黄光下限被淹没，于是“一到跟前宝藏效果就消失”。
+- 修复：
+  - `TestCheatPlayer` 移除 `Shine`，把玩家自发光从 `2.5/2.4/2.0` 降到 `0.45/0.42/0.38`（低于 200/170 的高亮下限，近距离仍能保留明显金色高亮）；
+  - 保留 `NightOwl + Spelunker + Mining`：夜视负责整体视野、Spelunker 负责矿石高亮、Mining 只加挖矿速度；
+  - 三种矿石追加 `Main.tileLighted = true` 与微弱自发光（线轴石矿 0.06/0.10/0.16、散线晶矿 0.14/0.05/0.13、星纬矿 0.08/0.14/0.20），即使不喝药水在暗处也能凭矿块颜色/微光辨认。
+
+### 7.2 矿石物品名称统一带“矿”
+- 图块地图名原本已经是 `线轴石矿 / 散线晶矿 / 星纬矿`，但材料物品显示名却是 `线轴石 / 散线晶 / 星纬`，导致玩家挖出来看到名字没有“矿”字、怀疑挖错。
+- 9Q 将物品显示名中英文统一为：
+  - `Spoolstone` → **线轴石矿 / Spoolstone Ore**（由 `SpoolstoneOre` 采挖掉落）
+  - `FrayedCrystal` → **散线晶矿 / Frayed Crystal Ore**（由 `FrayedCrystalOre` 采挖掉落）
+  - `StarWeft` → **星纬矿 / Star Weft Ore**（由 `StarWeftOre` 采挖掉落）
+- 物品内部类名/配方/掉落逻辑不变，仅显示名与说明同步；挖矿后背包名称现在与图块名一致（类似“铁矿石”）。
+- 说明：`命织花 TapestryBloom` 是图块/植物，采挖掉落的是材料 **命织丝 `TapestryThread`**（1～2 个），两者不是同一个物品；`命织丝` 的说明已更新为“采挖命织花或击败命织天幕敌人获得，也可由归线者出售”。
+
+### 7.3 大织机核心 / 守卫柱保护加固
+- 除 `CanKillTile=false` 外，`GreatLoomCore` 与 `GreatLoomPillar` 追加 `KillTile` 钩子强制 `fail = true; noItem = true;`，即使某些伤害/工具路径绕过 `CanKillTile` 也不会被移除；
+- 二者属于不可破坏地标，不应掉落自身；若需要移动竞技场请放回 `WeftTrial` / 重新生成世界，不要尝试挖掉核心或守卫柱。

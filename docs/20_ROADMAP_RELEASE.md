@@ -528,6 +528,13 @@
 - [x] `MothwoodTree` 追加 `Main.tileNoFail[Type] = true`：任意斧头一次砍断整棵树并掉落整棵树数量的蛾木；镐/剑不可砍；
 - [x] 文档同步：`docs/12_WORLDGEN.md`、`docs/24_PLAYER_GUIDE_zh-CN.md`、`docs/26_ISSUE_LOG_AND_FIXES_zh-CN.md`、`25_TEST_PLAN_zh-CN.md`（保留勾选）。
 
+### 9.17 M7 修正（9Q，Spelunker 近距离高亮、矿石命名与核心双保险）
+- [x] 修复 `/vtest cheat` 强光淹没 Spelunker 高亮的问题：移除 `Shine`，玩家自发光 2.5/2.4/2.0 → 0.45/0.42/0.38，保留 `NightOwl + Spelunker + Mining`；
+- [x] 三种矿石增加 `Main.tileLighted` 与微弱自发光，暗处可辨识；保留 Spelunker 金色高亮 + 新矿图；
+- [x] 矿石材料显示名统一：`Spoolstone → 线轴石矿 / Spoolstone Ore`、`FrayedCrystal → 散线晶矿 / Frayed Crystal Ore`、`StarWeft → 星纬矿 / Star Weft Ore`；更新中英文说明；
+- [x] 更新 `TapestryThread / 命织丝` 说明，明确其由命织花 `TapestryBloom` 采挖掉落，二者不是同一物品；
+- [x] `GreatLoomCore / GreatLoomPillar` 增加 `KillTile` 强制 `fail=true`，与 `CanKillTile=false` 双重保护不可破坏。
+
 ---
 
 ## 10. M8：1.0.0 发布

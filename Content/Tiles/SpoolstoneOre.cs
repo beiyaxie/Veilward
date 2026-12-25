@@ -16,6 +16,7 @@ namespace Veilward.Content.Tiles
 			Main.tileOreFinderPriority[Type] = 410;
 			Main.tileSpelunker[Type] = true;
 			TileID.Sets.Ore[Type] = true;
+			Main.tileLighted[Type] = true;
 
 			DustType = DustID.Stone;
 			HitSound = SoundID.Tink;
@@ -25,6 +26,13 @@ namespace Veilward.Content.Tiles
 		public override IEnumerable<Item> GetItemDrops(int i, int j)
 		{
 			yield return new Item(ModContent.ItemType<Spoolstone>());
+		}
+
+		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
+		{
+			r = 0.06f;
+			g = 0.10f;
+			b = 0.16f;
 		}
 	}
 }

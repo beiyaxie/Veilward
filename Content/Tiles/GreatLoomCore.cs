@@ -41,6 +41,13 @@ namespace Veilward.Content.Tiles
 			return false;
 		}
 
+		public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
+		{
+			// Defense in depth: even if a damage source bypasses CanKillTile, never remove the core.
+			fail = true;
+			noItem = true;
+		}
+
 		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
 		{
 			r = 0.28f;

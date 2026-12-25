@@ -37,6 +37,12 @@ namespace Veilward.Content.Tiles
 			return false;
 		}
 
+		public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
+		{
+			fail = true;
+			noItem = true;
+		}
+
 		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
 		{
 			r = 0.24f;

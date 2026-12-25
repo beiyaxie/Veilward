@@ -22,11 +22,11 @@ namespace Veilward.Systems.Testing
 			Player.wallSpeed += 2f;
 			Player.statLifeMax2 += 5000;
 			Player.noFallDmg = true;
-			Player.AddBuff(BuffID.Shine, 5);
 			Player.AddBuff(BuffID.NightOwl, 5);
 			Player.AddBuff(BuffID.Spelunker, 5);
 			Player.AddBuff(BuffID.Mining, 5);
-			Lighting.AddLight(Player.Center, 2.5f, 2.4f, 2.0f);
+			// Keep local light below Spelunker's golden tint clamp (200/170) so ore highlights stay visible up close.
+			Lighting.AddLight(Player.Center, 0.45f, 0.42f, 0.38f);
 		}
 
 		public override void UpdateDead()

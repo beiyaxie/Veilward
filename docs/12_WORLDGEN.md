@@ -94,7 +94,7 @@
 - `UnwovenDepthsGenSystem` 在洞穴层约 45%～75% 深度生成 1～3 片椭圆区域（默认 2 片；全图 X 任意位置，避开出生点 180 格和地牢/神庙）；
 - 将区域内石头/泥土/雪/冰/泥沙等天然固体替换为 `UnwovenStone / 散织石`；
 - **保证中央洞室**：每片椭圆中心开挖带锥形两端的水平洞室（中央 21 格平坦、净高 9 格），并用 UnwovenStone 封顶与铺设 2 层地板，保证可站立、可传送、可放宝箱；
-- **保证双矿可见**：洞室地板左侧固定生成 3×2 线轴石矿露头（采挖掉落 `Spoolstone / 线轴石`），右侧固定生成 3×2 散线晶矿露头（采挖掉落 `FrayedCrystal / 散线晶`）；并在椭圆内部采样额外生成 40 组线轴石矿簇与 26 组散线晶矿簇；矿石贴图采用“散织石砖底 + 高对比亮色矿块”以接近原版矿石辨识度；
+- **保证双矿可见**：洞室地板左侧固定生成 3×2 线轴石矿露头（采挖掉落 `Spoolstone Ore / 线轴石矿`），右侧固定生成 3×2 散线晶矿露头（采挖掉落 `Frayed Crystal Ore / 散线晶矿`）；并在椭圆内部采样额外生成 40 组线轴石矿簇与 26 组散线晶矿簇；矿石贴图采用“散织石砖底 + 高对比亮色矿块”以接近原版矿石辨识度；三种矿石自带微弱光芒；
 - `SpoolstoneOre / 线轴石矿`、`FrayedCrystalOre / 散线晶矿`、`StarWeftOre / 星纬矿` 均已启用 `Main.tileSpelunker` 与 `TileID.Sets.Ore`，在 Spelunker / 洞穴探险 / `/vtest cheat` 下会发光高亮；
 - `UnwovenStone` 挖掘掉落可放置的 `UnwovenStoneItem`；
 - 洞室中央放置宝箱（5 线轴石、3 散线晶、2 散丝、8 火把），按 `PlaceChest(x, floorY - 1)` 正确坐标放置；
@@ -180,7 +180,7 @@ v1.0 采用 **预生成浮空区域 + 传送门访问** 的简化方案，不强
 - **Great Loom 正式竞技场**：在浮岛顶部中央整平 53 格宽（±26）的平坦 `TapestryStone` 战斗平台，中央放置 2×2 `GreatLoomCore / 大织机核心`，两侧各放置 1 座 2×2 发光 `GreatLoomPillar / 大织机守卫柱`；`GreatLoomCore.TryFind` 逐格扫描核心；
 - 前哨宝箱位于核心右侧约 36 格（6 命织丝/4 星纬/5 散线晶/3 强效治疗药水）；若天然无 2 格同高地面会强制整平两列保证生成；
 - **命织天幕植被**：岛表生成 3 棵可穿行 `MothwoodTree + GossamerLeaves` 树（用斧头一次砍断并掉落整棵树数量的蛾木；树冠有 25% 概率掉 1 游丝）、最多 36 株发光 `TapestryBloom / 命织花`（`tileLighted=true`，亮度 0.28/0.36/0.50，采挖掉落 1～2 `TapestryThread / 命织丝`）与最多 10 个 `MothlightNode` 光源（`tileLighted=true`，采挖掉落 1～2 蛾珀），避开中央竞技场；
-- `TapestryStone / 命织石` 挖掘掉落可放置的 `TapestryStoneItem`；`GreatLoomCore` 与 `GreatLoomPillar` 设置 `CanKillTile=false`，不能被玩家挖掉；`LoomAltar` 挖掘回收 `LoomAltarItem`；
+- `TapestryStone / 命织石` 挖掘掉落可放置的 `TapestryStoneItem`；`GreatLoomCore` 与 `GreatLoomPillar` 设置 `CanKillTile=false` 并在 `KillTile` 中强制 `fail=true`，不能被玩家挖掉；`LoomAltar` 挖掘回收 `LoomAltarItem`；
 - 新增 `TapestryBiome`（图块计数 ≥ 60 激活，计数包含命织石/星纬矿/守卫柱/大织机核心/命织花）与 `TapestryStoneItem / 命织石` 可放置物品；
 - 新增命织天幕自然敌人：`Tapestry Wisp`、`Tapestry Mirror Moth`、`Tapestry Loom Sentinel`（详见 `09_ENEMIES.md`）；
 - `LoomAltar.RightClick`：击败 Moon Lord 与 H5 后右键可将玩家传送至命织浮岛（优先传送到 `GreatLoomCore` 附近并落到竞技场地面，否则回退到浮岛地表）；未解锁或无浮岛时显示明确本地化提示；

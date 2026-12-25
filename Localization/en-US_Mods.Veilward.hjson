@@ -181,8 +181,8 @@ Items: {
 	}
 
 	Spoolstone: {
-		DisplayName: Spoolstone
-		Tooltip: A spool-shaped stone found in the caverns and Loom Sanctum.
+		DisplayName: Spoolstone Ore
+		Tooltip: Raw spool-shaped ore mined from Spoolstone Ore veins in the Unwoven Depths; also dropped by region enemies.
 	}
 
 	MimicSpool: {
@@ -413,8 +413,8 @@ Items: {
 	}
 
 	FrayedCrystal: {
-		DisplayName: Frayed Crystal
-		Tooltip: A crystalline material found in the Unwoven Depths.
+		DisplayName: Frayed Crystal Ore
+		Tooltip: Raw crystal ore mined from Frayed Crystal Ore veins in the Unwoven Depths; also dropped by region enemies.
 	}
 
 	FrayedSilk: {
@@ -1126,12 +1126,12 @@ Items: {
 
 	TapestryThread: {
 		DisplayName: Tapestry Thread
-		Tooltip: A thread drawn from the Tapestry, sold by The Returned.
+		Tooltip: Thread gathered from Tapestry Blooms or Tapestry enemies; also sold by The Returned.
 	}
 
 	StarWeft: {
-		DisplayName: Star Weft
-		Tooltip: A woven strand of starlight, sold by The Returned.
+		DisplayName: Star Weft Ore
+		Tooltip: Starlight ore mined from Star Weft Ore veins and surface outcrops on The Tapestry; also sold by The Returned.
 	}
 
 	ReturnedsCharm: {

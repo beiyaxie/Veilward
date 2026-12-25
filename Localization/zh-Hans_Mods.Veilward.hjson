@@ -181,8 +181,8 @@ Items: {
 	}
 
 	Spoolstone: {
-		DisplayName: 线轴石
-		Tooltip: 在洞穴与织机圣所中发现的线轴状石材。
+		DisplayName: 线轴石矿
+		Tooltip: 从散织深境的线轴石矿脉采挖的线轴状矿石，也可由区域敌人掉落。
 	}
 
 	MimicSpool: {
@@ -413,8 +413,8 @@ Items: {
 	}
 
 	FrayedCrystal: {
-		DisplayName: 散线晶
-		Tooltip: 散织深境中出产的晶体材料。
+		DisplayName: 散线晶矿
+		Tooltip: 从散织深境的散线晶矿脉采挖的晶体矿石，也可由区域敌人掉落。
 	}
 
 	FrayedSilk: {
@@ -1126,12 +1126,12 @@ Items: {
 
 	TapestryThread: {
 		DisplayName: 命织丝
-		Tooltip: 从命织天幕抽出的丝线，由归线者出售。
+		Tooltip: 采挖命织花或击败命织天幕敌人获得的丝线，也可由归线者出售。
 	}
 
 	StarWeft: {
-		DisplayName: 星纬
-		Tooltip: 星光织成的纬线，由归线者出售。
+		DisplayName: 星纬矿
+		Tooltip: 从命织天幕的星纬矿脉与地表矿露头采挖的星光矿石，也可由归线者出售。
 	}
 
 	ReturnedsCharm: {
