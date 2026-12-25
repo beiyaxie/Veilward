@@ -123,6 +123,12 @@
 - 弹幕：126 个弹幕类、50 个 NPC 类；未发现缺失贴图或未注册本地化；
 - 内容预算（9B 审计时）：当时约 241 件 ModItem；已在 M7 9C 补全 64 件常规物品，当前 **305 件**，达成 300～400 件目标下限。
 - 9C 新增概览：4 材料、15 饰品、16 额外武器、14 药水、12 时装（4 套）、3 工具/鱼饵；全部走常规配方（Anvils / MythrilAnvil / LunarCraftingStation / Loom / Bottles / Furnaces / Tinkerers Workbench）。
+- 9E 新物品平衡微调：
+  - `FinalFrayCharm` 与 `UnravelersTear` 原属性重复，改为全职业伤害 +10%、攻击速度 +6%、移动速度 +6%、防御 +4，避免同材料双胞胎饰品；
+  - `MothqueenVeil` 远程/召唤伤害 8%→10%、移速 3%→6%，与 PM2 阶段匹配；
+  - `EchoingLongbow` 伤害 170→145、使用时间 18→20，避免额外弓超过 PM7 主线远程武器；
+  - `HeraldsRiftStaff` 伤害 95→88、`StarspindleWand` 伤害 150→140，回到与同阶段主线武器接近的档位；
+  - `StarforgedPickaxe`（镐力 230）、`StarforgedHammer`（锤 115 / 斧 110）、`StarWeftLure`（鱼饵力 55%）作为终局工具/鱼饵合理。
 
 ## 10. M7 待验证项
 

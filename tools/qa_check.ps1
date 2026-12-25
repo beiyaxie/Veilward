@@ -197,6 +197,45 @@ else {
     Add-Check 'Equipment autoload and textures' 'all AutoloadEquip items have matching equip textures'
 }
 
+# 4c. PNG signature and equipment sheet dimension validation
+$pngFiles = Get-ChildItem $contentRoot -Recurse -Filter '*.png'
+$badPng = New-Object System.Collections.Generic.List[string]
+foreach ($file in $pngFiles) {
+    $fs = [IO.File]::OpenRead($file.FullName)
+    $buf = New-Object byte[] 24
+    $read = $fs.Read($buf, 0, 24)
+    $fs.Close()
+    $sigOk = $read -ge 24 -and $buf[0] -eq 0x89 -and $buf[1] -eq 0x50 -and $buf[2] -eq 0x4E -and $buf[3] -eq 0x47
+    if (-not $sigOk) {
+        $badPng.Add("$($file.Name) (invalid PNG signature)")
+        continue
+    }
+    $w = ([int]$buf[16] * 16777216) + ([int]$buf[17] * 65536) + ([int]$buf[18] * 256) + [int]$buf[19]
+    $h = ([int]$buf[20] * 16777216) + ([int]$buf[21] * 65536) + ([int]$buf[22] * 256) + [int]$buf[23]
+    if ($w -le 0 -or $h -le 0) {
+        $badPng.Add("$($file.Name) (invalid dimensions ${w}x${h})")
+        continue
+    }
+    if ($file.FullName -match '\\Content\\Items\\(Armor|Vanity)\\') {
+        if ($file.Name.EndsWith('_Head.png') -or $file.Name.EndsWith('_Legs.png')) {
+            if ($w -ne 40 -or $h -ne 1120) {
+                $badPng.Add("$($file.Name) (expected 40x1120, got ${w}x${h})")
+            }
+        }
+        elseif ($file.Name.EndsWith('_Body.png')) {
+            if ($w -ne 360 -or $h -ne 224) {
+                $badPng.Add("$($file.Name) (expected 360x224, got ${w}x${h})")
+            }
+        }
+    }
+}
+if ($badPng.Count -gt 0) {
+    Add-Failure "Invalid PNG assets: $($badPng.Count), e.g. $($badPng[0])"
+}
+else {
+    Add-Check 'PNG asset validation' "$($pngFiles.Count) PNG files valid; equipment sheet dimensions correct"
+}
+
 # 5. Placeholder scan
 $scanFiles = @()
 $scanFiles += Get-ChildItem $contentRoot -Recurse -Filter '*.cs'

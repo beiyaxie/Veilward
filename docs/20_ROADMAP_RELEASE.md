@@ -420,6 +420,12 @@
 - [x] 多模组专用服务器兼容冒烟通过（Veilward v0.8.0 + BossChecklist 2.2.4 + RecipeBrowser 0.12.0.3 + MagicStorage 0.7.0.11 + ImproveGame/QoT 1.8.3 + OreExcavator 0.8.8 + SilkyUI 0.3.0 + SerousCommonLib 1.0.7），无加载异常；OreExcavator 自动识别并白名单 Veilward 三种矿石；
 - [x] `README.md`、`docs/19_QA_ACCEPTANCE.md`、`docs/22_DEV_STATUS.md` 同步。
 
+### 9.5 M7 第五批（9E，资产校验与平衡微调）
+- [x] `tools/qa_check.ps1` 增加全量 PNG 签名校验与护甲/时装装备图集尺寸校验（Head/Legs 40×1120，Body 360×224）；
+- [x] 9C 新物品平衡微调：`FinalFrayCharm` 与 `UnravelersTear` 去重（改为攻速/移速/防御向）、`MothqueenVeil` 提升至 +10% 远程/召唤与 +6% 移速、`EchoingLongbow` 降至 145 伤害/20 使用时间、`HeraldsRiftStaff` 88 伤害、`StarspindleWand` 140 伤害；
+- [x] 资源/授权文档更新：`docs/21_CREDITS_LICENSES.md` 登记当前全部原创程序化美术、原版音乐/音效引用与许可状态，无第三方提取资源；
+- [x] 中英文本地化 Tooltip 同步；构建 0/0、QA PASS、HJSON 1054/1054 对齐。
+
 ---
 
 ## 10. M8：1.0.0 发布

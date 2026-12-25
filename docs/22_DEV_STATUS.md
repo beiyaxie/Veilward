@@ -76,7 +76,8 @@
 - `tools/qa_check.ps1`：`QA_RESULT=PASS`（版本号、本地化键 1054/1054 对齐、内容本地化覆盖、贴图/Boss 头图、装备标记与装备贴图、占位符扫描）；
 - 新增 `README.md`、`docs/23_WORKSHOP_PAGE.md`；`docs/17_BALANCE_NUMBERS.md`、`docs/19_QA_ACCEPTANCE.md` 已更新到常规化 v0.8.0 基线；
 - M7 9C：新增 64 件常规物品（ModItem 总量 **305**），修复全部 35 件护甲的可装备标记与装备贴图，修复 16 个 Boss 面具标准头图尺寸；
-- M7 9D：新增 `/vtest extra`（9C 全部物品）与 `/vtest armor`（35 件护甲）；完成 BossChecklist / RecipeBrowser / MagicStorage / ImproveGame / OreExcavator 兼容加载冒烟，无异常，OreExcavator 已自动白名单 Veilward 矿石。
+- M7 9D：新增 `/vtest extra`（9C 全部物品）与 `/vtest armor`（35 件护甲）；完成 BossChecklist / RecipeBrowser / MagicStorage / ImproveGame / OreExcavator 兼容加载冒烟，无异常，OreExcavator 已自动白名单 Veilward 矿石；
+- M7 9E：QA 新增加全量 PNG 校验与装备图集尺寸校验；完成 9C 新物品平衡微调；`docs/21_CREDITS_LICENSES.md` 登记资源来源/许可（当前均为原创程序化美术 + 原版音乐音效引用）。
 
 ## 4. 当前已知限制 / 待办
 

@@ -1301,7 +1301,7 @@ Items: {
 
 	MothqueenVeil: {
 		DisplayName: 蛾后帷幕
-		Tooltip: 远程与召唤伤害 +8%，移动速度 +3%。
+		Tooltip: 远程与召唤伤害 +10%，移动速度 +6%。
 	}
 
 	StarspindleFocus: {
@@ -1321,7 +1321,7 @@ Items: {
 
 	FinalFrayCharm: {
 		DisplayName: 终末散线护符
-		Tooltip: 全职业伤害 +10%，全职业暴击率 +6%，防御 +6，最大生命 +20。
+		Tooltip: 全职业伤害 +10%，攻击速度 +6%，移动速度 +6%，防御 +4。
 	}
 
 	DowsingLens: {

@@ -281,9 +281,9 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
-			player.GetDamage(DamageClass.Ranged) += 0.08f;
-			player.GetDamage(DamageClass.Summon) += 0.08f;
-			player.moveSpeed += 0.03f;
+			player.GetDamage(DamageClass.Ranged) += 0.10f;
+			player.GetDamage(DamageClass.Summon) += 0.10f;
+			player.moveSpeed += 0.06f;
 		}
 
 		public override void AddRecipes()
@@ -405,12 +405,9 @@ namespace Veilward.Content.Items.Accessories
 			player.GetDamage(DamageClass.Ranged) += 0.10f;
 			player.GetDamage(DamageClass.Magic) += 0.10f;
 			player.GetDamage(DamageClass.Summon) += 0.10f;
-			player.GetCritChance(DamageClass.Melee) += 6;
-			player.GetCritChance(DamageClass.Ranged) += 6;
-			player.GetCritChance(DamageClass.Magic) += 6;
-			player.GetCritChance(DamageClass.Summon) += 6;
-			player.statDefense += 6;
-			player.statLifeMax2 += 20;
+			player.GetAttackSpeed(DamageClass.Generic) += 0.06f;
+			player.moveSpeed += 0.06f;
+			player.statDefense += 4;
 		}
 
 		public override void AddRecipes()

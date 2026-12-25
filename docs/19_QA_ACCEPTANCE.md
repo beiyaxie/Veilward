@@ -69,6 +69,7 @@ Dedicated server compatibility smoke (2026-12-25, M7 9D)
 - [x] 所有 `ModItem` / `ModNPC` / `ModTile` 均有中英文条目；
 - [x] 所有内容类贴图存在，所有 `[AutoloadBossHead]` Boss 均有 `_Head_Boss.png`；
 - [x] 所有 `[AutoloadEquip]` 护甲/时装有对应 `_Head/_Body/_Legs.png`，且 Armor 目录下所有 `Item.defense` 装备均已标记 AutoloadEquip；
+- [x] 全部 `Content/**/*.png` PNG 签名有效，护甲/时装装备图集尺寸符合标准（Head/Legs 40×1120，Body 360×224）；
 - [x] 代码与发布文本中无 `TODO` / `FIXME` / `TBD-Test` / 模板占位。
 
 ---

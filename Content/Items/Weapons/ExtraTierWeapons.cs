@@ -265,7 +265,7 @@ namespace Veilward.Content.Items.Weapons
 			Item.useTime = 28;
 			Item.autoReuse = true;
 			Item.noMelee = true;
-			Item.damage = 95;
+			Item.damage = 88;
 			Item.DamageType = DamageClass.Magic;
 			Item.mana = 24;
 			Item.knockBack = 5f;
@@ -361,7 +361,7 @@ namespace Veilward.Content.Items.Weapons
 			Item.useTime = 24;
 			Item.autoReuse = true;
 			Item.noMelee = true;
-			Item.damage = 150;
+			Item.damage = 140;
 			Item.DamageType = DamageClass.Magic;
 			Item.mana = 30;
 			Item.knockBack = 6f;
@@ -420,11 +420,11 @@ namespace Veilward.Content.Items.Weapons
 			Item.width = 44;
 			Item.height = 36;
 			Item.useStyle = ItemUseStyleID.Shoot;
-			Item.useAnimation = 18;
-			Item.useTime = 18;
+			Item.useAnimation = 20;
+			Item.useTime = 20;
 			Item.autoReuse = true;
 			Item.noMelee = true;
-			Item.damage = 170;
+			Item.damage = 145;
 			Item.DamageType = DamageClass.Ranged;
 			Item.knockBack = 5f;
 			Item.useAmmo = AmmoID.Arrow;

@@ -1301,7 +1301,7 @@ Items: {
 
 	MothqueenVeil: {
 		DisplayName: Mothqueen Veil
-		Tooltip: Increases ranged and summon damage by 8% and movement speed by 3%.
+		Tooltip: Increases ranged and summon damage by 10% and movement speed by 6%.
 	}
 
 	StarspindleFocus: {
@@ -1321,7 +1321,7 @@ Items: {
 
 	FinalFrayCharm: {
 		DisplayName: Final Fray Charm
-		Tooltip: Increases all class damage by 10%, all class critical strike chance by 6%, defense by 6 and maximum life by 20.
+		Tooltip: Increases all class damage by 10%, attack speed by 6%, movement speed by 6% and defense by 4.
 	}
 
 	DowsingLens: {
