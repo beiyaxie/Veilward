@@ -180,7 +180,7 @@ v1.0 采用 **预生成浮空区域 + 传送门访问** 的简化方案，不强
 - **Great Loom 正式竞技场**：在浮岛顶部中央整平 53 格宽（±26）的平坦 `TapestryStone` 战斗平台，中央放置 2×2 `GreatLoomCore / 大织机核心`，两侧各放置 1 座 2×2 发光 `GreatLoomPillar / 大织机守卫柱`；`GreatLoomCore.TryFind` 逐格扫描核心；
 - 前哨宝箱位于核心右侧约 36 格（6 命织丝/4 星纬/5 散线晶/3 强效治疗药水）；若天然无 2 格同高地面会强制整平两列保证生成；
 - **命织天幕植被**：岛表生成 3 棵可穿行 `MothwoodTree + GossamerLeaves` 树（用斧头一次砍断并掉落整棵树数量的蛾木；树冠有 25% 概率掉 1 游丝）、最多 36 株发光 `TapestryBloom / 命织花`（`tileLighted=true`，亮度 0.28/0.36/0.50，采挖掉落 1～2 `TapestryThread / 命织丝`）与最多 10 个 `MothlightNode` 光源（`tileLighted=true`，采挖掉落 1～2 蛾珀），避开中央竞技场；
-- `TapestryStone / 命织石` 挖掘掉落可放置的 `TapestryStoneItem`；`GreatLoomCore` 与 `GreatLoomPillar` 设置 `CanKillTile=false`、`MinPick=9999` 与 `CanExplode=false` 保护（不再使用会触发 tModLoader 多格递归的 `KillTile` 覆写），玩家无法挖/炸破坏；`LoomAltar` 挖掘回收 `LoomAltarItem`；
+- `TapestryStone / 命织石` 挖掘掉落可放置的 `TapestryStoneItem`；`GreatLoomCore` 与 `GreatLoomPillar` 设置 `CanKillTile=false`、`MinPick=9999` 与 `CanExplode=false` 保护（不使用会触发 tModLoader 多格递归的 `KillTile` 覆写），并移除底部锚点要求，防止脚下地板被挖/炸时由 `CheckModTile` 自毁；`TapestryStone` 在核心/守卫柱正下方时禁止挖掘与爆炸；`LoomAltar` 挖掘回收 `LoomAltarItem`；`/vtest fixarena` 可修复缺失的核心/守卫柱/地板；
 - 新增 `TapestryBiome`（图块计数 ≥ 60 激活，计数包含命织石/星纬矿/守卫柱/大织机核心/命织花）与 `TapestryStoneItem / 命织石` 可放置物品；
 - 新增命织天幕自然敌人：`Tapestry Wisp`、`Tapestry Mirror Moth`、`Tapestry Loom Sentinel`（详见 `09_ENEMIES.md`）；
 - `LoomAltar.RightClick`：击败 Moon Lord 与 H5 后右键可将玩家传送至命织浮岛（优先传送到 `GreatLoomCore` 附近并落到竞技场地面，否则回退到浮岛地表）；未解锁或无浮岛时显示明确本地化提示；

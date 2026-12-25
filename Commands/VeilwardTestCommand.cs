@@ -26,7 +26,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|cheat|testblade|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -885,6 +885,14 @@ namespace Veilward.Commands
 					caller.Reply($"Teleported back to world spawn at ({Main.spawnTileX}, {Main.spawnTileY}).", Color.LightGreen);
 					break;
 
+				case "house":
+					BuildNpcMansion(player, caller);
+					break;
+
+				case "fixarena":
+					FixTapestryArena(caller);
+					break;
+
 				case "help":
 				default:
 					caller.Reply(Usage, Color.Yellow);
@@ -1027,6 +1035,273 @@ namespace Veilward.Commands
 			float y = groundTileY * 16f - player.height;
 			player.Teleport(new Vector2(x, y), TeleportationStyleID.TeleportationPotion);
 			player.velocity = Vector2.Zero;
+		}
+
+		private static void SetBlock(int x, int y, int type)
+		{
+			if (WorldGen.InWorld(x, y))
+			{
+				WorldGen.PlaceTile(x, y, type, mute: true, forced: true);
+			}
+		}
+
+		private static void SetHouseWall(int x, int y, int wallType)
+		{
+			if (WorldGen.InWorld(x, y))
+			{
+				WorldGen.PlaceWall(x, y, wallType, mute: true);
+			}
+		}
+
+		private static void ClearRect(int x, int y, int width, int height)
+		{
+			for (int cx = x; cx < x + width; cx++)
+			{
+				for (int cy = y; cy < y + height; cy++)
+				{
+					if (!WorldGen.InWorld(cx, cy))
+					{
+						continue;
+					}
+					Tile tile = Main.tile[cx, cy];
+					tile.HasTile = false;
+					tile.LiquidAmount = 0;
+					tile.WallType = WallID.None;
+				}
+			}
+		}
+
+		private static bool HasTileInRect(int x, int y, int width, int height, int tileType)
+		{
+			for (int cx = x; cx < x + width; cx++)
+			{
+				for (int cy = y; cy < y + height; cy++)
+				{
+					if (!WorldGen.InWorld(cx, cy))
+					{
+						return false;
+					}
+					Tile tile = Main.tile[cx, cy];
+					if (!tile.HasTile || tile.TileType != tileType)
+					{
+						return false;
+					}
+				}
+			}
+			return true;
+		}
+
+		private static void BuildNpcMansion(Player player, CommandCaller caller)
+		{
+			const int roomsPerFloor = 8;
+			const int floors = 8; // 64 rooms, enough for vanilla + Veilward + most other modded town NPCs
+			const int roomW = 8;
+			const int roomH = 8;
+			const int cellW = roomW + 1;
+			const int cellH = roomH + 1;
+			int totalWidth = roomsPerFloor * cellW + 1;
+			int totalHeight = floors * cellH + 1;
+
+			int spawnX = Main.spawnTileX;
+			int surfaceY = Main.spawnTileY;
+			for (int y = 80; y < Main.maxTilesY - 220; y++)
+			{
+				if (!WorldGen.InWorld(spawnX, y))
+				{
+					continue;
+				}
+				Tile tile = Main.tile[spawnX, y];
+				if (tile.HasTile && Main.tileSolid[tile.TileType] && !Main.tileSolidTop[tile.TileType])
+				{
+					surfaceY = y;
+					break;
+				}
+			}
+
+			int baseY = surfaceY - 12;
+			int top = baseY - (totalHeight - 1);
+			if (top < 40)
+			{
+				baseY += 40 - top;
+				top = 40;
+			}
+			int left = Math.Clamp(spawnX - totalWidth / 2, 20, Main.maxTilesX - 20 - totalWidth);
+
+			ClearRect(left - 2, top - 2, totalWidth + 4, totalHeight + 4);
+
+			int woodType = TileID.WoodBlock;
+			int wallType = WallID.Wood;
+
+			// Floors and ceilings.
+			for (int f = 0; f <= floors; f++)
+			{
+				int floorY = baseY - f * cellH;
+				for (int x = left; x < left + totalWidth; x++)
+				{
+					SetBlock(x, floorY, woodType);
+				}
+			}
+
+			// Vertical walls (including outer walls).
+			for (int f = 0; f < floors; f++)
+			{
+				int floorY = baseY - f * cellH;
+				for (int i = 0; i <= roomsPerFloor; i++)
+				{
+					int wallX = left + i * cellW;
+					for (int y = floorY - roomH; y <= floorY; y++)
+					{
+						SetBlock(wallX, y, woodType);
+					}
+				}
+			}
+
+			// Furnish every room: background wall, closed door, table, chair, torch.
+			for (int f = 0; f < floors; f++)
+			{
+				int floorY = baseY - f * cellH;
+				for (int i = 0; i < roomsPerFloor; i++)
+				{
+					int wallX = left + i * cellW;
+					for (int x = wallX + 1; x <= wallX + roomW; x++)
+					{
+						for (int y = floorY - roomH; y <= floorY - 1; y++)
+						{
+							SetHouseWall(x, y, wallType);
+						}
+					}
+
+					// Closed door in the left wall of each room (room 0 uses the outer entrance).
+					for (int y = floorY - 3; y <= floorY - 1; y++)
+					{
+						if (WorldGen.InWorld(wallX, y))
+						{
+							Tile doorTile = Main.tile[wallX, y];
+							doorTile.HasTile = false;
+						}
+					}
+					WorldGen.PlaceDoor(wallX, floorY - 2, TileID.ClosedDoor, 0);
+
+					// Table (3x2) centered in the room.
+					WorldGen.Place3x2(wallX + 4, floorY - 1, (ushort)TileID.Tables, 0);
+					// Chair (1x2).
+					WorldGen.Place1x2(wallX + 2, floorY - 1, (ushort)TileID.Chairs, 0);
+					// Torch (counts as light source).
+					WorldGen.PlaceTile(wallX + 7, floorY - 1, TileID.Torches, mute: true, forced: true, style: 0);
+				}
+			}
+
+			// Teleport the player into the first room so they can inspect/use the mansion immediately.
+			TeleportToGround(player, left + 6, baseY);
+			caller.Reply($"Built NPC mansion: {roomsPerFloor * floors} valid rooms ({roomsPerFloor}x{floors}), footprint ({left}, {top})..({left + totalWidth - 1}, {baseY}).", Color.LightGreen);
+		}
+
+		private static void FixTapestryArena(CommandCaller caller)
+		{
+			int stoneType = ModContent.TileType<TapestryStone>();
+			int oreType = ModContent.TileType<StarWeftOre>();
+			int coreType = ModContent.TileType<GreatLoomCore>();
+			int pillarType = ModContent.TileType<GreatLoomPillar>();
+			int scanMaxY = Math.Min(Main.maxTilesY - 10, 360);
+
+			int minX = int.MaxValue;
+			int maxX = -1;
+			for (int x = 100; x < Main.maxTilesX - 100; x++)
+			{
+				for (int y = 40; y < scanMaxY; y++)
+				{
+					Tile tile = Main.tile[x, y];
+					if (tile.HasTile && (tile.TileType == stoneType || tile.TileType == oreType))
+					{
+						if (x < minX) minX = x;
+						if (x > maxX) maxX = x;
+						break;
+					}
+				}
+			}
+			if (maxX < 0)
+			{
+				caller.Reply("No Tapestry island found in this world; cannot restore arena.", Color.OrangeRed);
+				return;
+			}
+
+			int centerX = (minX + maxX) / 2;
+			int arenaY = -1;
+			for (int offset = 10; offset >= -12 && arenaY < 0; offset--)
+			{
+				if (Math.Abs(offset) <= 2)
+				{
+					continue;
+				}
+				int x = centerX + offset;
+				if (!WorldGen.InWorld(x, 40))
+				{
+					continue;
+				}
+				for (int y = 40; y < scanMaxY; y++)
+				{
+					Tile tile = Main.tile[x, y];
+					if (tile.HasTile && (tile.TileType == stoneType || tile.TileType == oreType))
+					{
+						arenaY = y;
+						break;
+					}
+				}
+			}
+			if (arenaY < 0)
+			{
+				caller.Reply("Could not locate the Tapestry arena floor.", Color.OrangeRed);
+				return;
+			}
+
+			bool restoredCore = false;
+			bool restoredLeft = false;
+			bool restoredRight = false;
+
+			if (!HasTileInRect(centerX - 1, arenaY - 2, 2, 2, coreType))
+			{
+				RestoreArenaFloor(centerX - 1, arenaY, 2, stoneType);
+				ClearRect(centerX - 1, arenaY - 2, 2, 2);
+				WorldGen.PlaceObject(centerX - 1, arenaY - 1, coreType, mute: true);
+				restoredCore = true;
+			}
+			if (!HasTileInRect(centerX - 25, arenaY - 2, 2, 2, pillarType))
+			{
+				RestoreArenaFloor(centerX - 25, arenaY, 2, stoneType);
+				ClearRect(centerX - 25, arenaY - 2, 2, 2);
+				WorldGen.PlaceObject(centerX - 25, arenaY - 1, pillarType, mute: true);
+				restoredLeft = true;
+			}
+			if (!HasTileInRect(centerX + 23, arenaY - 2, 2, 2, pillarType))
+			{
+				RestoreArenaFloor(centerX + 23, arenaY, 2, stoneType);
+				ClearRect(centerX + 23, arenaY - 2, 2, 2);
+				WorldGen.PlaceObject(centerX + 23, arenaY - 1, pillarType, mute: true);
+				restoredRight = true;
+			}
+
+			if (!restoredCore && !restoredLeft && !restoredRight)
+			{
+				caller.Reply($"Tapestry arena already intact at ({centerX}, {arenaY}).", Color.LightGreen);
+			}
+			else
+			{
+				caller.Reply($"Restored Tapestry arena at ({centerX}, {arenaY}): core={restoredCore}, leftPillar={restoredLeft}, rightPillar={restoredRight}.", Color.LightGreen);
+			}
+		}
+
+		private static void RestoreArenaFloor(int startX, int floorY, int width, int stoneType)
+		{
+			for (int x = startX; x < startX + width; x++)
+			{
+				for (int y = floorY; y <= floorY + 1; y++)
+				{
+					if (WorldGen.InWorld(x, y))
+					{
+						SetBlock(x, y, stoneType);
+					}
+				}
+			}
 		}
 
 		private static void ReportWorldGeneration(CommandCaller caller)

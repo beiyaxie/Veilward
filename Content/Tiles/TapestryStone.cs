@@ -24,5 +24,25 @@ namespace Veilward.Content.Tiles
 		{
 			yield return new Item(ModContent.ItemType<TapestryStoneItem>());
 		}
+
+		private static bool IsSupportingLandmark(int i, int j)
+		{
+			if (j <= 0 || !Main.tile[i, j - 1].HasTile)
+			{
+				return false;
+			}
+			int above = Main.tile[i, j - 1].TileType;
+			return above == ModContent.TileType<GreatLoomCore>() || above == ModContent.TileType<GreatLoomPillar>();
+		}
+
+		public override bool CanKillTile(int i, int j, ref bool blockDamaged)
+		{
+			return !IsSupportingLandmark(i, j);
+		}
+
+		public override bool CanExplode(int i, int j)
+		{
+			return !IsSupportingLandmark(i, j);
+		}
 	}
 }

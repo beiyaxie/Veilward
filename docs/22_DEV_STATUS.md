@@ -91,6 +91,7 @@
 - M7 9P：重绘三种矿石贴图提高辨识度；为 UnwovenStone/TapestryStone/LoomSanctumBrick/Mothwood/LoomAltar 补明确 GetItemDrops；TapestryBloom 掉落 1～2 命织丝、GossamerLeaves 25% 掉游丝；GreatLoomCore/GreatLoomPillar 不可破坏；补齐 TapestryBloom/MothlightNode/VeilbloomPlant 的 `tileLighted` 与发光；MothwoodTree 增加 `tileNoFail` 使任意斧头一击砍断整棵树。
 - M7 9Q：修正 `/vtest cheat` 强光淹没 Spelunker 高亮（移除 Shine、自发光降至 0.45/0.42/0.38）；三种矿石增加微弱自发光；矿石材料物品名统一带“矿”（线轴石矿/散线晶矿/星纬矿，英文 Ore）；更新命织丝/星纬矿说明；GreatLoomCore/GreatLoomPillar 追加 KillTile fail 双保险（9R 已因崩溃移除）。
 - M7 9R：核心/守卫柱挖掘崩溃修复——移除会触发 `TileLoader.CheckModTile ↔ TileFrame` 递归的 KillTile 覆写，改用 `CanKillTile=false + MinPick=9999 + CanExplode=false` 安全保护；新增 `/vtest testblade` 超充能终焉断刃（8000 伤害、8 ticks、50% 暴击、100 护甲穿透）便于 Boss 快速验收。
+- M7 9S：修复核心/守卫柱因脚下命织石地板被挖/炸而触发 `CheckModTile checkStay` 自毁丢失的问题（移除 AnchorBottom 要求 + TapestryStone 支撑保护）；新增 `/vtest fixarena` 修复现有世界缺失的竞技场核心/守卫柱/地板；新增 `/vtest house` 自动建造 64 间标准 NPC 豪宅。
 
 ## 4. 当前已知限制 / 待办
 

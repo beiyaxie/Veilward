@@ -239,3 +239,27 @@ TileID.Sets.Ore[Type] = true;
   - 发放方式 `Player.QuickSpawnItem(source, Item)`，保留实例上的自定义数值；
 - 如需观察原版数值战斗，仍使用 `/vtest gear16`（正常 PM7 毕业套 + 武器）或各阶段 `gearN`；`testblade` 仅用于加速 Boss 验收；
 - 已同步 `README.md`、`docs/24_PLAYER_GUIDE_zh-CN.md`、`docs/25_TEST_PLAN_zh-CN.md` 的测试命令说明。
+
+---
+
+## 9. 追加修复（9S：核心丢失根因修复、竞技场修复命令与 NPC 豪宅命令）
+
+### 9.1 大织机核心仍会被“挖没”的真正原因
+- 9R 的 `CanKillTile=false + MinPick=9999 + CanExplode=false` 对**直接挖掘核心/守卫柱本体**有效，但 tModLoader `TileLoader.CheckModTile` 还会在**多格图块锚点失效或任一部分缺失**时自动销毁整座多格结构（见 tModLoader `TileLoader.CheckModTile`：`partiallyDestroyed || !TileObject.CanPlace(..., checkStay: true)` → 逐个 `KillTile` + `KillMultiTile`）。
+- 大织机核心/守卫柱原本使用 `AnchorBottom = SolidTile`；玩家只要挖掉/炸掉它们**脚下那 2 格命织石地板**，`checkStay` 失败，核心/守卫柱就会被 `CheckModTile` 自动清除且不会掉落自身——这就是“没挖核心却把核心弄没了”的原因。
+- 修复（9S）：
+  1. `GreatLoomCore / GreatLoomPillar` 的 `TileObjectData.AnchorBottom = default`（不依赖底部锚点），即使地板暂时缺失也不会被 `CheckModTile` 自毁；
+  2. `TapestryStone` 增加 `CanKillTile` / `CanExplode`：当正上方是 `GreatLoomCore` 或 `GreatLoomPillar` 时返回 `false`，禁止挖/炸核心与守卫柱脚下的地板；
+  3. 保留 `CanKillTile=false`、`MinPick=9999`、`CanExplode=false`，不恢复会导致栈溢出的 `KillTile` 覆写；
+  4. 新增 `/vtest fixarena`：扫描命织天幕浮岛，计算竞技场中心与地面高度，自动补回缺失的命织石地板、大织机核心与两侧守卫柱（用于修复已经丢失核心的现有世界）。
+
+### 9.2 新增 `/vtest house` NPC 豪宅命令
+- 在出生点上方天空自动建造一座 **8 层 × 8 间 = 64 间** 的标准 NPC 房屋豪宅：
+  - 每间室内 8×8 格（64 格 ≥ 原版 60 格最小房屋要求），独立木墙背景、木块地板/天花板/隔墙、封闭木门；
+  - 每间配备 **桌子 + 椅子 + 火把**（满足原版 NPC 入住四要素：门、桌椅、光源、背景墙/封闭空间）；
+  - 房间数 64，足以容纳原版 25 个城镇 NPC + Veilward 5 个城镇 NPC 以及其他常见模组城镇 NPC；
+  - 自动清理建造区域并传送玩家到第一间房内，便于直接查看；
+  - 重复执行会在同一位置重建，不会越建越多。
+
+### 9.3 测试清单保护
+- 编辑 `docs/25_TEST_PLAN_zh-CN.md` 时只**追加新的未勾选复测项**，不修改任何已有行（包括所有已打勾 `[x]` 内容）。

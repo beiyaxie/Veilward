@@ -541,6 +541,14 @@
 - [x] 新增 `/vtest testblade`：发放超充能终焉断刃（8000 伤害/8 ticks/50% 暴击/100 护甲穿透，保留剑气弹幕）便于快速击杀 Boss 验收；正常毕业装仍用 `/vtest gear16`；
 - [x] 文档同步：`docs/26_ISSUE_LOG_AND_FIXES_zh-CN.md` 第 8 节、`12_WORLDGEN.md`、`24_PLAYER_GUIDE_zh-CN.md`、`25_TEST_PLAN_zh-CN.md`（新增 1.4 复测，保留原有勾选）、`README.md`。
 
+### 9.19 M7 修正（9S，核心锚点丢失修复、竞技场修复与 NPC 豪宅）
+- [x] 定位“核心被挖没”：`CheckModTile` 在脚下支撑地板被破坏时因 `checkStay` 失败自动销毁 2×2 核心/守卫柱；
+- [x] `GreatLoomCore / GreatLoomPillar` 移除底部锚点要求（`AnchorBottom=default`），不再因地板缺失自毁；
+- [x] `TapestryStone` 在核心/守卫柱正下方时禁止挖掘与爆炸破坏；
+- [x] 新增 `/vtest fixarena`：自动扫描命织天幕浮岛并补回缺失的竞技场地板、大织机核心与两侧守卫柱；
+- [x] 新增 `/vtest house`：在出生点天空自动建造 8×8=64 间标准 NPC 房屋（桌椅/火把/门/背景墙齐全），并传送玩家到第一间房内；
+- [x] 文档同步并保留测试清单所有已勾选内容。
+
 ---
 
 ## 10. M8：1.0.0 发布
