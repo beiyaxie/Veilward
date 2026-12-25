@@ -1002,6 +1002,56 @@ Items: {
 		DisplayName: 散线者回声面具
 		Tooltip: 形似散线者回声的时装面具。
 	}
+
+	UnwovenCrownShard: {
+		DisplayName: 未织王冠碎片
+		Tooltip: 未织之王王冠的碎片，用于制作 PM6 装备。
+	}
+
+	UnwovenCrown: {
+		DisplayName: 未织王冠
+		Tooltip: 击败散线者回声后，在织机祭坛附近使用可召唤未织之王。使用后消耗。
+	}
+
+	UnwovenKingsEdge: {
+		DisplayName: 未织王刃
+		Tooltip: 巨大的王权长刃，挥砍时释放宽幅断斩波。
+	}
+
+	UnwovenKingsArbalest: {
+		DisplayName: 未织王弩
+		Tooltip: 发射高速重型弩箭。
+	}
+
+	UnwovenCrownStaff: {
+		DisplayName: 未织王冠杖
+		Tooltip: 呈扇形发射三枚追踪王冠光弹。
+	}
+
+	UnwovenKingsCourt: {
+		DisplayName: 未织王庭杖
+		Tooltip: 召唤一尊王庭守卫为你作战。
+	}
+
+	UnwovenThread: {
+		DisplayName: 未织之线
+		Tooltip: 发射可追踪并在敌人间弹射的丝线，并施加贝蒂诅咒。
+	}
+
+	UnwovenKingsMantle: {
+		DisplayName: 未织王披风
+		Tooltip: 全职业伤害 +10%，防御 +10，伤害减免 +6%。
+	}
+
+	UnwovenKingTrophy: {
+		DisplayName: 未织之王奖杯
+		Tooltip: 形似未织之王的奖杯。
+	}
+
+	UnwovenKingMask: {
+		DisplayName: 未织之王面具
+		Tooltip: 形似未织之王的时装面具。
+	}
 }
 
 Projectiles: {
@@ -1117,6 +1167,13 @@ Projectiles: {
 	EchoThreadEchoProjectile.DisplayName: 回响线弹·回声
 	EchoingWeftProjectile.DisplayName: 回响纬线
 	EchoSummonMinionProjectile.DisplayName: 回响残影
+	UnwovenBeamProjectile.DisplayName: 未织光束
+	UnwovenDomainProjectile.DisplayName: 王权领域
+	UnwovenEdgeSlashProjectile.DisplayName: 未织王刃斩
+	UnwovenArbalestBoltProjectile.DisplayName: 未织王弩箭
+	UnwovenCrownBoltProjectile.DisplayName: 王冠光弹
+	UnwovenThreadProjectile.DisplayName: 未织之线
+	UnwovenCourtMinionProjectile.DisplayName: 王庭守卫
 }
 
 NPCs: {
@@ -1153,6 +1210,8 @@ NPCs: {
 	TheFrayedOracle.DisplayName: 散线先知
 	OracleMirrorClone.DisplayName: 镜面分身
 	EchoOfTheUnraveler.DisplayName: 散线者回声
+	TheUnwovenKing.DisplayName: 未织之王
+	UnwovenKnight.DisplayName: 未织骑士
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -1320,6 +1379,11 @@ Buffs: {
 		DisplayName: 回响残影
 		Description: 一道回响残影与你并肩作战。
 	}
+
+	UnwovenCourtMinionBuff: {
+		DisplayName: 王庭守卫
+		Description: 一尊王庭守卫与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -1351,6 +1415,7 @@ Tiles: {
 	StarspindleTrophyTile.MapEntry: 星纺锤奖杯
 	OracleTrophyTile.MapEntry: 散线先知奖杯
 	EchoTrophyTile.MapEntry: 散线者回声奖杯
+	UnwovenKingTrophyTile.MapEntry: 未织之王奖杯
 }
 
 Biomes: {
@@ -1413,6 +1478,8 @@ Events: {
 	FrayedEyeNeedsAltar: 必须在织机祭坛附近使用散线之眼。
 	EchoChimeNeedsOracle: 必须先击败散线先知才能使用回声铃。
 	EchoChimeNeedsAltar: 必须在织机祭坛附近使用回声铃。
+	UnwovenCrownNeedsEcho: 必须先击败散线者回声才能使用未织王冠。
+	UnwovenCrownNeedsAltar: 必须在织机祭坛附近使用未织王冠。
 }
 
 Status: {
@@ -1430,6 +1497,7 @@ Status: {
 	SpindleOfStarsDefeated: 星纺锤停止了转动…… 被窃取的丝线正飘回命织天幕。
 	FrayedOracleDefeated: 散线先知的低语归于寂静…… 镜面之后，终局的门扉缓缓开启。
 	EchoOfTheUnravelerDefeated: 散线者回声渐渐消散…… 大织机的回廊尽头，归线者正在等待。
+	UnwovenKingDefeated: 未织之王的王座轰然崩塌…… 最后一道帷幕之后，散线者正在等待。
 }
 
 WorldGen: {
@@ -1453,6 +1521,7 @@ BossChecklist: {
 	TheSpindleOfStars.SpawnInfo: 击败升格蛾后后，在织机圣所的织机祭坛附近使用星纺钥匙。
 	TheFrayedOracle.SpawnInfo: 击败星纺锤后，在织机圣所的织机祭坛附近使用散线之眼。
 	EchoOfTheUnraveler.SpawnInfo: 击败散线先知后，在织机圣所的织机祭坛附近使用回声铃。
+	TheUnwovenKing.SpawnInfo: 击败散线者回声后，在织机圣所的织机祭坛附近使用未织王冠。
 }
 
 Configs: {

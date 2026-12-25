@@ -28,6 +28,7 @@ namespace Veilward
 		public const byte PacketSpawnSpindleOfStars = 16;
 		public const byte PacketSpawnFrayedOracle = 17;
 		public const byte PacketSpawnEchoOfTheUnraveler = 18;
+		public const byte PacketSpawnUnwovenKing = 19;
 
 		public override void PostSetupContent()
 		{
@@ -410,6 +411,29 @@ namespace Veilward
 				}
 
 				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 260, ModContent.NPCType<EchoOfTheUnraveler>());
+				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
+				{
+					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);
+				}
+			}
+			else if (packetType == PacketSpawnUnwovenKing)
+			{
+				if (Main.netMode != NetmodeID.Server)
+				{
+					return;
+				}
+
+				Player player = Main.player[whoAmI];
+				if (player == null || !player.active || player.dead)
+				{
+					return;
+				}
+				if (NPC.AnyNPCs(ModContent.NPCType<TheUnwovenKing>()))
+				{
+					return;
+				}
+
+				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 260, ModContent.NPCType<TheUnwovenKing>());
 				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
 				{
 					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);

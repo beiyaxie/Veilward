@@ -300,6 +300,26 @@ namespace Veilward.Systems.Progression
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedEchoOfTheUnraveler),
 					ModContent.NPCType<EchoOfTheUnraveler>(),
 					echoOfTheUnravelerData);
+
+				Dictionary<string, object> unwovenKingData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<UnwovenCrown>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.TheUnwovenKing.SpawnInfo"),
+					["collectibles"] = new List<int>
+					{
+						ModContent.ItemType<UnwovenKingTrophy>(),
+						ModContent.ItemType<UnwovenKingMask>()
+					}
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"TheUnwovenKing",
+					16.0f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedUnwovenKing),
+					ModContent.NPCType<TheUnwovenKing>(),
+					unwovenKingData);
 			}
 			catch (Exception exception)
 			{

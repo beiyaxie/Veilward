@@ -14,7 +14,7 @@
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
-| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 进行中（PM1–PM5 原型完成） |
+| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 进行中（PM1–PM6 原型完成） |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
@@ -250,7 +250,15 @@
 - [x] PM5 装备闭环：5 武器（回响断裁/回响齐射/回响线杖/回响召唤杖/回响纬线）+ 回响之心；
 - [x] PM5 奖杯/面具与 Boss Checklist 注册；
 - [x] `/vtest boss14|gear14|progress14` 与中英文本地化；
-- [ ] PM6 `The Unwoven King / 未织之王`。
+- [x] PM6 `The Unwoven King / 未织之王` 原型（见 8F）。
+
+## 8F. M6 当前实现进度（第六批）
+- [x] PM6 `The Unwoven King / 未织之王` 原型（两阶段破绽、三轴断线斩、王权领域、追踪王冠射线 + 散射、未织骑士召唤、三阶段王座凋零、必掉未织王冠碎片）；
+- [x] `Unwoven Crown / 未织王冠`（需击败 PM5 + 织机祭坛附近使用，远古操纵机制作）与多人召唤包 `PacketSpawnUnwovenKing`；
+- [x] PM6 装备闭环：5 武器（未织王刃/未织王弩/未织王冠杖/未织王庭杖/未织之线）+ 未织王披风；
+- [x] PM6 奖杯/面具与 Boss Checklist 注册；
+- [x] `/vtest boss15|gear15|progress15` 与中英文本地化；
+- [ ] PM7 `The Unraveler / 散线者`（最终 Boss）。
 
 ---
 

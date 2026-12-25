@@ -12,16 +12,16 @@
 | M4 Pre-Hardmode 主线 | 完成 | P2 The Needlefang、P3 Loomwarden、P4 The Unraveling Hand；Loom Sanctum；Spool Mimic；Silkstorm 基础；Mothkeeper；P1–P4 装备闭环与收藏品 |
 | M5 Hardmode 主线 H1–H5 | 完成 | Spindle Wraith、The Spoolwyrm、The Frayed Choir、Stitchwork Colossus、The Unraveling Herald；Unwoven Depths；Spindlewright；H1–H5 全部装备、收藏品、BossChecklist |
 | M5 Hardmode 收尾 | 基本完成 | M3 Stitchbound Knight、M4 Needlewing Matriarch、Archivist 城镇 NPC、Unraveling Tide 5 波事件、Tidecaller、Tide Herald |
-| M6 Post-Moon Lord | 进行中 | PM1 Loomguard Ascendant、PM2 Mothqueen Ascendant、PM3 The Spindle of Stars、PM4 The Frayed Oracle、PM5 Echo of the Unraveler 垂直切片；PM6 起待实现 |
+| M6 Post-Moon Lord | 进行中 | PM1–PM6 垂直切片（Loomguard Ascendant、Mothqueen Ascendant、The Spindle of Stars、The Frayed Oracle、Echo of the Unraveler、The Unwoven King）；仅 PM7 待实现 |
 | M7 Beta 收尾 | 未开始 | 平衡、正式美术/音频、完整 QA、工坊发布 |
 
 ## 2. 内容清单
 
-### 主线 Boss（已实现 15 / 16）
+### 主线 Boss（已实现 15 / 16，仅 PM7 待实现）
 - Pre-HM：P1 Mothlight Matron、P2 The Needlefang、P3 Loomwarden、P4 The Unraveling Hand
 - HM：H1 Spindle Wraith、H2 The Spoolwyrm、H3 The Frayed Choir、H4 Stitchwork Colossus、H5 The Unraveling Herald
-- Post-ML：PM1 Loomguard Ascendant、PM2 Mothqueen Ascendant、PM3 The Spindle of Stars、PM4 The Frayed Oracle、PM5 Echo of the Unraveler
-- 待实现：PM6 The Unwoven King、PM7 The Unraveler
+- Post-ML：PM1 Loomguard Ascendant、PM2 Mothqueen Ascendant、PM3 The Spindle of Stars、PM4 The Frayed Oracle、PM5 Echo of the Unraveler、PM6 The Unwoven King
+- 待实现：PM7 The Unraveler（最终 Boss）
 
 ### Mini / 精英（已实现 4 / 6）
 - 已完成：Gossamer Stalker (M1)、Spool Mimic (M2)、Stitchbound Knight (M3)、Needlewing Matriarch (M4)
@@ -44,7 +44,7 @@
 /vtest mothfall|silkstorm|tide|reach|sanctum|depths
 ```
 
-> 注：`gear11/12/13/14`、`boss11/12/13/14`、`progress11/12/13/14` 分别对应 PM2 / PM3 / PM4 / PM5。
+> 注：`gear11/12/13/14/15`、`boss11/12/13/14/15`、`progress11/12/13/14/15` 分别对应 PM2 / PM3 / PM4 / PM5 / PM6。
 
 ## 3. 开发思路与架构约定
 
@@ -76,14 +76,13 @@
 ## 4. 当前已知限制 / 待办
 
 - 网络推送多次失败：本地 `master` 可能领先 `origin/master`，需在恢复后补推；
-- PM6–PM7、M5/M6 Post-ML Mini、The Returned NPC、The Tapestry / Great Loom、Loomquake、Weft Trials 尚未实现；
-- PM2–PM5 召唤物（`Mothqueen Crown`、`Star Spindle Key`、`Frayed Eye`、`Echo Chime`）暂借织机圣所祭坛作为使用地点，待 The Tapestry 落地后迁移；
+- PM7、M5/M6 Post-ML Mini、The Returned NPC、The Tapestry / Great Loom、Loomquake、Weft Trials 尚未实现；
+- PM2–PM6 召唤物（`Mothqueen Crown`、`Star Spindle Key`、`Frayed Eye`、`Echo Chime`、`Unwoven Crown`）暂借织机圣所祭坛作为使用地点，待 The Tapestry 落地后迁移；
 - 部分旧设计文档仍含历史 Weave 描述，但对应已实现的 Boss 文档均已重写为常规化版本；
 - 所有美术/音效为原型占位，平衡数值尚未经过完整实战验证。
 
 ## 5. 下一步（按顺序）
 
-1. PM6 The Unwoven King；
-4. PM7 The Unraveler + The Tapestry / Great Loom；
-5. Post-ML Mini（M5 Frayed Echo、M6 Loomguard Prime）、The Returned NPC、Loomquake、Weft Trials；
-6. M7 平衡、正式美术/音效、完整验收、工坊发布。
+1. PM7 The Unraveler + The Tapestry / Great Loom；
+2. Post-ML Mini（M5 Frayed Echo、M6 Loomguard Prime）、The Returned NPC、Loomquake、Weft Trials；
+3. M7 平衡、正式美术/音效、完整验收、工坊发布。
