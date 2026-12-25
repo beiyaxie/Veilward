@@ -260,6 +260,26 @@ namespace Veilward.Systems.Progression
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedSpindleOfStars),
 					ModContent.NPCType<TheSpindleOfStars>(),
 					spindleOfStarsData);
+
+				Dictionary<string, object> frayedOracleData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<FrayedEye>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.TheFrayedOracle.SpawnInfo"),
+					["collectibles"] = new List<int>
+					{
+						ModContent.ItemType<OracleTrophy>(),
+						ModContent.ItemType<OracleMask>()
+					}
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"TheFrayedOracle",
+					14.0f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedFrayedOracle),
+					ModContent.NPCType<TheFrayedOracle>(),
+					frayedOracleData);
 			}
 			catch (Exception exception)
 			{

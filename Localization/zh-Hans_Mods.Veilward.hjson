@@ -902,6 +902,56 @@ Items: {
 		DisplayName: 星纺锤面具
 		Tooltip: 形似星纺锤的时装面具。
 	}
+
+	OraclesEye: {
+		DisplayName: 先知之眼
+		Tooltip: 散线先知掉落的预言之眼，用于制作 PM4 装备。
+	}
+
+	FrayedEye: {
+		DisplayName: 散线之眼
+		Tooltip: 击败星纺锤后，在织机祭坛附近使用可召唤散线先知。使用后消耗。
+	}
+
+	OraclesSeveringEdge: {
+		DisplayName: 先知断刃
+		Tooltip: 沉重的先知长刃，挥砍时释放宽幅断斩波。
+	}
+
+	OraclesGaze: {
+		DisplayName: 先知凝视
+		Tooltip: 发射高速穿透的凝视弹，暴击率更高。
+	}
+
+	OraclesProphecyStaff: {
+		DisplayName: 先知预言杖
+		Tooltip: 在光标处布置延迟引爆的预言爆裂，造成大范围伤害。
+	}
+
+	OraclesEchoStaff: {
+		DisplayName: 先知回声杖
+		Tooltip: 召唤一道先知回声为你作战。
+	}
+
+	OraclesWeave: {
+		DisplayName: 先知之织
+		Tooltip: 发射可追踪并在敌人间弹射的织线，施加破晓。
+	}
+
+	OraclesThirdEye: {
+		DisplayName: 先知第三眼
+		Tooltip: 魔法与召唤伤害 +8%，最大魔力 +20，防御 +4。
+	}
+
+	OracleTrophy: {
+		DisplayName: 散线先知奖杯
+		Tooltip: 形似散线先知的奖杯。
+	}
+
+	OracleMask: {
+		DisplayName: 散线先知面具
+		Tooltip: 形似散线先知的时装面具。
+	}
 }
 
 Projectiles: {
@@ -997,6 +1047,15 @@ Projectiles: {
 	StarBeamFriendlyProjectile.DisplayName: 星体光束
 	StarThreadProjectile.DisplayName: 星丝
 	StarlingMinionProjectile.DisplayName: 星灵
+	OracleCircleProjectile.DisplayName: 预判圈
+	OracleBeamProjectile.DisplayName: 视线激光
+	OracleBoltProjectile.DisplayName: 镜像弹
+	OracleOrbProjectile.DisplayName: 命运光球
+	OracleSeveringSlashProjectile.DisplayName: 先知断斩
+	OracleGazeProjectile.DisplayName: 先知凝视弹
+	OracleProphecyBurstProjectile.DisplayName: 预言爆裂
+	OracleWeaveProjectile.DisplayName: 先知之织
+	OracleEchoMinionProjectile.DisplayName: 先知回声
 }
 
 NPCs: {
@@ -1030,6 +1089,8 @@ NPCs: {
 	MothqueenAscendant.DisplayName: 升格蛾后
 	MothqueenBroodMoth.DisplayName: 蛾群
 	TheSpindleOfStars.DisplayName: 星纺锤
+	TheFrayedOracle.DisplayName: 散线先知
+	OracleMirrorClone.DisplayName: 镜面分身
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -1187,6 +1248,11 @@ Buffs: {
 		DisplayName: 星灵
 		Description: 一只星灵与你并肩作战。
 	}
+
+	OracleEchoMinionBuff: {
+		DisplayName: 先知回声
+		Description: 一道先知回声与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -1216,6 +1282,7 @@ Tiles: {
 	AscendantTrophyTile.MapEntry: 升格织机守卫奖杯
 	MothqueenTrophyTile.MapEntry: 升格蛾后奖杯
 	StarspindleTrophyTile.MapEntry: 星纺锤奖杯
+	OracleTrophyTile.MapEntry: 散线先知奖杯
 }
 
 Biomes: {
@@ -1274,6 +1341,8 @@ Events: {
 	MothqueenCrownNeedsAltar: 必须在织机祭坛附近使用蛾后王冠。
 	StarSpindleKeyNeedsMothqueen: 必须先击败升格蛾后才能使用星纺钥匙。
 	StarSpindleKeyNeedsAltar: 必须在织机祭坛附近使用星纺钥匙。
+	FrayedEyeNeedsSpindle: 必须先击败星纺锤才能使用散线之眼。
+	FrayedEyeNeedsAltar: 必须在织机祭坛附近使用散线之眼。
 }
 
 Status: {
@@ -1289,6 +1358,7 @@ Status: {
 	LoomguardAscendantDefeated: 升格织机守卫轰然解体…… 大织机的大门终于为你敞开。
 	MothqueenAscendantDefeated: 升格蛾后的鳞粉散尽…… 命织天幕的回响越来越近。
 	SpindleOfStarsDefeated: 星纺锤停止了转动…… 被窃取的丝线正飘回命织天幕。
+	FrayedOracleDefeated: 散线先知的低语归于寂静…… 镜面之后，终局的门扉缓缓开启。
 }
 
 WorldGen: {
@@ -1310,6 +1380,7 @@ BossChecklist: {
 	LoomguardAscendant.SpawnInfo: 击败月之主后，在织机圣所的织机祭坛附近使用升格印记。
 	MothqueenAscendant.SpawnInfo: 击败升格织机守卫后，在织机圣所的织机祭坛附近使用蛾后王冠。
 	TheSpindleOfStars.SpawnInfo: 击败升格蛾后后，在织机圣所的织机祭坛附近使用星纺钥匙。
+	TheFrayedOracle.SpawnInfo: 击败星纺锤后，在织机圣所的织机祭坛附近使用散线之眼。
 }
 
 Configs: {

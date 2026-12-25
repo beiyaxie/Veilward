@@ -902,6 +902,56 @@ Items: {
 		DisplayName: Spindle of Stars Mask
 		Tooltip: A vanity mask shaped like The Spindle of Stars.
 	}
+
+	OraclesEye: {
+		DisplayName: Oracle's Eye
+		Tooltip: A prophetic eye dropped by The Frayed Oracle. Used to craft PM4 gear.
+	}
+
+	FrayedEye: {
+		DisplayName: Frayed Eye
+		Tooltip: Summons The Frayed Oracle near a Loom Altar after The Spindle of Stars is defeated. Consumed on use.
+	}
+
+	OraclesSeveringEdge: {
+		DisplayName: Oracle's Severing Edge
+		Tooltip: A heavy oracle blade that releases a wide severing slash.
+	}
+
+	OraclesGaze: {
+		DisplayName: Oracle's Gaze
+		Tooltip: Fires a high-velocity piercing gaze shot with increased critical strike chance.
+	}
+
+	OraclesProphecyStaff: {
+		DisplayName: Oracle's Prophecy Staff
+		Tooltip: Inscribes a delayed prophecy burst at the cursor that detonates over a wide area.
+	}
+
+	OraclesEchoStaff: {
+		DisplayName: Oracle's Echo Staff
+		Tooltip: Summons an Oracle Echo to fight for you.
+	}
+
+	OraclesWeave: {
+		DisplayName: Oracle's Weave
+		Tooltip: Fires a seeking thread that chains between enemies and scorches them with daybreak.
+	}
+
+	OraclesThirdEye: {
+		DisplayName: Oracle's Third Eye
+		Tooltip: Increases magic and summon damage by 8%, maximum mana by 20 and defense by 4.
+	}
+
+	OracleTrophy: {
+		DisplayName: Frayed Oracle Trophy
+		Tooltip: A trophy shaped like The Frayed Oracle.
+	}
+
+	OracleMask: {
+		DisplayName: Frayed Oracle Mask
+		Tooltip: A vanity mask shaped like The Frayed Oracle.
+	}
 }
 
 Projectiles: {
@@ -997,6 +1047,15 @@ Projectiles: {
 	StarBeamFriendlyProjectile.DisplayName: Stellar Beam
 	StarThreadProjectile.DisplayName: Star Thread
 	StarlingMinionProjectile.DisplayName: Starling
+	OracleCircleProjectile.DisplayName: Prediction Circle
+	OracleBeamProjectile.DisplayName: Gaze Laser
+	OracleBoltProjectile.DisplayName: Mirror Bolt
+	OracleOrbProjectile.DisplayName: Fate Orb
+	OracleSeveringSlashProjectile.DisplayName: Severing Slash
+	OracleGazeProjectile.DisplayName: Oracle's Gaze
+	OracleProphecyBurstProjectile.DisplayName: Prophecy Burst
+	OracleWeaveProjectile.DisplayName: Oracle's Weave
+	OracleEchoMinionProjectile.DisplayName: Oracle Echo
 }
 
 NPCs: {
@@ -1030,6 +1089,8 @@ NPCs: {
 	MothqueenAscendant.DisplayName: Mothqueen Ascendant
 	MothqueenBroodMoth.DisplayName: Mothqueen Brood
 	TheSpindleOfStars.DisplayName: The Spindle of Stars
+	TheFrayedOracle.DisplayName: The Frayed Oracle
+	OracleMirrorClone.DisplayName: Mirror Clone
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -1187,6 +1248,11 @@ Buffs: {
 		DisplayName: Starling
 		Description: A Starling fights alongside you.
 	}
+
+	OracleEchoMinionBuff: {
+		DisplayName: Oracle Echo
+		Description: An Oracle Echo fights alongside you.
+	}
 }
 
 Tiles: {
@@ -1216,6 +1282,7 @@ Tiles: {
 	AscendantTrophyTile.MapEntry: Loomguard Ascendant Trophy
 	MothqueenTrophyTile.MapEntry: Mothqueen Ascendant Trophy
 	StarspindleTrophyTile.MapEntry: Spindle of Stars Trophy
+	OracleTrophyTile.MapEntry: Frayed Oracle Trophy
 }
 
 Biomes: {
@@ -1274,6 +1341,8 @@ Events: {
 	MothqueenCrownNeedsAltar: The Mothqueen Crown must be used near a Loom Altar.
 	StarSpindleKeyNeedsMothqueen: The Star Spindle Key can only be used after defeating the Mothqueen Ascendant.
 	StarSpindleKeyNeedsAltar: The Star Spindle Key must be used near a Loom Altar.
+	FrayedEyeNeedsSpindle: The Frayed Eye can only be used after defeating The Spindle of Stars.
+	FrayedEyeNeedsAltar: The Frayed Eye must be used near a Loom Altar.
 }
 
 Status: {
@@ -1289,6 +1358,7 @@ Status: {
 	LoomguardAscendantDefeated: The Ascendant Loomguard collapses... The gates of the Great Loom stand open at last.
 	MothqueenAscendantDefeated: The Ascendant Mothqueen's scales scatter to the wind... The echo of the Tapestry draws nearer.
 	SpindleOfStarsDefeated: The Spindle of Stars falls still... Its stolen threads drift back toward the Tapestry.
+	FrayedOracleDefeated: The Frayed Oracle's whispers fall silent... Behind the mirrors, the final door begins to open.
 }
 
 WorldGen: {
@@ -1310,6 +1380,7 @@ BossChecklist: {
 	LoomguardAscendant.SpawnInfo: Defeat the Moon Lord, then use an Ascendant Sigil near a Loom Altar in the Loom Sanctum.
 	MothqueenAscendant.SpawnInfo: After defeating the Loomguard Ascendant, use the Mothqueen Crown near a Loom Altar in the Loom Sanctum.
 	TheSpindleOfStars.SpawnInfo: After defeating the Mothqueen Ascendant, use the Star Spindle Key near a Loom Altar in the Loom Sanctum.
+	TheFrayedOracle.SpawnInfo: After defeating The Spindle of Stars, use the Frayed Eye near a Loom Altar in the Loom Sanctum.
 }
 
 Configs: {

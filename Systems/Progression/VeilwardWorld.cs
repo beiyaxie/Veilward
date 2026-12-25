@@ -21,6 +21,7 @@ namespace Veilward.Systems.Progression
 		public bool DownedLoomguardAscendant { get; set; }
 		public bool DownedMothqueenAscendant { get; set; }
 		public bool DownedSpindleOfStars { get; set; }
+		public bool DownedFrayedOracle { get; set; }
 
 		public override void OnWorldUnload()
 		{
@@ -37,6 +38,7 @@ namespace Veilward.Systems.Progression
 			DownedLoomguardAscendant = false;
 			DownedMothqueenAscendant = false;
 			DownedSpindleOfStars = false;
+			DownedFrayedOracle = false;
 		}
 
 		public override void SaveWorldData(TagCompound tag)
@@ -93,6 +95,10 @@ namespace Veilward.Systems.Progression
 			{
 				tag["downedSpindleOfStars"] = true;
 			}
+			if (DownedFrayedOracle)
+			{
+				tag["downedFrayedOracle"] = true;
+			}
 		}
 
 		public override void LoadWorldData(TagCompound tag)
@@ -110,11 +116,12 @@ namespace Veilward.Systems.Progression
 			DownedLoomguardAscendant = tag.GetBool("downedLoomguardAscendant");
 			DownedMothqueenAscendant = tag.GetBool("downedMothqueenAscendant");
 			DownedSpindleOfStars = tag.GetBool("downedSpindleOfStars");
+			DownedFrayedOracle = tag.GetBool("downedFrayedOracle");
 		}
 
 		public override void NetSend(BinaryWriter writer)
 		{
-			ushort flags = 0;
+			uint flags = 0;
 			if (DownedMothlightMatron)
 			{
 				flags |= 1;
@@ -167,12 +174,16 @@ namespace Veilward.Systems.Progression
 			{
 				flags |= 4096;
 			}
+			if (DownedFrayedOracle)
+			{
+				flags |= 8192;
+			}
 			writer.Write(flags);
 		}
 
 		public override void NetReceive(BinaryReader reader)
 		{
-			ushort flags = reader.ReadUInt16();
+			uint flags = reader.ReadUInt32();
 			DownedMothlightMatron = (flags & 1) != 0;
 			DownedGossamerStalker = (flags & 2) != 0;
 			DownedNeedlefang = (flags & 4) != 0;
@@ -186,6 +197,7 @@ namespace Veilward.Systems.Progression
 			DownedLoomguardAscendant = (flags & 1024) != 0;
 			DownedMothqueenAscendant = (flags & 2048) != 0;
 			DownedSpindleOfStars = (flags & 4096) != 0;
+			DownedFrayedOracle = (flags & 8192) != 0;
 		}
 
 		public void MarkMothlightMatronDefeated()
@@ -263,6 +275,12 @@ namespace Veilward.Systems.Progression
 		public void MarkSpindleOfStarsDefeated()
 		{
 			DownedSpindleOfStars = true;
+			SyncWorldData();
+		}
+
+		public void MarkFrayedOracleDefeated()
+		{
+			DownedFrayedOracle = true;
 			SyncWorldData();
 		}
 
