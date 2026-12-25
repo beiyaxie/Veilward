@@ -699,6 +699,72 @@ Items: {
 		DisplayName: 潮缚纬线
 		Tooltip: 散线潮汐事件精英掉落的潮缚纬线。
 	}
+
+	AscendantLoomcore: {
+		DisplayName: 升格织核
+		Tooltip: 升格织机守卫掉落的辉光核心，用于制作 PM1 装备。
+	}
+
+	AscendantSigil: {
+		DisplayName: 升格印记
+		Tooltip: 击败月之主后，在织机圣所的织机祭坛附近使用可召唤升格织机守卫。使用后消耗。
+	}
+
+	AscendantLoomblade: {
+		DisplayName: 升格织刃
+		Tooltip: 辉光织刃，挥砍时释放宽幅升格斩击。
+	}
+
+	LoomguardRepeater: {
+		DisplayName: 织卫连射
+		Tooltip: 高速发射可穿透的升格弹。
+	}
+
+	AscendantWarpStaff: {
+		DisplayName: 升格经杖
+		Tooltip: 发射可穿透敌人的折射经线枪。
+	}
+
+	LoomguardSentinelStaff: {
+		DisplayName: 织卫法杖
+		Tooltip: 召唤织卫哨兵为你作战。
+	}
+
+	AscendantThread: {
+		DisplayName: 升格之线
+		Tooltip: 发射可追踪并在敌人间弹射的丝线，并施加诅咒。
+	}
+
+	LoomguardCrest: {
+		DisplayName: 织卫纹章
+		Tooltip: 全职业伤害 +8%，防御 +8，伤害减免 +6%。
+	}
+
+	AscendantHelm: {
+		DisplayName: 升格织盔
+		Tooltip: 近战暴击率 +6%。
+	}
+
+	AscendantBreastplate: {
+		DisplayName: 升格织甲
+		Tooltip: 近战伤害 +8%。
+		SetBonus: 升格织机守卫套装：防御 +10，伤害减免 +7%，近战伤害 +10%，近战速度 +8%。
+	}
+
+	AscendantGreaves: {
+		DisplayName: 升格织胫
+		Tooltip: 移动速度 +8%，近战暴击率 +3%。
+	}
+
+	AscendantTrophy: {
+		DisplayName: 升格织机守卫奖杯
+		Tooltip: 形似升格织机守卫的奖杯。
+	}
+
+	AscendantMask: {
+		DisplayName: 升格织机守卫面具
+		Tooltip: 形似升格织机守卫的时装面具。
+	}
 }
 
 Projectiles: {
@@ -770,6 +836,13 @@ Projectiles: {
 	StitchboundBladeProjectile.DisplayName: 缚线刃
 	NeedlewingFeatherProjectile.DisplayName: 针翼羽
 	TideBoltProjectile.DisplayName: 潮汐弹
+	AscendantOrbProjectile.DisplayName: 升格漩涡弹
+	AscendantBeamProjectile.DisplayName: 升格节点光束
+	AscendantSlashProjectile.DisplayName: 升格织刃波
+	AscendantBoltProjectile.DisplayName: 织卫弹
+	AscendantWarpLanceProjectile.DisplayName: 升格经线枪
+	AscendantThreadProjectile.DisplayName: 升格之线
+	LoomguardSentinelMinionProjectile.DisplayName: 织卫哨兵
 }
 
 NPCs: {
@@ -799,6 +872,7 @@ NPCs: {
 	TideSpool.DisplayName: 潮汐线轴
 	TideWeaver.DisplayName: 潮汐织者
 	TideHerald.DisplayName: 潮汐先驱
+	LoomguardAscendant.DisplayName: 升格织机守卫
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -941,6 +1015,11 @@ Buffs: {
 		DisplayName: 先驱使徒
 		Description: 一名先驱使徒与你并肩作战。
 	}
+
+	LoomguardSentinelMinionBuff: {
+		DisplayName: 织卫哨兵
+		Description: 一尊织卫哨兵与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -967,6 +1046,7 @@ Tiles: {
 	FrayedChoirTrophyTile.MapEntry: 散线唱诗班奖杯
 	ColossusTrophyTile.MapEntry: 缝线巨像奖杯
 	HeraldTrophyTile.MapEntry: 散线先驱奖杯
+	AscendantTrophyTile.MapEntry: 升格织机守卫奖杯
 }
 
 Biomes: {
@@ -1019,6 +1099,8 @@ Events: {
 	HeraldTokenNeedsAltar: 必须在织机圣所的织机祭坛附近使用先驱信物。
 	MiniBossAlreadyActive: 已有一个 mini-boss 处于激活状态。
 	StitchboundSigilNeedsBiome: 必须在散织深境使用缚线徽记。
+	AscendantSigilNeedsMoonLord: 必须在击败月之主后才能使用升格印记。
+	AscendantSigilNeedsAltar: 必须在织机圣所的织机祭坛附近使用升格印记。
 }
 
 Status: {
@@ -1031,6 +1113,7 @@ Status: {
 	FrayedChoirDefeated: 散线唱诗班的合唱终于停息…… 织机深处有什么东西正在苏醒。
 	StitchworkColossusDefeated: 缝线巨像的轰鸣归于沉寂…… 散织深境的尽头传来纺锤回响。
 	UnravelingHeraldDefeated: 散线先驱的帷幕被撕开…… 月之主仍在等待，而真正的终局才刚刚开始。
+	LoomguardAscendantDefeated: 升格织机守卫轰然解体…… 大织机的大门终于为你敞开。
 }
 
 WorldGen: {
@@ -1049,6 +1132,7 @@ BossChecklist: {
 	TheFrayedChoir.SpawnInfo: 在散织深境使用散线赞美诗。
 	StitchworkColossus.SpawnInfo: 在散织深境使用缝线神像。
 	TheUnravelingHerald.SpawnInfo: 在织机圣所的织机祭坛附近使用先驱信物。
+	LoomguardAscendant.SpawnInfo: 击败月之主后，在织机圣所的织机祭坛附近使用升格印记。
 }
 
 Configs: {

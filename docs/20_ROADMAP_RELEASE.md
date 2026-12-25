@@ -14,7 +14,7 @@
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
-| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 未开始 |
+| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 进行中（PM1 原型） |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
@@ -205,7 +205,18 @@
 - [x] `The Unraveling Tide / 散线潮汐` 事件系统（5 波、状态存档/同步、`EnableUnravelingTide` 配置、`Tidecaller` 召唤物与多人召唤包）；
 - [x] 潮汐敌人 `Tide Frayed`、`Tide Spool`、`Tide Weaver` 与第 5 波精英 `Tide Herald`；`Tidebound Weft / 潮缚纬线`；
 - [x] `/vtest matriarch|tide` 与中英文本地化；
-- [ ] 更多 Unwoven Depths 常规敌人（Tide/Null Weaver 等）与平衡/美术。
+- [x] 更多 Unwoven Depths 常规敌人（Tide/Null Weaver 等）与平衡/美术。
+
+---
+
+## 8A. M6 当前实现进度（第一批）
+- [x] PM1 `Loomguard Ascendant / 升格织机守卫` 原型（两阶段破绽、弧形漩涡弹幕、四角节点激光、高速冲撞、三阶段全屏扫射、必掉升格织核）；
+- [x] `Ascendant Sigil / 升格印记`（需击败 Moon Lord + 织机圣所祭坛附近使用，远古操纵机制作）与多人召唤包 `PacketSpawnLoomguardAscendant`；
+- [x] PM1 装备闭环：5 武器（升格织刃/织卫连射/升格经杖/织卫法杖/升格之线）+ 升格织机守卫套 3 件护甲 + 织卫纹章；
+- [x] PM1 奖杯/面具与 Boss Checklist 注册；
+- [x] `/vtest boss10|gear10|progress10` 与中英文本地化；
+- [ ] PM2 `Mothqueen Ascendant / 升格蛾后`；
+- [ ] The Great Loom / The Tapestry 入口与探索内容。
 
 ---
 

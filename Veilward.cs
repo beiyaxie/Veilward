@@ -23,6 +23,7 @@ namespace Veilward
 		public const byte PacketSpawnUnravelingHerald = 11;
 		public const byte PacketSpawnStitchboundKnight = 12;
 		public const byte PacketStartUnravelingTide = 13;
+		public const byte PacketSpawnLoomguardAscendant = 14;
 
 		public override void PostSetupContent()
 		{
@@ -294,6 +295,29 @@ namespace Veilward
 					return;
 				}
 				ModContent.GetInstance<UnravelingTideSystem>().ForceStart();
+			}
+			else if (packetType == PacketSpawnLoomguardAscendant)
+			{
+				if (Main.netMode != NetmodeID.Server)
+				{
+					return;
+				}
+
+				Player player = Main.player[whoAmI];
+				if (player == null || !player.active || player.dead)
+				{
+					return;
+				}
+				if (NPC.AnyNPCs(ModContent.NPCType<LoomguardAscendant>()))
+				{
+					return;
+				}
+
+				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 260, ModContent.NPCType<LoomguardAscendant>());
+				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
+				{
+					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);
+				}
 			}
 		}
 	}

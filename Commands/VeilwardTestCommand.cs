@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|reach|sanctum|depths|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|reach|sanctum|depths|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -67,6 +67,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<LoomCodex>(), 1);
 					GiveItem(player, ModContent.ItemType<Tidecaller>(), 5);
 					GiveItem(player, ModContent.ItemType<TideboundWeft>(), 5);
+					GiveItem(player, ModContent.ItemType<AscendantLoomcore>(), 10);
+					GiveItem(player, ModContent.ItemType<AscendantSigil>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -186,6 +188,19 @@ namespace Veilward.Commands
 					caller.Reply("H5 Unraveling Herald gear granted.", Color.LightGreen);
 					break;
 
+				case "gear10":
+					GiveItem(player, ModContent.ItemType<AscendantLoomblade>(), 1);
+					GiveItem(player, ModContent.ItemType<LoomguardRepeater>(), 1);
+					GiveItem(player, ModContent.ItemType<AscendantWarpStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<LoomguardSentinelStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<AscendantThread>(), 1);
+					GiveItem(player, ModContent.ItemType<LoomguardCrest>(), 1);
+					GiveItem(player, ModContent.ItemType<AscendantHelm>(), 1);
+					GiveItem(player, ModContent.ItemType<AscendantBreastplate>(), 1);
+					GiveItem(player, ModContent.ItemType<AscendantGreaves>(), 1);
+					caller.Reply("PM1 Loomguard Ascendant gear granted.", Color.LightGreen);
+					break;
+
 				case "boss":
 					int bossIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<MothlightMatron>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -265,6 +280,15 @@ namespace Veilward.Commands
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss9Index);
 					}
 					caller.Reply("Spawned The Unraveling Herald.", Color.LightGreen);
+					break;
+
+				case "boss10":
+					int boss10Index = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<LoomguardAscendant>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss10Index);
+					}
+					caller.Reply("Spawned Loomguard Ascendant.", Color.LightGreen);
 					break;
 
 				case "stalker":
@@ -397,6 +421,11 @@ namespace Veilward.Commands
 				case "progress9":
 					ModContent.GetInstance<VeilwardWorld>().MarkUnravelingHeraldDefeated();
 					caller.Reply("Marked The Unraveling Herald as defeated.", Color.LightGreen);
+					break;
+
+				case "progress10":
+					ModContent.GetInstance<VeilwardWorld>().MarkLoomguardAscendantDefeated();
+					caller.Reply("Marked Loomguard Ascendant as defeated.", Color.LightGreen);
 					break;
 
 				case "reach":

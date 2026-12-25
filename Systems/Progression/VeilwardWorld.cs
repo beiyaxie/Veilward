@@ -18,6 +18,7 @@ namespace Veilward.Systems.Progression
 		public bool DownedFrayedChoir { get; set; }
 		public bool DownedStitchworkColossus { get; set; }
 		public bool DownedUnravelingHerald { get; set; }
+		public bool DownedLoomguardAscendant { get; set; }
 
 		public override void OnWorldUnload()
 		{
@@ -31,6 +32,7 @@ namespace Veilward.Systems.Progression
 			DownedFrayedChoir = false;
 			DownedStitchworkColossus = false;
 			DownedUnravelingHerald = false;
+			DownedLoomguardAscendant = false;
 		}
 
 		public override void SaveWorldData(TagCompound tag)
@@ -75,6 +77,10 @@ namespace Veilward.Systems.Progression
 			{
 				tag["downedUnravelingHerald"] = true;
 			}
+			if (DownedLoomguardAscendant)
+			{
+				tag["downedLoomguardAscendant"] = true;
+			}
 		}
 
 		public override void LoadWorldData(TagCompound tag)
@@ -89,6 +95,7 @@ namespace Veilward.Systems.Progression
 			DownedFrayedChoir = tag.GetBool("downedFrayedChoir");
 			DownedStitchworkColossus = tag.GetBool("downedStitchworkColossus");
 			DownedUnravelingHerald = tag.GetBool("downedUnravelingHerald");
+			DownedLoomguardAscendant = tag.GetBool("downedLoomguardAscendant");
 		}
 
 		public override void NetSend(BinaryWriter writer)
@@ -134,6 +141,10 @@ namespace Veilward.Systems.Progression
 			{
 				flags |= 512;
 			}
+			if (DownedLoomguardAscendant)
+			{
+				flags |= 1024;
+			}
 			writer.Write(flags);
 		}
 
@@ -150,6 +161,7 @@ namespace Veilward.Systems.Progression
 			DownedFrayedChoir = (flags & 128) != 0;
 			DownedStitchworkColossus = (flags & 256) != 0;
 			DownedUnravelingHerald = (flags & 512) != 0;
+			DownedLoomguardAscendant = (flags & 1024) != 0;
 		}
 
 		public void MarkMothlightMatronDefeated()
@@ -209,6 +221,12 @@ namespace Veilward.Systems.Progression
 		public void MarkUnravelingHeraldDefeated()
 		{
 			DownedUnravelingHerald = true;
+			SyncWorldData();
+		}
+
+		public void MarkLoomguardAscendantDefeated()
+		{
+			DownedLoomguardAscendant = true;
 			SyncWorldData();
 		}
 

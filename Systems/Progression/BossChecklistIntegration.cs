@@ -200,6 +200,26 @@ namespace Veilward.Systems.Progression
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedUnravelingHerald),
 					ModContent.NPCType<TheUnravelingHerald>(),
 					unravelingHeraldData);
+
+				Dictionary<string, object> loomguardAscendantData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<AscendantSigil>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.LoomguardAscendant.SpawnInfo"),
+					["collectibles"] = new List<int>
+					{
+						ModContent.ItemType<AscendantTrophy>(),
+						ModContent.ItemType<AscendantMask>()
+					}
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"LoomguardAscendant",
+					11.0f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedLoomguardAscendant),
+					ModContent.NPCType<LoomguardAscendant>(),
+					loomguardAscendantData);
 			}
 			catch (Exception exception)
 			{
