@@ -76,8 +76,8 @@
 ## 4. 当前已知限制 / 待办
 
 - 网络推送多次失败：本地 `master` 可能领先 `origin/master`，需在恢复后补推；
-- PM2–PM7、M5/M6 Post-ML Mini、The Returned NPC、The Tapestry / Great Loom、Loomquake、Weft Trials 尚未实现；
-- PM2 召唤物 `Mothqueen Crown` 暂借织机圣所祭坛作为使用地点，待 The Tapestry 落地后迁移；
+- PM4–PM7、M5/M6 Post-ML Mini、The Returned NPC、The Tapestry / Great Loom、Loomquake、Weft Trials 尚未实现；
+- PM2 `Mothqueen Crown` 与 PM3 `Star Spindle Key` 暂借织机圣所祭坛作为使用地点，待 The Tapestry 落地后迁移；
 - 部分旧设计文档仍含历史 Weave 描述，但对应已实现的 Boss 文档均已重写为常规化版本；
 - 所有美术/音效为原型占位，平衡数值尚未经过完整实战验证。
 
@@ -85,7 +85,7 @@
 
 1. PM4 The Frayed Oracle；
 2. PM5 Echo of the Unraveler；
-4. PM6 The Unwoven King；
-5. PM7 The Unraveler + The Tapestry / Great Loom；
-6. Post-ML Mini（M5 Frayed Echo、M6 Loomguard Prime）、The Returned NPC、Loomquake、Weft Trials；
-7. M7 平衡、正式美术/音效、完整验收、工坊发布。
+3. PM6 The Unwoven King；
+4. PM7 The Unraveler + The Tapestry / Great Loom；
+5. Post-ML Mini（M5 Frayed Echo、M6 Loomguard Prime）、The Returned NPC、Loomquake、Weft Trials；
+6. M7 平衡、正式美术/音效、完整验收、工坊发布。
