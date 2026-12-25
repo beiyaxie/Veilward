@@ -401,6 +401,19 @@
 - [x] 记录内容预算缺口：当前约 241 件 ModItem，距 300～400 件目标仍需在 M7 补充约 60 件常规物品；
 - [x] 试炼小怪掉落限制从“已知限制”中移除并同步文档。
 
+### 9.3 M7 第三批（9C，内容预算补全与护甲修复）
+- [x] 新增 64 件常规物品，ModItem 总量从 241 提升至 **305 件**（达成 300～400 件预算下限）：
+  - 4 件制作材料：`Spoolsteel Bar`、`Gossamer Cloth`、`Starwoven Cloth`、`Prism Thread`；
+  - 15 件饰品：覆盖 Pre-HM 到 PM7 的防御/输出/功能饰品；
+  - 16 把额外武器：每个主线 Boss 追加 1 把额外武器（近战/远程/魔法）；
+  - 14 种药水：治疗药水与 12 种原版 Buff 药水；
+  - 12 件时装：4 套完整时装（每套头/身/腿）；
+  - 3 件工具/鱼饵：`Star Weft Lure`、`Starforged Pickaxe`、`Starforged Hammer`。
+- [x] **修复护甲不可装备问题**：为全部 35 件现有护甲补上 `[AutoloadEquip(EquipType.Head/Body/Legs)]` 与对应 `_Head/_Body/_Legs` 装备贴图；
+- [x] 修正 16 个 Boss 面具 `_Head.png` 为标准 40×1120 装备图集尺寸；
+- [x] `tools/qa_check.ps1` 增加装备标记与装备贴图检查；
+- [x] 中英文本地化同步更新（1054 键对齐）；构建 0/0、QA PASS、服务器 + BossChecklist 冒烟通过。
+
 ---
 
 ## 10. M8：1.0.0 发布

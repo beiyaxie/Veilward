@@ -6,6 +6,7 @@ using Veilward.Content.Items.Materials;
 
 namespace Veilward.Content.Items.Armor
 {
+	[AutoloadEquip(EquipType.Head)]
 	public class MothqueenVisor : ModItem
 	{
 		public override void SetDefaults()
@@ -35,6 +36,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Head)]
 	public class MothqueenCowl : ModItem
 	{
 		public override void SetDefaults()
@@ -64,6 +66,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Body)]
 	public class MothqueenBreastplate : ModItem
 	{
 		public override void SetDefaults()
@@ -107,6 +110,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Legs)]
 	public class MothqueenGreaves : ModItem
 	{
 		public override void SetDefaults()

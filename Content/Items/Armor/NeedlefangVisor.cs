@@ -5,6 +5,7 @@ using Veilward.Content.Items.Materials;
 
 namespace Veilward.Content.Items.Armor
 {
+	[AutoloadEquip(EquipType.Head)]
 	public class NeedlefangVisor : ModItem
 	{
 		public override void SetDefaults()

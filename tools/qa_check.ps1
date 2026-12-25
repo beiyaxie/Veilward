@@ -173,6 +173,30 @@ else {
     Add-Check 'Textures and boss heads' 'no missing assets'
 }
 
+# 4b. Equipment autoload markers and equip textures
+$equipMissing = New-Object System.Collections.Generic.List[string]
+$equipRegex = [regex]'\[AutoloadEquip\(EquipType\.(Head|Body|Legs)\)\]\s*(?:\r?\n\s*)?public\s+class\s+(\w+)'
+foreach ($file in $csFiles) {
+    $text = [IO.File]::ReadAllText($file.FullName)
+    foreach ($m in $equipRegex.Matches($text)) {
+        $kind = $m.Groups[1].Value
+        $name = $m.Groups[2].Value
+        $equipPng = Join-Path $file.DirectoryName ($name + '_' + $kind + '.png')
+        if (-not (Test-Path $equipPng)) {
+            $equipMissing.Add("$name _$kind.png")
+        }
+    }
+    if ($file.FullName -match '\\Content\\Items\\Armor\\' -and $text -match 'Item\.defense' -and $text -notmatch '\[AutoloadEquip') {
+        $equipMissing.Add("$($file.Name) armor without AutoloadEquip")
+    }
+}
+if ($equipMissing.Count -gt 0) {
+    Add-Failure "Missing $($equipMissing.Count) equip textures/markers, e.g. $($equipMissing[0])"
+}
+else {
+    Add-Check 'Equipment autoload and textures' 'all AutoloadEquip items have matching equip textures'
+}
+
 # 5. Placeholder scan
 $scanFiles = @()
 $scanFiles += Get-ChildItem $contentRoot -Recurse -Filter '*.cs'

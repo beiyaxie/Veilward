@@ -10,7 +10,7 @@ Veilward adds a complete progression line for the four vanilla classes - Melee, 
 [*][b]5 town NPCs[/b] - The Weaver, Mothkeeper, Spindlewright, The Archivist and The Returned.
 [*][b]3 biomes and structures[/b] - Gossamer Reach, the underground Unwoven Depths and Loom Sanctum, and the sky island The Tapestry with the Great Loom arena.
 [*][b]Events and challenges[/b] - Mothfall, Silkstorm, Unraveling Tide, Loomquake and the 5-tier Weft Trials with best-time records and rewards.
-[*][b]170+ items[/b] - weapons, armor, accessories, materials, summon items, trophies and masks.
+[*][b]300+ items[/b] - weapons, armor, accessories, materials, summon items, potions, vanity, trophies and masks.
 [/list]
 
 [h2]Progression[/h2]

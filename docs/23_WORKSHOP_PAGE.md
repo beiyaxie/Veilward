@@ -24,7 +24,7 @@ Veilward adds a complete progression line for the four vanilla classes - Melee, 
 [*][b]5 town NPCs[/b] - The Weaver, Mothkeeper, Spindlewright, The Archivist and The Returned.
 [*][b]3 biomes and structures[/b] - Gossamer Reach, the underground Unwoven Depths and Loom Sanctum, and the sky island The Tapestry with the Great Loom arena.
 [*][b]Events and challenges[/b] - Mothfall, Silkstorm, Unraveling Tide, Loomquake and the 5-tier Weft Trials with best-time records and rewards.
-[*][b]170+ items[/b] - weapons, armor, accessories, materials, summon items, trophies and masks.
+[*][b]300+ items[/b] - weapons, armor, accessories, materials, summon items, potions, vanity, trophies and masks.
 [/list]
 
 [h2]Progression[/h2]
@@ -73,7 +73,8 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - 新增 `README.md`、`docs/23_WORKSHOP_PAGE.md` 与发布检查清单；
 - 新增 `tools/qa_check.ps1` 自动化静态 QA：版本号、发布文件、本地化键对齐、内容本地化覆盖、贴图/Boss 头部图标与占位标记检查；
 - 同步更新 `docs/17_BALANCE_NUMBERS.md`、`docs/19_QA_ACCEPTANCE.md`、`docs/20_ROADMAP_RELEASE.md`、`docs/22_DEV_STATUS.md`；
-- M0–M6 全部内容原型已完成：16 主线 Boss、6 Mini、5 城镇 NPC、3 区域/结构、5 事件/挑战、170+ 物品。
+- M0–M6 全部内容原型已完成：16 主线 Boss、6 Mini、5 城镇 NPC、3 区域/结构、5 事件/挑战；
+- 9C 内容补全：ModItem 总量 305，新增 4 材料、15 饰品、16 额外武器、14 药水、12 时装、3 工具/鱼饵；修复 35 件护甲的 AutoloadEquip 与装备贴图、16 个 Boss 面具标准头图尺寸。
 
 ### M0–M6 摘要
 - M1–M2：模组框架、配置、世界进度、测试命令、BossChecklist 接入，移除实验性 Weave/Oath/Sigil 机制；

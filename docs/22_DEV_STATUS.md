@@ -71,10 +71,11 @@
    - 每次批量：设计文档 → 代码/资源 → 本地化 → 临时目录构建 → 服务器 + BossChecklist 冒烟 → 真实 `Veilward.tmod` 构建 → 文档/路线图 → 本地提交（网络恢复时推送）。
    - 网络不稳定时先本地提交积累，不阻塞内容开发。
 
-### 发布与自动化 QA（M7 9A）
+### 发布与自动化 QA（M7 9A–9C）
 - 版本：`build.txt` = `0.8.0`；`description.txt`、`description_workshop.txt`、`icon.png`（80×80）、`icon_small.png`（30×30）已补齐；
-- `tools/qa_check.ps1`：`QA_RESULT=PASS`（版本号、本地化键 926/926 对齐、内容本地化覆盖、贴图/Boss 头图、占位符扫描）；
-- 新增 `README.md`、`docs/23_WORKSHOP_PAGE.md`；`docs/17_BALANCE_NUMBERS.md`、`docs/19_QA_ACCEPTANCE.md` 已更新到常规化 v0.8.0 基线。
+- `tools/qa_check.ps1`：`QA_RESULT=PASS`（版本号、本地化键 1054/1054 对齐、内容本地化覆盖、贴图/Boss 头图、装备标记与装备贴图、占位符扫描）；
+- 新增 `README.md`、`docs/23_WORKSHOP_PAGE.md`；`docs/17_BALANCE_NUMBERS.md`、`docs/19_QA_ACCEPTANCE.md` 已更新到常规化 v0.8.0 基线；
+- M7 9C：新增 64 件常规物品（ModItem 总量 **305**），修复全部 35 件护甲的可装备标记与装备贴图，修复 16 个 Boss 面具标准头图尺寸。
 
 ## 4. 当前已知限制 / 待办
 
@@ -82,7 +83,7 @@
 - 所有美术/音效仍为原型占位，平衡数值尚未经过完整实机验证；
 - PM2–PM7 召唤物已同时支持织机圣所祭坛与命织浮岛 `GreatLoomCore` 附近使用；
 - Weft Trials 试炼期间生成的敌对 NPC（含 Boss 小怪）已通过 `SuppressLoot` 屏蔽普通掉落；
-- 内容预算：当前约 241 件 ModItem，距 v1.0 的 300～400 件目标仍需补充约 60 件常规物品（M7 后续批次）；
+- 内容预算：当前 **305 件 ModItem**，已达成 300～400 件目标下限（后续可在 M7/M8 继续扩充）；
 - 多人/专用服务器完整实机验收与 Workshop 上传尚未执行。
 
 ## 5. 下一步（按顺序）

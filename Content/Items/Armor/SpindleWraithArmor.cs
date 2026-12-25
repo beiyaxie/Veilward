@@ -6,6 +6,7 @@ using Veilward.Content.Items.Materials;
 
 namespace Veilward.Content.Items.Armor
 {
+	[AutoloadEquip(EquipType.Head)]
 	public class SpindleWraithMask : ModItem
 	{
 		public override void SetDefaults()
@@ -34,6 +35,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Head)]
 	public class SpindleWraithHood : ModItem
 	{
 		public override void SetDefaults()
@@ -62,6 +64,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Body)]
 	public class SpindleWraithBreastplate : ModItem
 	{
 		public override void SetDefaults()
@@ -104,6 +107,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Legs)]
 	public class SpindleWraithGreaves : ModItem
 	{
 		public override void SetDefaults()

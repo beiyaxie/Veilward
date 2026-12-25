@@ -6,6 +6,7 @@ using Veilward.Content.Items.Materials;
 
 namespace Veilward.Content.Items.Armor
 {
+	[AutoloadEquip(EquipType.Head)]
 	public class HeraldHelm : ModItem
 	{
 		public override void SetDefaults()
@@ -36,6 +37,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Body)]
 	public class HeraldBreastplate : ModItem
 	{
 		public override void SetDefaults()
@@ -81,6 +83,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Legs)]
 	public class HeraldGreaves : ModItem
 	{
 		public override void SetDefaults()

@@ -6,6 +6,7 @@ using Veilward.Content.Items.Materials;
 
 namespace Veilward.Content.Items.Armor
 {
+	[AutoloadEquip(EquipType.Head)]
 	public class FrayedMask : ModItem
 	{
 		public override void SetDefaults()
@@ -34,6 +35,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Head)]
 	public class FrayedCirclet : ModItem
 	{
 		public override void SetDefaults()
@@ -62,6 +64,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Body)]
 	public class FrayedRobe : ModItem
 	{
 		public override void SetDefaults()
@@ -105,6 +108,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Legs)]
 	public class FrayedLeggings : ModItem
 	{
 		public override void SetDefaults()

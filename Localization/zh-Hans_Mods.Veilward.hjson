@@ -1218,6 +1218,326 @@ Items: {
 		DisplayName: 纬缚徽记
 		Tooltip: 全职业伤害 +12%，防御 +6，移动速度 +10%。
 	}
+
+	SpoolsteelBar: {
+		DisplayName: 线轴钢锭
+		Tooltip: 由线轴石与散线晶精炼而成，用于高级制作。
+	}
+
+	GossamerCloth: {
+		DisplayName: 游丝布
+		Tooltip: 由游丝织成的布料，可用于时装与装备。
+	}
+
+	StarwovenCloth: {
+		DisplayName: 星织布
+		Tooltip: 由命织丝与星纬织成的布料。
+	}
+
+	PrismThread: {
+		DisplayName: 棱彩丝
+		Tooltip: 由游丝与散线晶织成的微光丝线。
+	}
+
+	StarWeftLure: {
+		DisplayName: 星纬鱼饵
+		Tooltip: 由星纬织成的高品质鱼饵（鱼饵力 55%）。
+	}
+
+	StarforgedPickaxe: {
+		DisplayName: 星铸镐
+		Tooltip: 以星纬与织机核心锻造的镐，可挖掘大部分月后物块。
+	}
+
+	StarforgedHammer: {
+		DisplayName: 星铸锤
+		Tooltip: 以星纬与织机核心锻造的锤斧两用工具。
+	}
+
+	VeilbloomCharm: {
+		DisplayName: 幕花护符
+		Tooltip: 防御 +2，最大生命 +20，生命再生 +1。
+	}
+
+	SpoolstoneGuard: {
+		DisplayName: 线轴石护符
+		Tooltip: 防御 +4，受到的伤害降低 3%。
+	}
+
+	FrayedCrystalRing: {
+		DisplayName: 散线晶戒指
+		Tooltip: 全职业伤害 +5%，防御 +4。
+	}
+
+	NeedlefangBand: {
+		DisplayName: 针牙指环
+		Tooltip: 远程伤害 +8%，远程暴击率 +3%，移动速度 +4%。
+	}
+
+	SpindleWraithCharm: {
+		DisplayName: 纺锤幽影护符
+		Tooltip: 魔法伤害 +8%，魔法暴击率 +4%，最大魔力 +20。
+	}
+
+	ChoirHarmonic: {
+		DisplayName: 唱诗共鸣
+		Tooltip: 召唤伤害 +8%，召唤栏 +1，最大魔力 +20。
+	}
+
+	ColossusBelt: {
+		DisplayName: 巨像腰带
+		Tooltip: 防御 +8，最大生命 +25。
+	}
+
+	HeraldsEmblem: {
+		DisplayName: 先驱徽章
+		Tooltip: 全职业伤害 +6%，全职业暴击率 +4%。
+	}
+
+	AscendantAegis: {
+		DisplayName: 升格壁垒
+		Tooltip: 防御 +8，受到的伤害降低 4%，最大生命 +20。
+	}
+
+	MothqueenVeil: {
+		DisplayName: 蛾后帷幕
+		Tooltip: 远程与召唤伤害 +8%，移动速度 +3%。
+	}
+
+	StarspindleFocus: {
+		DisplayName: 星纺聚焦
+		Tooltip: 魔法伤害 +10%，魔法暴击率 +6%，魔力消耗降低 8%。
+	}
+
+	OracleSight: {
+		DisplayName: 先知视界
+		Tooltip: 全职业暴击率 +6%，防御 +4。
+	}
+
+	UnwovenCrownBand: {
+		DisplayName: 未织王冠指环
+		Tooltip: 全职业伤害 +10%，防御 +4。
+	}
+
+	FinalFrayCharm: {
+		DisplayName: 终末散线护符
+		Tooltip: 全职业伤害 +10%，全职业暴击率 +6%，防御 +6，最大生命 +20。
+	}
+
+	DowsingLens: {
+		DisplayName: 寻脉镜
+		Tooltip: 显示宝藏与附近生物，防御 +2。
+	}
+
+	GossamerLongbow: {
+		DisplayName: 游丝长弓
+		Tooltip: 由游丝织成的轻型长弓。
+	}
+
+	NeedlefangGlaive: {
+		DisplayName: 针牙长刀
+		Tooltip: 以针牙锻造的重型长刀。
+	}
+
+	WardensScepter: {
+		DisplayName: 守望者权杖
+		Tooltip: 释放追踪织机弹。
+	}
+
+	FrayedHandCrossbow: {
+		DisplayName: 散线手弩
+		Tooltip: 以散线之力快速发射子弹。
+	}
+
+	WraithsGlaive: {
+		DisplayName: 幽影长刀
+		Tooltip: 带有幽影速度的灵体长刀。
+	}
+
+	SpoolwyrmLauncher: {
+		DisplayName: 线轴蠕发射器
+		Tooltip: 以线轴之力发射箭矢。
+	}
+
+	ChoirHymnStaff: {
+		DisplayName: 唱诗赞美杖
+		Tooltip: 释放穿透的赞美诗弹。
+	}
+
+	ColossusWarhammer: {
+		DisplayName: 巨像战锤
+		Tooltip: 具有沉重击退的巨型战锤。
+	}
+
+	HeraldsRiftStaff: {
+		DisplayName: 先驱裂隙杖
+		Tooltip: 释放追踪裂隙弹。
+	}
+
+	AscendantShardBow: {
+		DisplayName: 升格晶簇弓
+		Tooltip: 以升格之力射出箭矢。
+	}
+
+	MothqueenGlaive: {
+		DisplayName: 蛾后长刀
+		Tooltip: 来自蛾后的王室长刀。
+	}
+
+	StarspindleWand: {
+		DisplayName: 星纺魔杖
+		Tooltip: 释放追踪星弹。
+	}
+
+	OracleDuskBlade: {
+		DisplayName: 先知暮刃
+		Tooltip: 承载先知暮色的重刃。
+	}
+
+	EchoingLongbow: {
+		DisplayName: 回响长弓
+		Tooltip: 快速射出回响箭矢。
+	}
+
+	UnwovenKingsHalberd: {
+		DisplayName: 未织之王戟
+		Tooltip: 未织之王的巨型长戟。
+	}
+
+	TapestryBreaker: {
+		DisplayName: 裂幕巨刃
+		Tooltip: 足以撕裂命织之幕的终局巨刃。
+	}
+
+	GossamerSalve: {
+		DisplayName: 游丝药膏
+		Tooltip: 恢复 80 生命，共享药水疾病。
+	}
+
+	TapestryElixir: {
+		DisplayName: 命织灵药
+		Tooltip: 恢复 180 生命，共享药水疾病。
+	}
+
+	MothlightBrew: {
+		DisplayName: 蛾光药剂
+		Tooltip: 获得 4 分钟铁皮效果。
+	}
+
+	SilkstepDraught: {
+		DisplayName: 丝步药剂
+		Tooltip: 获得 4 分钟敏捷效果。
+	}
+
+	StitchworkTonic: {
+		DisplayName: 缝线补剂
+		Tooltip: 获得 4 分钟耐力效果。
+	}
+
+	FrayedWrathPotion: {
+		DisplayName: 散线愤怒药剂
+		Tooltip: 获得 4 分钟怒气效果。
+	}
+
+	LoomragePotion: {
+		DisplayName: 织机狂怒药剂
+		Tooltip: 获得 4 分钟暴怒效果。
+	}
+
+	StarweaveElixir: {
+		DisplayName: 星织奥术药剂
+		Tooltip: 获得 4 分钟魔能效果。
+	}
+
+	PrismManaTonic: {
+		DisplayName: 棱彩魔力补剂
+		Tooltip: 获得 4 分钟魔力再生效果。
+	}
+
+	QuakeguardTonic: {
+		DisplayName: 抗震补剂
+		Tooltip: 获得 4 分钟生命之力效果。
+	}
+
+	StarfinderDraught: {
+		DisplayName: 寻星药剂
+		Tooltip: 获得 4 分钟洞穴探险效果。
+	}
+
+	WeftfeatherPotion: {
+		DisplayName: 纬羽药剂
+		Tooltip: 获得 4 分钟羽落效果。
+	}
+
+	SummonersDraught: {
+		DisplayName: 召唤师补剂
+		Tooltip: 获得 4 分钟召唤效果。
+	}
+
+	AmmoReserveTonic: {
+		DisplayName: 弹药储备补剂
+		Tooltip: 获得 4 分钟弹药储备效果。
+	}
+
+	MothwhisperMask: {
+		DisplayName: 蛾语面具
+		Tooltip: 时装物品。
+	}
+
+	MothwhisperRobe: {
+		DisplayName: 蛾语长袍
+		Tooltip: 时装物品。
+	}
+
+	MothwhisperLeggings: {
+		DisplayName: 蛾语护腿
+		Tooltip: 时装物品。
+	}
+
+	LoomtenderMask: {
+		DisplayName: 织护面具
+		Tooltip: 时装物品。
+	}
+
+	LoomtenderRobe: {
+		DisplayName: 织护长袍
+		Tooltip: 时装物品。
+	}
+
+	LoomtenderLeggings: {
+		DisplayName: 织护护腿
+		Tooltip: 时装物品。
+	}
+
+	StarweaverHood: {
+		DisplayName: 星织者兜帽
+		Tooltip: 时装物品。
+	}
+
+	StarweaverRobe: {
+		DisplayName: 星织者长袍
+		Tooltip: 时装物品。
+	}
+
+	StarweaverLeggings: {
+		DisplayName: 星织者护腿
+		Tooltip: 时装物品。
+	}
+
+	TrialboundMask: {
+		DisplayName: 试炼束缚面具
+		Tooltip: 时装物品。
+	}
+
+	TrialboundBreastplate: {
+		DisplayName: 试炼束缚胸甲
+		Tooltip: 时装物品。
+	}
+
+	TrialboundGreaves: {
+		DisplayName: 试炼束缚护胫
+		Tooltip: 时装物品。
+	}
 }
 
 Projectiles: {

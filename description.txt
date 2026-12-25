@@ -1,5 +1,5 @@
 Veilward / 织命之幕
 
 A conventional Terraria content expansion about the threads of fate.
-Adds 16 main bosses, 6 minibosses, 5 town NPCs, 3 biomes/structures, 5 events and challenges, and 170+ items for the four vanilla classes.
+Adds 16 main bosses, 6 minibosses, 5 town NPCs, 3 biomes/structures, 5 events and challenges, and 300+ items for the four vanilla classes.
 Supports en-US and zh-Hans, multiplayer, Boss Checklist integration, and server-side config toggles.

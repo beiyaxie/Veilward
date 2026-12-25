@@ -6,6 +6,7 @@ using Veilward.Content.Items.Materials;
 
 namespace Veilward.Content.Items.Armor
 {
+	[AutoloadEquip(EquipType.Body)]
 	public class NeedlefangBreastplate : ModItem
 	{
 		public override void SetDefaults()

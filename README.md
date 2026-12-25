@@ -5,7 +5,7 @@ A conventional Terraria content expansion for tModLoader built around the thread
 ## Current Status
 
 - Version: **0.8.0 Beta** (`build.txt`)
-- Content: 16 main bosses, 6 minibosses, 5 town NPCs, 3 biomes/structures, 5 events/challenges, 170+ items
+- Content: 16 main bosses, 6 minibosses, 5 town NPCs, 3 biomes/structures, 5 events/challenges, 300+ items
 - Localization: `en-US` and `zh-Hans`
 - Automated QA: `tools/qa_check.ps1`
 - Full status and next steps: `docs/22_DEV_STATUS.md`

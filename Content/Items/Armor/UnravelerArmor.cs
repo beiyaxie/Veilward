@@ -6,6 +6,7 @@ using Veilward.Content.Items.Materials;
 
 namespace Veilward.Content.Items.Armor
 {
+	[AutoloadEquip(EquipType.Head)]
 	public class UnravelerHood : ModItem
 	{
 		public override void SetDefaults()
@@ -36,6 +37,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Body)]
 	public class UnravelerRobe : ModItem
 	{
 		public override void SetDefaults()
@@ -82,6 +84,7 @@ namespace Veilward.Content.Items.Armor
 		}
 	}
 
+	[AutoloadEquip(EquipType.Legs)]
 	public class UnravelerLeggings : ModItem
 	{
 		public override void SetDefaults()

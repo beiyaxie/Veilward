@@ -1218,6 +1218,326 @@ Items: {
 		DisplayName: Weftbound Emblem
 		Tooltip: Increases all class damage by 12%, defense by 6 and movement speed by 10%.
 	}
+
+	SpoolsteelBar: {
+		DisplayName: Spoolsteel Bar
+		Tooltip: Refined from Spoolstone and Frayed Crystal. Used for advanced crafting.
+	}
+
+	GossamerCloth: {
+		DisplayName: Gossamer Cloth
+		Tooltip: Woven from Gossamer Silk. Used for vanity and gear.
+	}
+
+	StarwovenCloth: {
+		DisplayName: Starwoven Cloth
+		Tooltip: Woven from Tapestry Thread and Star Weft.
+	}
+
+	PrismThread: {
+		DisplayName: Prism Thread
+		Tooltip: A shimmering thread woven from Gossamer Silk and Frayed Crystal.
+	}
+
+	StarWeftLure: {
+		DisplayName: Star Weft Lure
+		Tooltip: High-quality fishing bait woven from Star Weft (bait power 55%).
+	}
+
+	StarforgedPickaxe: {
+		DisplayName: Starforged Pickaxe
+		Tooltip: A pickaxe forged from Star Weft and Loom Core. Can mine most post-Moon Lord blocks.
+	}
+
+	StarforgedHammer: {
+		DisplayName: Starforged Hammer
+		Tooltip: A hammer and axe combined, forged from Star Weft and Loom Core.
+	}
+
+	VeilbloomCharm: {
+		DisplayName: Veilbloom Charm
+		Tooltip: Increases defense by 2, maximum life by 20 and life regeneration by 1.
+	}
+
+	SpoolstoneGuard: {
+		DisplayName: Spoolstone Guard
+		Tooltip: Increases defense by 4 and reduces damage taken by 3%.
+	}
+
+	FrayedCrystalRing: {
+		DisplayName: Frayed Crystal Ring
+		Tooltip: Increases all class damage by 5% and defense by 4.
+	}
+
+	NeedlefangBand: {
+		DisplayName: Needlefang Band
+		Tooltip: Increases ranged damage by 8%, ranged critical strike chance by 3% and movement speed by 4%.
+	}
+
+	SpindleWraithCharm: {
+		DisplayName: Spindle Wraith Charm
+		Tooltip: Increases magic damage by 8%, magic critical strike chance by 4% and maximum mana by 20.
+	}
+
+	ChoirHarmonic: {
+		DisplayName: Choir Harmonic
+		Tooltip: Increases summon damage by 8%, grants 1 extra minion slot and increases maximum mana by 20.
+	}
+
+	ColossusBelt: {
+		DisplayName: Colossus Belt
+		Tooltip: Increases defense by 8 and maximum life by 25.
+	}
+
+	HeraldsEmblem: {
+		DisplayName: Herald's Emblem
+		Tooltip: Increases all class damage by 6% and all class critical strike chance by 4%.
+	}
+
+	AscendantAegis: {
+		DisplayName: Ascendant Aegis
+		Tooltip: Increases defense by 8, reduces damage taken by 4% and increases maximum life by 20.
+	}
+
+	MothqueenVeil: {
+		DisplayName: Mothqueen Veil
+		Tooltip: Increases ranged and summon damage by 8% and movement speed by 3%.
+	}
+
+	StarspindleFocus: {
+		DisplayName: Starspindle Focus
+		Tooltip: Increases magic damage by 10%, magic critical strike chance by 6% and reduces mana cost by 8%.
+	}
+
+	OracleSight: {
+		DisplayName: Oracle Sight
+		Tooltip: Increases all class critical strike chance by 6% and defense by 4.
+	}
+
+	UnwovenCrownBand: {
+		DisplayName: Unwoven Crown Band
+		Tooltip: Increases all class damage by 10% and defense by 4.
+	}
+
+	FinalFrayCharm: {
+		DisplayName: Final Fray Charm
+		Tooltip: Increases all class damage by 10%, all class critical strike chance by 6%, defense by 6 and maximum life by 20.
+	}
+
+	DowsingLens: {
+		DisplayName: Dowsing Lens
+		Tooltip: Reveals treasure and nearby creatures. Increases defense by 2.
+	}
+
+	GossamerLongbow: {
+		DisplayName: Gossamer Longbow
+		Tooltip: A light longbow woven from gossamer silk.
+	}
+
+	NeedlefangGlaive: {
+		DisplayName: Needlefang Glaive
+		Tooltip: A heavy glaive forged from a Needlefang.
+	}
+
+	WardensScepter: {
+		DisplayName: Warden's Scepter
+		Tooltip: Channels homing loom bolts.
+	}
+
+	FrayedHandCrossbow: {
+		DisplayName: Frayed Hand Crossbow
+		Tooltip: Rapidly fires bullets with frayed force.
+	}
+
+	WraithsGlaive: {
+		DisplayName: Wraith's Glaive
+		Tooltip: A spectral glaive that strikes with wraith speed.
+	}
+
+	SpoolwyrmLauncher: {
+		DisplayName: Spoolwyrm Launcher
+		Tooltip: Launches arrows with spool-driven force.
+	}
+
+	ChoirHymnStaff: {
+		DisplayName: Choir Hymn Staff
+		Tooltip: Casts a piercing hymn bolt.
+	}
+
+	ColossusWarhammer: {
+		DisplayName: Colossus Warhammer
+		Tooltip: A massive hammer with crushing knockback.
+	}
+
+	HeraldsRiftStaff: {
+		DisplayName: Herald's Rift Staff
+		Tooltip: Casts homing rift bolts.
+	}
+
+	AscendantShardBow: {
+		DisplayName: Ascendant Shard Bow
+		Tooltip: Fires arrows with ascending force.
+	}
+
+	MothqueenGlaive: {
+		DisplayName: Mothqueen Glaive
+		Tooltip: A royal glaive from the Mothqueen.
+	}
+
+	StarspindleWand: {
+		DisplayName: Starspindle Wand
+		Tooltip: Fires homing star bolts.
+	}
+
+	OracleDuskBlade: {
+		DisplayName: Oracle Dusk Blade
+		Tooltip: A heavy blade carrying oracle twilight.
+	}
+
+	EchoingLongbow: {
+		DisplayName: Echoing Longbow
+		Tooltip: Rapidly fires echoing arrows.
+	}
+
+	UnwovenKingsHalberd: {
+		DisplayName: Unwoven King's Halberd
+		Tooltip: A towering halberd of the Unwoven King.
+	}
+
+	TapestryBreaker: {
+		DisplayName: Tapestry Breaker
+		Tooltip: A final blade that tears the Tapestry itself.
+	}
+
+	GossamerSalve: {
+		DisplayName: Gossamer Salve
+		Tooltip: Restores 80 life. Shares potion sickness.
+	}
+
+	TapestryElixir: {
+		DisplayName: Tapestry Elixir
+		Tooltip: Restores 180 life. Shares potion sickness.
+	}
+
+	MothlightBrew: {
+		DisplayName: Mothlight Brew
+		Tooltip: Grants Ironskin for 4 minutes.
+	}
+
+	SilkstepDraught: {
+		DisplayName: Silkstep Draught
+		Tooltip: Grants Swiftness for 4 minutes.
+	}
+
+	StitchworkTonic: {
+		DisplayName: Stitchwork Tonic
+		Tooltip: Grants Endurance for 4 minutes.
+	}
+
+	FrayedWrathPotion: {
+		DisplayName: Frayed Wrath Potion
+		Tooltip: Grants Wrath for 4 minutes.
+	}
+
+	LoomragePotion: {
+		DisplayName: Loomrage Potion
+		Tooltip: Grants Rage for 4 minutes.
+	}
+
+	StarweaveElixir: {
+		DisplayName: Starweave Elixir
+		Tooltip: Grants Magic Power for 4 minutes.
+	}
+
+	PrismManaTonic: {
+		DisplayName: Prism Mana Tonic
+		Tooltip: Grants Mana Regeneration for 4 minutes.
+	}
+
+	QuakeguardTonic: {
+		DisplayName: Quakeguard Tonic
+		Tooltip: Grants Lifeforce for 4 minutes.
+	}
+
+	StarfinderDraught: {
+		DisplayName: Starfinder Draught
+		Tooltip: Grants Spelunker for 4 minutes.
+	}
+
+	WeftfeatherPotion: {
+		DisplayName: Weftfeather Potion
+		Tooltip: Grants Featherfall for 4 minutes.
+	}
+
+	SummonersDraught: {
+		DisplayName: Summoner's Draught
+		Tooltip: Grants Summoning for 4 minutes.
+	}
+
+	AmmoReserveTonic: {
+		DisplayName: Ammo Reserve Tonic
+		Tooltip: Grants Ammo Reservation for 4 minutes.
+	}
+
+	MothwhisperMask: {
+		DisplayName: Mothwhisper Mask
+		Tooltip: Vanity item.
+	}
+
+	MothwhisperRobe: {
+		DisplayName: Mothwhisper Robe
+		Tooltip: Vanity item.
+	}
+
+	MothwhisperLeggings: {
+		DisplayName: Mothwhisper Leggings
+		Tooltip: Vanity item.
+	}
+
+	LoomtenderMask: {
+		DisplayName: Loomtender Mask
+		Tooltip: Vanity item.
+	}
+
+	LoomtenderRobe: {
+		DisplayName: Loomtender Robe
+		Tooltip: Vanity item.
+	}
+
+	LoomtenderLeggings: {
+		DisplayName: Loomtender Leggings
+		Tooltip: Vanity item.
+	}
+
+	StarweaverHood: {
+		DisplayName: Starweaver Hood
+		Tooltip: Vanity item.
+	}
+
+	StarweaverRobe: {
+		DisplayName: Starweaver Robe
+		Tooltip: Vanity item.
+	}
+
+	StarweaverLeggings: {
+		DisplayName: Starweaver Leggings
+		Tooltip: Vanity item.
+	}
+
+	TrialboundMask: {
+		DisplayName: Trialbound Mask
+		Tooltip: Vanity item.
+	}
+
+	TrialboundBreastplate: {
+		DisplayName: Trialbound Breastplate
+		Tooltip: Vanity item.
+	}
+
+	TrialboundGreaves: {
+		DisplayName: Trialbound Greaves
+		Tooltip: Vanity item.
+	}
 }
 
 Projectiles: {
