@@ -157,15 +157,19 @@ v1.0 采用 **预生成浮空区域 + 传送门访问** 的简化方案，不强
 - 不生成在海洋/世界边界/地牢上方关键区域；
 - 所有新结构可被玩家用配置或兼容性补丁禁用。
 
-### 5.4 当前实现（M6 收尾批次）
+### 5.4 当前实现（M6 收尾批次，第十四批）
 - `TheTapestryGenSystem` 在天空层（约 y=110～200）随机一侧生成 1 座命织浮岛（约 120×38 椭圆），生成前对范围做无方块/无墙/无液体检查，冲突则重试；
-- 浮岛由 `TapestryStone / 命织石` 构成，内部生成 12 簇 `StarWeftOre / 星纬矿`（掉落 `Star Weft / 星纬`），顶部尝试放置前哨宝箱（命织丝/星纬/散线晶/强效治疗药水）；
-- 新增 `TapestryBiome`（图块计数 ≥ 60 激活，无专属音乐占位）与 `TapestryStoneItem / 命织石` 可放置物品；
-- `LoomAltar.RightClick`：击败 Moon Lord 与 H5 后右键可将玩家传送至命织浮岛（优先传送到 `GreatLoomCore / 大织机核心` 附近）；未解锁或无浮岛时显示明确本地化提示；
-- 浮岛顶部中央生成 2×2 `GreatLoomCore / 大织机核心`（可右键查看状态提示），作为 Great Loom 入口原型；
+- 浮岛由 `TapestryStone / 命织石` 构成，内部生成 12 簇 `StarWeftOre / 星纬矿`（掉落 `Star Weft / 星纬`）；
+- **Great Loom 正式竞技场**：在浮岛顶部中央整平 53 格宽（±26）的平坦 `TapestryStone` 战斗平台，中央放置 2×2 `GreatLoomCore / 大织机核心`，两侧各放置 1 座 2×2 发光 `GreatLoomPillar / 大织机守卫柱`；
+- 前哨宝箱移至核心右侧约 36 格处（命织丝/星纬/散线晶/强效治疗药水）；
+- **命织天幕植被**：岛表生成 3 棵 `Mothwood + GossamerLeaves` 树、最多约 26 株发光 `TapestryBloom / 命织花` 与约 10 个 `MothlightNode` 光源，避开中央竞技场；
+- 新增 `TapestryBiome`（图块计数 ≥ 60 激活，计数包含命织石/星纬矿/守卫柱/命织花）与 `TapestryStoneItem / 命织石` 可放置物品；
+- 新增命织天幕自然敌人：`Tapestry Wisp`、`Tapestry Mirror Moth`、`Tapestry Loom Sentinel`（详见 `09_ENEMIES.md`）；
+- `LoomAltar.RightClick`：击败 Moon Lord 与 H5 后右键可将玩家传送至命织浮岛（优先传送到 `GreatLoomCore` 附近）；未解锁或无浮岛时显示明确本地化提示；
+- `WeftTrialSystem` 开启试炼时会优先将场地中心解析到附近 `GreatLoomCore`，使试炼以正式竞技场为中心；
 - 配置项：`GenerateTapestry`（默认开启）；`/vtest tapestry` 可直接定位并传送用于测试；
 - PM2–PM7 召唤物（`Mothqueen Crown`、`Star Spindle Key`、`Frayed Eye`、`Echo Chime`、`Unwoven Crown`、`Last Spindle`）已同时支持在 `LoomAltar` 或 `GreatLoomCore` 附近使用；
-- 后续再补充 Great Loom 核心竞技场正式场地/节点、浮岛敌人/植被与正式美术。
+- 后续仅需在 M7 做正式美术与平衡验收。
 
 ---
 

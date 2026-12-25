@@ -158,43 +158,193 @@ namespace Veilward.Systems.WorldGeneration
 				}
 			}
 
-			PlaceGreatLoomCore(centerX, top, centerY, bottom, stoneType);
-			PlaceOutpostChest(centerX + 26, top, centerY, stoneType);
+			BuildArena(centerX, top, centerY, bottom, stoneType);
+			PlaceOutpostChest(centerX + 36, top, centerY, stoneType);
+			DecorateIsland(centerX, top, centerY, bottom, stoneType);
 		}
 
-		private static void PlaceGreatLoomCore(int centerX, int top, int centerY, int bottom, int stoneType)
+		private static void BuildArena(int centerX, int top, int centerY, int bottom, int stoneType)
 		{
-			int coreType = ModContent.TileType<GreatLoomCore>();
-			for (int y = top + 3; y < bottom; y++)
+			int arenaY = top + 5;
+			int halfWidth = 26;
+
+			for (int x = centerX - halfWidth; x <= centerX + halfWidth; x++)
 			{
-				if (!WorldGen.InWorld(centerX, y, 4))
+				for (int y = top - 2; y < arenaY; y++)
 				{
-					continue;
-				}
-				Tile floor = Main.tile[centerX, y];
-				if (!floor.HasTile || floor.TileType != stoneType)
-				{
-					continue;
-				}
-				if (Main.tile[centerX, y - 1].HasTile || Main.tile[centerX, y - 2].HasTile)
-				{
-					continue;
+					if (!WorldGen.InWorld(x, y, 2))
+					{
+						continue;
+					}
+					Tile clear = Main.tile[x, y];
+					clear.HasTile = false;
+					clear.LiquidAmount = 0;
+					clear.WallType = WallID.None;
 				}
 
-				int coreX = centerX - 1;
-				for (int x = coreX; x <= coreX + 1; x++)
+				for (int y = arenaY; y <= arenaY + 1; y++)
 				{
-					for (int cy = y - 2; cy <= y - 1; cy++)
+					if (!WorldGen.InWorld(x, y, 2))
 					{
-						if (WorldGen.InWorld(x, cy, 2))
-						{
-							Tile clearTile = Main.tile[x, cy];
-							clearTile.HasTile = false;
-						}
+						continue;
+					}
+					Tile floor = Main.tile[x, y];
+					floor.HasTile = true;
+					floor.TileType = (ushort)stoneType;
+					floor.WallType = WallID.None;
+					floor.LiquidAmount = 0;
+				}
+			}
+
+			int coreType = ModContent.TileType<GreatLoomCore>();
+			int pillarType = ModContent.TileType<GreatLoomPillar>();
+
+			PlaceArenaObject(centerX - 1, arenaY, coreType);
+			PlaceArenaObject(centerX - 25, arenaY, pillarType);
+			PlaceArenaObject(centerX + 23, arenaY, pillarType);
+		}
+
+		private static void PlaceArenaObject(int leftX, int floorY, int type)
+		{
+			for (int x = leftX; x <= leftX + 1; x++)
+			{
+				for (int y = floorY - 2; y <= floorY - 1; y++)
+				{
+					if (WorldGen.InWorld(x, y, 2))
+					{
+						Tile clearTile = Main.tile[x, y];
+						clearTile.HasTile = false;
 					}
 				}
-				WorldGen.PlaceObject(coreX, y - 1, coreType, mute: true);
-				return;
+			}
+
+			WorldGen.PlaceObject(leftX, floorY - 1, type, mute: true);
+		}
+
+		private static void DecorateIsland(int centerX, int top, int centerY, int bottom, int stoneType)
+		{
+			int bloomType = ModContent.TileType<TapestryBloom>();
+			int nodeType = ModContent.TileType<MothlightNode>();
+			int woodType = ModContent.TileType<Mothwood>();
+			int leafType = ModContent.TileType<GossamerLeaves>();
+
+			int[] treeOffsets = { -50, -39, 48 };
+			for (int i = 0; i < treeOffsets.Length; i++)
+			{
+				int x = centerX + treeOffsets[i];
+				int surfaceY = FindIslandSurface(x, top, bottom, stoneType);
+				if (surfaceY < 0)
+				{
+					continue;
+				}
+				PlaceTapestryTree(x, surfaceY, woodType, leafType, 7 + (i % 2));
+			}
+
+			int left = centerX - 56;
+			int right = centerX + 56;
+
+			int placedFlowers = 0;
+			for (int attempt = 0; attempt < 140 && placedFlowers < 26; attempt++)
+			{
+				int x = Main.rand.Next(left, right + 1);
+				if (Math.Abs(x - centerX) <= 30)
+				{
+					continue;
+				}
+				int surfaceY = FindIslandSurface(x, top, bottom, stoneType);
+				if (surfaceY < 0 || Main.tile[x, surfaceY - 1].HasTile)
+				{
+					continue;
+				}
+				if (WorldGen.PlaceObject(x, surfaceY - 1, bloomType, mute: true))
+				{
+					placedFlowers++;
+				}
+			}
+
+			int placedNodes = 0;
+			for (int attempt = 0; attempt < 90 && placedNodes < 10; attempt++)
+			{
+				int x = Main.rand.Next(left, right + 1);
+				if (Math.Abs(x - centerX) <= 29)
+				{
+					continue;
+				}
+				int surfaceY = FindIslandSurface(x, top, bottom, stoneType);
+				if (surfaceY < 0 || Main.tile[x, surfaceY - 1].HasTile)
+				{
+					continue;
+				}
+				if (WorldGen.PlaceObject(x, surfaceY - 1, nodeType, mute: true))
+				{
+					placedNodes++;
+				}
+			}
+		}
+
+		private static int FindIslandSurface(int x, int top, int bottom, int stoneType)
+		{
+			int oreType = ModContent.TileType<StarWeftOre>();
+			for (int y = Math.Max(1, top - 2); y <= bottom; y++)
+			{
+				if (!WorldGen.InWorld(x, y, 2))
+				{
+					continue;
+				}
+				Tile tile = Main.tile[x, y];
+				if (tile.HasTile && (tile.TileType == stoneType || tile.TileType == oreType))
+				{
+					return y;
+				}
+			}
+			return -1;
+		}
+
+		private static void PlaceTapestryTree(int x, int groundY, int woodType, int leafType, int height)
+		{
+			int topY = groundY - height;
+			for (int y = topY - 3; y < groundY; y++)
+			{
+				if (!WorldGen.InWorld(x, y, 2))
+				{
+					return;
+				}
+				if (Main.tile[x, y].HasTile)
+				{
+					return;
+				}
+			}
+
+			for (int y = groundY - 1; y >= topY; y--)
+			{
+				if (WorldGen.InWorld(x, y))
+				{
+					WorldGen.PlaceTile(x, y, woodType, mute: true, forced: true);
+				}
+			}
+
+			for (int dx = -2; dx <= 2; dx++)
+			{
+				for (int dy = -2; dy <= 1; dy++)
+				{
+					int lx = x + dx;
+					int ly = topY + dy - 1;
+					if (!WorldGen.InWorld(lx, ly))
+					{
+						continue;
+					}
+					if (Math.Abs(dx) == 2 && (dy == -2 || dy == 1))
+					{
+						continue;
+					}
+					Tile leafTile = Main.tile[lx, ly];
+					if (leafTile.HasTile)
+					{
+						continue;
+					}
+					leafTile.HasTile = true;
+					leafTile.TileType = (ushort)leafType;
+				}
 			}
 		}
 

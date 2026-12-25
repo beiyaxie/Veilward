@@ -12,7 +12,7 @@
 | M4 Pre-Hardmode 主线 | 完成 | P2 The Needlefang、P3 Loomwarden、P4 The Unraveling Hand；Loom Sanctum；Spool Mimic；Silkstorm 基础；Mothkeeper；P1–P4 装备闭环与收藏品 |
 | M5 Hardmode 主线 H1–H5 | 完成 | Spindle Wraith、The Spoolwyrm、The Frayed Choir、Stitchwork Colossus、The Unraveling Herald；Unwoven Depths；Spindlewright；H1–H5 全部装备、收藏品、BossChecklist |
 | M5 Hardmode 收尾 | 基本完成 | M3 Stitchbound Knight、M4 Needlewing Matriarch、Archivist 城镇 NPC、Unraveling Tide 5 波事件、Tidecaller、Tide Herald |
-| M6 Post-Moon Lord | 主线 + NPC + Tapestry + Mini + 事件/试炼完成 | PM1–PM7、5 城镇 NPC、6 Mini、命织浮岛/GreatLoomCore、Loomquake、Weft Trials 已完成原型；余正式竞技场、浮岛敌人/植被 |
+| M6 Post-Moon Lord | 完成（原型闭环） | PM1–PM7、5 城镇 NPC、6 Mini、命织浮岛/GreatLoomCore、Loomquake、Weft Trials、正式竞技场与浮岛敌人/植被全部完成 |
 | M7 Beta 收尾 | 未开始 | 平衡、正式美术/音频、完整 QA、工坊发布 |
 
 ## 2. 内容清单
@@ -30,10 +30,10 @@
 - The Weaver、Mothkeeper、Spindlewright、The Archivist、The Returned
 
 ### 区域 / 事件 / 结构
-- 区域：Gossamer Reach、Unwoven Depths（区域计数 + 敌人 + 宝箱 + 矿石）、The Tapestry（命织浮岛 + 命织石 + 星纬矿 + 前哨宝箱）
-- 结构：Loom Sanctum（生成 + Loom Altar + 宝箱 + 战斗大厅 + 命织浮岛传送）；The Tapestry（命织浮岛 + 前哨宝箱 + GreatLoomCore 入口原型）
+- 区域：Gossamer Reach、Unwoven Depths（区域计数 + 敌人 + 宝箱 + 矿石）、The Tapestry（命织浮岛 + 命织石 + 星纬矿 + 前哨宝箱 + 3 种自然敌人 + 植被）
+- 结构：Loom Sanctum（生成 + Loom Altar + 宝箱 + 战斗大厅 + 命织浮岛传送）；The Tapestry（命织浮岛 + 前哨宝箱 + GreatLoomCore 正式竞技场 + 双 GreatLoomPillar）
 - 事件 / 挑战：Mothfall、Silkstorm（基础）、Unraveling Tide（5 波 + 事件精英）、Loomquake（4 波 + 3 种震荡敌人）、Weft Trials（5 Tier 连续 Boss 回响 + 记录/奖励）
-- 待实现：Great Loom 核心竞技场正式场地、命织天幕敌人/植被
+- 待实现：无大型内容缺口；进入 M7 平衡、正式美术/音效与验收
 
 ### 调试命令
 ```text
@@ -73,14 +73,13 @@
 
 ## 4. 当前已知限制 / 待办
 
-- 网络推送多次失败：本地 `master` 可能领先 `origin/master`，需在恢复后补推；
-- Great Loom 核心竞技场正式场地、命织天幕敌人/植被尚未实现；
-- PM2–PM7 召唤物已同时支持织机圣所祭坛与命织浮岛 `GreatLoomCore` 附近使用，后续可正式迁移到 Great Loom 核心竞技场；
 - 部分旧设计文档仍含历史 Weave 描述，但对应已实现的 Boss 文档均已重写为常规化版本；
-- 所有美术/音效为原型占位，平衡数值尚未经过完整实战验证。
+- 所有美术/音效为原型占位，平衡数值尚未经过完整实战验证；
+- PM2–PM7 召唤物已同时支持织机圣所祭坛与命织浮岛 `GreatLoomCore` 附近使用；
+- Weft Trials 试炼回响仅保护主线 Boss 本体不掉主线进度/掉落，Boss 召唤的小怪未单独屏蔽普通掉落（原型阶段可接受）。
 
 ## 5. 下一步（按顺序）
 
-1. Great Loom 核心竞技场正式场地、命织天幕敌人/植被；
-2. 旧内容回顾与 M7 平衡（数值/掉落/配方），正式美术/音效；
-3. 完整验收（单人/多人/服务器）、工坊发布。
+1. M7 平衡：回顾各阶段数值、掉落、配方、Boss 实战节奏，补齐调试命令与文档；
+2. 正式美术/音效替换与本地化补全；
+3. 完整验收（单人/多人/专用服务器 + 常用模组兼容）、Workshop 发布准备。

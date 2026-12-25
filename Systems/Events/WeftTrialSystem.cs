@@ -13,6 +13,7 @@ using Veilward.Content.Items.Accessories;
 using Veilward.Content.Items.Materials;
 using Veilward.Content.NPCs;
 using Veilward.Content.NPCs.Bosses;
+using Veilward.Content.Tiles;
 
 namespace Veilward.Systems.Events
 {
@@ -215,13 +216,38 @@ namespace Veilward.Systems.Events
 			Tier = tier;
 			Step = 0;
 			_sequence = sequence;
-			_arenaCenter = arenaCenter;
+			_arenaCenter = ResolveArenaCenter(arenaCenter);
 			_elapsedTicks = 0;
 			_spawnDelay = InitialSpawnDelay;
 			_currentNpcIndex = -1;
 
 			Notify("Mods.Veilward.Events.WeftTrials.Start", new Color(180, 230, 230), tier);
 			SyncState();
+		}
+
+		private static Vector2 ResolveArenaCenter(Vector2 requested)
+		{
+			int tileX = (int)(requested.X / 16f);
+			int tileY = (int)(requested.Y / 16f);
+			int coreType = ModContent.TileType<GreatLoomCore>();
+
+			for (int x = tileX - 60; x <= tileX + 60; x++)
+			{
+				for (int y = tileY - 45; y <= tileY + 45; y++)
+				{
+					if (!WorldGen.InWorld(x, y))
+					{
+						continue;
+					}
+					Tile tile = Main.tile[x, y];
+					if (tile.HasTile && tile.TileType == coreType)
+					{
+						return new Vector2((x + 1) * 16f, (y + 1) * 16f);
+					}
+				}
+			}
+
+			return requested;
 		}
 
 		private void AdvanceStep()

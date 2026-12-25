@@ -1391,6 +1391,9 @@ NPCs: {
 	QuakeShard.DisplayName: 震击碎片
 	QuakeWraith.DisplayName: 震线幻影
 	QuakeLoomEcho.DisplayName: 织机回响构装
+	TapestryWisp.DisplayName: 命织灵光
+	TapestryMirrorMoth.DisplayName: 命织镜蛾
+	TapestryLoomSentinel.DisplayName: 命织织机哨兵
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -1636,6 +1639,9 @@ Tiles: {
 		MapEntry: 大织机核心
 		Message: 大织机核心缓缓转动…… 最后的命运丝线在此汇聚。
 	}
+
+	TapestryBloom.MapEntry: 命织花
+	GreatLoomPillar.MapEntry: 大织机守卫柱
 }
 
 Biomes: {

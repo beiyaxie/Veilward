@@ -120,22 +120,17 @@
 
 ## 4. 普通敌人：The Tapestry / 命织天幕
 
-| ID/工作名 | 中文名 | 类型 | 行为/定位 | 主要掉落 |
+### 当前实现（M6 收尾批次，第十四批）
+| 敌人 | 类型 | 生命 / 伤害 / 防御 | 行为 | 主要掉落 |
 |---|---|---|---|---|
-| `enemy_tapestry_moth` | 命织蛾 | 飞行 | 大范围鳞粉、远程弹 | 命织丝、星鳞 |
-| `enemy_star_threadling` | 星丝幼体 | 漂浮 | 追踪星丝、分裂 | 星纬碎片 |
-| `enemy_weft_phantom` | 纬线幽灵 | 漂浮/穿透 | 穿墙接近、短距传送 | 星纬、幻丝 |
-| `enemy_loomguard_drone` | 织机守卫机 | 构装飞行 | 激光/弹幕阵列 | 织机核心碎片、星纬 |
-| `enemy_frayed_seraph` | 散线天使 | 精英 | 高机动、圣光与散线弹 | 高阶 Sigil 材料 |
-| `enemy_unwoven_knight` | 未织骑士 | 地面 | 冲锋/盾击/战吼 | 高阶护甲材料 |
-| `enemy_star_spinner` | 星纺蛛 | 地面/墙面 | 布置星丝网、远程 | 星纬、命织丝 |
-| `critter_paper_moth` | 纸蛾 | 小动物/环境 | 氛围生物 | 装饰/Lore |
+| `Tapestry Wisp / 命织灵光` | 飞行 | 900 / 55 / 15 | 保持距离盘旋，约 2.3 秒发射一枚追踪弹 | `Tapestry Thread` 1～2、`Star Weft` 50%、`Frayed Crystal` 50% |
+| `Tapestry Mirror Moth / 命织镜蛾` | 飞行 | 1100 / 60 / 20 | 盘旋后冲刺，冲刺瞬间发射两发扇形弹 | `Tapestry Thread` 1～2、`Star Weft` 50%、`Frayed Crystal` 25% |
+| `Tapestry Loom Sentinel / 命织织机哨兵` | 地面 | 1500 / 75 / 30 | 地面追击，蓄力后跳跃冲撞 | `Tapestry Thread` 1～3、`Star Weft` 50%、`Frayed Crystal` 50%、`Loom Core` 10% |
 
-### 生成规则（草案）
-- 仅 Post-Moon Lord 通过 Great Loom 传送门进入 The Tapestry 后；
-- 每块区域固定生成点 + 少量动态生成；
-- 击败 PM1 后解锁；PM2/PM3/PM4 扩展敌人池；
-- 不允许在最终 Boss 过场中生成。
+### 生成规则
+- 仅在 Post-Moon Lord（`NPC.downedMoonlord`）且玩家处于 `TapestryBiome / 命织天幕` 时通过 `SpawnModBiomes` 自然生成；
+- 生成权重约 0.08～0.12，三种敌人可同时出现在浮岛地表与上空；
+- 全部标记 `MPAllowedEnemies`，支持多人自然生成与掉落同步。
 
 ---
 

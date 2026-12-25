@@ -12,7 +12,9 @@ namespace Veilward.Systems.Biomes
 		{
 			TapestryTileCount =
 				tileCounts[ModContent.TileType<TapestryStone>()] +
-				tileCounts[ModContent.TileType<StarWeftOre>()];
+				tileCounts[ModContent.TileType<StarWeftOre>()] +
+				tileCounts[ModContent.TileType<GreatLoomPillar>()] +
+				tileCounts[ModContent.TileType<TapestryBloom>()];
 		}
 
 		public override void OnWorldUnload()

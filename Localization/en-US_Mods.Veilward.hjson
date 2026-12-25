@@ -1391,6 +1391,9 @@ NPCs: {
 	QuakeShard.DisplayName: Quake Shard
 	QuakeWraith.DisplayName: Quake Wraith
 	QuakeLoomEcho.DisplayName: Loom Echo Construct
+	TapestryWisp.DisplayName: Tapestry Wisp
+	TapestryMirrorMoth.DisplayName: Tapestry Mirror Moth
+	TapestryLoomSentinel.DisplayName: Tapestry Loom Sentinel
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -1636,6 +1639,9 @@ Tiles: {
 		MapEntry: Great Loom Core
 		Message: The Great Loom's heart turns slowly... The final threads of fate gather here.
 	}
+
+	TapestryBloom.MapEntry: Tapestry Bloom
+	GreatLoomPillar.MapEntry: Great Loom Pillar
 }
 
 Biomes: {

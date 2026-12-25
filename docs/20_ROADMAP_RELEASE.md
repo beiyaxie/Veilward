@@ -14,7 +14,7 @@
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
-| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + NPC + Tapestry + 6 Mini + GreatLoomCore + Loomquake + Weft Trials 完成（余正式竞技场、浮岛敌人/植被与 M7 美术/平衡收尾） |
+| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + NPC + Tapestry + 6 Mini + GreatLoomCore + Loomquake + Weft Trials + 正式竞技场/浮岛敌人与植被完成（余 M7 美术/平衡/验收收尾） |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
@@ -298,7 +298,7 @@
 - [x] `docs/12_WORLDGEN.md`、`docs/22_DEV_STATUS.md` 同步；
 - [x] `Loomquake / 织机震荡` 事件（`Loom Pulse`、4 波、3 种震荡敌人、`Quake Thread`）已完成（见 8L）；
 - [x] `Weft Trials / 纬线试炼` 5 Tier 挑战、记录与奖励已完成（见 8M）；
-- [ ] Great Loom 正式竞技场节点/锁定、浮岛敌人/植被。
+- [x] Great Loom 正式竞技场、浮岛敌人与植被已完成（见 8N）。
 
 ## 8L. M6 当前实现进度（第十二批）
 - [x] `LoomquakeSystem` 织机震荡事件（4 波、状态存档/同步、`EnableLoomquake` 配置）；
@@ -317,6 +317,15 @@
 - [x] 奖励：`Trial Thread / 试炼纬线`、`Star Weft`、`Quake Thread`，Tier 5 首通额外 `Weftbound Emblem / 纬缚徽记`；
 - [x] 记录最高通关阶数与各阶最佳用时（`WeftTrialsHighestCleared`、`WeftTrialsBest1..5`）；
 - [x] `/vtest weft|weft2|weft3|weft4|weft5`、`/vtest kit` 补充与中英文本地化。
+
+## 8N. M6 当前实现进度（第十四批，竞技场与浮岛生态）
+- [x] 命织浮岛顶部中央整平 53 格宽 `TapestryStone` 正式竞技场平台，核心居中，两侧生成 2×2 `GreatLoomPillar / 大织机守卫柱`；
+- [x] 前哨宝箱移至核心右侧约 36 格，避免与竞技场重叠；
+- [x] 浮岛植被：3 棵 `Mothwood + GossamerLeaves` 树、最多约 26 株 `TapestryBloom / 命织花`、约 10 个 `MothlightNode` 光源；
+- [x] `TapestryBiomeSystem` 计数纳入 `GreatLoomPillar` 与 `TapestryBloom`；
+- [x] 命织天幕自然敌人：`Tapestry Wisp / 命织灵光`、`Tapestry Mirror Moth / 命织镜蛾`、`Tapestry Loom Sentinel / 命织织机哨兵`（Post-ML + `TapestryBiome` 生成，支持多人）；
+- [x] `WeftTrialSystem` 开启试炼时优先将场地中心解析到附近 `GreatLoomCore`；
+- [x] 中英文本地化、`09_ENEMIES.md`、`12_WORLDGEN.md` 与状态文档同步。
 
 ## 8I. M6 当前实现进度（第九批）
 - [x] `TheTapestryGenSystem` 命织浮岛生成（椭圆主岛、星纬矿簇、前哨宝箱）；
