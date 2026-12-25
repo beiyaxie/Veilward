@@ -12,8 +12,8 @@
 | M1 | 0.1.x | 技术冒烟测试：最小内容可构建、加载、本地化、多人 | 完成 |
 | M2 | 0.2.x | ~~核心机制原型：Weave + Oath/Sigil~~ | 已取消（2026-12-24 常规化决策，代码已移除） |
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
-| M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 未开始 |
-| M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 未开始 |
+| M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
+| M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 进行中（H1 原型） |
 | M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 未开始 |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
@@ -143,7 +143,19 @@
 - [x] P4 `The Unraveling Hand / 散线之手` 原型（阶段破绽、巨掌拍击、横扫、散线雨、手骸召唤、必掉散线结）；
 - [x] P4 装备闭环：`Frayed Offering`、5 武器（断线之手/散线弩/散线射线/手骸召唤杖/断线）+ 散线指环；
 - [x] P4 Boss Checklist 注册与 `/vtest boss4|gear4|progress4`；
-- [ ] P3/P4 奖杯/面具、织机圣所入口与深层结构细化、平衡验收与正式美术。
+- [x] P3/P4 奖杯与面具（可放置奖杯 + 时装面具 + Boss Checklist 收藏品）；
+- [ ] 织机圣所入口与深层结构细化、Pre-HM 平衡验收与正式美术。
+
+---
+
+## 6A. M5 当前实现进度（第一批）
+- [x] H1 `Spindle Wraith / 纺锤幽影` 原型（阶段破绽、瞬移斩、追踪纺锤、交叉分身、追踪幽影弹、必掉纺锤幽核）；
+- [x] `Wraith Spindle / 幽影纺锤` 与多人召唤包；
+- [x] H1 装备闭环：5 武器（幽影纺刃/幽影弓/幽影法杖/纺锤灵杖/幽丝）+ 纺锤幽影 4 件护甲 + 幽影张力；
+- [x] H1 Boss Checklist 注册与 `/vtest boss5|gear5|progress5`；
+- [ ] H1 奖杯/面具；
+- [ ] Unwoven Depths 世界生成与 H1 天候/区域细化；
+- [ ] Spindlewright NPC 与 HM 商店/合成站。
 
 ---
 

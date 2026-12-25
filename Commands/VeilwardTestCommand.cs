@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|boss|boss2|boss3|boss4|stalker|mimic|weaver|mothkeeper|mothfall|silkstorm|progress|progress2|progress3|progress4|reach|sanctum|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|boss|boss2|boss3|boss4|boss5|stalker|mimic|weaver|mothkeeper|mothfall|silkstorm|progress|progress2|progress3|progress4|progress5|reach|sanctum|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -49,6 +49,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<LoomSeal>(), 5);
 					GiveItem(player, ModContent.ItemType<UnraveledKnot>(), 10);
 					GiveItem(player, ModContent.ItemType<FrayedOffering>(), 5);
+					GiveItem(player, ModContent.ItemType<SpindleWraithCore>(), 10);
+					GiveItem(player, ModContent.ItemType<WraithSpindle>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -107,6 +109,20 @@ namespace Veilward.Commands
 					caller.Reply("P4 Unraveling Hand gear granted.", Color.LightGreen);
 					break;
 
+				case "gear5":
+					GiveItem(player, ModContent.ItemType<WraithSpindleblade>(), 1);
+					GiveItem(player, ModContent.ItemType<SpindleWraithBow>(), 1);
+					GiveItem(player, ModContent.ItemType<WraithSpindleStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<SpindleWispStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<WraithThread>(), 1);
+					GiveItem(player, ModContent.ItemType<WraithsTension>(), 1);
+					GiveItem(player, ModContent.ItemType<SpindleWraithMask>(), 1);
+					GiveItem(player, ModContent.ItemType<SpindleWraithHood>(), 1);
+					GiveItem(player, ModContent.ItemType<SpindleWraithBreastplate>(), 1);
+					GiveItem(player, ModContent.ItemType<SpindleWraithGreaves>(), 1);
+					caller.Reply("H1 Spindle Wraith gear granted.", Color.LightGreen);
+					break;
+
 				case "boss":
 					int bossIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<MothlightMatron>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -141,6 +157,15 @@ namespace Veilward.Commands
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss4Index);
 					}
 					caller.Reply("Spawned The Unraveling Hand.", Color.LightGreen);
+					break;
+
+				case "boss5":
+					int boss5Index = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<SpindleWraith>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss5Index);
+					}
+					caller.Reply("Spawned Spindle Wraith.", Color.LightGreen);
 					break;
 
 				case "stalker":
@@ -207,6 +232,11 @@ namespace Veilward.Commands
 				case "progress4":
 					ModContent.GetInstance<VeilwardWorld>().MarkUnravelingHandDefeated();
 					caller.Reply("Marked The Unraveling Hand as defeated.", Color.LightGreen);
+					break;
+
+				case "progress5":
+					ModContent.GetInstance<VeilwardWorld>().MarkSpindleWraithDefeated();
+					caller.Reply("Marked Spindle Wraith as defeated.", Color.LightGreen);
 					break;
 
 				case "reach":

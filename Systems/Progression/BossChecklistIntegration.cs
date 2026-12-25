@@ -64,7 +64,12 @@ namespace Veilward.Systems.Progression
 				Dictionary<string, object> loomwardenData = new Dictionary<string, object>
 				{
 					["spawnItems"] = ModContent.ItemType<LoomSeal>(),
-					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.Loomwarden.SpawnInfo")
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.Loomwarden.SpawnInfo"),
+					["collectibles"] = new List<int>
+					{
+						ModContent.ItemType<LoomwardenTrophy>(),
+						ModContent.ItemType<LoomwardenMask>()
+					}
 				};
 
 				bossChecklist.Call(
@@ -79,7 +84,12 @@ namespace Veilward.Systems.Progression
 				Dictionary<string, object> unravelingHandData = new Dictionary<string, object>
 				{
 					["spawnItems"] = ModContent.ItemType<FrayedOffering>(),
-					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.TheUnravelingHand.SpawnInfo")
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.TheUnravelingHand.SpawnInfo"),
+					["collectibles"] = new List<int>
+					{
+						ModContent.ItemType<UnravelingHandTrophy>(),
+						ModContent.ItemType<UnravelingHandMask>()
+					}
 				};
 
 				bossChecklist.Call(
@@ -90,6 +100,21 @@ namespace Veilward.Systems.Progression
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedUnravelingHand),
 					ModContent.NPCType<TheUnravelingHand>(),
 					unravelingHandData);
+
+				Dictionary<string, object> spindleWraithData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<WraithSpindle>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.SpindleWraith.SpawnInfo")
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"SpindleWraith",
+					6.0f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedSpindleWraith),
+					ModContent.NPCType<SpindleWraith>(),
+					spindleWraithData);
 			}
 			catch (Exception exception)
 			{

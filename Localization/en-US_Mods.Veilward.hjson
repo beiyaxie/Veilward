@@ -310,6 +310,87 @@ Items: {
 		DisplayName: Unraveling Band
 		Tooltip: Increases magic and summon damage by 8%.
 	}
+
+	LoomwardenTrophy: {
+		DisplayName: Loomwarden Trophy
+		Tooltip: A placeable trophy commemorating victory over the Loomwarden.
+	}
+
+	LoomwardenMask: {
+		DisplayName: Loomwarden Mask
+		Tooltip: A vanity mask shaped like the Loomwarden.
+	}
+
+	UnravelingHandTrophy: {
+		DisplayName: Unraveling Hand Trophy
+		Tooltip: A placeable trophy commemorating victory over The Unraveling Hand.
+	}
+
+	UnravelingHandMask: {
+		DisplayName: Unraveling Hand Mask
+		Tooltip: A vanity mask shaped like The Unraveling Hand.
+	}
+
+	SpindleWraithCore: {
+		DisplayName: Spindle Wraith Core
+		Tooltip: A spectral core dropped by the Spindle Wraith. Used to craft H1 gear.
+	}
+
+	WraithSpindle: {
+		DisplayName: Wraith Spindle
+		Tooltip: Summons the Spindle Wraith when used underground. Consumed on use.
+	}
+
+	WraithSpindleblade: {
+		DisplayName: Wraith Spindleblade
+		Tooltip: A fast spectral blade with strong knockback.
+	}
+
+	SpindleWraithBow: {
+		DisplayName: Spindle Wraith Bow
+		Tooltip: Fires a pair of spectral arrows.
+	}
+
+	WraithSpindleStaff: {
+		DisplayName: Wraith Spindle Staff
+		Tooltip: Fires a piercing spectral bolt.
+	}
+
+	SpindleWispStaff: {
+		DisplayName: Spindle Wisp Staff
+		Tooltip: Summons a Spindle Wisp to fight for you.
+	}
+
+	WraithThread: {
+		DisplayName: Wraith Thread
+		Tooltip: Fires a seeking thread that pierces enemies.
+	}
+
+	WraithsTension: {
+		DisplayName: Wraith's Tension
+		Tooltip: Increases melee and ranged critical strike chance by 8% and movement speed by 5%.
+	}
+
+	SpindleWraithMask: {
+		DisplayName: Spindle Wraith Mask
+		Tooltip: Increases melee critical strike chance by 4%.
+	}
+
+	SpindleWraithHood: {
+		DisplayName: Spindle Wraith Hood
+		Tooltip: Increases ranged critical strike chance by 4%.
+	}
+
+	SpindleWraithBreastplate: {
+		DisplayName: Spindle Wraith Breastplate
+		Tooltip: Increases melee and ranged damage by 5%.
+		SetBonus: Spindle Wraith set: increases melee and ranged critical strike chance by 8% and movement speed by 5%.
+	}
+
+	SpindleWraithGreaves: {
+		DisplayName: Spindle Wraith Greaves
+		Tooltip: Increases movement speed by 5%.
+	}
 }
 
 Projectiles: {
@@ -338,6 +419,13 @@ Projectiles: {
 	UnravelingSlamProjectile.DisplayName: Unraveling Slam
 	FrayedRainProjectile.DisplayName: Frayed Rain
 	HandshardMinionProjectile.DisplayName: Handshard
+	WraithSpindleProjectile.DisplayName: Wraith Spindle
+	WraithCloneProjectile.DisplayName: Wraith Clone
+	WraithOrbProjectile.DisplayName: Wraith Orb
+	WraithArrowProjectile.DisplayName: Wraith Arrow
+	WraithBoltProjectile.DisplayName: Wraith Bolt
+	WraithThreadProjectile.DisplayName: Wraith Thread
+	SpindleWispMinionProjectile.DisplayName: Spindle Wisp
 }
 
 NPCs: {
@@ -354,6 +442,7 @@ NPCs: {
 	Loomwarden.DisplayName: Loomwarden
 	TheUnravelingHand.DisplayName: The Unraveling Hand
 	Handshard.DisplayName: Handshard
+	SpindleWraith.DisplayName: Spindle Wraith
 
 	Mothkeeper: {
 		DisplayName: Mothkeeper
@@ -422,6 +511,11 @@ Buffs: {
 		DisplayName: Handshard
 		Description: A Handshard fights alongside you.
 	}
+
+	SpindleWispMinionBuff: {
+		DisplayName: Spindle Wisp
+		Description: A Spindle Wisp fights alongside you.
+	}
 }
 
 Tiles: {
@@ -438,6 +532,8 @@ Tiles: {
 	}
 
 	NeedlefangTrophyTile.MapEntry: Needlefang Trophy
+	LoomwardenTrophyTile.MapEntry: Loomwarden Trophy
+	UnravelingHandTrophyTile.MapEntry: Unraveling Hand Trophy
 }
 
 Biomes: {
@@ -469,6 +565,7 @@ Events: {
 	SilkLureNeedsBiome: The Silk Lure must be used in Gossamer Reach.
 	LoomSealNeedsAltar: The Loom Seal must be used near a Loom Altar in the Loom Sanctum.
 	FrayedOfferingNeedsBiome: The Frayed Offering must be used in Gossamer Reach.
+	WraithSpindleNeedsUnderground: The Wraith Spindle must be used underground or in the cavern layer.
 }
 
 Status: {
@@ -476,6 +573,7 @@ Status: {
 	NeedlefangDefeated: The caverns tremble as the Needlefang falls... Mothkeeper may now be willing to move in.
 	LoomwardenDefeated: The Loom Sanctum falls silent... The Loomwarden's watch has ended.
 	UnravelingHandDefeated: The frayed hand dissolves into drifting threads... Pre-Hardmode's main path is complete.
+	SpindleWraithDefeated: The wraith's spindle falls silent... Spindlewright may now be willing to move in.
 }
 
 WorldGen: {
@@ -488,6 +586,7 @@ BossChecklist: {
 	TheNeedlefang.SpawnInfo: Use a Serrated Lure underground or in the cavern layer.
 	Loomwarden.SpawnInfo: Use a Loom Seal near a Loom Altar in the Loom Sanctum.
 	TheUnravelingHand.SpawnInfo: Use a Frayed Offering in Gossamer Reach.
+	SpindleWraith.SpawnInfo: Use a Wraith Spindle underground or in the cavern layer.
 }
 
 Configs: {

@@ -310,6 +310,87 @@ Items: {
 		DisplayName: 散线指环
 		Tooltip: 魔法与召唤伤害 +8%。
 	}
+
+	LoomwardenTrophy: {
+		DisplayName: 织机守望者奖杯
+		Tooltip: 可放置的奖杯，纪念击败织机守望者。
+	}
+
+	LoomwardenMask: {
+		DisplayName: 织机守望者面具
+		Tooltip: 形似织机守望者的时装面具。
+	}
+
+	UnravelingHandTrophy: {
+		DisplayName: 散线之手奖杯
+		Tooltip: 可放置的奖杯，纪念击败散线之手。
+	}
+
+	UnravelingHandMask: {
+		DisplayName: 散线之手面具
+		Tooltip: 形似散线之手的时装面具。
+	}
+
+	SpindleWraithCore: {
+		DisplayName: 纺锤幽核
+		Tooltip: 纺锤幽影掉落的幽影核心，用于制作 H1 装备。
+	}
+
+	WraithSpindle: {
+		DisplayName: 幽影纺锤
+		Tooltip: 在地下或洞穴层使用可召唤纺锤幽影。使用后消耗。
+	}
+
+	WraithSpindleblade: {
+		DisplayName: 幽影纺刃
+		Tooltip: 迅捷的幽影利刃，击退较强。
+	}
+
+	SpindleWraithBow: {
+		DisplayName: 幽影弓
+		Tooltip: 每次射出两支幽影箭。
+	}
+
+	WraithSpindleStaff: {
+		DisplayName: 幽影法杖
+		Tooltip: 发射可穿透的幽影弹。
+	}
+
+	SpindleWispStaff: {
+		DisplayName: 纺锤灵杖
+		Tooltip: 召唤一只纺锤灵为你作战。
+	}
+
+	WraithThread: {
+		DisplayName: 幽丝
+		Tooltip: 发射可追踪并穿透敌人的幽影丝线。
+	}
+
+	WraithsTension: {
+		DisplayName: 幽影张力
+		Tooltip: 近战与远程暴击率 +8%，移动速度 +5%。
+	}
+
+	SpindleWraithMask: {
+		DisplayName: 纺锤幽影面甲
+		Tooltip: 近战暴击率 +4%。
+	}
+
+	SpindleWraithHood: {
+		DisplayName: 纺锤幽影兜帽
+		Tooltip: 远程暴击率 +4%。
+	}
+
+	SpindleWraithBreastplate: {
+		DisplayName: 纺锤幽影胸甲
+		Tooltip: 近战与远程伤害 +5%。
+		SetBonus: 纺锤幽影套装：近战与远程暴击率 +8%，移动速度 +5%。
+	}
+
+	SpindleWraithGreaves: {
+		DisplayName: 纺锤幽影护胫
+		Tooltip: 移动速度 +5%。
+	}
 }
 
 Projectiles: {
@@ -338,6 +419,13 @@ Projectiles: {
 	UnravelingSlamProjectile.DisplayName: 散线震击
 	FrayedRainProjectile.DisplayName: 散线雨
 	HandshardMinionProjectile.DisplayName: 手骸
+	WraithSpindleProjectile.DisplayName: 幽影纺锤弹
+	WraithCloneProjectile.DisplayName: 幽影分身
+	WraithOrbProjectile.DisplayName: 幽影追踪弹
+	WraithArrowProjectile.DisplayName: 幽影箭
+	WraithBoltProjectile.DisplayName: 幽影弹
+	WraithThreadProjectile.DisplayName: 幽丝
+	SpindleWispMinionProjectile.DisplayName: 纺锤灵
 }
 
 NPCs: {
@@ -354,6 +442,7 @@ NPCs: {
 	Loomwarden.DisplayName: 织机守望者
 	TheUnravelingHand.DisplayName: 散线之手
 	Handshard.DisplayName: 手骸
+	SpindleWraith.DisplayName: 纺锤幽影
 
 	Mothkeeper: {
 		DisplayName: 守蛾人
@@ -422,6 +511,11 @@ Buffs: {
 		DisplayName: 手骸
 		Description: 一只小型手骸与你并肩作战。
 	}
+
+	SpindleWispMinionBuff: {
+		DisplayName: 纺锤灵
+		Description: 一只纺锤灵与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -438,6 +532,8 @@ Tiles: {
 	}
 
 	NeedlefangTrophyTile.MapEntry: 针牙奖杯
+	LoomwardenTrophyTile.MapEntry: 织机守望者奖杯
+	UnravelingHandTrophyTile.MapEntry: 散线之手奖杯
 }
 
 Biomes: {
@@ -469,6 +565,7 @@ Events: {
 	SilkLureNeedsBiome: 必须在游丝原使用丝暴诱饵。
 	LoomSealNeedsAltar: 必须在织机圣所的织机祭坛附近使用织机印记。
 	FrayedOfferingNeedsBiome: 必须在游丝原使用散线祭品。
+	WraithSpindleNeedsUnderground: 必须在洞穴或地下层使用幽影纺锤。
 }
 
 Status: {
@@ -476,6 +573,7 @@ Status: {
 	NeedlefangDefeated: 洞穴深处传来震颤，针牙倒下了…… 守蛾人现在可能愿意入住。
 	LoomwardenDefeated: 织机圣所陷入沉寂…… 织机守望者的守望结束了。
 	UnravelingHandDefeated: 散线之手化作飘散的丝线…… 血肉之墙前的织线主线已经完成。
+	SpindleWraithDefeated: 幽影的纺锤停止了转动…… 纺锤匠现在可能愿意入住。
 }
 
 WorldGen: {
@@ -488,6 +586,7 @@ BossChecklist: {
 	TheNeedlefang.SpawnInfo: 在地下或洞穴层使用锯齿诱饵。
 	Loomwarden.SpawnInfo: 在织机圣所的织机祭坛附近使用织机印记。
 	TheUnravelingHand.SpawnInfo: 在游丝原使用散线祭品。
+	SpindleWraith.SpawnInfo: 在洞穴或地下层使用幽影纺锤。
 }
 
 Configs: {

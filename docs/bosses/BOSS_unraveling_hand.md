@@ -50,7 +50,7 @@ HP: 9,500（Normal 基准）
   - `Severing Thread` 断线（魔法旋转切割丝线）
 - 饰品：`Unraveling Band` 散线指环（魔法与召唤伤害 +8%）；
 - 首次击败触发状态消息并记录世界进度；
-- 奖杯/面具待实现（后续补齐）。
+- 奖杯 `Unraveling Hand Trophy`（10%）与面具 `Unraveling Hand Mask`（约 14.29%/1/7）已实现；Boss Checklist 收藏品已绑定。
 
 ## 音乐 / 音效 / Lore
 - 音乐：当前使用原版 Boss3 占位；正式版替换为 Threads of Trial 高潮变奏；
@@ -59,4 +59,4 @@ HP: 9,500（Normal 基准）
 
 ## 实现备注
 - 旧草案中的织痕传染/Sever 已取消；
-- 状态：已实现原型（待奖杯/面具、平衡与正式美术）；Boss Checklist 已注册。
+- 状态：已实现原型（待平衡与正式美术）；Boss Checklist 已注册，奖杯/面具已加入收藏品。
