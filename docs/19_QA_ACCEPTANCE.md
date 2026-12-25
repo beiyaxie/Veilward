@@ -43,8 +43,8 @@ dotnet build Veilward.csproj -c Debug -v:minimal -nologo
 -> 0 warnings, 0 errors
 
 hjsoncheck (en-US / zh-Hans)
--> OK en-US_Mods.Veilward.hjson keys=1054
--> OK zh-Hans_Mods.Veilward.hjson keys=1054
+-> OK en-US_Mods.Veilward.hjson keys=1073
+-> OK zh-Hans_Mods.Veilward.hjson keys=1073
 
 tools/qa_check.ps1
 -> QA_RESULT=PASS
@@ -65,7 +65,7 @@ Dedicated server compatibility smoke (2026-12-25, M7 9D)
 - [x] `build.txt` 版本号合法（当前 `0.8.0`）；
 - [x] `description.txt` / `description_workshop.txt` 非模板占位；
 - [x] `icon.png` / `icon_small.png` 存在且非空；
-- [x] `en-US` 与 `zh-Hans` HJSON 键集合完全一致（1054 键，差异 0）；
+- [x] `en-US` 与 `zh-Hans` HJSON 键集合完全一致（1073 键，差异 0）；
 - [x] 所有 `ModItem` / `ModNPC` / `ModTile` 均有中英文条目；
 - [x] 所有内容类贴图存在，所有 `[AutoloadBossHead]` Boss 均有 `_Head_Boss.png`；
 - [x] 所有 `[AutoloadEquip]` 护甲/时装有对应 `_Head/_Body/_Legs.png`，且 Armor 目录下所有 `Item.defense` 装备均已标记 AutoloadEquip；

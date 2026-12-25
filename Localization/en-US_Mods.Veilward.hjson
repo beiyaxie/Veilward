@@ -2106,6 +2106,30 @@ BossChecklist: {
 	TheUnraveler.SpawnInfo: After defeating The Unwoven King, use the Last Spindle near a Loom Altar in the Loom Sanctum.
 }
 
+Guide: {
+	Steps: {
+		P1: Gather Gossamer Silk, Moth Amber and Cobweb, then craft a Gossamer Lure (3 Gossamer Silk + 1 Moth Amber + 1 Cobweb at a Work Bench) and use it in Gossamer Reach to summon the Mothlight Matron.
+		P2: Craft a Serrated Lure (1 Mothlight Dust + 5 Bones + 1 Cobweb at an Anvil) and use it underground or in the cavern layer to summon The Needlefang.
+		P3: Craft a Loom Seal (1 Needle Fang + 3 Gossamer Silk + 3 Spoolstone at an Anvil), then use it near the Loom Altar inside the Loom Sanctum to summon the Loomwarden.
+		P4: Craft a Frayed Offering (1 Warden's Weft + 5 Spoolstone + 3 Gossamer Silk at an Anvil) and use it in Gossamer Reach to summon The Unraveling Hand.
+		Hardmode: Defeat the Wall of Flesh to enter Hardmode, then look for the Unwoven Depths in the cavern layer.
+		H1: Craft a Wraith Spindle (1 Unraveled Knot + 5 Spoolstone + 3 Moth Amber at an Anvil) and use it underground or in the cavern layer to summon the Spindle Wraith.
+		H2: Craft Spoolwyrm Bait (5 Spoolstone + 3 Frayed Crystal + 4 Frayed Silk at a Mythril Anvil) and use it in the Unwoven Depths to summon The Spoolwyrm.
+		H3: Craft the Hymnal of Fraying (1 Spoolwyrm Scale + 5 Frayed Silk + 3 Frayed Crystal at a Mythril Anvil) and use it in the Unwoven Depths to summon The Frayed Choir.
+		H4: Craft a Stitchwork Idol (1 Choir Shard + 8 Frayed Silk + 5 Spoolstone at a Mythril Anvil) and use it in the Unwoven Depths to summon the Stitchwork Colossus.
+		H5: Craft a Herald Token (1 Colossus Stitch + 5 Frayed Crystal + 5 Spoolstone at a Mythril Anvil) and use it near the Loom Altar in the Loom Sanctum to summon The Unraveling Herald.
+		MoonLord: Defeat The Unraveling Herald and the Moon Lord, then right-click the Loom Altar in the Loom Sanctum to travel to The Tapestry.
+		PM1: Craft an Ascendant Sigil (1 Herald's Fray + 5 Frayed Crystal + 5 Spoolstone at a Lunar Crafting Station) and use it near a Loom Altar or Great Loom Core to summon the Loomguard Ascendant.
+		PM2: Craft a Mothqueen Crown (1 Ascendant Loomcore + 5 Frayed Silk + 5 Frayed Crystal at a Lunar Crafting Station) and use it near a Loom Altar or Great Loom Core to summon the Mothqueen Ascendant.
+		PM3: Craft a Star Spindle Key (1 Mothqueen Scale + 5 Frayed Silk + 5 Frayed Crystal at a Lunar Crafting Station) and use it near a Loom Altar or Great Loom Core to summon The Spindle of Stars.
+		PM4: Craft a Frayed Eye (1 Star Spindle Core + 5 Frayed Crystal + 5 Frayed Silk at a Lunar Crafting Station) and use it near a Loom Altar or Great Loom Core to summon The Frayed Oracle.
+		PM5: Craft an Echo Chime (1 Oracle's Eye + 5 Frayed Crystal + 5 Frayed Silk at a Lunar Crafting Station) and use it near a Loom Altar or Great Loom Core to summon Echo of the Unraveler.
+		PM6: Craft an Unwoven Crown (1 Echoing Fray + 5 Frayed Crystal + 5 Frayed Silk at a Lunar Crafting Station) and use it near a Loom Altar or Great Loom Core to summon The Unwoven King.
+		PM7: Craft the Last Spindle (1 Unwoven Crown Shard + 5 Frayed Crystal + 5 Frayed Silk at a Lunar Crafting Station) and use it near a Loom Altar or Great Loom Core to summon The Unraveler.
+		Endgame: All main bosses are defeated. Challenge the 5-tier Weft Trials at the Great Loom Core, trigger Loomquake in The Tapestry, and complete the endgame recipes and collectibles.
+	}
+}
+
 Configs: {
 	VeilwardServerConfig: {
 		DisplayName: Veilward Server Config

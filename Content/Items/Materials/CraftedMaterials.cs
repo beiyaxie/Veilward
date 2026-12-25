@@ -20,6 +20,7 @@ namespace Veilward.Content.Items.Materials
 			CreateRecipe()
 				.AddIngredient(ModContent.ItemType<Spoolstone>(), 2)
 				.AddIngredient(ModContent.ItemType<FrayedCrystal>(), 1)
+				.AddIngredient(ModContent.ItemType<MimicSpool>(), 1)
 				.AddTile(TileID.Furnaces)
 				.Register();
 		}

@@ -348,6 +348,7 @@ namespace Veilward.Content.Items.Consumables
 				.AddIngredient(ItemID.BottledWater, 1)
 				.AddIngredient(ModContent.ItemType<FrayedSilk>(), 1)
 				.AddIngredient(ModContent.ItemType<GossamerSilk>(), 1)
+				.AddIngredient(ModContent.ItemType<MothfallWing>(), 1)
 				.AddTile(TileID.Bottles)
 				.Register();
 		}

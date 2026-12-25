@@ -86,6 +86,7 @@ Key documents:
 - `docs/19_QA_ACCEPTANCE.md` - QA acceptance checklist and automated results
 - `docs/17_BALANCE_NUMBERS.md` - current balance baseline
 - `docs/23_WORKSHOP_PAGE.md` - Steam Workshop page draft and release checklist
+- `docs/24_PLAYER_GUIDE_zh-CN.md` - 面向玩家的完整中文指南（剧情 / 流程 / Boss / NPC / 合成）
 
 ## Credits
 

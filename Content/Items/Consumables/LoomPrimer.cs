@@ -3,6 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Veilward.Systems.Progression;
 
 namespace Veilward.Content.Items.Consumables
 {
@@ -26,6 +27,7 @@ namespace Veilward.Content.Items.Consumables
 			if (player.whoAmI == Main.myPlayer)
 			{
 				Main.NewText(Language.GetTextValue("Mods.Veilward.Items.LoomPrimer.ReadMessage"), new Color(180, 220, 214));
+				Main.NewText(Language.GetTextValue(VeilwardGuide.GetProgressionHintKey()), new Color(255, 232, 160));
 			}
 			return true;
 		}

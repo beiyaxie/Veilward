@@ -78,7 +78,8 @@
 - M7 9C：新增 64 件常规物品（ModItem 总量 **305**），修复全部 35 件护甲的可装备标记与装备贴图，修复 16 个 Boss 面具标准头图尺寸；
 - M7 9D：新增 `/vtest extra`（9C 全部物品）与 `/vtest armor`（35 件护甲）；完成 BossChecklist / RecipeBrowser / MagicStorage / ImproveGame / OreExcavator 兼容加载冒烟，无异常，OreExcavator 已自动白名单 Veilward 矿石；
 - M7 9E：QA 新增加全量 PNG 校验与装备图集尺寸校验；完成 9C 新物品平衡微调；`docs/21_CREDITS_LICENSES.md` 登记资源来源/许可（当前均为原创程序化美术 + 原版音乐音效引用）；
-- M7 9F：5 个城镇 NPC 商店接入 18 个 9C 新商品；三群落绑定原版音乐（OverworldDay / Underground / Space）；护甲 10 套套装效果与本地化核对完整；QA 新增本地化 `{0}/{1}` 格式参数中英文一致性校验。
+- M7 9F：5 个城镇 NPC 商店接入 18 个 9C 新商品；三群落绑定原版音乐（OverworldDay / Underground / Space）；护甲 10 套套装效果与本地化核对完整；QA 新增本地化 `{0}/{1}` 格式参数中英文一致性校验；
+- M7 9G：织机入门/织机抄本新增随进度变化的下一步提示（19 条阶段提示）；5 种事件/Mini 材料接入现有配方不再闲置；新增玩家向完整中文指南 `docs/24_PLAYER_GUIDE_zh-CN.md`。
 
 ## 4. 当前已知限制 / 待办
 

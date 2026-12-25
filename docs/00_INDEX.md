@@ -68,6 +68,7 @@
 | `21_CREDITS_LICENSES.md` | 美术/音乐/音效/代码来源、授权、署名、占位资源清单 |
 | `22_DEV_STATUS.md` | 当前开发状态、实现清单、架构约定与下一步 |
 | `23_WORKSHOP_PAGE.md` | Steam Workshop 页面内容、更新日志与发布检查清单 |
+| `24_PLAYER_GUIDE_zh-CN.md` | 面向玩家的完整中文指南：剧情、流程、Boss、区域、NPC、事件、工具与合成 |
 
 ### 模板
 

@@ -77,7 +77,8 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - 9C 内容补全：ModItem 总量 305，新增 4 材料、15 饰品、16 额外武器、14 药水、12 时装、3 工具/鱼饵；修复 35 件护甲的 AutoloadEquip 与装备贴图、16 个 Boss 面具标准头图尺寸；
 - 9D 验收命令与兼容：新增 `/vtest extra`、`/vtest armor`；完成 BossChecklist / RecipeBrowser / MagicStorage / Quality of Terraria / Ore Excavator 联合加载冒烟；
 - 9E 平衡与资源登记：微调 5 件 9C 新物品，QA 增加 PNG 签名与装备图集尺寸校验，资源来源/许可登记完整；
-- 9F 商店与氛围：5 个城镇 NPC 接入 18 个新商品，三个群落绑定原版氛围音乐，QA 增加本地化格式参数一致性校验。
+- 9F 商店与氛围：5 个城镇 NPC 接入 18 个新商品，三个群落绑定原版氛围音乐，QA 增加本地化格式参数一致性校验；
+- 9G 玩家引导：织机入门/织机抄本支持当前进度动态提示，事件/Mini 材料接入更多配方，新增玩家向完整中文指南 `docs/24_PLAYER_GUIDE_zh-CN.md`。
 
 ### M0–M6 摘要
 - M1–M2：模组框架、配置、世界进度、测试命令、BossChecklist 接入，移除实验性 Weave/Oath/Sigil 机制；

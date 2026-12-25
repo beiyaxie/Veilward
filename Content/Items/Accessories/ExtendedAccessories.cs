@@ -29,6 +29,7 @@ namespace Veilward.Content.Items.Accessories
 				.AddIngredient(ModContent.ItemType<Veilbloom>(), 3)
 				.AddIngredient(ModContent.ItemType<GossamerSilk>(), 2)
 				.AddIngredient(ModContent.ItemType<MothAmber>(), 1)
+				.AddIngredient(ModContent.ItemType<StalkersThread>(), 1)
 				.AddTile(TileID.Anvils)
 				.Register();
 		}
@@ -115,6 +116,7 @@ namespace Veilward.Content.Items.Accessories
 				.AddIngredient(ModContent.ItemType<NeedleFang>(), 1)
 				.AddIngredient(ModContent.ItemType<GossamerSilk>(), 4)
 				.AddIngredient(ModContent.ItemType<SpoolsteelBar>(), 2)
+				.AddIngredient(ModContent.ItemType<SilkstormSpool>(), 1)
 				.AddTile(TileID.Anvils)
 				.Register();
 		}
@@ -234,6 +236,7 @@ namespace Veilward.Content.Items.Accessories
 				.AddIngredient(ModContent.ItemType<HeraldsFray>(), 1)
 				.AddIngredient(ModContent.ItemType<PrismThread>(), 2)
 				.AddIngredient(ModContent.ItemType<FrayedCrystal>(), 4)
+				.AddIngredient(ModContent.ItemType<TideboundWeft>(), 2)
 				.AddTile(TileID.MythrilAnvil)
 				.Register();
 		}
