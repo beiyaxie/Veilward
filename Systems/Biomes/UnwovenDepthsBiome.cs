@@ -1,4 +1,5 @@
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Veilward.Systems.Biomes
@@ -7,7 +8,7 @@ namespace Veilward.Systems.Biomes
 	{
 		public override SceneEffectPriority Priority => SceneEffectPriority.BiomeMedium;
 
-		public override int Music => -1;
+		public override int Music => MusicID.Underground;
 
 		public override bool IsBiomeActive(Player player)
 		{

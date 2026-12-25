@@ -7,6 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Veilward.Content.Items.Consumables;
 using Veilward.Content.Items.Materials;
 using Veilward.Systems.Progression;
 
@@ -98,6 +99,18 @@ namespace Veilward.Content.NPCs.Town
 			shop.Add(new Item(ModContent.ItemType<MothAmber>())
 			{
 				shopCustomPrice = Item.buyPrice(silver: 5)
+			});
+			shop.Add(new Item(ModContent.ItemType<MothlightBrew>())
+			{
+				shopCustomPrice = Item.buyPrice(silver: 80)
+			});
+			shop.Add(new Item(ModContent.ItemType<SilkstepDraught>())
+			{
+				shopCustomPrice = Item.buyPrice(silver: 80)
+			});
+			shop.Add(new Item(ModContent.ItemType<WeftfeatherPotion>())
+			{
+				shopCustomPrice = Item.buyPrice(silver: 80)
 			});
 			shop.Add(ItemID.Torch);
 			shop.Add(ItemID.Rope);

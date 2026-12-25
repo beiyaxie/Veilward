@@ -99,6 +99,14 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(silver: 2)
 			});
+			shop.Add(new Item(ModContent.ItemType<GossamerCloth>())
+			{
+				shopCustomPrice = Item.buyPrice(silver: 35)
+			});
+			shop.Add(new Item(ModContent.ItemType<GossamerSalve>())
+			{
+				shopCustomPrice = Item.buyPrice(silver: 60)
+			});
 			shop.Add(ItemID.LesserHealingPotion);
 			shop.Add(ItemID.Torch);
 			shop.Register();

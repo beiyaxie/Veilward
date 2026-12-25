@@ -117,6 +117,18 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(silver: 2)
 			});
+			shop.Add(new Item(ModContent.ItemType<StarfinderDraught>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			});
+			shop.Add(new Item(ModContent.ItemType<SummonersDraught>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			});
+			shop.Add(new Item(ModContent.ItemType<AmmoReserveTonic>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			});
 			shop.Add(ItemID.Book);
 			shop.Add(ItemID.Torch);
 

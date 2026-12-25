@@ -14,6 +14,32 @@ function Add-Check([string]$name, [string]$detail) {
     $script:CheckResults.Add("- $name : $detail")
 }
 
+function Parse-HjsonValues([string]$path) {
+    $stack = New-Object System.Collections.Generic.List[string]
+    $map = @{}
+    foreach ($line in [IO.File]::ReadAllLines($path)) {
+        if ($line -match '^\s*#' -or $line.Trim().Length -eq 0) { continue }
+        $tabs = ([regex]::Match($line, '^\t*')).Value.Length
+        $content = $line.Trim()
+        if ($content.StartsWith('}')) { continue }
+        $m = [regex]::Match($content, '^([A-Za-z0-9_.]+):\s*(.*)$')
+        if (-not $m.Success) { continue }
+        $key = $m.Groups[1].Value
+        $rest = $m.Groups[2].Value.Trim()
+        while ($stack.Count -gt $tabs) {
+            $stack.RemoveAt($stack.Count - 1)
+        }
+        if ($rest.StartsWith('{') -and $rest.Length -eq 1) {
+            $stack.Add($key)
+        }
+        else {
+            $full = (@($stack) + @($key)) -join '.'
+            $map[$full] = $rest
+        }
+    }
+    return $map
+}
+
 function Parse-HjsonKeys([string]$path) {
     $stack = New-Object System.Collections.Generic.List[string]
     $keys = New-Object System.Collections.Generic.HashSet[string]
@@ -143,6 +169,24 @@ else {
     }
     else {
         Add-Check 'Content localization coverage' 'all ModItem/ModNPC/ModTile have en-US and zh-Hans entries'
+    }
+
+    # 3b. Format placeholder parity ({0}, {1}, ...)
+    $enValues = Parse-HjsonValues $enPath
+    $zhValues = Parse-HjsonValues $zhPath
+    $placeholderBad = New-Object System.Collections.Generic.List[string]
+    foreach ($k in $enKeys) {
+        $a = @([regex]::Matches($enValues[$k], '\{(\d+)\}') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+        $b = @([regex]::Matches($zhValues[$k], '\{(\d+)\}') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+        if (($a -join ',') -ne ($b -join ',')) {
+            $placeholderBad.Add($k)
+        }
+    }
+    if ($placeholderBad.Count -gt 0) {
+        Add-Failure "Localization placeholder mismatch in $($placeholderBad.Count) keys, e.g. $($placeholderBad[0])"
+    }
+    else {
+        Add-Check 'Localization placeholder parity' 'all format placeholders match between en-US and zh-Hans'
     }
 }
 

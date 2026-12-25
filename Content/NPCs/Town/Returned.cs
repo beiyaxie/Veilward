@@ -10,6 +10,7 @@ using Terraria.ModLoader;
 using Veilward.Content.Items.Consumables;
 using Veilward.Content.Items.Accessories;
 using Veilward.Content.Items.Materials;
+using Veilward.Content.Items.Tools;
 using Veilward.Systems.Progression;
 
 namespace Veilward.Content.NPCs.Town
@@ -112,6 +113,26 @@ namespace Veilward.Content.NPCs.Town
 			shop.Add(new Item(ModContent.ItemType<LastThreadTonic>())
 			{
 				shopCustomPrice = Item.buyPrice(gold: 2)
+			});
+			shop.Add(new Item(ModContent.ItemType<StarwovenCloth>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			});
+			shop.Add(new Item(ModContent.ItemType<TapestryElixir>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 3)
+			});
+			shop.Add(new Item(ModContent.ItemType<StarweaveElixir>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			});
+			shop.Add(new Item(ModContent.ItemType<QuakeguardTonic>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			});
+			shop.Add(new Item(ModContent.ItemType<StarWeftLure>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
 			});
 			shop.Add(ItemID.GreaterHealingPotion);
 			shop.Add(ItemID.Torch);

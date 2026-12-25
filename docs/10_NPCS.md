@@ -40,7 +40,8 @@
 | 原版基础药水/火把 | 原版价格 | 入住后 | 每天补货 |
 
 - 不出售 Boss 专属武器/护甲；
-- 不卖跳过阶段的材料。
+- 不卖跳过阶段的材料；
+- 当前实现（M7 9F）：商店在售 `Loom Primer / 织机入门`（1 金）、`Weaver's Thread / 织者之线`（2 银）、`Gossamer Cloth / 游丝布`（35 银）、`Gossamer Salve / 游丝药膏`（60 银）、弱效治疗药水、火把。
 
 ### 对话主题
 - 首次见面：介绍守幕人、命丝与散线；
@@ -90,7 +91,7 @@
 - 击败 `boss_needlefang` 后、有空房屋即可入住，`CanTownNPCSpawn` 检查世界进度 `DownedNeedlefang`；
 - 对话围绕 Gossamer Reach 生态、蛾落之夜与狩猎提示；
 - 按钮：Shop + “Ecology Tips / 生态提示”；
-- 当前商店：`Gossamer Silk`（3 银）、`Moth Amber`（5 银）、火把、绳子；种子/移动饰品/提灯等后续补齐。
+- 当前商店：`Gossamer Silk`（3 银）、`Moth Amber`（5 银）、`Mothlight Brew / 蛾光药剂`（80 银）、`Silkstep Draught / 丝步药剂`（80 银）、`Weftfeather Potion / 纬羽药剂`（80 银）、火把、绳子；种子/移动饰品/提灯等后续补齐。
 
 ### 任务/解锁
 - 引导玩家在 Gossamer Reach 收集游丝和蛾珀；
@@ -131,7 +132,7 @@
 - 击败 `boss_spindle_wraith` 后、有空房屋即可入住，`CanTownNPCSpawn` 检查世界进度 `DownedSpindleWraith`；
 - 对话围绕纺锤、散织深境与重铸材料；
 - 按钮：Shop + “Reforging Tips / 重铸提示”；
-- 当前商店：`Spoolstone / 线轴石`（1 银）、`FrayedSilk / 散丝`（1 银）、`FrayedCrystal / 散线晶`（2 银）、火把、绳子；
+- 当前商店：`Spoolstone / 线轴石`（1 银）、`FrayedSilk / 散丝`（1 银）、`FrayedCrystal / 散线晶`（2 银）、`Spoolsteel Bar / 线轴钢锭`（1 金）、`Stitchwork Tonic / 缝线补剂`（1 金）、`Frayed Wrath Potion / 散线愤怒药剂`（1 金）、`Loomrage Potion / 织机狂怒药剂`（1 金）、`Prism Mana Tonic / 棱彩魔力补剂`（1 金）、火把、绳子；
 - Sigil 制作/升级、织机工作站与重铸服务在移除 Oath/Sigil 后改为常规商店/材料支持，后续可扩展。
 
 ### 任务/解锁
@@ -173,7 +174,7 @@
 - 击败 `boss_frayed_choir` 后、有空房屋即可入住，`CanTownNPCSpawn` 检查世界进度 `DownedFrayedChoir`；
 - 对话围绕守幕人历史、散线潮汐与缚线骑士线索；
 - 按钮：Shop + “Archivist's Notes / 记线人的笔记”；
-- 当前商店：`Loom Codex / 织机抄本`（1 金）、`Torn Tapestry Page / 命织残页`（2 金）、`Archivist's Lens / 记线人透镜`（3 金）、`Frayed Crystal / 散线晶`（4 银）、`Frayed Silk / 散丝`（2 银）、书、火把；
+- 当前商店：`Loom Codex / 织机抄本`（1 金）、`Torn Tapestry Page / 命织残页`（2 金）、`Archivist's Lens / 记线人透镜`（3 金）、`Frayed Crystal / 散线晶`（4 银）、`Frayed Silk / 散丝`（2 银）、`Starfinder Draught / 寻星药剂`（1 金）、`Summoner's Draught / 召唤师补剂`（1 金）、`Ammo Reserve Tonic / 弹药储备补剂`（1 金）、书、火把；
 - `Loom Codex` 可阅读当前探索提示；`Archivist's Lens` 为饰品（最大魔力 +20、魔法暴击 +4%、防御 +2）。
 
 ### 任务/解锁
@@ -217,8 +218,8 @@
 - 击败 `boss_echo_of_unraveler` 后、有空房屋即可入住，`CanTownNPCSpawn` 检查世界进度 `DownedEchoOfTheUnraveler`；
 - 对话围绕归线者经历、散线者真相与 Weft Trials 预告；
 - 按钮：Shop + “Returned's Guidance / 归线指引”；
-- 当前商店：`Tapestry Thread / 命织丝`（2 银）、`Star Weft / 星纬`（5 银）、`Returned's Charm / 归线者护符`（5 金，全职业伤害 +6%、防御 +6、最大生命 +20、生命再生 +2）、`Last Thread Tonic / 终线药剂`（2 金，恢复 150 生命 / 100 魔力，触发药水疾病）、强效治疗药水、火把；
-- Weft Trials 内容落地后可在对话/商店中继续扩展。
+- 当前商店：`Tapestry Thread / 命织丝`（2 银）、`Star Weft / 星纬`（5 银）、`Starwoven Cloth / 星织布`（1 金）、`Returned's Charm / 归线者护符`（5 金，全职业伤害 +6%、防御 +6、最大生命 +20、生命再生 +2）、`Last Thread Tonic / 终线药剂`（2 金，恢复 150 生命 / 100 魔力，触发药水疾病）、`Tapestry Elixir / 命织灵药`（3 金，恢复 180 生命）、`Starweave Elixir / 星织奥术药剂`（2 金）、`Quakeguard Tonic / 抗震补剂`（2 金）、`Star Weft Lure / 星纬鱼饵`（1 金）、强效治疗药水、火把；
+- Weft Trials 与 9C 终局消耗品已接入商店，后续可继续扩展对话主题。
 
 ---
 

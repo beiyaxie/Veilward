@@ -7,6 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Veilward.Content.Items.Consumables;
 using Veilward.Content.Items.Materials;
 using Veilward.Systems.Progression;
 
@@ -102,6 +103,26 @@ namespace Veilward.Content.NPCs.Town
 			shop.Add(new Item(ModContent.ItemType<FrayedCrystal>())
 			{
 				shopCustomPrice = Item.buyPrice(silver: 2)
+			});
+			shop.Add(new Item(ModContent.ItemType<SpoolsteelBar>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			});
+			shop.Add(new Item(ModContent.ItemType<StitchworkTonic>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			});
+			shop.Add(new Item(ModContent.ItemType<FrayedWrathPotion>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			});
+			shop.Add(new Item(ModContent.ItemType<LoomragePotion>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			});
+			shop.Add(new Item(ModContent.ItemType<PrismManaTonic>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
 			});
 			shop.Add(ItemID.Torch);
 			shop.Add(ItemID.Rope);

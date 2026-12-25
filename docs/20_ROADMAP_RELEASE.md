@@ -426,6 +426,13 @@
 - [x] 资源/授权文档更新：`docs/21_CREDITS_LICENSES.md` 登记当前全部原创程序化美术、原版音乐/音效引用与许可状态，无第三方提取资源；
 - [x] 中英文本地化 Tooltip 同步；构建 0/0、QA PASS、HJSON 1054/1054 对齐。
 
+### 9.6 M7 第六批（9F，NPC 商店整合、群落音乐与本地化格式校验）
+- [x] 5 个城镇 NPC 商店接入 9C 新增消耗品/材料/工具（共 18 个新商品槽位）：The Weaver 售游丝布/游丝药膏；Mothkeeper 售三种前期药剂；Spindlewright 售线轴钢锭与四种战斗药剂；Archivist 售三种探索/职业药剂；The Returned 售星织布、命织灵药、星织奥术药剂、抗震补剂、星纬鱼饵；
+- [x] 群落音乐不再为 -1：Gossamer Reach 使用 `MusicID.OverworldDay`、Unwoven Depths 使用 `MusicID.Underground`、The Tapestry 使用 `MusicID.Space`（仍为原版音乐引用）；
+- [x] 护甲套装审计：10 套护甲（Gossamer/Needlefang/Loomwarden/Frayed/Spindle Wraith/Herald/Loomguard Ascendant/Mothqueen/Starweave/Unraveler）均有 `IsArmorSet` + `UpdateArmorSet` + 本地化 SetBonus；
+- [x] `tools/qa_check.ps1` 增加本地化格式参数 `{0}`/`{1}` 中英文一致性校验（1054 键全部匹配）；
+- [x] `docs/10_NPCS.md` 更新各 NPC 当前商店；构建 0/0、QA PASS、服务器 + BossChecklist 冒烟通过。
+
 ---
 
 ## 10. M8：1.0.0 发布
