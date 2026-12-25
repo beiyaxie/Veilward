@@ -96,6 +96,7 @@ DownedLoomguardAscendant
 DownedMothqueenAscendant
 DownedSpindleOfStars
 DownedFrayedOracle
+DownedEchoOfTheUnraveler
 MothfallActive / MothfallTimeLeft / MothfallCooldownDays
 SilkstormActive / SilkstormWave / SilkstormWaveTimeLeft / SilkstormCooldownDays
 UnravelingTideActive / UnravelingTideWave / UnravelingTideWaveTimeLeft / UnravelingTideCooldownDays

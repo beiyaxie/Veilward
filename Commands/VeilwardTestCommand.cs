@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|reach|sanctum|depths|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|reach|sanctum|depths|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -75,6 +75,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<StarSpindleKey>(), 5);
 					GiveItem(player, ModContent.ItemType<OraclesEye>(), 10);
 					GiveItem(player, ModContent.ItemType<FrayedEye>(), 5);
+					GiveItem(player, ModContent.ItemType<EchoingFray>(), 10);
+					GiveItem(player, ModContent.ItemType<EchoChime>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -244,6 +246,16 @@ namespace Veilward.Commands
 					caller.Reply("PM4 The Frayed Oracle gear granted.", Color.LightGreen);
 					break;
 
+				case "gear14":
+					GiveItem(player, ModContent.ItemType<EchoingSeverance>(), 1);
+					GiveItem(player, ModContent.ItemType<EchoingVolley>(), 1);
+					GiveItem(player, ModContent.ItemType<EchoingThreadStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<EchoingSummons>(), 1);
+					GiveItem(player, ModContent.ItemType<EchoingWeft>(), 1);
+					GiveItem(player, ModContent.ItemType<EchoingHeart>(), 1);
+					caller.Reply("PM5 Echo of the Unraveler gear granted.", Color.LightGreen);
+					break;
+
 				case "boss":
 					int bossIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<MothlightMatron>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -359,6 +371,15 @@ namespace Veilward.Commands
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss13Index);
 					}
 					caller.Reply("Spawned The Frayed Oracle.", Color.LightGreen);
+					break;
+
+				case "boss14":
+					int boss14Index = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<EchoOfTheUnraveler>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss14Index);
+					}
+					caller.Reply("Spawned Echo of the Unraveler.", Color.LightGreen);
 					break;
 
 				case "stalker":
@@ -511,6 +532,11 @@ namespace Veilward.Commands
 				case "progress13":
 					ModContent.GetInstance<VeilwardWorld>().MarkFrayedOracleDefeated();
 					caller.Reply("Marked The Frayed Oracle as defeated.", Color.LightGreen);
+					break;
+
+				case "progress14":
+					ModContent.GetInstance<VeilwardWorld>().MarkEchoOfTheUnravelerDefeated();
+					caller.Reply("Marked Echo of the Unraveler as defeated.", Color.LightGreen);
 					break;
 
 				case "reach":

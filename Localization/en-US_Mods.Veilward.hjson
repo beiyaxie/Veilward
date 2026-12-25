@@ -952,6 +952,56 @@ Items: {
 		DisplayName: Frayed Oracle Mask
 		Tooltip: A vanity mask shaped like The Frayed Oracle.
 	}
+
+	EchoingFray: {
+		DisplayName: Echoing Fray
+		Tooltip: A reverberating strand dropped by Echo of the Unraveler. Used to craft PM5 gear.
+	}
+
+	EchoChime: {
+		DisplayName: Echo Chime
+		Tooltip: Summons Echo of the Unraveler near a Loom Altar after The Frayed Oracle is defeated. Consumed on use.
+	}
+
+	EchoingSeverance: {
+		DisplayName: Echoing Severance
+		Tooltip: A heavy echo blade that releases a wide severing slash.
+	}
+
+	EchoingVolley: {
+		DisplayName: Echoing Volley
+		Tooltip: Fires a triple echoing volley.
+	}
+
+	EchoingThreadStaff: {
+		DisplayName: Echoing Thread Staff
+		Tooltip: Fires a seeking thread bolt that echoes a second bolt.
+	}
+
+	EchoingSummons: {
+		DisplayName: Echoing Summons
+		Tooltip: Summons an Echo Wraith to fight for you.
+	}
+
+	EchoingWeft: {
+		DisplayName: Echoing Weft
+		Tooltip: Fires twin seeking weft threads that curse enemies.
+	}
+
+	EchoingHeart: {
+		DisplayName: Echoing Heart
+		Tooltip: Increases all class damage by 8%, defense by 8, maximum life by 20 and life regeneration by 2.
+	}
+
+	EchoTrophy: {
+		DisplayName: Echo of the Unraveler Trophy
+		Tooltip: A trophy shaped like Echo of the Unraveler.
+	}
+
+	EchoMask: {
+		DisplayName: Echo of the Unraveler Mask
+		Tooltip: A vanity mask shaped like Echo of the Unraveler.
+	}
 }
 
 Projectiles: {
@@ -1056,6 +1106,17 @@ Projectiles: {
 	OracleProphecyBurstProjectile.DisplayName: Prophecy Burst
 	OracleWeaveProjectile.DisplayName: Oracle's Weave
 	OracleEchoMinionProjectile.DisplayName: Oracle Echo
+	EchoBurstProjectile.DisplayName: Echo Burst
+	EchoBoltProjectile.DisplayName: Echo Bolt
+	EchoRushProjectile.DisplayName: Afterimage Rush
+	EchoMarkProjectile.DisplayName: Delayed Echo Mark
+	EchoWallProjectile.DisplayName: Contracting Echo Wall
+	EchoSlashProjectile.DisplayName: Echoing Severance Slash
+	EchoVolleyProjectile.DisplayName: Echo Volley
+	EchoThreadStaffProjectile.DisplayName: Echo Thread Bolt
+	EchoThreadEchoProjectile.DisplayName: Echo Thread Echo
+	EchoingWeftProjectile.DisplayName: Echoing Weft
+	EchoSummonMinionProjectile.DisplayName: Echo Wraith
 }
 
 NPCs: {
@@ -1091,6 +1152,7 @@ NPCs: {
 	TheSpindleOfStars.DisplayName: The Spindle of Stars
 	TheFrayedOracle.DisplayName: The Frayed Oracle
 	OracleMirrorClone.DisplayName: Mirror Clone
+	EchoOfTheUnraveler.DisplayName: Echo of the Unraveler
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -1253,6 +1315,11 @@ Buffs: {
 		DisplayName: Oracle Echo
 		Description: An Oracle Echo fights alongside you.
 	}
+
+	EchoSummonMinionBuff: {
+		DisplayName: Echo Wraith
+		Description: An Echo Wraith fights alongside you.
+	}
 }
 
 Tiles: {
@@ -1283,6 +1350,7 @@ Tiles: {
 	MothqueenTrophyTile.MapEntry: Mothqueen Ascendant Trophy
 	StarspindleTrophyTile.MapEntry: Spindle of Stars Trophy
 	OracleTrophyTile.MapEntry: Frayed Oracle Trophy
+	EchoTrophyTile.MapEntry: Echo of the Unraveler Trophy
 }
 
 Biomes: {
@@ -1343,6 +1411,8 @@ Events: {
 	StarSpindleKeyNeedsAltar: The Star Spindle Key must be used near a Loom Altar.
 	FrayedEyeNeedsSpindle: The Frayed Eye can only be used after defeating The Spindle of Stars.
 	FrayedEyeNeedsAltar: The Frayed Eye must be used near a Loom Altar.
+	EchoChimeNeedsOracle: The Echo Chime can only be used after defeating The Frayed Oracle.
+	EchoChimeNeedsAltar: The Echo Chime must be used near a Loom Altar.
 }
 
 Status: {
@@ -1359,6 +1429,7 @@ Status: {
 	MothqueenAscendantDefeated: The Ascendant Mothqueen's scales scatter to the wind... The echo of the Tapestry draws nearer.
 	SpindleOfStarsDefeated: The Spindle of Stars falls still... Its stolen threads drift back toward the Tapestry.
 	FrayedOracleDefeated: The Frayed Oracle's whispers fall silent... Behind the mirrors, the final door begins to open.
+	EchoOfTheUnravelerDefeated: Echo of the Unraveler fades into silence... At the end of the Great Loom's corridor, The Returned is waiting.
 }
 
 WorldGen: {
@@ -1381,6 +1452,7 @@ BossChecklist: {
 	MothqueenAscendant.SpawnInfo: After defeating the Loomguard Ascendant, use the Mothqueen Crown near a Loom Altar in the Loom Sanctum.
 	TheSpindleOfStars.SpawnInfo: After defeating the Mothqueen Ascendant, use the Star Spindle Key near a Loom Altar in the Loom Sanctum.
 	TheFrayedOracle.SpawnInfo: After defeating The Spindle of Stars, use the Frayed Eye near a Loom Altar in the Loom Sanctum.
+	EchoOfTheUnraveler.SpawnInfo: After defeating The Frayed Oracle, use the Echo Chime near a Loom Altar in the Loom Sanctum.
 }
 
 Configs: {

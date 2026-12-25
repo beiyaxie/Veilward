@@ -280,6 +280,26 @@ namespace Veilward.Systems.Progression
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedFrayedOracle),
 					ModContent.NPCType<TheFrayedOracle>(),
 					frayedOracleData);
+
+				Dictionary<string, object> echoOfTheUnravelerData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<EchoChime>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.EchoOfTheUnraveler.SpawnInfo"),
+					["collectibles"] = new List<int>
+					{
+						ModContent.ItemType<EchoTrophy>(),
+						ModContent.ItemType<EchoMask>()
+					}
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"EchoOfTheUnraveler",
+					15.0f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedEchoOfTheUnraveler),
+					ModContent.NPCType<EchoOfTheUnraveler>(),
+					echoOfTheUnravelerData);
 			}
 			catch (Exception exception)
 			{

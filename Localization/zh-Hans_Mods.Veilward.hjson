@@ -952,6 +952,56 @@ Items: {
 		DisplayName: 散线先知面具
 		Tooltip: 形似散线先知的时装面具。
 	}
+
+	EchoingFray: {
+		DisplayName: 回响散线
+		Tooltip: 散线者回声掉落的回荡丝线，用于制作 PM5 装备。
+	}
+
+	EchoChime: {
+		DisplayName: 回声铃
+		Tooltip: 击败散线先知后，在织机祭坛附近使用可召唤散线者回声。使用后消耗。
+	}
+
+	EchoingSeverance: {
+		DisplayName: 回响断裁
+		Tooltip: 沉重的回响长刃，挥砍时释放宽幅断斩波。
+	}
+
+	EchoingVolley: {
+		DisplayName: 回响齐射
+		Tooltip: 每次射击射出三发回响弹。
+	}
+
+	EchoingThreadStaff: {
+		DisplayName: 回响线杖
+		Tooltip: 发射可追踪的线弹，并在途中回响出第二枚线弹。
+	}
+
+	EchoingSummons: {
+		DisplayName: 回响召唤杖
+		Tooltip: 召唤一道回响残影为你作战。
+	}
+
+	EchoingWeft: {
+		DisplayName: 回响纬线
+		Tooltip: 发射两道可追踪的纬线并诅咒敌人。
+	}
+
+	EchoingHeart: {
+		DisplayName: 回响之心
+		Tooltip: 全职业伤害 +8%，防御 +8，最大生命 +20，生命再生 +2。
+	}
+
+	EchoTrophy: {
+		DisplayName: 散线者回声奖杯
+		Tooltip: 形似散线者回声的奖杯。
+	}
+
+	EchoMask: {
+		DisplayName: 散线者回声面具
+		Tooltip: 形似散线者回声的时装面具。
+	}
 }
 
 Projectiles: {
@@ -1056,6 +1106,17 @@ Projectiles: {
 	OracleProphecyBurstProjectile.DisplayName: 预言爆裂
 	OracleWeaveProjectile.DisplayName: 先知之织
 	OracleEchoMinionProjectile.DisplayName: 先知回声
+	EchoBurstProjectile.DisplayName: 回声爆裂
+	EchoBoltProjectile.DisplayName: 回响弹
+	EchoRushProjectile.DisplayName: 残影冲锋
+	EchoMarkProjectile.DisplayName: 延迟回响标记
+	EchoWallProjectile.DisplayName: 收缩回响壁
+	EchoSlashProjectile.DisplayName: 回响断斩
+	EchoVolleyProjectile.DisplayName: 回响齐射弹
+	EchoThreadStaffProjectile.DisplayName: 回响线弹
+	EchoThreadEchoProjectile.DisplayName: 回响线弹·回声
+	EchoingWeftProjectile.DisplayName: 回响纬线
+	EchoSummonMinionProjectile.DisplayName: 回响残影
 }
 
 NPCs: {
@@ -1091,6 +1152,7 @@ NPCs: {
 	TheSpindleOfStars.DisplayName: 星纺锤
 	TheFrayedOracle.DisplayName: 散线先知
 	OracleMirrorClone.DisplayName: 镜面分身
+	EchoOfTheUnraveler.DisplayName: 散线者回声
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -1253,6 +1315,11 @@ Buffs: {
 		DisplayName: 先知回声
 		Description: 一道先知回声与你并肩作战。
 	}
+
+	EchoSummonMinionBuff: {
+		DisplayName: 回响残影
+		Description: 一道回响残影与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -1283,6 +1350,7 @@ Tiles: {
 	MothqueenTrophyTile.MapEntry: 升格蛾后奖杯
 	StarspindleTrophyTile.MapEntry: 星纺锤奖杯
 	OracleTrophyTile.MapEntry: 散线先知奖杯
+	EchoTrophyTile.MapEntry: 散线者回声奖杯
 }
 
 Biomes: {
@@ -1343,6 +1411,8 @@ Events: {
 	StarSpindleKeyNeedsAltar: 必须在织机祭坛附近使用星纺钥匙。
 	FrayedEyeNeedsSpindle: 必须先击败星纺锤才能使用散线之眼。
 	FrayedEyeNeedsAltar: 必须在织机祭坛附近使用散线之眼。
+	EchoChimeNeedsOracle: 必须先击败散线先知才能使用回声铃。
+	EchoChimeNeedsAltar: 必须在织机祭坛附近使用回声铃。
 }
 
 Status: {
@@ -1359,6 +1429,7 @@ Status: {
 	MothqueenAscendantDefeated: 升格蛾后的鳞粉散尽…… 命织天幕的回响越来越近。
 	SpindleOfStarsDefeated: 星纺锤停止了转动…… 被窃取的丝线正飘回命织天幕。
 	FrayedOracleDefeated: 散线先知的低语归于寂静…… 镜面之后，终局的门扉缓缓开启。
+	EchoOfTheUnravelerDefeated: 散线者回声渐渐消散…… 大织机的回廊尽头，归线者正在等待。
 }
 
 WorldGen: {
@@ -1381,6 +1452,7 @@ BossChecklist: {
 	MothqueenAscendant.SpawnInfo: 击败升格织机守卫后，在织机圣所的织机祭坛附近使用蛾后王冠。
 	TheSpindleOfStars.SpawnInfo: 击败升格蛾后后，在织机圣所的织机祭坛附近使用星纺钥匙。
 	TheFrayedOracle.SpawnInfo: 击败星纺锤后，在织机圣所的织机祭坛附近使用散线之眼。
+	EchoOfTheUnraveler.SpawnInfo: 击败散线先知后，在织机圣所的织机祭坛附近使用回声铃。
 }
 
 Configs: {

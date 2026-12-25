@@ -14,7 +14,7 @@
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
-| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 进行中（PM1–PM4 原型完成） |
+| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 进行中（PM1–PM5 原型完成） |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
@@ -242,6 +242,15 @@
 - [x] PM4 装备闭环：5 武器（先知断刃/先知凝视/先知预言杖/先知回声杖/先知之织）+ 先知第三眼；
 - [x] PM4 奖杯/面具与 Boss Checklist 注册；
 - [x] `/vtest boss13|gear13|progress13` 与中英文本地化；
+- [x] PM5 `Echo of the Unraveler / 散线者回声` 原型（见 8E）。
+
+## 8E. M6 当前实现进度（第五批）
+- [x] PM5 `Echo of the Unraveler / 散线者回声` 原型（单阶段破绽、动作回响轨迹、二连回响齐射、残影交叉、延迟爆炸、二阶段空间收缩、必掉回响散线）；
+- [x] `Echo Chime / 回声铃`（需击败 PM4 + 织机祭坛附近使用，远古操纵机制作）与多人召唤包 `PacketSpawnEchoOfTheUnraveler`；
+- [x] PM5 装备闭环：5 武器（回响断裁/回响齐射/回响线杖/回响召唤杖/回响纬线）+ 回响之心；
+- [x] PM5 奖杯/面具与 Boss Checklist 注册；
+- [x] `/vtest boss14|gear14|progress14` 与中英文本地化；
+- [ ] PM6 `The Unwoven King / 未织之王`。
 
 ---
 
