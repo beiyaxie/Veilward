@@ -161,9 +161,11 @@ v1.0 采用 **预生成浮空区域 + 传送门访问** 的简化方案，不强
 - `TheTapestryGenSystem` 在天空层（约 y=110～200）随机一侧生成 1 座命织浮岛（约 120×38 椭圆），生成前对范围做无方块/无墙/无液体检查，冲突则重试；
 - 浮岛由 `TapestryStone / 命织石` 构成，内部生成 12 簇 `StarWeftOre / 星纬矿`（掉落 `Star Weft / 星纬`），顶部尝试放置前哨宝箱（命织丝/星纬/散线晶/强效治疗药水）；
 - 新增 `TapestryBiome`（图块计数 ≥ 60 激活，无专属音乐占位）与 `TapestryStoneItem / 命织石` 可放置物品；
-- `LoomAltar.RightClick`：击败 Moon Lord 与 H5 后右键可将玩家传送至命织浮岛表面；未解锁或无浮岛时显示明确本地化提示；
+- `LoomAltar.RightClick`：击败 Moon Lord 与 H5 后右键可将玩家传送至命织浮岛（优先传送到 `GreatLoomCore / 大织机核心` 附近）；未解锁或无浮岛时显示明确本地化提示；
+- 浮岛顶部中央生成 2×2 `GreatLoomCore / 大织机核心`（可右键查看状态提示），作为 Great Loom 入口原型；
 - 配置项：`GenerateTapestry`（默认开启）；`/vtest tapestry` 可直接定位并传送用于测试；
-- 后续再补充 Great Loom 核心竞技场、浮岛敌人/植被与 PM2–PM7 召唤点迁移。
+- PM2–PM7 召唤物（`Mothqueen Crown`、`Star Spindle Key`、`Frayed Eye`、`Echo Chime`、`Unwoven Crown`、`Last Spindle`）已同时支持在 `LoomAltar` 或 `GreatLoomCore` 附近使用；
+- 后续再补充 Great Loom 核心竞技场正式场地/节点、浮岛敌人/植被与正式美术。
 
 ---
 

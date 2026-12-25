@@ -1583,6 +1583,11 @@ Tiles: {
 	UnravelerTrophyTile.MapEntry: Unraveler Trophy
 	TapestryStone.MapEntry: Tapestry Stone
 	StarWeftOre.MapEntry: Star Weft Ore
+
+	GreatLoomCore: {
+		MapEntry: Great Loom Core
+		Message: The Great Loom's heart turns slowly... The final threads of fate gather here.
+	}
 }
 
 Biomes: {
@@ -1643,17 +1648,17 @@ Events: {
 	AscendantSigilNeedsMoonLord: The Ascendant Sigil can only be used after defeating the Moon Lord.
 	AscendantSigilNeedsAltar: The Ascendant Sigil must be used near a Loom Altar in the Loom Sanctum.
 	MothqueenCrownNeedsAscendant: The Mothqueen Crown can only be used after defeating the Loomguard Ascendant.
-	MothqueenCrownNeedsAltar: The Mothqueen Crown must be used near a Loom Altar.
+	MothqueenCrownNeedsAltar: The Mothqueen Crown must be used near a Loom Altar or the Great Loom Core.
 	StarSpindleKeyNeedsMothqueen: The Star Spindle Key can only be used after defeating the Mothqueen Ascendant.
-	StarSpindleKeyNeedsAltar: The Star Spindle Key must be used near a Loom Altar.
+	StarSpindleKeyNeedsAltar: The Star Spindle Key must be used near a Loom Altar or the Great Loom Core.
 	FrayedEyeNeedsSpindle: The Frayed Eye can only be used after defeating The Spindle of Stars.
-	FrayedEyeNeedsAltar: The Frayed Eye must be used near a Loom Altar.
+	FrayedEyeNeedsAltar: The Frayed Eye must be used near a Loom Altar or the Great Loom Core.
 	EchoChimeNeedsOracle: The Echo Chime can only be used after defeating The Frayed Oracle.
-	EchoChimeNeedsAltar: The Echo Chime must be used near a Loom Altar.
+	EchoChimeNeedsAltar: The Echo Chime must be used near a Loom Altar or the Great Loom Core.
 	UnwovenCrownNeedsEcho: The Unwoven Crown can only be used after defeating Echo of the Unraveler.
-	UnwovenCrownNeedsAltar: The Unwoven Crown must be used near a Loom Altar.
+	UnwovenCrownNeedsAltar: The Unwoven Crown must be used near a Loom Altar or the Great Loom Core.
 	LastSpindleNeedsKing: The Last Spindle can only be used after defeating The Unwoven King.
-	LastSpindleNeedsAltar: The Last Spindle must be used near a Loom Altar.
+	LastSpindleNeedsAltar: The Last Spindle must be used near a Loom Altar or the Great Loom Core.
 	EchoShardNeedsTapestry: The Echo Shard must be used in The Tapestry.
 	PrimeLoomKeyNeedsAltar: The Prime Loom Key must be used near a Loom Altar.
 }

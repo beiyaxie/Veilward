@@ -158,7 +158,44 @@ namespace Veilward.Systems.WorldGeneration
 				}
 			}
 
+			PlaceGreatLoomCore(centerX, top, centerY, bottom, stoneType);
 			PlaceOutpostChest(centerX + 26, top, centerY, stoneType);
+		}
+
+		private static void PlaceGreatLoomCore(int centerX, int top, int centerY, int bottom, int stoneType)
+		{
+			int coreType = ModContent.TileType<GreatLoomCore>();
+			for (int y = top + 3; y < bottom; y++)
+			{
+				if (!WorldGen.InWorld(centerX, y, 4))
+				{
+					continue;
+				}
+				Tile floor = Main.tile[centerX, y];
+				if (!floor.HasTile || floor.TileType != stoneType)
+				{
+					continue;
+				}
+				if (Main.tile[centerX, y - 1].HasTile || Main.tile[centerX, y - 2].HasTile)
+				{
+					continue;
+				}
+
+				int coreX = centerX - 1;
+				for (int x = coreX; x <= coreX + 1; x++)
+				{
+					for (int cy = y - 2; cy <= y - 1; cy++)
+					{
+						if (WorldGen.InWorld(x, cy, 2))
+						{
+							Tile clearTile = Main.tile[x, cy];
+							clearTile.HasTile = false;
+						}
+					}
+				}
+				WorldGen.PlaceObject(coreX, y - 1, coreType, mute: true);
+				return;
+			}
 		}
 
 		private static void PlaceOutpostChest(int startX, int top, int bottom, int stoneType)

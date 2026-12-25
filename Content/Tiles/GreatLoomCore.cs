@@ -1,0 +1,104 @@
+using System;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.Enums;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.ObjectData;
+
+namespace Veilward.Content.Tiles
+{
+	public class GreatLoomCore : ModTile
+	{
+		public override void SetStaticDefaults()
+		{
+			Main.tileFrameImportant[Type] = true;
+			Main.tileLavaDeath[Type] = false;
+			Main.tileSolid[Type] = false;
+			Main.tileBlockLight[Type] = false;
+			Main.tileLighted[Type] = true;
+
+			TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);
+			TileObjectData.newTile.Width = 2;
+			TileObjectData.newTile.Height = 2;
+			TileObjectData.newTile.CoordinateHeights = new[] { 16, 18 };
+			TileObjectData.newTile.Origin = new Point16(0, 1);
+			TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.Table, TileObjectData.newTile.Width, 0);
+			TileObjectData.addTile(Type);
+
+			AddMapEntry(new Color(122, 190, 190), CreateMapEntryName());
+			DustType = DustID.GemSapphire;
+			HitSound = SoundID.Tink;
+		}
+
+		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
+		{
+			r = 0.28f;
+			g = 0.42f;
+			b = 0.46f;
+		}
+
+		public override bool RightClick(int i, int j)
+		{
+			if (Main.netMode != NetmodeID.Server)
+			{
+				Main.NewText(Language.GetTextValue("Mods.Veilward.Tiles.GreatLoomCore.Message"), new Color(180, 230, 230));
+			}
+			return true;
+		}
+
+		public static bool IsNear(Player player)
+		{
+			int centerX = (int)(player.Center.X / 16f);
+			int centerY = (int)(player.Center.Y / 16f);
+			int coreType = ModContent.TileType<GreatLoomCore>();
+
+			for (int x = centerX - 60; x <= centerX + 60; x++)
+			{
+				for (int y = centerY - 45; y <= centerY + 45; y++)
+				{
+					if (!WorldGen.InWorld(x, y))
+					{
+						continue;
+					}
+					Tile tile = Main.tile[x, y];
+					if (tile.HasTile && tile.TileType == coreType)
+					{
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
+		public static bool TryFind(out int tileX, out int tileY)
+		{
+			int coreType = ModContent.TileType<GreatLoomCore>();
+			int maxY = Math.Min(480, Main.maxTilesY - 10);
+
+			for (int x = 100; x < Main.maxTilesX - 100; x += 6)
+			{
+				for (int y = 40; y < maxY; y++)
+				{
+					if (!WorldGen.InWorld(x, y, 2))
+					{
+						continue;
+					}
+					Tile tile = Main.tile[x, y];
+					if (tile.HasTile && tile.TileType == coreType)
+					{
+						tileX = x;
+						tileY = y;
+						return true;
+					}
+				}
+			}
+
+			tileX = 0;
+			tileY = 0;
+			return false;
+		}
+	}
+}

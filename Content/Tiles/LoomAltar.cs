@@ -54,7 +54,8 @@ namespace Veilward.Content.Tiles
 				return true;
 			}
 
-			if (!TryFindTapestrySurface(out int tileX, out int tileY))
+			bool foundCore = GreatLoomCore.TryFind(out int tileX, out int tileY);
+			if (!foundCore && !TryFindTapestrySurface(out tileX, out tileY))
 			{
 				Main.NewText(Language.GetTextValue("Mods.Veilward.Tiles.LoomAltar.NoTapestryMessage"), new Color(237, 205, 108));
 				return true;

@@ -45,7 +45,7 @@ namespace Veilward.Content.Items.Consumables
 				return false;
 			}
 
-			if (!IsNearLoomAltar(player))
+			if (!IsNearLoomAltar(player) && !GreatLoomCore.IsNear(player))
 			{
 				Main.NewText(Language.GetTextValue("Mods.Veilward.Events.StarSpindleKeyNeedsAltar"), new Color(180, 214, 255));
 				return false;

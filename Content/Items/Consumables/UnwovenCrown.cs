@@ -45,7 +45,7 @@ namespace Veilward.Content.Items.Consumables
 				return false;
 			}
 
-			if (!IsNearLoomAltar(player))
+			if (!IsNearLoomAltar(player) && !GreatLoomCore.IsNear(player))
 			{
 				Main.NewText(Language.GetTextValue("Mods.Veilward.Events.UnwovenCrownNeedsAltar"), new Color(255, 200, 150));
 				return false;

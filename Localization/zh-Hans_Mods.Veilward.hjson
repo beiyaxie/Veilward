@@ -1583,6 +1583,11 @@ Tiles: {
 	UnravelerTrophyTile.MapEntry: 散线者奖杯
 	TapestryStone.MapEntry: 命织石
 	StarWeftOre.MapEntry: 星纬矿
+
+	GreatLoomCore: {
+		MapEntry: 大织机核心
+		Message: 大织机核心缓缓转动…… 最后的命运丝线在此汇聚。
+	}
 }
 
 Biomes: {
@@ -1643,17 +1648,17 @@ Events: {
 	AscendantSigilNeedsMoonLord: 必须在击败月之主后才能使用升格印记。
 	AscendantSigilNeedsAltar: 必须在织机圣所的织机祭坛附近使用升格印记。
 	MothqueenCrownNeedsAscendant: 必须先击败升格织机守卫才能使用蛾后王冠。
-	MothqueenCrownNeedsAltar: 必须在织机祭坛附近使用蛾后王冠。
+	MothqueenCrownNeedsAltar: 必须在织机祭坛或大织机核心附近使用蛾后王冠。
 	StarSpindleKeyNeedsMothqueen: 必须先击败升格蛾后才能使用星纺钥匙。
-	StarSpindleKeyNeedsAltar: 必须在织机祭坛附近使用星纺钥匙。
+	StarSpindleKeyNeedsAltar: 必须在织机祭坛或大织机核心附近使用星纺钥匙。
 	FrayedEyeNeedsSpindle: 必须先击败星纺锤才能使用散线之眼。
-	FrayedEyeNeedsAltar: 必须在织机祭坛附近使用散线之眼。
+	FrayedEyeNeedsAltar: 必须在织机祭坛或大织机核心附近使用散线之眼。
 	EchoChimeNeedsOracle: 必须先击败散线先知才能使用回声铃。
-	EchoChimeNeedsAltar: 必须在织机祭坛附近使用回声铃。
+	EchoChimeNeedsAltar: 必须在织机祭坛或大织机核心附近使用回声铃。
 	UnwovenCrownNeedsEcho: 必须先击败散线者回声才能使用未织王冠。
-	UnwovenCrownNeedsAltar: 必须在织机祭坛附近使用未织王冠。
+	UnwovenCrownNeedsAltar: 必须在织机祭坛或大织机核心附近使用未织王冠。
 	LastSpindleNeedsKing: 必须先击败未织之王才能使用终焉纺锤。
-	LastSpindleNeedsAltar: 必须在织机祭坛附近使用终焉纺锤。
+	LastSpindleNeedsAltar: 必须在织机祭坛或大织机核心附近使用终焉纺锤。
 	EchoShardNeedsTapestry: 必须在命织天幕使用回声碎片。
 	PrimeLoomKeyNeedsAltar: 必须在织机祭坛附近使用原型织机钥。
 }

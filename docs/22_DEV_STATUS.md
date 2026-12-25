@@ -31,7 +31,7 @@
 
 ### 区域 / 事件 / 结构
 - 区域：Gossamer Reach、Unwoven Depths（区域计数 + 敌人 + 宝箱 + 矿石）、The Tapestry（命织浮岛 + 命织石 + 星纬矿 + 前哨宝箱）
-- 结构：Loom Sanctum（生成 + Loom Altar + 宝箱 + 战斗大厅 + 命织浮岛传送）
+- 结构：Loom Sanctum（生成 + Loom Altar + 宝箱 + 战斗大厅 + 命织浮岛传送）；The Tapestry（命织浮岛 + 前哨宝箱 + GreatLoomCore 入口原型）
 - 事件：Mothfall、Silkstorm（基础）、Unraveling Tide（5 波 + 事件精英）
 - 待实现：Great Loom 核心竞技场、Loomquake、Weft Trials
 
@@ -75,7 +75,7 @@
 
 - 网络推送多次失败：本地 `master` 可能领先 `origin/master`，需在恢复后补推；
 - Great Loom 核心竞技场、Loomquake、Weft Trials 尚未实现；
-- PM2–PM7 召唤物（`Mothqueen Crown`、`Star Spindle Key`、`Frayed Eye`、`Echo Chime`、`Unwoven Crown`、`Last Spindle`）暂借织机圣所祭坛作为使用地点，待 The Tapestry / Great Loom 落地后迁移；
+- PM2–PM7 召唤物已同时支持织机圣所祭坛与命织浮岛 `GreatLoomCore` 附近使用，后续可正式迁移到 Great Loom 核心竞技场；
 - 部分旧设计文档仍含历史 Weave 描述，但对应已实现的 Boss 文档均已重写为常规化版本；
 - 所有美术/音效为原型占位，平衡数值尚未经过完整实战验证。
 

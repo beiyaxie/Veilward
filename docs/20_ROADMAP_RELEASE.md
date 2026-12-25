@@ -14,7 +14,7 @@
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
-| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + NPC + Tapestry + 6 Mini 完成（余 Great Loom 核心、Loomquake、Weft Trials 与美术/平衡收尾） |
+| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + NPC + Tapestry + 6 Mini + GreatLoomCore 完成（余正式竞技场、Loomquake、Weft Trials 与美术/平衡收尾） |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
@@ -289,6 +289,14 @@
 - [x] `Loomguard Prime Relic / 织机守卫原型遗物` 稀有掉落；
 - [x] `/vtest echo|prime` 与中英文本地化；
 - [x] **6 / 6 Mini / 精英全部实现**。
+- [x] `GreatLoomCore / 大织机核心` 与 PM2–PM7 召唤点双地点支持（见 8K）。
+
+## 8K. M6 当前实现进度（第十一批）
+- [x] 命织浮岛顶部中央生成 `GreatLoomCore / 大织机核心`（2×2 交互图块）；
+- [x] `LoomAltar` 传送优先落点改为 `GreatLoomCore` 附近；
+- [x] PM2–PM7 召唤物支持在 `LoomAltar` 或 `GreatLoomCore` 附近使用，并同步更新中英文提示；
+- [x] `docs/12_WORLDGEN.md`、`docs/22_DEV_STATUS.md` 同步；
+- [ ] Great Loom 正式竞技场节点/锁定、浮岛敌人/植被、Loomquake、Weft Trials。
 
 ## 8I. M6 当前实现进度（第九批）
 - [x] `TheTapestryGenSystem` 命织浮岛生成（椭圆主岛、星纬矿簇、前哨宝箱）；
