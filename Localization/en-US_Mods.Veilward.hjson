@@ -392,6 +392,16 @@ Items: {
 		Tooltip: Increases movement speed by 5%.
 	}
 
+	SpindleWraithTrophy: {
+		DisplayName: Spindle Wraith Trophy
+		Tooltip: A trophy shaped like the Spindle Wraith.
+	}
+
+	SpindleWraithBossMask: {
+		DisplayName: Spindle Wraith Mask
+		Tooltip: A vanity mask shaped like the Spindle Wraith.
+	}
+
 	UnwovenStoneItem: {
 		DisplayName: Unwoven Stone
 		Tooltip: Placeable stone from the Unwoven Depths.
@@ -405,6 +415,56 @@ Items: {
 	FrayedSilk: {
 		DisplayName: Frayed Silk
 		Tooltip: Frayed thread dropped by Unwoven Depths creatures.
+	}
+
+	SpoolwyrmScale: {
+		DisplayName: Spoolwyrm Scale
+		Tooltip: A brass-tinged scale shed by The Spoolwyrm. Used to craft H2 gear.
+	}
+
+	SpoolwyrmBait: {
+		DisplayName: Spoolwyrm Bait
+		Tooltip: Summons The Spoolwyrm when used in the Unwoven Depths. Consumed on use.
+	}
+
+	SpoolwyrmFangs: {
+		DisplayName: Spoolwyrm Fangs
+		Tooltip: A heavy paired fang blade that launches short-range spectral fangs.
+	}
+
+	SpoolCannon: {
+		DisplayName: Spool Cannon
+		Tooltip: Fires a bouncing spool cannonball.
+	}
+
+	SpoolwyrmCoilStaff: {
+		DisplayName: Spoolwyrm Coil Staff
+		Tooltip: Fires three piercing coil bolts in a spread.
+	}
+
+	SpoolwormStaff: {
+		DisplayName: Spoolworm Staff
+		Tooltip: Summons a Spoolworm to fight for you.
+	}
+
+	SpoolChain: {
+		DisplayName: Spool Chain
+		Tooltip: Throws a piercing spool chain that returns to you.
+	}
+
+	SpoolwyrmSash: {
+		DisplayName: Spoolwyrm Sash
+		Tooltip: Increases melee and ranged damage by 8% and movement speed by 6%.
+	}
+
+	SpoolwyrmTrophy: {
+		DisplayName: Spoolwyrm Trophy
+		Tooltip: A trophy shaped like The Spoolwyrm.
+	}
+
+	SpoolwyrmMask: {
+		DisplayName: Spoolwyrm Mask
+		Tooltip: A vanity mask shaped like The Spoolwyrm.
 	}
 }
 
@@ -441,6 +501,13 @@ Projectiles: {
 	WraithBoltProjectile.DisplayName: Wraith Bolt
 	WraithThreadProjectile.DisplayName: Wraith Thread
 	SpindleWispMinionProjectile.DisplayName: Spindle Wisp
+	SpoolBombProjectile.DisplayName: Spool Bomb
+	SpoolScaleProjectile.DisplayName: Spool Scale
+	SpoolFangProjectile.DisplayName: Spool Fang
+	SpoolCannonProjectile.DisplayName: Spool Cannonball
+	SpoolCoilBoltProjectile.DisplayName: Spool Coil Bolt
+	SpoolChainProjectile.DisplayName: Spool Chain
+	SpoolwormMinionProjectile.DisplayName: Spoolworm
 }
 
 NPCs: {
@@ -458,6 +525,7 @@ NPCs: {
 	TheUnravelingHand.DisplayName: The Unraveling Hand
 	Handshard.DisplayName: Handshard
 	SpindleWraith.DisplayName: Spindle Wraith
+	TheSpoolwyrm.DisplayName: The Spoolwyrm
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -555,6 +623,11 @@ Buffs: {
 		DisplayName: Spindle Wisp
 		Description: A Spindle Wisp fights alongside you.
 	}
+
+	SpoolwormMinionBuff: {
+		DisplayName: Spoolworm
+		Description: A Spoolworm fights alongside you.
+	}
 }
 
 Tiles: {
@@ -576,6 +649,8 @@ Tiles: {
 	UnwovenStone.MapEntry: Unwoven Stone
 	SpoolstoneOre.MapEntry: Spoolstone Ore
 	FrayedCrystalOre.MapEntry: Frayed Crystal Ore
+	SpoolwyrmTrophyTile.MapEntry: Spoolwyrm Trophy
+	SpindleWraithTrophyTile.MapEntry: Spindle Wraith Trophy
 }
 
 Biomes: {
@@ -613,6 +688,7 @@ Events: {
 	LoomSealNeedsAltar: The Loom Seal must be used near a Loom Altar in the Loom Sanctum.
 	FrayedOfferingNeedsBiome: The Frayed Offering must be used in Gossamer Reach.
 	WraithSpindleNeedsUnderground: The Wraith Spindle must be used underground or in the cavern layer.
+	SpoolwyrmBaitNeedsBiome: The Spoolwyrm Bait must be used in the Unwoven Depths.
 }
 
 Status: {
@@ -621,6 +697,7 @@ Status: {
 	LoomwardenDefeated: The Loom Sanctum falls silent... The Loomwarden's watch has ended.
 	UnravelingHandDefeated: The frayed hand dissolves into drifting threads... Pre-Hardmode's main path is complete.
 	SpindleWraithDefeated: The wraith's spindle falls silent... Spindlewright may now be willing to move in.
+	SpoolwyrmDefeated: The great spool unwinds at last... The Unwoven Depths grow quieter.
 }
 
 WorldGen: {
@@ -635,6 +712,7 @@ BossChecklist: {
 	Loomwarden.SpawnInfo: Use a Loom Seal near a Loom Altar in the Loom Sanctum.
 	TheUnravelingHand.SpawnInfo: Use a Frayed Offering in Gossamer Reach.
 	SpindleWraith.SpawnInfo: Use a Wraith Spindle underground or in the cavern layer.
+	TheSpoolwyrm.SpawnInfo: Use Spoolwyrm Bait in the Unwoven Depths.
 }
 
 Configs: {

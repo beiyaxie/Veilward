@@ -13,7 +13,7 @@
 | M2 | 0.2.x | ~~核心机制原型：Weave + Oath/Sigil~~ | 已取消（2026-12-24 常规化决策，代码已移除） |
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
-| M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 进行中（H1 原型） |
+| M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 进行中（H1–H2 原型） |
 | M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 未开始 |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
@@ -156,9 +156,16 @@
 - [x] `UnwovenDepthsGenSystem` 散织深境区域生成（散织石、线轴石矿、散线晶矿、宝箱）+ `UnwovenDepthsBiome` + 区域敌人 `FrayedCrawler`；
 - [x] `Spindlewright / 纺锤匠` 城镇 NPC（H1 后入住、材料商店、对话、重铸提示）；
 - [x] `/vtest spindlewright|depths` 与中英文本地化；
-- [ ] H1 奖杯/面具；
-- [ ] Loom Sanctum 深层连接与更多 Unwoven Depths 敌人；
-- [ ] H2 `The Spoolwyrm / 线轴蠕蛇`。
+- [x] H1 奖杯/面具（`Spindle Wraith Trophy` + `Spindle Wraith Mask` + Boss Checklist 收藏品）；
+- [ ] Loom Sanctum 深层连接与更多 Unwoven Depths 敌人。
+
+## 6B. M5 当前实现进度（第二批）
+- [x] H2 `The Spoolwyrm / 线轴蠕蛇` 原型（阶段破绽、线轴弹幕、鳞片环爆、钻地突袭、必掉线轴蠕鳞）；
+- [x] `Spoolwyrm Bait / 线轴蠕饵`（散织深境使用）与多人召唤包 `PacketSpawnSpoolwyrm`；
+- [x] H2 装备闭环：5 武器（线轴双牙/线轴炮/线轴盘杖/线虫法杖/线轴链）+ 线轴腰带；
+- [x] H2 奖杯/面具与 Boss Checklist 注册；
+- [x] `/vtest boss6|gear6|progress6` 与中英文本地化；
+- [ ] H3 `The Frayed Choir / 散线唱诗班`。
 
 ---
 

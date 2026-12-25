@@ -392,6 +392,16 @@ Items: {
 		Tooltip: 移动速度 +5%。
 	}
 
+	SpindleWraithTrophy: {
+		DisplayName: 纺锤幽影奖杯
+		Tooltip: 形似纺锤幽影的奖杯。
+	}
+
+	SpindleWraithBossMask: {
+		DisplayName: 纺锤幽影面具
+		Tooltip: 形似纺锤幽影的时装面具。
+	}
+
 	UnwovenStoneItem: {
 		DisplayName: 散织石
 		Tooltip: 可放置的散织深境石材。
@@ -405,6 +415,56 @@ Items: {
 	FrayedSilk: {
 		DisplayName: 散丝
 		Tooltip: 散织深境生物掉落的散乱丝线。
+	}
+
+	SpoolwyrmScale: {
+		DisplayName: 线轴蠕鳞
+		Tooltip: 线轴蠕蛇脱落的青铜色鳞片，用于制作 H2 装备。
+	}
+
+	SpoolwyrmBait: {
+		DisplayName: 线轴蠕饵
+		Tooltip: 在散织深境使用可召唤线轴蠕蛇。使用后消耗。
+	}
+
+	SpoolwyrmFangs: {
+		DisplayName: 线轴双牙
+		Tooltip: 沉重的双牙利刃，挥砍时射出短程幽牙。
+	}
+
+	SpoolCannon: {
+		DisplayName: 线轴炮
+		Tooltip: 发射可弹跳的线轴炮弹。
+	}
+
+	SpoolwyrmCoilStaff: {
+		DisplayName: 线轴盘杖
+		Tooltip: 呈扇形发射三枚可穿透的盘绕光弹。
+	}
+
+	SpoolwormStaff: {
+		DisplayName: 线虫法杖
+		Tooltip: 召唤一条线虫为你作战。
+	}
+
+	SpoolChain: {
+		DisplayName: 线轴链
+		Tooltip: 掷出可穿透并返回手中的线轴锁链。
+	}
+
+	SpoolwyrmSash: {
+		DisplayName: 线轴腰带
+		Tooltip: 近战与远程伤害 +8%，移动速度 +6%。
+	}
+
+	SpoolwyrmTrophy: {
+		DisplayName: 线轴蠕蛇奖杯
+		Tooltip: 形似线轴蠕蛇的奖杯。
+	}
+
+	SpoolwyrmMask: {
+		DisplayName: 线轴蠕蛇面具
+		Tooltip: 形似线轴蠕蛇的时装面具。
 	}
 }
 
@@ -441,6 +501,13 @@ Projectiles: {
 	WraithBoltProjectile.DisplayName: 幽影弹
 	WraithThreadProjectile.DisplayName: 幽丝
 	SpindleWispMinionProjectile.DisplayName: 纺锤灵
+	SpoolBombProjectile.DisplayName: 线轴炸弹
+	SpoolScaleProjectile.DisplayName: 线轴鳞片
+	SpoolFangProjectile.DisplayName: 幽牙
+	SpoolCannonProjectile.DisplayName: 线轴炮弹
+	SpoolCoilBoltProjectile.DisplayName: 盘绕光弹
+	SpoolChainProjectile.DisplayName: 线轴锁链
+	SpoolwormMinionProjectile.DisplayName: 线虫
 }
 
 NPCs: {
@@ -458,6 +525,7 @@ NPCs: {
 	TheUnravelingHand.DisplayName: 散线之手
 	Handshard.DisplayName: 手骸
 	SpindleWraith.DisplayName: 纺锤幽影
+	TheSpoolwyrm.DisplayName: 线轴蠕蛇
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -555,6 +623,11 @@ Buffs: {
 		DisplayName: 纺锤灵
 		Description: 一只纺锤灵与你并肩作战。
 	}
+
+	SpoolwormMinionBuff: {
+		DisplayName: 线虫
+		Description: 一条线虫与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -576,6 +649,8 @@ Tiles: {
 	UnwovenStone.MapEntry: 散织石
 	SpoolstoneOre.MapEntry: 线轴石矿
 	FrayedCrystalOre.MapEntry: 散线晶矿
+	SpoolwyrmTrophyTile.MapEntry: 线轴蠕蛇奖杯
+	SpindleWraithTrophyTile.MapEntry: 纺锤幽影奖杯
 }
 
 Biomes: {
@@ -613,6 +688,7 @@ Events: {
 	LoomSealNeedsAltar: 必须在织机圣所的织机祭坛附近使用织机印记。
 	FrayedOfferingNeedsBiome: 必须在游丝原使用散线祭品。
 	WraithSpindleNeedsUnderground: 必须在洞穴或地下层使用幽影纺锤。
+	SpoolwyrmBaitNeedsBiome: 必须在散织深境使用线轴蠕饵。
 }
 
 Status: {
@@ -621,6 +697,7 @@ Status: {
 	LoomwardenDefeated: 织机圣所陷入沉寂…… 织机守望者的守望结束了。
 	UnravelingHandDefeated: 散线之手化作飘散的丝线…… 血肉之墙前的织线主线已经完成。
 	SpindleWraithDefeated: 幽影的纺锤停止了转动…… 纺锤匠现在可能愿意入住。
+	SpoolwyrmDefeated: 巨大的线轴终于停止了转动…… 散织深境恢复了片刻宁静。
 }
 
 WorldGen: {
@@ -635,6 +712,7 @@ BossChecklist: {
 	Loomwarden.SpawnInfo: 在织机圣所的织机祭坛附近使用织机印记。
 	TheUnravelingHand.SpawnInfo: 在游丝原使用散线祭品。
 	SpindleWraith.SpawnInfo: 在洞穴或地下层使用幽影纺锤。
+	TheSpoolwyrm.SpawnInfo: 在散织深境使用线轴蠕饵。
 }
 
 Configs: {

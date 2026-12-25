@@ -2,9 +2,12 @@ using System;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Veilward.Content.Items.Materials;
+using Veilward.Content.Items.Placeables;
+using Veilward.Content.Items.Vanity;
 using Veilward.Systems.Progression;
 
 namespace Veilward.Content.NPCs.Bosses
@@ -335,6 +338,12 @@ namespace Veilward.Content.NPCs.Bosses
 				return baseDamage * 2;
 			}
 			return baseDamage;
+		}
+
+		public override void ModifyNPCLoot(NPCLoot npcLoot)
+		{
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SpindleWraithTrophy>(), 10));
+			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SpindleWraithBossMask>(), 7));
 		}
 
 		public override void OnKill()

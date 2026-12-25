@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|boss|boss2|boss3|boss4|boss5|stalker|mimic|weaver|mothkeeper|spindlewright|mothfall|silkstorm|progress|progress2|progress3|progress4|progress5|reach|sanctum|depths|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|boss|boss2|boss3|boss4|boss5|boss6|stalker|mimic|weaver|mothkeeper|spindlewright|mothfall|silkstorm|progress|progress2|progress3|progress4|progress5|progress6|reach|sanctum|depths|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -53,6 +53,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<WraithSpindle>(), 5);
 					GiveItem(player, ModContent.ItemType<FrayedCrystal>(), 10);
 					GiveItem(player, ModContent.ItemType<FrayedSilk>(), 10);
+					GiveItem(player, ModContent.ItemType<SpoolwyrmScale>(), 10);
+					GiveItem(player, ModContent.ItemType<SpoolwyrmBait>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -125,6 +127,16 @@ namespace Veilward.Commands
 					caller.Reply("H1 Spindle Wraith gear granted.", Color.LightGreen);
 					break;
 
+				case "gear6":
+					GiveItem(player, ModContent.ItemType<SpoolwyrmFangs>(), 1);
+					GiveItem(player, ModContent.ItemType<SpoolCannon>(), 1);
+					GiveItem(player, ModContent.ItemType<SpoolwyrmCoilStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<SpoolwormStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<SpoolChain>(), 1);
+					GiveItem(player, ModContent.ItemType<SpoolwyrmSash>(), 1);
+					caller.Reply("H2 Spoolwyrm gear granted.", Color.LightGreen);
+					break;
+
 				case "boss":
 					int bossIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<MothlightMatron>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -168,6 +180,15 @@ namespace Veilward.Commands
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss5Index);
 					}
 					caller.Reply("Spawned Spindle Wraith.", Color.LightGreen);
+					break;
+
+				case "boss6":
+					int boss6Index = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<TheSpoolwyrm>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss6Index);
+					}
+					caller.Reply("Spawned The Spoolwyrm.", Color.LightGreen);
 					break;
 
 				case "stalker":
@@ -248,6 +269,11 @@ namespace Veilward.Commands
 				case "progress5":
 					ModContent.GetInstance<VeilwardWorld>().MarkSpindleWraithDefeated();
 					caller.Reply("Marked Spindle Wraith as defeated.", Color.LightGreen);
+					break;
+
+				case "progress6":
+					ModContent.GetInstance<VeilwardWorld>().MarkSpoolwyrmDefeated();
+					caller.Reply("Marked The Spoolwyrm as defeated.", Color.LightGreen);
 					break;
 
 				case "reach":

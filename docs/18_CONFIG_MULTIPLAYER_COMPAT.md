@@ -89,6 +89,7 @@ DownedNeedlefang
 DownedLoomwarden
 DownedUnravelingHand
 DownedSpindleWraith
+DownedSpoolwyrm
 MothfallActive / MothfallTimeLeft / MothfallCooldownDays
 SilkstormActive / SilkstormWave / SilkstormWaveTimeLeft / SilkstormCooldownDays
 （后续）DefeatedMainBosses / DefeatedMinibosses / UnlockedNPCs / EventCooldowns / SanctumSectionsUnlocked / TapestryUnlocked / WeftTrialsRecords / WorldGenConfigSnapshot

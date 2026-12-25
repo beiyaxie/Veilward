@@ -49,7 +49,7 @@ HP: 18,000（Normal 基准）
   - `Wraith Thread` 幽丝（远程追踪穿透丝线）
 - 饰品：`Wraith's Tension` 幽影张力（近战/远程暴击 +8%，移速 +5%）；
 - 护甲：`Spindle Wraith Armor` 纺锤幽影套（4 件双头部；套装：近战/远程暴击 +8%，移速 +5%）；
-- 首次击败后触发状态提示；奖杯/面具待实现；Spindlewright NPC 与 Unwoven Depths 世界生成在 M5 后续批次实现。
+- 首次击败后触发状态提示；奖杯 `Spindle Wraith Trophy`（10%）与面具 `Spindle Wraith Mask`（约 14.29%/1/7）已实现；Boss Checklist 收藏品已绑定；Spindlewright NPC 与 Unwoven Depths 世界生成已实现。
 
 ## 音乐 / 音效 / Lore
 - 音乐：当前使用原版 Boss3 占位；正式版替换为 Fraying Onward；
@@ -58,4 +58,4 @@ HP: 18,000（Normal 基准）
 
 ## 实现备注
 - 旧草案中的命丝标记/Pull 打断已取消；
-- 状态：已实现原型（待奖杯/面具、平衡与正式美术）；Boss Checklist 已注册。
+- 状态：已实现原型（待平衡与正式美术）；Boss Checklist 已注册，奖杯/面具已加入收藏品。
