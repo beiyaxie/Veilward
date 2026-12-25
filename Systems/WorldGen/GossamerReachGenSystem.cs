@@ -40,7 +40,7 @@ namespace Veilward.Systems.WorldGeneration
 			int targetPatches = Math.Clamp(config.GossamerReachPatchCount, 1, 2);
 			int generated = 0;
 
-			for (int attempt = 0; attempt < targetPatches * 6 && generated < targetPatches; attempt++)
+			for (int attempt = 0; attempt < targetPatches * 30 && generated < targetPatches; attempt++)
 			{
 				int side = Main.rand.NextBool() ? 1 : -1;
 				int minDistance = generated == 0 ? 120 : 460;
@@ -95,15 +95,16 @@ namespace Veilward.Systems.WorldGeneration
 					continue;
 				}
 
-				if (type == TileID.Trees || type == TileID.Plants || type == TileID.Plants2 || type == TileID.Vines || type == TileID.Saplings || type == TileID.Cobweb)
+				if (type == TileID.Trees || type == TileID.Plants || type == TileID.Plants2 ||
+					type == TileID.Vines || type == TileID.Saplings || type == TileID.Cobweb ||
+					type == TileID.LeafBlock || type == TileID.JunglePlants || type == TileID.JunglePlants2)
 				{
 					continue;
 				}
 
-				if (IsOpenAir(x, y - 12, 12))
-				{
-					return y;
-				}
+				// Return the first solid ground tile. Surface plants/trees above it
+				// are cleared later by BuildPatch and must not invalidate the surface.
+				return y;
 			}
 
 			return -1;
@@ -137,7 +138,7 @@ namespace Veilward.Systems.WorldGeneration
 				}
 
 				int y = FindSurfaceY(x, 80, (int)(Main.maxTilesY * 0.4));
-				if (y < 0 || Math.Abs(y - centerY) > 14)
+				if (y < 0 || Math.Abs(y - centerY) > 20)
 				{
 					return false;
 				}
@@ -148,6 +149,11 @@ namespace Veilward.Systems.WorldGeneration
 					type == TileID.IceBlock || type == TileID.Mud || type == TileID.JungleGrass || type == TileID.ClayBlock ||
 					type == TileID.Granite || type == TileID.Marble || type == TileID.BlueDungeonBrick ||
 					type == TileID.GreenDungeonBrick || type == TileID.PinkDungeonBrick)
+				{
+					return false;
+				}
+
+				if (!IsNaturalDirtOrGrass(type))
 				{
 					return false;
 				}
@@ -195,7 +201,7 @@ namespace Veilward.Systems.WorldGeneration
 					if (WorldGen.InWorld(x, clearY))
 					{
 						Tile clearTile = Main.tile[x, clearY];
-						if (clearTile.HasTile && (clearTile.TileType == TileID.Trees || clearTile.TileType == TileID.Plants || clearTile.TileType == TileID.Plants2 || clearTile.TileType == TileID.Saplings || clearTile.TileType == TileID.Vines || clearTile.TileType == TileID.Cobweb))
+						if (clearTile.HasTile)
 						{
 							clearTile.HasTile = false;
 						}

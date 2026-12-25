@@ -690,7 +690,7 @@ namespace Veilward.Commands
 					if (cheatPlayer.TestCheats)
 					{
 						player.statLife = player.statLifeMax2 + 5000;
-						caller.Reply("Test cheats ON: 5x move speed, fast mining/placing, +5000 max life, ~0.5s respawn, no fall damage.", Color.LightGreen);
+						caller.Reply("Test cheats ON: 5x move speed, fast mining/placing, +5000 max life, ~0.5s respawn, no fall damage, bright glow.", Color.LightGreen);
 					}
 					else
 					{

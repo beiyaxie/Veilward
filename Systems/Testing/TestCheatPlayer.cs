@@ -1,4 +1,5 @@
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Veilward.Systems.Testing
@@ -21,6 +22,8 @@ namespace Veilward.Systems.Testing
 			Player.wallSpeed += 2f;
 			Player.statLifeMax2 += 5000;
 			Player.noFallDmg = true;
+			Player.AddBuff(BuffID.Shine, 5);
+			Lighting.AddLight(Player.Center, 1.5f, 1.4f, 1.1f);
 		}
 
 		public override void UpdateDead()

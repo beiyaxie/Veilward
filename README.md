@@ -69,7 +69,7 @@ Use `/vtest` in chat (singleplayer host or server console with a player) for fas
 /vtest weft | weft2 | weft3 | weft4 | weft5
 /vtest extra
 /vtest armor
-/vtest cheat
+/vtest cheat                   5x move speed, fast mining, +5000 max life, fast respawn, glow
 /vtest hardmode | moonlord | allprogress
 /vtest status
 /vtest reach | sanctum | depths | tapestry
