@@ -26,7 +26,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|cheat|hardmode|moonlord|allprogress|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|cheat|hardmode|moonlord|allprogress|worldcheck|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -690,7 +690,7 @@ namespace Veilward.Commands
 					if (cheatPlayer.TestCheats)
 					{
 						player.statLife = player.statLifeMax2 + 5000;
-						caller.Reply("Test cheats ON: 5x move speed, fast mining/placing, +5000 max life, ~0.5s respawn, no fall damage, bright glow.", Color.LightGreen);
+						caller.Reply("Test cheats ON: 5x move speed, fast mining/placing, +5000 max life, ~0.5s respawn, no fall damage, bright glow, Night Owl, Spelunker, Mining buffs.", Color.LightGreen);
 					}
 					else
 					{
@@ -861,6 +861,10 @@ namespace Veilward.Commands
 					TryTeleportToTapestry(player, caller);
 					break;
 
+				case "worldcheck":
+					ReportWorldGeneration(caller);
+					break;
+
 				case "help":
 				default:
 					caller.Reply(Usage, Color.Yellow);
@@ -890,14 +894,17 @@ namespace Veilward.Commands
 
 		private static void TryTeleportToLoomSanctum(Player player, CommandCaller caller)
 		{
-			int minY = Math.Max(80, (int)(Main.maxTilesY * 0.30));
-			int maxY = Math.Min(Main.maxTilesY - 80, (int)(Main.maxTilesY * 0.62));
-			for (int x = 100; x < Main.maxTilesX - 100; x += 4)
+			int minY = Math.Max(80, (int)(Main.maxTilesY * 0.25));
+			int maxY = Math.Min(Main.maxTilesY - 80, (int)(Main.maxTilesY * 0.70));
+			int altarType = ModContent.TileType<LoomAltar>();
+
+			// Scan every tile: the altar is only 2x2 and step-4 scans could miss it.
+			for (int x = 100; x < Main.maxTilesX - 100; x++)
 			{
-				for (int y = minY; y < maxY; y += 4)
+				for (int y = minY; y < maxY; y++)
 				{
 					Tile tile = Main.tile[x, y];
-					if (tile.HasTile && tile.TileType == ModContent.TileType<LoomAltar>())
+					if (tile.HasTile && tile.TileType == altarType)
 					{
 						player.Teleport(new Vector2(x * 16f, (y - 2) * 16f), TeleportationStyleID.TeleportationPotion);
 						player.velocity = Vector2.Zero;
@@ -907,22 +914,33 @@ namespace Veilward.Commands
 				}
 			}
 
-			caller.Reply("No Loom Sanctum found. Generate a new world to test worldgen.", Color.OrangeRed);
+			caller.Reply("No Loom Sanctum found in this world. Use a NEW world generated with Veilward enabled (or check /vtest worldcheck).", Color.OrangeRed);
 		}
 
 		private static void TryTeleportToUnwovenDepths(Player player, CommandCaller caller)
 		{
-			int minY = Math.Max(120, (int)(Main.maxTilesY * 0.42));
-			int maxY = Math.Min(Main.maxTilesY - 160, (int)(Main.maxTilesY * 0.78));
-			int minX = Math.Max(120, Main.spawnTileX - 900);
-			int maxX = Math.Min(Main.maxTilesX - 120, Main.spawnTileX + 900);
+			int minY = Math.Max(100, (int)(Main.maxTilesY * 0.30));
+			int maxY = Math.Min(Main.maxTilesY - 100, (int)(Main.maxTilesY * 0.85));
+			int stoneType = ModContent.TileType<UnwovenStone>();
+			int fallbackX = -1;
+			int fallbackY = -1;
 
-			for (int x = minX; x < maxX; x += 4)
+			// Search the whole world: Unwoven Depths patches can be far from spawn.
+			for (int x = 100; x < Main.maxTilesX - 100; x += 2)
 			{
-				for (int y = minY; y < maxY; y += 4)
+				for (int y = minY; y < maxY; y += 2)
 				{
 					Tile tile = Main.tile[x, y];
-					if (tile.HasTile && tile.TileType == ModContent.TileType<UnwovenStone>())
+					if (!tile.HasTile || tile.TileType != stoneType)
+					{
+						continue;
+					}
+					if (fallbackX < 0)
+					{
+						fallbackX = x;
+						fallbackY = y;
+					}
+					if (!Main.tile[x, y - 1].HasTile && !Main.tile[x, y - 2].HasTile)
 					{
 						player.Teleport(new Vector2(x * 16f, (y - 2) * 16f), TeleportationStyleID.TeleportationPotion);
 						player.velocity = Vector2.Zero;
@@ -932,20 +950,64 @@ namespace Veilward.Commands
 				}
 			}
 
-			caller.Reply("No Unwoven Depths patch found nearby. Generate a new world to test worldgen.", Color.OrangeRed);
+			if (fallbackX >= 0)
+			{
+				player.Teleport(new Vector2(fallbackX * 16f, (fallbackY - 2) * 16f), TeleportationStyleID.TeleportationPotion);
+				player.velocity = Vector2.Zero;
+				caller.Reply($"Teleported to Unwoven Depths at ({fallbackX}, {fallbackY}).", Color.LightGreen);
+				return;
+			}
+
+			caller.Reply("No Unwoven Depths found in this world. Use a NEW world generated with Veilward enabled (or check /vtest worldcheck).", Color.OrangeRed);
 		}
 
 		private static void TryTeleportToTapestry(Player player, CommandCaller caller)
 		{
-			if (!LoomAltar.TryFindTapestrySurface(out int tileX, out int tileY))
+			int tileX;
+			int tileY;
+			int coreOffset = 3;
+			if (!GreatLoomCore.TryFind(out tileX, out tileY) && !LoomAltar.TryFindTapestrySurface(out tileX, out tileY))
 			{
-				caller.Reply("No Tapestry island found. Generate a new world to test worldgen.", Color.OrangeRed);
+				caller.Reply("No Tapestry island found in this world. Use a NEW world generated with Veilward enabled (or check /vtest worldcheck).", Color.OrangeRed);
 				return;
 			}
 
-			player.Teleport(new Vector2(tileX * 16f, (tileY - 3) * 16f), TeleportationStyleID.TeleportationPotion);
+			player.Teleport(new Vector2(tileX * 16f, (tileY - coreOffset) * 16f), TeleportationStyleID.TeleportationPotion);
 			player.velocity = Vector2.Zero;
 			caller.Reply($"Teleported to The Tapestry at ({tileX}, {tileY}).", Color.LightGreen);
+		}
+
+		private static void ReportWorldGeneration(CommandCaller caller)
+		{
+			int grass = CountTileInRange(ModContent.TileType<GossamerGrass>(), 2, 60, (int)(Main.maxTilesY * 0.45));
+			int altar = CountTileInRange(ModContent.TileType<LoomAltar>(), 2, (int)(Main.maxTilesY * 0.25), (int)(Main.maxTilesY * 0.70));
+			int brick = CountTileInRange(ModContent.TileType<LoomSanctumBrick>(), 2, (int)(Main.maxTilesY * 0.25), (int)(Main.maxTilesY * 0.70));
+			int unwoven = CountTileInRange(ModContent.TileType<UnwovenStone>(), 2, (int)(Main.maxTilesY * 0.30), (int)(Main.maxTilesY * 0.85));
+			int tapestry = CountTileInRange(ModContent.TileType<TapestryStone>(), 2, 40, Math.Min(400, Main.maxTilesY - 10));
+			int core = CountTileInRange(ModContent.TileType<GreatLoomCore>(), 2, 40, Math.Min(400, Main.maxTilesY - 10));
+
+			caller.Reply($"Worldgen counts (sampled 2x2): GossamerGrass={grass} LoomSanctumBrick={brick} LoomAltar={altar} UnwovenStone={unwoven} TapestryStone={tapestry} GreatLoomCore={core}", Color.LightYellow);
+			bool allOk = grass > 0 && altar > 0 && brick > 0 && unwoven > 0 && tapestry > 0 && core > 0;
+			caller.Reply(allOk ? "Worldgen check: all Veilward areas are present." : "Worldgen check: at least one area is missing. This world may be old or generation was disabled.", allOk ? Color.LightGreen : Color.OrangeRed);
+		}
+
+		private static int CountTileInRange(int tileType, int step, int minY, int maxY)
+		{
+			int count = 0;
+			minY = Math.Max(1, minY);
+			maxY = Math.Min(Main.maxTilesY - 1, maxY);
+			for (int x = 100; x < Main.maxTilesX - 100; x += step)
+			{
+				for (int y = minY; y < maxY; y += step)
+				{
+					Tile tile = Main.tile[x, y];
+					if (tile.HasTile && tile.TileType == tileType)
+					{
+						count++;
+					}
+				}
+			}
+			return count;
 		}
 
 		private static void GiveItem(Player player, int type, int stack)

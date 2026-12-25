@@ -189,7 +189,7 @@ namespace Veilward.Systems.WorldGeneration
 				Tile chestTile4 = Main.tile[chestX + 1, chestY];
 				chestTile4.HasTile = false;
 
-				int chestIndex = WorldGen.PlaceChest(chestX, chestY - 1, TileID.Containers, false, 0);
+				int chestIndex = WorldGen.PlaceChest(chestX, chestY, TileID.Containers, false, 0);
 				if (chestIndex >= 0 && chestIndex < Main.maxChests && Main.chest[chestIndex] != null)
 				{
 					Chest chest = Main.chest[chestIndex];

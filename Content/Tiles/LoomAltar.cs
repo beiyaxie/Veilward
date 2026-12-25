@@ -95,9 +95,9 @@ namespace Veilward.Content.Tiles
 		public static bool TryFindTapestrySurface(out int tileX, out int tileY)
 		{
 			int stoneType = ModContent.TileType<TapestryStone>();
-			int maxY = Math.Min(480, Main.maxTilesY - 10);
+			int maxY = Math.Min(600, Main.maxTilesY - 10);
 
-			for (int x = 100; x < Main.maxTilesX - 100; x += 6)
+			for (int x = 100; x < Main.maxTilesX - 100; x += 2)
 			{
 				for (int y = 40; y < maxY; y++)
 				{

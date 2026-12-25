@@ -545,7 +545,8 @@ Boss 主材料掉落数量：普通模式约 4～6 个，专家/大师约 6～8 
 /vtest kit                     发放全阶段测试物品
 /vtest extra                   发放 9C 全部 64 件新物品
 /vtest armor                   发放全部 35 件护甲
-/vtest cheat                   测试加速开关：5 倍移速/快速挖矿/生命上限 +5000/快速复活/无摔落伤害/自身发光
+/vtest cheat                   测试加速开关：5 倍移速/快速挖矿/生命上限 +5000/快速复活/无摔落伤害/强光 + 夜视 + 洞穴探险 + 挖矿加速
+/vtest worldcheck              统计世界内游丝原/织机圣所/散织深境/命织天幕是否生成
 /vtest hardmode                开启困难模式标志
 /vtest moonlord                开启困难模式并标记月之主已击败
 /vtest allprogress             标记全部主线 Boss + 困难模式 + 月之主

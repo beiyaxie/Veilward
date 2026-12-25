@@ -38,7 +38,7 @@ namespace Veilward.Systems.WorldGeneration
 
 			int width = 120;
 			int height = 38;
-			int attempts = 60;
+			int attempts = 200;
 
 			for (int attempt = 0; attempt < attempts; attempt++)
 			{
@@ -49,7 +49,7 @@ namespace Veilward.Systems.WorldGeneration
 					continue;
 				}
 
-				int centerY = Main.rand.Next(110, 200);
+				int centerY = Main.rand.Next(100, 210);
 				if (centerY - height / 2 < 60 || centerY + height / 2 > Main.maxTilesY - 10)
 				{
 					continue;
@@ -70,6 +70,15 @@ namespace Veilward.Systems.WorldGeneration
 				{
 				}
 				return;
+			}
+
+			// Guaranteed fallback: place the island at a high sky position near spawn.
+			int fallbackSide = Main.spawnTileX < Main.maxTilesX / 2 ? 1 : -1;
+			int fallbackX = Math.Clamp(Main.spawnTileX + fallbackSide * 760, 240, Main.maxTilesX - 240);
+			int fallbackY = 120;
+			if (fallbackY - height / 2 >= 60 && fallbackY + height / 2 < Main.maxTilesY - 10)
+			{
+				BuildIsland(fallbackX, fallbackY, width, height);
 			}
 		}
 
@@ -372,7 +381,7 @@ namespace Veilward.Systems.WorldGeneration
 						continue;
 					}
 
-					int chestIndex = WorldGen.PlaceChest(x, y - 2, TileID.Containers, false, 0);
+					int chestIndex = WorldGen.PlaceChest(x, y - 1, TileID.Containers, false, 0);
 					if (chestIndex >= 0 && chestIndex < Main.maxChests && Main.chest[chestIndex] != null)
 					{
 						Chest chest = Main.chest[chestIndex];

@@ -73,6 +73,7 @@ Use `/vtest` in chat (singleplayer host or server console with a player) for fas
 /vtest hardmode | moonlord | allprogress
 /vtest status
 /vtest reach | sanctum | depths | tapestry
+/vtest worldcheck
 ```
 
 ## Compatibility

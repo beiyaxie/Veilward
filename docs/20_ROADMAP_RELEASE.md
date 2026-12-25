@@ -485,6 +485,16 @@
 - [x] 游丝原植被生成改为去重占位：3～5 个蛾光节点、6～10 株幕花、4～7 个游丝茧、1～4 棵蛾木树、3 处蛛网；新增内容计入 `GossamerReachBiome` 计数；
 - [x] 本地化同步（1078 键）；`.tmod` 已重新构建；旧世界需新建才能看到新植被与更合理的树木/宝箱分布。
 
+### 9.13 M7 修正（9M，区域传送搜索修复、宝箱位置修复与视野强化）
+- [x] `/vtest sanctum`：全图逐格搜索 `LoomAltar`（原 step=4 会漏掉 2×2 祭坛）；
+- [x] `/vtest depths`：改为全图搜索 `UnwovenStone`（原只在出生点 ±900 内搜索，忽略远处矿脉），优先落到上方有空气的顶层；
+- [x] `/vtest tapestry`：优先传送到 `GreatLoomCore` 附近，否则回退地表；`TryFindTapestrySurface` 改为 step=2、y 范围扩大至 600；
+- [x] 新增 `/vtest worldcheck`：统计 GossamerGrass / LoomSanctumBrick / LoomAltar / UnwovenStone / TapestryStone / GreatLoomCore，一眼判断旧世界/生成失败；
+- [x] **修复全部 4 处世界生成宝箱位置**（`WorldGen.PlaceChest` 坐标为箱子左下角，原来均偏移 1 格导致可能失败）：
+  - 游丝原金箱：`y-1`；命织天幕前哨箱：`y-1`；织机圣所：`chestY`；散织深境：`y+1`；
+- [x] 生成兜底：命织天幕尝试 60 → 200 次并加最坏情况兜底生成；散织深境尝试 12 → 40 次并加零生成兜底；游丝原保持 30 次尝试/片；
+- [x] 测试加速 `/vtest cheat` 增强视野：自身发光（`Lighting.AddLight` 提高至 2.5/2.4/2.0）+ `Shine` + `NightOwl` + `Spelunker`（洞穴探险荧光）+ `Mining`（挖矿药水加速）；跳转地下不再看不清。
+
 ---
 
 ## 10. M8：1.0.0 发布

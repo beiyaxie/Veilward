@@ -41,7 +41,7 @@ namespace Veilward.Systems.WorldGeneration
 			int patches = Math.Clamp(config.UnwovenDepthsPatchCount, 1, 3);
 			int generated = 0;
 
-			for (int attempt = 0; attempt < patches * 6 && generated < patches; attempt++)
+			for (int attempt = 0; attempt < patches * 20 && generated < patches; attempt++)
 			{
 				int centerX = Main.rand.Next(220, Main.maxTilesX - 220);
 				if (Math.Abs(centerX - Main.spawnTileX) < 180)
@@ -78,6 +78,17 @@ namespace Veilward.Systems.WorldGeneration
 				}
 				catch
 				{
+				}
+			}
+
+			// Guarantee at least one Unwoven Depths patch even if random attempts were blocked.
+			if (generated == 0)
+			{
+				int fallbackX = Main.spawnTileX < Main.maxTilesX / 2 ? Main.maxTilesX / 3 : Main.maxTilesX * 2 / 3;
+				int fallbackY = (int)(Main.maxTilesY * 0.55);
+				if (fallbackX >= 240 && fallbackX <= Main.maxTilesX - 240 && fallbackY >= 120 && fallbackY <= Main.maxTilesY - 220)
+				{
+					BuildPatch(fallbackX, fallbackY, 100, 45);
 				}
 			}
 		}
@@ -233,7 +244,7 @@ namespace Veilward.Systems.WorldGeneration
 					continue;
 				}
 
-				int chestIndex = WorldGen.PlaceChest(x, y, TileID.Containers, false, 0);
+				int chestIndex = WorldGen.PlaceChest(x, y + 1, TileID.Containers, false, 0);
 				if (chestIndex >= 0 && chestIndex < Main.maxChests && Main.chest[chestIndex] != null)
 				{
 					Chest chest = Main.chest[chestIndex];

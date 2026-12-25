@@ -427,7 +427,7 @@ namespace Veilward.Systems.WorldGeneration
 				}
 			}
 
-			int chestIndex = WorldGen.PlaceChest(x, y - 2, TileID.Containers, false, 1);
+			int chestIndex = WorldGen.PlaceChest(x, y - 1, TileID.Containers, false, 1);
 			if (chestIndex >= 0 && chestIndex < Main.maxChests && Main.chest[chestIndex] != null)
 			{
 				Chest chest = Main.chest[chestIndex];

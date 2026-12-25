@@ -23,7 +23,10 @@ namespace Veilward.Systems.Testing
 			Player.statLifeMax2 += 5000;
 			Player.noFallDmg = true;
 			Player.AddBuff(BuffID.Shine, 5);
-			Lighting.AddLight(Player.Center, 1.5f, 1.4f, 1.1f);
+			Player.AddBuff(BuffID.NightOwl, 5);
+			Player.AddBuff(BuffID.Spelunker, 5);
+			Player.AddBuff(BuffID.Mining, 5);
+			Lighting.AddLight(Player.Center, 2.5f, 2.4f, 2.0f);
 		}
 
 		public override void UpdateDead()
