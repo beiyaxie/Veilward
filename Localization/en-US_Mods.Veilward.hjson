@@ -1143,6 +1143,36 @@ Items: {
 		DisplayName: Tapestry Stone
 		Tooltip: Placeable stone from The Tapestry.
 	}
+
+	EchoShard: {
+		DisplayName: Echo Shard
+		Tooltip: Summons the Frayed Echo when used in The Tapestry. Consumed on use.
+	}
+
+	FrayedEchoCore: {
+		DisplayName: Frayed Echo Core
+		Tooltip: An echoing core dropped by the Frayed Echo. Used to craft an Echo Core Band.
+	}
+
+	EchoCoreBand: {
+		DisplayName: Echo Core Band
+		Tooltip: Increases all class damage by 8%, defense by 4 and movement speed by 8%.
+	}
+
+	PrimeLoomKey: {
+		DisplayName: Prime Loom Key
+		Tooltip: Summons the Loomguard Prime when used near a Loom Altar. Consumed on use.
+	}
+
+	LoomCore: {
+		DisplayName: Loom Core
+		Tooltip: An endgame construct core dropped by Loomguard Prime.
+	}
+
+	LoomguardPrimeRelic: {
+		DisplayName: Loomguard Prime Relic
+		Tooltip: A rare core relic left behind by Loomguard Prime.
+	}
 }
 
 Projectiles: {
@@ -1311,6 +1341,8 @@ NPCs: {
 	TheUnwovenKing.DisplayName: The Unwoven King
 	UnwovenKnight.DisplayName: Unwoven Knight
 	TheUnraveler.DisplayName: The Unraveler
+	FrayedEcho.DisplayName: Frayed Echo
+	LoomguardPrime.DisplayName: Loomguard Prime
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -1622,6 +1654,8 @@ Events: {
 	UnwovenCrownNeedsAltar: The Unwoven Crown must be used near a Loom Altar.
 	LastSpindleNeedsKing: The Last Spindle can only be used after defeating The Unwoven King.
 	LastSpindleNeedsAltar: The Last Spindle must be used near a Loom Altar.
+	EchoShardNeedsTapestry: The Echo Shard must be used in The Tapestry.
+	PrimeLoomKeyNeedsAltar: The Prime Loom Key must be used near a Loom Altar.
 }
 
 Status: {

@@ -1143,6 +1143,36 @@ Items: {
 		DisplayName: 命织石
 		Tooltip: 可放置的命织天幕石材。
 	}
+
+	EchoShard: {
+		DisplayName: 回声碎片
+		Tooltip: 在命织天幕使用可召唤散线残响。使用后消耗。
+	}
+
+	FrayedEchoCore: {
+		DisplayName: 散线残响核心
+		Tooltip: 散线残响掉落的回响核心，可用于制作残响核心指环。
+	}
+
+	EchoCoreBand: {
+		DisplayName: 残响核心指环
+		Tooltip: 全职业伤害 +8%，防御 +4，移动速度 +8%。
+	}
+
+	PrimeLoomKey: {
+		DisplayName: 原型织机钥
+		Tooltip: 在织机祭坛附近使用可唤醒织机守卫原型。使用后消耗。
+	}
+
+	LoomCore: {
+		DisplayName: 织机核心
+		Tooltip: 织机守卫原型掉落的终局构装核心。
+	}
+
+	LoomguardPrimeRelic: {
+		DisplayName: 织机守卫原型遗物
+		Tooltip: 织机守卫原型留下的稀有核心遗物。
+	}
 }
 
 Projectiles: {
@@ -1311,6 +1341,8 @@ NPCs: {
 	TheUnwovenKing.DisplayName: 未织之王
 	UnwovenKnight.DisplayName: 未织骑士
 	TheUnraveler.DisplayName: 散线者·织末
+	FrayedEcho.DisplayName: 散线残响
+	LoomguardPrime.DisplayName: 织机守卫原型
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -1622,6 +1654,8 @@ Events: {
 	UnwovenCrownNeedsAltar: 必须在织机祭坛附近使用未织王冠。
 	LastSpindleNeedsKing: 必须先击败未织之王才能使用终焉纺锤。
 	LastSpindleNeedsAltar: 必须在织机祭坛附近使用终焉纺锤。
+	EchoShardNeedsTapestry: 必须在命织天幕使用回声碎片。
+	PrimeLoomKeyNeedsAltar: 必须在织机祭坛附近使用原型织机钥。
 }
 
 Status: {

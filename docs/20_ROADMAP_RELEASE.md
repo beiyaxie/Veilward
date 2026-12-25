@@ -14,7 +14,7 @@
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
-| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + NPC + Tapestry 入口完成（PM1–PM7、Returned、命织浮岛原型；余 Great Loom、Post-ML Mini、事件收尾） |
+| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + NPC + Tapestry + 6 Mini 完成（余 Great Loom 核心、Loomquake、Weft Trials 与美术/平衡收尾） |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
@@ -276,8 +276,19 @@
 - [x] `/vtest returned` 与中英文本地化；
 - [x] 5 / 5 城镇 NPC 全部实现；
 - [x] The Tapestry 浮岛世界生成、命织石/星纬矿、命织天幕群落与织机祭坛传送（见 8I）；
+- [x] M5 `Frayed Echo / 散线残响` 与 M6 `Loomguard Prime / 织机守卫原型` 完成（见 8J）；
 - [ ] Great Loom 核心竞技场与 PM2–PM7 召唤点迁移；
-- [ ] M5 Frayed Echo、M6 Loomguard Prime、Loomquake、Weft Trials。
+- [ ] Loomquake、Weft Trials。
+
+## 8J. M6 当前实现进度（第十批，Mini 全收集）
+- [x] M5 `Frayed Echo / 散线残响` Mini-boss（回响冲撞、回响环爆、镜像闪现，必掉 `Frayed Echo Core`）；
+- [x] `Echo Shard / 回声碎片`（命织天幕使用，远古操纵机制作）与多人召唤包 `PacketSpawnFrayedEcho`；
+- [x] `Echo Core Band / 残响核心指环`（全职业伤害 +8%、防御 +4、移速 +8%）；
+- [x] M6 `Loomguard Prime / 织机守卫原型` Mini-boss（齿轮震击、三臂旋转激光、原型冲撞、50% 过载破绽，必掉 `Loom Core`）；
+- [x] `Prime Loom Key / 原型织机钥`（织机祭坛附近使用，远古操纵机制作）与多人召唤包 `PacketSpawnLoomguardPrime`；
+- [x] `Loomguard Prime Relic / 织机守卫原型遗物` 稀有掉落；
+- [x] `/vtest echo|prime` 与中英文本地化；
+- [x] **6 / 6 Mini / 精英全部实现**。
 
 ## 8I. M6 当前实现进度（第九批）
 - [x] `TheTapestryGenSystem` 命织浮岛生成（椭圆主岛、星纬矿簇、前哨宝箱）；

@@ -56,16 +56,20 @@
 - 当前实现（M5 收尾批次）：`NeedlewingMatriarch` + `NeedlewingFeatherProjectile` + `MatriarchPlume`。
 
 #### M5 Frayed Echo / 散线残响
-- 出现：The Tapestry 随机遭遇或使用 `Echo Shard` 召唤；
-- 攻击：复制玩家部分动作和武器弹幕、残影冲撞、短暂消失；
-- 机制：织线连接可识别真身/打断复制；
-- 掉落：`Tapestry Thread`、高阶 Sigil 材料、`Frayed Echo Core`。
+- 出现：在命织天幕使用 `Echo Shard` 召唤（`/vtest echo` 可直接生成）；
+- 生命 15,000、防御 30、接触 45，随专家/大师缩放；
+- 攻击：回响冲撞（前摇后直线冲刺）、回响环爆（10 发环形弹）、镜像闪现（瞬移到玩家侧方后发射 3 发扇形弹）；
+- 机制：常规前摇/粉尘/音效，无 Weave 识别或复制玩家系统；
+- 掉落：`Frayed Echo Core`（必掉 1）、`Tapestry Thread`（2～4）、`Star Weft`（1～2）、`Frayed Crystal`（50%，2～4）；
+- 当前实现（M6 收尾批次）：`FrayedEcho` + `EchoShard` + `EchoCoreBand`（1 残响核心 + 4 命织丝 + 4 星纬，全职业伤害 +8%、防御 +4、移速 +8%）。
 
 #### M6 Loomguard Prime / 织机守卫原型
-- 出现：Loom Sanctum 深层房间；
-- 攻击：多臂激光、齿轮撞击、场地扫描、过载；
-- 机制：利用场地节点打断护盾，Sever 使其进入过载破防；
-- 掉落：`Loom Core`、终局装备材料、`Loomguard Prime Relic/Trophy`。
+- 出现：在织机圣所祭坛附近使用 `Prime Loom Key` 唤醒（`/vtest prime` 可直接生成）；
+- 生命 24,000、防御 35、接触 50，随专家/大师缩放；50% 生命进入过载破绽；
+- 攻击：齿轮震击（12/16 发环形弹）、三臂旋转激光（约 2.2 秒）、原型冲撞（高速直线冲刺）；
+- 机制：常规前摇 + 过载破绽，任何构筑均可直接击杀；
+- 掉落：`Loom Core`（必掉 1）、`Star Weft`（2～4）、`Tapestry Thread`（3～5）、`Loomguard Prime Relic`（25%）；
+- 当前实现（M6 收尾批次）：`LoomguardPrime` + `PrimeLoomKey` + `LoomCore` + `LoomguardPrimeRelic`。
 
 ---
 

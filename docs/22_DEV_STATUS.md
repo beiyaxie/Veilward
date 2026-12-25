@@ -12,7 +12,7 @@
 | M4 Pre-Hardmode 主线 | 完成 | P2 The Needlefang、P3 Loomwarden、P4 The Unraveling Hand；Loom Sanctum；Spool Mimic；Silkstorm 基础；Mothkeeper；P1–P4 装备闭环与收藏品 |
 | M5 Hardmode 主线 H1–H5 | 完成 | Spindle Wraith、The Spoolwyrm、The Frayed Choir、Stitchwork Colossus、The Unraveling Herald；Unwoven Depths；Spindlewright；H1–H5 全部装备、收藏品、BossChecklist |
 | M5 Hardmode 收尾 | 基本完成 | M3 Stitchbound Knight、M4 Needlewing Matriarch、Archivist 城镇 NPC、Unraveling Tide 5 波事件、Tidecaller、Tide Herald |
-| M6 Post-Moon Lord | 主线 + NPC + Tapestry 入口完成 | PM1–PM7、5 城镇 NPC、命织浮岛生成与传送已完成原型；余 Great Loom 核心、M5/M6 Post-ML Mini、Loomquake、Weft Trials |
+| M6 Post-Moon Lord | 主线 + NPC + Tapestry + Mini 完成 | PM1–PM7、5 城镇 NPC、6 Mini、命织浮岛生成与传送已完成原型；余 Great Loom 核心、Loomquake、Weft Trials |
 | M7 Beta 收尾 | 未开始 | 平衡、正式美术/音频、完整 QA、工坊发布 |
 
 ## 2. 内容清单
@@ -23,9 +23,8 @@
 - Post-ML：PM1 Loomguard Ascendant、PM2 Mothqueen Ascendant、PM3 The Spindle of Stars、PM4 The Frayed Oracle、PM5 Echo of the Unraveler、PM6 The Unwoven King、PM7 The Unraveler（最终 Boss）
 - 主线待办：无；后续为收尾内容与 M7 打磨
 
-### Mini / 精英（已实现 4 / 6）
-- 已完成：Gossamer Stalker (M1)、Spool Mimic (M2)、Stitchbound Knight (M3)、Needlewing Matriarch (M4)
-- 待实现（Post-ML）：Frayed Echo (M5)、Loomguard Prime (M6)
+### Mini / 精英（已实现 6 / 6）
+- Gossamer Stalker (M1)、Spool Mimic (M2)、Stitchbound Knight (M3)、Needlewing Matriarch (M4)、Frayed Echo (M5)、Loomguard Prime (M6)
 
 ### 城镇 NPC（已实现 5 / 5）
 - The Weaver、Mothkeeper、Spindlewright、The Archivist、The Returned
@@ -39,7 +38,7 @@
 ### 调试命令
 ```text
 /vtest kit|gear..gear11|boss..boss11|progress..progress11
-/vtest stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|returned
+/vtest stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned
 /vtest mothfall|silkstorm|tide|reach|sanctum|depths
 ```
 
@@ -75,7 +74,7 @@
 ## 4. 当前已知限制 / 待办
 
 - 网络推送多次失败：本地 `master` 可能领先 `origin/master`，需在恢复后补推；
-- M5/M6 Post-ML Mini、Great Loom 核心竞技场、Loomquake、Weft Trials 尚未实现；
+- Great Loom 核心竞技场、Loomquake、Weft Trials 尚未实现；
 - PM2–PM7 召唤物（`Mothqueen Crown`、`Star Spindle Key`、`Frayed Eye`、`Echo Chime`、`Unwoven Crown`、`Last Spindle`）暂借织机圣所祭坛作为使用地点，待 The Tapestry / Great Loom 落地后迁移；
 - 部分旧设计文档仍含历史 Weave 描述，但对应已实现的 Boss 文档均已重写为常规化版本；
 - 所有美术/音效为原型占位，平衡数值尚未经过完整实战验证。
@@ -83,5 +82,5 @@
 ## 5. 下一步（按顺序）
 
 1. Great Loom 核心竞技场、命织浮岛敌人/植被与 PM2–PM7 召唤点迁移；
-2. Post-ML Mini（M5 Frayed Echo、M6 Loomguard Prime）、Loomquake、Weft Trials；
+2. Loomquake、Weft Trials；
 3. M7 平衡、正式美术/音效、完整验收、工坊发布。
