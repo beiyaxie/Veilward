@@ -13,7 +13,7 @@
 | M2 | 0.2.x | ~~核心机制原型：Weave + Oath/Sigil~~ | 已取消（2026-12-24 常规化决策，代码已移除） |
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
-| M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 进行中（H1–H3 原型） |
+| M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 进行中（H1–H4 原型） |
 | M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 未开始 |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
@@ -171,8 +171,15 @@
 - [x] `Hymnal of Fraying / 散线赞美诗`（散织深境使用）与多人召唤包 `PacketSpawnFrayedChoir`；
 - [x] H3 装备闭环：5 武器（破唱之刃/赞美诗弓/安魂法杖/唱诗灵杖/不谐之线）+ 散线套 4 件护甲 + 散线唱铃；
 - [x] H3 奖杯/面具与 Boss Checklist 注册；
-- [x] `/vtest boss7|gear7|progress7` 与中英文本地化；
-- [ ] H4 `The Stitchwork Colossus / 缝线巨像`。
+- [x] `/vtest boss7|gear7|progress7` 与中英文本地化。
+
+## 6D. M5 当前实现进度（第四批）
+- [x] H4 `Stitchwork Colossus / 缝线巨像` 原型（阶段破绽、巨拳砸地 + 震地波、缝线扇形扫射、核心射线、修补体召唤、必掉巨像缝线）；
+- [x] `Stitchwork Idol / 缝线神像`（散织深境使用）与多人召唤包 `PacketSpawnStitchworkColossus`；
+- [x] H4 装备闭环：5 武器（巨像缝针/缝线炮/缝线符杖/缝卫法杖/巨像锚线）+ 巨像甲壳；
+- [x] H4 奖杯/面具与 Boss Checklist 注册；
+- [x] `/vtest boss8|gear8|progress8` 与中英文本地化；
+- [ ] H5 `The Unraveling Herald / 散线先驱`。
 
 ---
 

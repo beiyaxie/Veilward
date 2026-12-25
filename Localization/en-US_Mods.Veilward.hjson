@@ -537,6 +537,56 @@ Items: {
 		DisplayName: Frayed Choir Mask
 		Tooltip: A vanity mask shaped like The Frayed Choir.
 	}
+
+	ColossusStitch: {
+		DisplayName: Colossus Stitch
+		Tooltip: A monumental stitch dropped by the Stitchwork Colossus. Used to craft H4 gear.
+	}
+
+	StitchworkIdol: {
+		DisplayName: Stitchwork Idol
+		Tooltip: Summons the Stitchwork Colossus when used in the Unwoven Depths. Consumed on use.
+	}
+
+	ColossusNeedle: {
+		DisplayName: Colossus Needle
+		Tooltip: A slow, heavy needle that fires piercing needle bolts when swung.
+	}
+
+	StitchworkCannon: {
+		DisplayName: Stitchwork Cannon
+		Tooltip: Fires a heavy piercing stitchwork shell.
+	}
+
+	StitchworkSigilStaff: {
+		DisplayName: Stitchwork Sigil Staff
+		Tooltip: Inscribes a delayed stitchwork sigil at the cursor that bursts over a wide area.
+	}
+
+	StitchedGuardianStaff: {
+		DisplayName: Stitched Guardian Staff
+		Tooltip: Summons a Stitched Guardian to fight for you.
+	}
+
+	ColossusAnchor: {
+		DisplayName: Colossus Anchor
+		Tooltip: Throws a piercing anchor that returns to you and slows enemies.
+	}
+
+	ColossusCarapace: {
+		DisplayName: Colossus Carapace
+		Tooltip: Increases defense by 8 and damage reduction by 5%.
+	}
+
+	ColossusTrophy: {
+		DisplayName: Stitchwork Colossus Trophy
+		Tooltip: A trophy shaped like the Stitchwork Colossus.
+	}
+
+	ColossusMask: {
+		DisplayName: Stitchwork Colossus Mask
+		Tooltip: A vanity mask shaped like the Stitchwork Colossus.
+	}
 }
 
 Projectiles: {
@@ -587,6 +637,15 @@ Projectiles: {
 	RequiemBoltProjectile.DisplayName: Requiem Bolt
 	DissonantThreadProjectile.DisplayName: Dissonant Thread
 	ChoirlingMinionProjectile.DisplayName: Choirling
+	ColossusFistProjectile.DisplayName: Colossus Fist
+	ColossusShockwaveProjectile.DisplayName: Shockwave
+	ColossusStitchProjectile.DisplayName: Stitch Needle
+	ColossusRayProjectile.DisplayName: Core Ray
+	ColossusNeedleProjectile.DisplayName: Colossus Needle
+	StitchworkCannonProjectile.DisplayName: Stitchwork Shell
+	StitchSigilProjectile.DisplayName: Stitchwork Sigil
+	ColossusAnchorProjectile.DisplayName: Colossus Anchor
+	StitchedGuardianMinionProjectile.DisplayName: Stitched Guardian
 }
 
 NPCs: {
@@ -607,6 +666,8 @@ NPCs: {
 	TheSpoolwyrm.DisplayName: The Spoolwyrm
 	TheFrayedChoir.DisplayName: The Frayed Choir
 	Choirling.DisplayName: Choirling
+	StitchworkColossus.DisplayName: Stitchwork Colossus
+	StitchRepairer.DisplayName: Stitch Repairer
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -714,6 +775,11 @@ Buffs: {
 		DisplayName: Choirling
 		Description: A Choirling fights alongside you.
 	}
+
+	StitchedGuardianMinionBuff: {
+		DisplayName: Stitched Guardian
+		Description: A Stitched Guardian fights alongside you.
+	}
 }
 
 Tiles: {
@@ -738,6 +804,7 @@ Tiles: {
 	SpoolwyrmTrophyTile.MapEntry: Spoolwyrm Trophy
 	SpindleWraithTrophyTile.MapEntry: Spindle Wraith Trophy
 	FrayedChoirTrophyTile.MapEntry: Frayed Choir Trophy
+	ColossusTrophyTile.MapEntry: Stitchwork Colossus Trophy
 }
 
 Biomes: {
@@ -777,6 +844,7 @@ Events: {
 	WraithSpindleNeedsUnderground: The Wraith Spindle must be used underground or in the cavern layer.
 	SpoolwyrmBaitNeedsBiome: The Spoolwyrm Bait must be used in the Unwoven Depths.
 	HymnalOfFrayingNeedsBiome: The Hymnal of Fraying must be used in the Unwoven Depths.
+	StitchworkIdolNeedsBiome: The Stitchwork Idol must be used in the Unwoven Depths.
 }
 
 Status: {
@@ -787,6 +855,7 @@ Status: {
 	SpindleWraithDefeated: The wraith's spindle falls silent... Spindlewright may now be willing to move in.
 	SpoolwyrmDefeated: The great spool unwinds at last... The Unwoven Depths grow quieter.
 	FrayedChoirDefeated: The Frayed Choir's hymn finally falls silent... Something deeper in the Loom stirs.
+	StitchworkColossusDefeated: The Stitchwork Colossus grinds to a halt... A spindle echoes from the far end of the Unwoven Depths.
 }
 
 WorldGen: {
@@ -803,6 +872,7 @@ BossChecklist: {
 	SpindleWraith.SpawnInfo: Use a Wraith Spindle underground or in the cavern layer.
 	TheSpoolwyrm.SpawnInfo: Use Spoolwyrm Bait in the Unwoven Depths.
 	TheFrayedChoir.SpawnInfo: Use the Hymnal of Fraying in the Unwoven Depths.
+	StitchworkColossus.SpawnInfo: Use a Stitchwork Idol in the Unwoven Depths.
 }
 
 Configs: {

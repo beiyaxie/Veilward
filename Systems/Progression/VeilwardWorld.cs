@@ -16,6 +16,7 @@ namespace Veilward.Systems.Progression
 		public bool DownedSpindleWraith { get; set; }
 		public bool DownedSpoolwyrm { get; set; }
 		public bool DownedFrayedChoir { get; set; }
+		public bool DownedStitchworkColossus { get; set; }
 
 		public override void OnWorldUnload()
 		{
@@ -27,6 +28,7 @@ namespace Veilward.Systems.Progression
 			DownedSpindleWraith = false;
 			DownedSpoolwyrm = false;
 			DownedFrayedChoir = false;
+			DownedStitchworkColossus = false;
 		}
 
 		public override void SaveWorldData(TagCompound tag)
@@ -63,6 +65,10 @@ namespace Veilward.Systems.Progression
 			{
 				tag["downedFrayedChoir"] = true;
 			}
+			if (DownedStitchworkColossus)
+			{
+				tag["downedStitchworkColossus"] = true;
+			}
 		}
 
 		public override void LoadWorldData(TagCompound tag)
@@ -75,11 +81,12 @@ namespace Veilward.Systems.Progression
 			DownedSpindleWraith = tag.GetBool("downedSpindleWraith");
 			DownedSpoolwyrm = tag.GetBool("downedSpoolwyrm");
 			DownedFrayedChoir = tag.GetBool("downedFrayedChoir");
+			DownedStitchworkColossus = tag.GetBool("downedStitchworkColossus");
 		}
 
 		public override void NetSend(BinaryWriter writer)
 		{
-			byte flags = 0;
+			ushort flags = 0;
 			if (DownedMothlightMatron)
 			{
 				flags |= 1;
@@ -112,12 +119,16 @@ namespace Veilward.Systems.Progression
 			{
 				flags |= 128;
 			}
+			if (DownedStitchworkColossus)
+			{
+				flags |= 256;
+			}
 			writer.Write(flags);
 		}
 
 		public override void NetReceive(BinaryReader reader)
 		{
-			byte flags = reader.ReadByte();
+			ushort flags = reader.ReadUInt16();
 			DownedMothlightMatron = (flags & 1) != 0;
 			DownedGossamerStalker = (flags & 2) != 0;
 			DownedNeedlefang = (flags & 4) != 0;
@@ -126,6 +137,7 @@ namespace Veilward.Systems.Progression
 			DownedSpindleWraith = (flags & 32) != 0;
 			DownedSpoolwyrm = (flags & 64) != 0;
 			DownedFrayedChoir = (flags & 128) != 0;
+			DownedStitchworkColossus = (flags & 256) != 0;
 		}
 
 		public void MarkMothlightMatronDefeated()
@@ -173,6 +185,12 @@ namespace Veilward.Systems.Progression
 		public void MarkFrayedChoirDefeated()
 		{
 			DownedFrayedChoir = true;
+			SyncWorldData();
+		}
+
+		public void MarkStitchworkColossusDefeated()
+		{
+			DownedStitchworkColossus = true;
 			SyncWorldData();
 		}
 

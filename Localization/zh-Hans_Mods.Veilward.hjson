@@ -537,6 +537,56 @@ Items: {
 		DisplayName: 散线唱诗班面具
 		Tooltip: 形似散线唱诗班的时装面具。
 	}
+
+	ColossusStitch: {
+		DisplayName: 巨像缝线
+		Tooltip: 缝线巨像掉落的大型缝线，用于制作 H4 装备。
+	}
+
+	StitchworkIdol: {
+		DisplayName: 缝线神像
+		Tooltip: 在散织深境使用可召唤缝线巨像。使用后消耗。
+	}
+
+	ColossusNeedle: {
+		DisplayName: 巨像缝针
+		Tooltip: 沉重缓慢的巨像缝针，挥击时射出穿透针芒。
+	}
+
+	StitchworkCannon: {
+		DisplayName: 缝线炮
+		Tooltip: 发射可穿透的沉重缝线炮弹。
+	}
+
+	StitchworkSigilStaff: {
+		DisplayName: 缝线符杖
+		Tooltip: 在光标处布置延迟引爆的缝线法阵，造成大范围伤害。
+	}
+
+	StitchedGuardianStaff: {
+		DisplayName: 缝卫法杖
+		Tooltip: 召唤一尊缝卫为你作战。
+	}
+
+	ColossusAnchor: {
+		DisplayName: 巨像锚线
+		Tooltip: 掷出可穿透并返回的锚线，命中敌人使其减速。
+	}
+
+	ColossusCarapace: {
+		DisplayName: 巨像甲壳
+		Tooltip: 防御 +8，伤害减免 +5%。
+	}
+
+	ColossusTrophy: {
+		DisplayName: 缝线巨像奖杯
+		Tooltip: 形似缝线巨像的奖杯。
+	}
+
+	ColossusMask: {
+		DisplayName: 缝线巨像面具
+		Tooltip: 形似缝线巨像的时装面具。
+	}
 }
 
 Projectiles: {
@@ -587,6 +637,15 @@ Projectiles: {
 	RequiemBoltProjectile.DisplayName: 安魂弹
 	DissonantThreadProjectile.DisplayName: 不谐之线
 	ChoirlingMinionProjectile.DisplayName: 唱诗灵
+	ColossusFistProjectile.DisplayName: 巨像重拳
+	ColossusShockwaveProjectile.DisplayName: 震地波
+	ColossusStitchProjectile.DisplayName: 缝线针
+	ColossusRayProjectile.DisplayName: 核心射线
+	ColossusNeedleProjectile.DisplayName: 巨像针芒
+	StitchworkCannonProjectile.DisplayName: 缝线炮弹
+	StitchSigilProjectile.DisplayName: 缝线法阵
+	ColossusAnchorProjectile.DisplayName: 巨像锚线
+	StitchedGuardianMinionProjectile.DisplayName: 缝卫
 }
 
 NPCs: {
@@ -607,6 +666,8 @@ NPCs: {
 	TheSpoolwyrm.DisplayName: 线轴蠕蛇
 	TheFrayedChoir.DisplayName: 散线唱诗班
 	Choirling.DisplayName: 唱诗灵
+	StitchworkColossus.DisplayName: 缝线巨像
+	StitchRepairer.DisplayName: 修补体
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -714,6 +775,11 @@ Buffs: {
 		DisplayName: 唱诗灵
 		Description: 一只唱诗灵与你并肩作战。
 	}
+
+	StitchedGuardianMinionBuff: {
+		DisplayName: 缝卫
+		Description: 一尊缝卫与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -738,6 +804,7 @@ Tiles: {
 	SpoolwyrmTrophyTile.MapEntry: 线轴蠕蛇奖杯
 	SpindleWraithTrophyTile.MapEntry: 纺锤幽影奖杯
 	FrayedChoirTrophyTile.MapEntry: 散线唱诗班奖杯
+	ColossusTrophyTile.MapEntry: 缝线巨像奖杯
 }
 
 Biomes: {
@@ -777,6 +844,7 @@ Events: {
 	WraithSpindleNeedsUnderground: 必须在洞穴或地下层使用幽影纺锤。
 	SpoolwyrmBaitNeedsBiome: 必须在散织深境使用线轴蠕饵。
 	HymnalOfFrayingNeedsBiome: 必须在散织深境使用散线赞美诗。
+	StitchworkIdolNeedsBiome: 必须在散织深境使用缝线神像。
 }
 
 Status: {
@@ -787,6 +855,7 @@ Status: {
 	SpindleWraithDefeated: 幽影的纺锤停止了转动…… 纺锤匠现在可能愿意入住。
 	SpoolwyrmDefeated: 巨大的线轴终于停止了转动…… 散织深境恢复了片刻宁静。
 	FrayedChoirDefeated: 散线唱诗班的合唱终于停息…… 织机深处有什么东西正在苏醒。
+	StitchworkColossusDefeated: 缝线巨像的轰鸣归于沉寂…… 散织深境的尽头传来纺锤回响。
 }
 
 WorldGen: {
@@ -803,6 +872,7 @@ BossChecklist: {
 	SpindleWraith.SpawnInfo: 在洞穴或地下层使用幽影纺锤。
 	TheSpoolwyrm.SpawnInfo: 在散织深境使用线轴蠕饵。
 	TheFrayedChoir.SpawnInfo: 在散织深境使用散线赞美诗。
+	StitchworkColossus.SpawnInfo: 在散织深境使用缝线神像。
 }
 
 Configs: {

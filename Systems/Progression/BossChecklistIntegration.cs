@@ -160,6 +160,26 @@ namespace Veilward.Systems.Progression
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedFrayedChoir),
 					ModContent.NPCType<TheFrayedChoir>(),
 					frayedChoirData);
+
+				Dictionary<string, object> stitchworkColossusData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<StitchworkIdol>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.StitchworkColossus.SpawnInfo"),
+					["collectibles"] = new List<int>
+					{
+						ModContent.ItemType<ColossusTrophy>(),
+						ModContent.ItemType<ColossusMask>()
+					}
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"StitchworkColossus",
+					9.0f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedStitchworkColossus),
+					ModContent.NPCType<StitchworkColossus>(),
+					stitchworkColossusData);
 			}
 			catch (Exception exception)
 			{

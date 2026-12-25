@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|boss|boss2|boss3|boss4|boss5|boss6|boss7|stalker|mimic|weaver|mothkeeper|spindlewright|mothfall|silkstorm|progress|progress2|progress3|progress4|progress5|progress6|progress7|reach|sanctum|depths|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|stalker|mimic|weaver|mothkeeper|spindlewright|mothfall|silkstorm|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|reach|sanctum|depths|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -57,6 +57,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<SpoolwyrmBait>(), 5);
 					GiveItem(player, ModContent.ItemType<ChoirShard>(), 10);
 					GiveItem(player, ModContent.ItemType<HymnalOfFraying>(), 5);
+					GiveItem(player, ModContent.ItemType<ColossusStitch>(), 10);
+					GiveItem(player, ModContent.ItemType<StitchworkIdol>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -153,6 +155,16 @@ namespace Veilward.Commands
 					caller.Reply("H3 Frayed Choir gear granted.", Color.LightGreen);
 					break;
 
+				case "gear8":
+					GiveItem(player, ModContent.ItemType<ColossusNeedle>(), 1);
+					GiveItem(player, ModContent.ItemType<StitchworkCannon>(), 1);
+					GiveItem(player, ModContent.ItemType<StitchworkSigilStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<StitchedGuardianStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<ColossusAnchor>(), 1);
+					GiveItem(player, ModContent.ItemType<ColossusCarapace>(), 1);
+					caller.Reply("H4 Stitchwork Colossus gear granted.", Color.LightGreen);
+					break;
+
 				case "boss":
 					int bossIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<MothlightMatron>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -214,6 +226,15 @@ namespace Veilward.Commands
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss7Index);
 					}
 					caller.Reply("Spawned The Frayed Choir.", Color.LightGreen);
+					break;
+
+				case "boss8":
+					int boss8Index = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<StitchworkColossus>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss8Index);
+					}
+					caller.Reply("Spawned Stitchwork Colossus.", Color.LightGreen);
 					break;
 
 				case "stalker":
@@ -304,6 +325,11 @@ namespace Veilward.Commands
 				case "progress7":
 					ModContent.GetInstance<VeilwardWorld>().MarkFrayedChoirDefeated();
 					caller.Reply("Marked The Frayed Choir as defeated.", Color.LightGreen);
+					break;
+
+				case "progress8":
+					ModContent.GetInstance<VeilwardWorld>().MarkStitchworkColossusDefeated();
+					caller.Reply("Marked Stitchwork Colossus as defeated.", Color.LightGreen);
 					break;
 
 				case "reach":
