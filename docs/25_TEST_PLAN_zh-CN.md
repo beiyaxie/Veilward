@@ -20,8 +20,6 @@
 > 日志位置（Windows）：
 > - 客户端日志：`tModLoader-Logs/client.log`（通常在 tModLoader 安装目录或 `Documents\My Games\Terraria\tModLoader` 下）；
 > - 崩溃后优先保留最新一份日志。
->
-> **测试效率建议**：进入测试世界后先输入 `/vtest cheat`（再输一次关闭）：获得 5 倍移速、快速挖矿/放置、最大生命 +5000、约 0.5 秒复活与无摔落伤害，跑图与验收 Boss 会快很多。
 
 ### 测试用命令速查（新增了 3 个救命命令）
 
@@ -33,7 +31,6 @@
 /vtest kit           发放全阶段 Boss 召唤物、材料、装备、药水
 /vtest extra         发放 9C 全部 64 件新物品
 /vtest armor         发放全部 35 件护甲
-/vtest cheat         测试加速模式开关：5 倍移速、挖矿/放置加速、生命上限 +5000、约 0.5 秒复活、无摔落伤害、自身发光（再输一次关闭）
 /vtest gear / gear2 ... gear16     发放 P1..PM7 对应装备（gear16 = PM7）
 /vtest boss / boss2 ... boss16     直接生成 P1..PM7 Boss（boss10 = PM1，boss16 = PM7）
 /vtest progress / progress2 ... progress16  标记 P1..PM7 击败进度（仅世界标志）
@@ -52,9 +49,9 @@
 
 进入新建世界后，先不做任何修改：
 
-- [ ] 世界创建成功，没有崩溃、卡死或紫色/黑色缺失贴图方块；
-- [ ] 在出生点左右约 120～350 格（第一片）或 460～900 格（第二片）的地表寻找 **游丝原**：60～100 格宽的青绿色草地带、紫褐色蛾木树干配青绿色树冠、3～5 个金黄色发光节点（蛾光节点）、少量蛛网，以及一个外观类似普通木箱的游丝宝箱；或用 `/vtest reach` 直接传送；
-- [ ] 聊天输入 `/vtest status`：
+- [x] 世界创建成功，没有崩溃、卡死或紫色/黑色缺失贴图方块；
+- [ ] 在出生点附近步行/骑飞行坐骑寻找 **游丝原**：地表有 1～2 片银色丝线区域（草地、蛾木、丝茧、幕花）；
+- [x] 聊天输入 `/vtest status`：
   - 输出 `Progress: (none)`、`hardMode=False downedMoonlord=False`、`Weft Trials: active=False ...`；
 - [ ] `/vtest reach`：应传送到游丝原，能看到游丝草/丝线/蛾木/敌人；
 - [ ] 在游丝原采集几份 **游丝 / 蛾珀 / 幕花**，确认可拾取、有名字；

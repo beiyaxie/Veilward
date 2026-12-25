@@ -39,7 +39,12 @@ Items: {
 
 	MothwoodItem: {
 		DisplayName: Mothwood
-		Tooltip: Placeable Mothwood block.
+		Tooltip: Placeable Mothwood block. Obtained by chopping Mothwood trees with an axe.
+	}
+
+	GossamerGrassItem: {
+		DisplayName: Gossamer Grass
+		Tooltip: Placeable Gossamer Grass block. Obtained by mining Gossamer Grass in Gossamer Reach.
 	}
 
 	GossamerLure: {
@@ -1921,6 +1926,9 @@ Buffs: {
 Tiles: {
 	GossamerGrass.MapEntry: Gossamer Grass
 	Mothwood.MapEntry: Mothwood
+	MothwoodTree.MapEntry: Mothwood Tree
+	VeilbloomPlant.MapEntry: Veilbloom
+	GossamerCocoon.MapEntry: Gossamer Cocoon
 	GossamerLeaves.MapEntry: Gossamer Leaves
 	MothlightNode.MapEntry: Mothlight Node
 	MothlightMatronTrophyTile.MapEntry: Mothlight Matron Trophy

@@ -225,7 +225,7 @@ namespace Veilward.Systems.WorldGeneration
 		{
 			int bloomType = ModContent.TileType<TapestryBloom>();
 			int nodeType = ModContent.TileType<MothlightNode>();
-			int woodType = ModContent.TileType<Mothwood>();
+			int woodType = ModContent.TileType<MothwoodTree>();
 			int leafType = ModContent.TileType<GossamerLeaves>();
 
 			int[] treeOffsets = { -50, -39, 48 };

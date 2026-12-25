@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
+using Veilward.Content.Items.Materials;
 
 namespace Veilward.Content.Tiles
 {
@@ -23,6 +25,15 @@ namespace Veilward.Content.Tiles
 			DustType = DustID.GemTopaz;
 			HitSound = SoundID.Item4;
 			AddMapEntry(new Color(237, 205, 108), CreateMapEntryName());
+		}
+
+		public override IEnumerable<Item> GetItemDrops(int i, int j)
+		{
+			Item amber = new Item(ModContent.ItemType<MothAmber>())
+			{
+				stack = Main.rand.Next(1, 3)
+			};
+			yield return amber;
 		}
 	}
 }

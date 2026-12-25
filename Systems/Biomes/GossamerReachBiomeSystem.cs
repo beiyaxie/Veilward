@@ -13,7 +13,10 @@ namespace Veilward.Systems.Biomes
 			GossamerReachTileCount =
 				tileCounts[ModContent.TileType<GossamerGrass>()] +
 				tileCounts[ModContent.TileType<Mothwood>()] +
-				tileCounts[ModContent.TileType<GossamerLeaves>()];
+				tileCounts[ModContent.TileType<MothwoodTree>()] +
+				tileCounts[ModContent.TileType<GossamerLeaves>()] +
+				tileCounts[ModContent.TileType<VeilbloomPlant>()] +
+				tileCounts[ModContent.TileType<GossamerCocoon>()];
 		}
 
 		public override void OnWorldUnload()

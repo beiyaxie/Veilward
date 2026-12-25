@@ -39,7 +39,12 @@ Items: {
 
 	MothwoodItem: {
 		DisplayName: 蛾木
-		Tooltip: 可放置的蛾木物块。
+		Tooltip: 可放置的蛾木物块，用斧头砍伐蛾木树获得。
+	}
+
+	GossamerGrassItem: {
+		DisplayName: 游丝草
+		Tooltip: 可放置的游丝草块，挖掘游丝原的游丝草获得。
 	}
 
 	GossamerLure: {
@@ -1921,6 +1926,9 @@ Buffs: {
 Tiles: {
 	GossamerGrass.MapEntry: 游丝草
 	Mothwood.MapEntry: 蛾木
+	MothwoodTree.MapEntry: 蛾木树
+	VeilbloomPlant.MapEntry: 幕花
+	GossamerCocoon.MapEntry: 游丝茧
 	GossamerLeaves.MapEntry: 游丝叶
 	MothlightNode.MapEntry: 蛾光节点
 	MothlightMatronTrophyTile.MapEntry: 蛾光之母奖杯

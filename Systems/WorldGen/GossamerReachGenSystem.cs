@@ -181,11 +181,14 @@ namespace Veilward.Systems.WorldGeneration
 		{
 			int half = width / 2;
 			int grassType = ModContent.TileType<GossamerGrass>();
-			int woodType = ModContent.TileType<Mothwood>();
+			int woodType = ModContent.TileType<MothwoodTree>();
 			int leafType = ModContent.TileType<GossamerLeaves>();
 			int nodeType = ModContent.TileType<MothlightNode>();
+			int bloomType = ModContent.TileType<VeilbloomPlant>();
+			int cocoonType = ModContent.TileType<GossamerCocoon>();
 
 			int[] surfaceHeights = new int[width];
+			bool[] occupied = new bool[width];
 			for (int i = 0; i < width; i++)
 			{
 				int x = centerX - half + i;
@@ -233,42 +236,87 @@ namespace Veilward.Systems.WorldGeneration
 				}
 			}
 
+			PlaceGossamerChest(centerX, surfaceHeights, half, occupied);
+
 			int treeCount = Main.rand.Next(1, 5);
 			for (int t = 0; t < treeCount; t++)
 			{
-				int index = Main.rand.Next(4, width - 4);
-				int x = centerX - half + index;
-				int y = surfaceHeights[index];
-				if (y > 0)
+				for (int attempt = 0; attempt < 20; attempt++)
 				{
+					int index = Main.rand.Next(4, width - 4);
+					if (occupied[index])
+					{
+						continue;
+					}
+					int x = centerX - half + index;
+					int y = surfaceHeights[index];
+					if (y <= 0 || Main.tile[x, y - 1].HasTile)
+					{
+						continue;
+					}
 					PlaceMothwoodTree(x, y, woodType, leafType, Main.rand.Next(5, 10));
+					occupied[index] = true;
+					break;
 				}
 			}
 
-			int nodeCount = Main.rand.Next(3, 6);
-			for (int n = 0; n < nodeCount; n++)
-			{
-				int index = Main.rand.Next(4, width - 4);
-				int x = centerX - half + index;
-				int y = surfaceHeights[index] - 1;
-				if (WorldGen.InWorld(x, y) && !Main.tile[x, y].HasTile)
-				{
-					WorldGen.PlaceTile(x, y, nodeType, mute: true, forced: true);
-				}
-			}
+			PlaceSurfaceObjects(centerX - half, surfaceHeights, occupied, nodeType, Main.rand.Next(3, 6));
+			PlaceSurfaceObjects(centerX - half, surfaceHeights, occupied, bloomType, Main.rand.Next(6, 11));
+			PlaceSurfaceObjects(centerX - half, surfaceHeights, occupied, cocoonType, Main.rand.Next(4, 8));
 
 			for (int c = 0; c < 3; c++)
 			{
-				int index = Main.rand.Next(6, width - 6);
-				int x = centerX - half + index;
-				int y = surfaceHeights[index];
-				if (y > 0)
+				for (int attempt = 0; attempt < 20; attempt++)
 				{
+					int index = Main.rand.Next(6, width - 7);
+					if (occupied[index] || occupied[index + 1])
+					{
+						continue;
+					}
+					int x = centerX - half + index;
+					int y = surfaceHeights[index];
+					if (y <= 0 || surfaceHeights[index + 1] != y)
+					{
+						continue;
+					}
+					if (Main.tile[x, y - 1].HasTile || Main.tile[x + 1, y - 1].HasTile ||
+						Main.tile[x, y - 2].HasTile || Main.tile[x + 1, y - 2].HasTile)
+					{
+						continue;
+					}
 					PlaceCocoonWebs(x, y);
+					break;
 				}
 			}
+		}
 
-			PlaceGossamerChest(centerX, surfaceHeights, half, grassType);
+		private static void PlaceSurfaceObjects(int leftX, int[] surfaceHeights, bool[] occupied, int type, int targetCount)
+		{
+			int width = surfaceHeights.Length;
+			int placed = 0;
+			for (int attempt = 0; attempt < targetCount * 40 && placed < targetCount; attempt++)
+			{
+				int index = Main.rand.Next(4, width - 4);
+				if (occupied[index])
+				{
+					continue;
+				}
+				int x = leftX + index;
+				int y = surfaceHeights[index];
+				if (y <= 2 || !WorldGen.InWorld(x, y, 2))
+				{
+					continue;
+				}
+				if (Main.tile[x, y - 1].HasTile || Main.tile[x, y - 2].HasTile)
+				{
+					continue;
+				}
+				if (WorldGen.PlaceObject(x, y - 1, type, mute: true))
+				{
+					occupied[index] = true;
+					placed++;
+				}
+			}
 		}
 
 		private static bool IsNaturalDirtOrGrass(int type)
@@ -333,56 +381,68 @@ namespace Veilward.Systems.WorldGeneration
 			}
 		}
 
-		private static void PlaceGossamerChest(int centerX, int[] surfaceHeights, int half, int grassType)
+		private static void PlaceGossamerChest(int centerX, int[] surfaceHeights, int half, bool[] occupied)
 		{
 			int width = surfaceHeights.Length;
-			for (int attempt = 0; attempt < 12; attempt++)
+			int centerIndex = width / 2;
+			int chosen = -1;
+
+			for (int distance = 0; distance < width / 2 && chosen < 0; distance++)
 			{
-				int index = Main.rand.Next(8, width - 10);
-				int x = centerX - half + index;
-				int y = surfaceHeights[index];
-
-				if (y < 4 || surfaceHeights[index + 1] != y)
+				int right = centerIndex + distance;
+				if (right >= 6 && right < width - 8 && surfaceHeights[right] == surfaceHeights[right + 1] && !occupied[right] && !occupied[right + 1])
 				{
-					continue;
+					chosen = right;
+					break;
 				}
-
-				if (WorldGen.InWorld(x, y - 3) && WorldGen.InWorld(x + 1, y - 1))
+				int left = centerIndex - distance;
+				if (left >= 6 && left < width - 8 && surfaceHeights[left] == surfaceHeights[left + 1] && !occupied[left] && !occupied[left + 1])
 				{
-					bool spaceFree = true;
-					for (int cx = x; cx <= x + 1; cx++)
-					{
-						for (int cy = y - 3; cy <= y - 1; cy++)
-						{
-							if (Main.tile[cx, cy].HasTile)
-							{
-								spaceFree = false;
-							}
-						}
-					}
+					chosen = left;
+					break;
+				}
+			}
 
-					if (!spaceFree)
-					{
-						continue;
-					}
+			if (chosen < 0)
+			{
+				return;
+			}
 
-					int chestIndex = WorldGen.PlaceChest(x, y - 2, TileID.Containers, false, 0);
-					if (chestIndex >= 0 && chestIndex < Main.maxChests && Main.chest[chestIndex] != null)
+			int x = centerX - half + chosen;
+			int y = surfaceHeights[chosen];
+			if (y < 5 || !WorldGen.InWorld(x, y - 4, 2) || !WorldGen.InWorld(x + 1, y - 1, 2))
+			{
+				return;
+			}
+
+			for (int cx = x - 1; cx <= x + 2; cx++)
+			{
+				for (int cy = y - 4; cy <= y - 1; cy++)
+				{
+					if (WorldGen.InWorld(cx, cy))
 					{
-						Chest chest = Main.chest[chestIndex];
-						chest.item[0].SetDefaults(ModContent.ItemType<GossamerSilk>());
-						chest.item[0].stack = 4;
-						chest.item[1].SetDefaults(ModContent.ItemType<MothAmber>());
-						chest.item[1].stack = 2;
-						chest.item[2].SetDefaults(ModContent.ItemType<Veilbloom>());
-						chest.item[2].stack = 2;
-						chest.item[3].SetDefaults(ItemID.LesserHealingPotion);
-						chest.item[3].stack = 3;
-						chest.item[4].SetDefaults(ItemID.Torch);
-						chest.item[4].stack = 10;
-						return;
+						Tile clearTile = Main.tile[cx, cy];
+						clearTile.HasTile = false;
 					}
 				}
+			}
+
+			int chestIndex = WorldGen.PlaceChest(x, y - 2, TileID.Containers, false, 1);
+			if (chestIndex >= 0 && chestIndex < Main.maxChests && Main.chest[chestIndex] != null)
+			{
+				Chest chest = Main.chest[chestIndex];
+				chest.item[0].SetDefaults(ModContent.ItemType<GossamerSilk>());
+				chest.item[0].stack = 6;
+				chest.item[1].SetDefaults(ModContent.ItemType<MothAmber>());
+				chest.item[1].stack = 4;
+				chest.item[2].SetDefaults(ModContent.ItemType<Veilbloom>());
+				chest.item[2].stack = 4;
+				chest.item[3].SetDefaults(ItemID.LesserHealingPotion);
+				chest.item[3].stack = 3;
+				chest.item[4].SetDefaults(ItemID.Torch);
+				chest.item[4].stack = 10;
+				occupied[chosen] = true;
+				occupied[chosen + 1] = true;
 			}
 		}
 	}

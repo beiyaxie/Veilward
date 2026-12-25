@@ -472,6 +472,19 @@
 - [x] `TestCheatPlayer` 增加自身发光：持续添加 `BuffID.Shine` 并在玩家位置 `Lighting.AddLight`，跳转地下/洞穴后也有明亮视野；
 - [x] 需用包含此修复的新构建重新创建世界（旧世界不会自动补生成游丝原）。
 
+### 9.12 M7 修正（9L，游丝原植被、掉落与蛾木树交互修复）
+- [x] 拆分 `MothwoodTree` 与可放置的 `Mothwood`：
+  - 生成的蛾木树使用不可阻挡、可用斧头砍伐的 `MothwoodTree`（`Main.tileAxe` + `TileID.Sets.IsATreeTrunk`），一次砍伐清理整列树干与树冠并掉落对应数量 `MothwoodItem`；
+  - 可放置的 `Mothwood` 保留为实心建筑木块；
+- [x] 新增地表资源可见采集物：
+  - `VeilbloomPlant / 幕花`：可采挖，掉落 `Veilbloom`；
+  - `GossamerCocoon / 游丝茧`：可采挖，掉落 1～2 `GossamerSilk`；
+  - `MothlightNode / 蛾光节点`：采挖掉落 1～2 `MothAmber`；
+  - `GossamerGrass / 游丝草`：挖掘掉落新增可放置物品 `GossamerGrassItem / 游丝草`；
+- [x] 游丝宝箱改为在竞技场中央附近必选平地放置的 **金箱**（6 游丝 / 4 蛾珀 / 4 幕花 / 3 弱效治疗 / 10 火把），并避免被树/节点占用；
+- [x] 游丝原植被生成改为去重占位：3～5 个蛾光节点、6～10 株幕花、4～7 个游丝茧、1～4 棵蛾木树、3 处蛛网；新增内容计入 `GossamerReachBiome` 计数；
+- [x] 本地化同步（1078 键）；`.tmod` 已重新构建；旧世界需新建才能看到新植被与更合理的树木/宝箱分布。
+
 ---
 
 ## 10. M8：1.0.0 发布
