@@ -1118,6 +1118,26 @@ Items: {
 		DisplayName: 散线者面具
 		Tooltip: 形似散线者的时装面具。
 	}
+
+	TapestryThread: {
+		DisplayName: 命织丝
+		Tooltip: 从命织天幕抽出的丝线，由归线者出售。
+	}
+
+	StarWeft: {
+		DisplayName: 星纬
+		Tooltip: 星光织成的纬线，由归线者出售。
+	}
+
+	ReturnedsCharm: {
+		DisplayName: 归线者护符
+		Tooltip: 全职业伤害 +6%，防御 +6，最大生命 +20，生命再生 +2。
+	}
+
+	LastThreadTonic: {
+		DisplayName: 终线药剂
+		Tooltip: 恢复 150 生命与 100 魔力，会触发药水疾病。
+	}
 }
 
 Projectiles: {
@@ -1323,6 +1343,31 @@ NPCs: {
 
 		GuideButton: 记线人的笔记
 		GuideText: 击败散线唱诗班后，更深层的记载会向你敞开。缚线骑士游荡在散织深境，它们的甲片可以锻成坚固的圆盾。
+
+		TownNPCMood: {
+			Content: 这里很舒适。
+			NoHome: 我不喜欢没有家的日子。
+			FarFromHome: 我离家太远了。
+			LoveSpace: 我喜欢宽敞的空间。
+			DislikeCrowded: 我不太喜欢这么拥挤。
+			HateCrowded: 我讨厌这么拥挤。
+			LikeNPC_Princess: 我喜欢{NPCName}。
+			Princess_LovesNPC: 我喜欢{NPCName}。
+		}
+	}
+
+	Returned: {
+		DisplayName: 归线者
+		Name: 归线者
+
+		Chat: {
+			Lore: 我曾是守幕人之一，也曾被散线吞没。如今丝线把我重新织了回来。
+			Unraveler: 散线者并非憎恨生命。他只是见过太多被写定的结局，才想把笔从命运手里夺走。
+			Trials: 若你想再试一次旧日的战斗，Weft Trials 的回响会在大织机中等待。准备充分再去。
+		}
+
+		GuideButton: 归线指引
+		GuideText: 我出售命织丝、星纬与终局补给。击败未织之王后，星纬会更加稳定；准备好后，再去挑战散线者或更高层的试炼。
 
 		TownNPCMood: {
 			Content: 这里很舒适。

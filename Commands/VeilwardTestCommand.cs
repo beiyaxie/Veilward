@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -81,6 +81,10 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<UnwovenCrown>(), 5);
 					GiveItem(player, ModContent.ItemType<TheFinalFray>(), 10);
 					GiveItem(player, ModContent.ItemType<LastSpindle>(), 5);
+					GiveItem(player, ModContent.ItemType<TapestryThread>(), 10);
+					GiveItem(player, ModContent.ItemType<StarWeft>(), 10);
+					GiveItem(player, ModContent.ItemType<ReturnedsCharm>(), 1);
+					GiveItem(player, ModContent.ItemType<LastThreadTonic>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -497,6 +501,15 @@ namespace Veilward.Commands
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, archivistIndex);
 					}
 					caller.Reply("Spawned The Archivist.", Color.LightGreen);
+					break;
+
+				case "returned":
+					int returnedIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<Returned>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, returnedIndex);
+					}
+					caller.Reply("Spawned The Returned.", Color.LightGreen);
 					break;
 
 				case "mothfall":

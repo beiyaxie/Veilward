@@ -1118,6 +1118,26 @@ Items: {
 		DisplayName: Unraveler Mask
 		Tooltip: A vanity mask shaped like The Unraveler.
 	}
+
+	TapestryThread: {
+		DisplayName: Tapestry Thread
+		Tooltip: A thread drawn from the Tapestry, sold by The Returned.
+	}
+
+	StarWeft: {
+		DisplayName: Star Weft
+		Tooltip: A woven strand of starlight, sold by The Returned.
+	}
+
+	ReturnedsCharm: {
+		DisplayName: Returned's Charm
+		Tooltip: Increases all class damage by 6%, defense by 6, maximum life by 20 and life regeneration by 2.
+	}
+
+	LastThreadTonic: {
+		DisplayName: Last Thread Tonic
+		Tooltip: Restores 150 life and 100 mana. Shares potion sickness.
+	}
 }
 
 Projectiles: {
@@ -1323,6 +1343,31 @@ NPCs: {
 
 		GuideButton: Archivist's Notes
 		GuideText: Defeat the Frayed Choir to open the way to deeper lore. Stitchbound Knights roam the Unwoven Depths; their plates can be forged into a sturdy buckler.
+
+		TownNPCMood: {
+			Content: I am content.
+			NoHome: I hate not having a home.
+			FarFromHome: I am too far from home.
+			LoveSpace: I love having so much space.
+			DislikeCrowded: I dislike how crowded I am.
+			HateCrowded: I hate how crowded I am.
+			LikeNPC_Princess: I like {NPCName}.
+			Princess_LovesNPC: I like {NPCName}.
+		}
+	}
+
+	Returned: {
+		DisplayName: The Returned
+		Name: Returned
+
+		Chat: {
+			Lore: I was once a Loomwarden, and I was once swallowed by the unraveling threads. Now the threads have woven me back.
+			Unraveler: The Unraveler does not hate life. He saw too many written endings and wanted to take the pen from fate's hand.
+			Trials: If you wish to relive old battles, the echoes of the Weft Trials will wait within the Great Loom. Prepare well before you go.
+		}
+
+		GuideButton: Returned's Guidance
+		GuideText: I sell Tapestry Thread, Star Weft and endgame supplies. After The Unwoven King falls, the Star Weft grows steadier. When you are ready, face The Unraveler or the deeper trials.
 
 		TownNPCMood: {
 			Content: I am content.

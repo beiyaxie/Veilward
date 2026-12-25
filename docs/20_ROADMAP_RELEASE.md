@@ -14,7 +14,7 @@
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
-| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线推进完成（PM1–PM7 原型全部完成；余 The Tapestry 等收尾） |
+| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + 5 NPC 完成（PM1–PM7、Returned 原型完成；余 The Tapestry、Post-ML Mini、事件收尾） |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
@@ -267,7 +267,16 @@
 - [x] PM7 奖杯/面具与 Boss Checklist 注册；
 - [x] `/vtest boss16|gear16|progress16` 与中英文本地化；
 - [x] **16 / 16 主线 Boss 原型全部完成**；
-- [ ] The Tapestry / Great Loom 世界内容、The Returned NPC、M5/M6 Post-ML Mini、Loomquake、Weft Trials 与平衡/美术收尾。
+- [x] `The Returned / 归线者` 城镇 NPC（见 8H）；
+- [ ] The Tapestry / Great Loom 世界内容、M5/M6 Post-ML Mini、Loomquake、Weft Trials 与平衡/美术收尾。
+
+## 8H. M6 当前实现进度（第八批）
+- [x] `The Returned / 归线者` 城镇 NPC（击败 PM5 后入住、终局 Lore 对话、Returned's Guidance、终局补给商店）；
+- [x] 新物品：`Tapestry Thread / 命织丝`、`Star Weft / 星纬`、`Returned's Charm / 归线者护符`、`Last Thread Tonic / 终线药剂`；
+- [x] `/vtest returned` 与中英文本地化；
+- [x] 5 / 5 城镇 NPC 全部实现；
+- [ ] The Tapestry / Great Loom 世界功能与入口；
+- [ ] M5 Frayed Echo、M6 Loomguard Prime、Loomquake、Weft Trials。
 
 ---
 

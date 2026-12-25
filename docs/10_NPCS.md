@@ -213,6 +213,13 @@
 - 提供终局 Lore 和挑战提示；
 - 不阻止或强制玩家完成 Weft Trials 才能打最终 Boss。
 
+### 当前实现（M6 收尾批次）
+- 击败 `boss_echo_of_unraveler` 后、有空房屋即可入住，`CanTownNPCSpawn` 检查世界进度 `DownedEchoOfTheUnraveler`；
+- 对话围绕归线者经历、散线者真相与 Weft Trials 预告；
+- 按钮：Shop + “Returned's Guidance / 归线指引”；
+- 当前商店：`Tapestry Thread / 命织丝`（2 银）、`Star Weft / 星纬`（5 银）、`Returned's Charm / 归线者护符`（5 金，全职业伤害 +6%、防御 +6、最大生命 +20、生命再生 +2）、`Last Thread Tonic / 终线药剂`（2 金，恢复 150 生命 / 100 魔力，触发药水疾病）、强效治疗药水、火把；
+- Weft Trials 内容落地后可在对话/商店中继续扩展。
+
 ---
 
 ## 7. 通用 NPC 规则
