@@ -765,6 +765,77 @@ Items: {
 		DisplayName: Loomguard Ascendant Mask
 		Tooltip: A vanity mask shaped like the Loomguard Ascendant.
 	}
+
+	MothqueenScale: {
+		DisplayName: Mothqueen Scale
+		Tooltip: A shimmering scale dropped by the Mothqueen Ascendant. Used to craft PM2 gear.
+	}
+
+	MothqueenCrown: {
+		DisplayName: Mothqueen Crown
+		Tooltip: Summons the Mothqueen Ascendant near a Loom Altar after the Loomguard Ascendant is defeated. Consumed on use.
+	}
+
+	MothqueenTalons: {
+		DisplayName: Mothqueen Talons
+		Tooltip: Rapid paired talons that release short-range claw waves.
+	}
+
+	MothqueenNeedlebow: {
+		DisplayName: Mothqueen Needlebow
+		Tooltip: Fires a fan of three piercing needle arrows.
+	}
+
+	MothqueenWingStaff: {
+		DisplayName: Mothqueen Wing Staff
+		Tooltip: Fires homing wing blades that pierce enemies.
+	}
+
+	MothqueenBroodStaff: {
+		DisplayName: Mothqueen Brood Staff
+		Tooltip: Summons a Mothqueen Brood to fight for you.
+	}
+
+	MothqueenSilk: {
+		DisplayName: Mothqueen Silk
+		Tooltip: Fires a seeking silk thread that poisons enemies.
+	}
+
+	AscendantMothwing: {
+		DisplayName: Ascendant Mothwing
+		Tooltip: Increases ranged and summon damage by 8%, ranged critical strike chance by 4% and movement speed by 10%.
+	}
+
+	MothqueenVisor: {
+		DisplayName: Mothqueen Visor
+		Tooltip: Increases ranged critical strike chance by 6% and ranged damage by 4%.
+	}
+
+	MothqueenCowl: {
+		DisplayName: Mothqueen Cowl
+		Tooltip: Increases summon damage by 8% and maximum minions by 1.
+	}
+
+	MothqueenBreastplate: {
+		DisplayName: Mothqueen Breastplate
+		Tooltip: Increases ranged and summon damage by 5%.
+		SetBonus: Mothqueen Ascendant set: increases ranged and summon damage by 10%, movement speed by 10% and defense by 8.
+	}
+
+	MothqueenGreaves: {
+		DisplayName: Mothqueen Greaves
+		Tooltip: Increases movement speed by 8% and ranged critical strike chance by 3%.
+	}
+
+	MothqueenTrophy: {
+		DisplayName: Mothqueen Ascendant Trophy
+		Tooltip: A trophy shaped like the Mothqueen Ascendant.
+	}
+
+	MothqueenMask: {
+		DisplayName: Mothqueen Ascendant Mask
+		Tooltip: A vanity mask shaped like the Mothqueen Ascendant.
+	}
 }
 
 Projectiles: {
@@ -843,6 +914,14 @@ Projectiles: {
 	AscendantWarpLanceProjectile.DisplayName: Ascendant Warp Lance
 	AscendantThreadProjectile.DisplayName: Ascendant Thread
 	LoomguardSentinelMinionProjectile.DisplayName: Loomguard Sentinel
+	MothqueenAscendantNeedleProjectile.DisplayName: Mothqueen Needle
+	MothqueenScaleFieldProjectile.DisplayName: Scale Field
+	MothqueenHomingNeedleProjectile.DisplayName: Homing Needle
+	MothqueenClawProjectile.DisplayName: Mothqueen Claw Wave
+	MothqueenNeedleProjectile.DisplayName: Mothqueen Needle Arrow
+	MothqueenWingProjectile.DisplayName: Mothqueen Wing Blade
+	MothqueenSilkProjectile.DisplayName: Mothqueen Silk
+	MothqueenBroodMinionProjectile.DisplayName: Mothqueen Brood
 }
 
 NPCs: {
@@ -873,6 +952,8 @@ NPCs: {
 	TideWeaver.DisplayName: Tide Weaver
 	TideHerald.DisplayName: Tide Herald
 	LoomguardAscendant.DisplayName: Loomguard Ascendant
+	MothqueenAscendant.DisplayName: Mothqueen Ascendant
+	MothqueenBroodMoth.DisplayName: Mothqueen Brood
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -1020,6 +1101,11 @@ Buffs: {
 		DisplayName: Loomguard Sentinel
 		Description: A Loomguard Sentinel fights alongside you.
 	}
+
+	MothqueenBroodMinionBuff: {
+		DisplayName: Mothqueen Brood
+		Description: A Mothqueen Brood fights alongside you.
+	}
 }
 
 Tiles: {
@@ -1047,6 +1133,7 @@ Tiles: {
 	ColossusTrophyTile.MapEntry: Stitchwork Colossus Trophy
 	HeraldTrophyTile.MapEntry: Unraveling Herald Trophy
 	AscendantTrophyTile.MapEntry: Loomguard Ascendant Trophy
+	MothqueenTrophyTile.MapEntry: Mothqueen Ascendant Trophy
 }
 
 Biomes: {
@@ -1101,6 +1188,8 @@ Events: {
 	StitchboundSigilNeedsBiome: The Stitchbound Sigil must be used in the Unwoven Depths.
 	AscendantSigilNeedsMoonLord: The Ascendant Sigil can only be used after defeating the Moon Lord.
 	AscendantSigilNeedsAltar: The Ascendant Sigil must be used near a Loom Altar in the Loom Sanctum.
+	MothqueenCrownNeedsAscendant: The Mothqueen Crown can only be used after defeating the Loomguard Ascendant.
+	MothqueenCrownNeedsAltar: The Mothqueen Crown must be used near a Loom Altar.
 }
 
 Status: {
@@ -1114,6 +1203,7 @@ Status: {
 	StitchworkColossusDefeated: The Stitchwork Colossus grinds to a halt... A spindle echoes from the far end of the Unwoven Depths.
 	UnravelingHeraldDefeated: The Herald's veil is torn asunder... The Moon Lord still waits, but the true endgame has begun.
 	LoomguardAscendantDefeated: The Ascendant Loomguard collapses... The gates of the Great Loom stand open at last.
+	MothqueenAscendantDefeated: The Ascendant Mothqueen's scales scatter to the wind... The echo of the Tapestry draws nearer.
 }
 
 WorldGen: {
@@ -1133,6 +1223,7 @@ BossChecklist: {
 	StitchworkColossus.SpawnInfo: Use a Stitchwork Idol in the Unwoven Depths.
 	TheUnravelingHerald.SpawnInfo: Use a Herald Token near a Loom Altar in the Loom Sanctum.
 	LoomguardAscendant.SpawnInfo: Defeat the Moon Lord, then use an Ascendant Sigil near a Loom Altar in the Loom Sanctum.
+	MothqueenAscendant.SpawnInfo: After defeating the Loomguard Ascendant, use the Mothqueen Crown near a Loom Altar in the Loom Sanctum.
 }
 
 Configs: {

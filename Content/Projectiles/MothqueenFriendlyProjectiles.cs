@@ -1,0 +1,158 @@
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace Veilward.Content.Projectiles
+{
+	public class MothqueenClawProjectile : ModProjectile
+	{
+		public override void SetDefaults()
+		{
+			Projectile.width = 50;
+			Projectile.height = 50;
+			Projectile.friendly = true;
+			Projectile.DamageType = DamageClass.Melee;
+			Projectile.penetrate = 6;
+			Projectile.timeLeft = 18;
+			Projectile.light = 0.5f;
+			Projectile.ignoreWater = true;
+			Projectile.tileCollide = false;
+			Projectile.extraUpdates = 1;
+		}
+
+		public override void AI()
+		{
+			Projectile.rotation = Projectile.velocity.ToRotation();
+			Projectile.velocity *= 0.96f;
+		}
+	}
+
+	public class MothqueenNeedleProjectile : ModProjectile
+	{
+		public override void SetDefaults()
+		{
+			Projectile.width = 12;
+			Projectile.height = 12;
+			Projectile.friendly = true;
+			Projectile.DamageType = DamageClass.Ranged;
+			Projectile.penetrate = 2;
+			Projectile.timeLeft = 70;
+			Projectile.light = 0.4f;
+			Projectile.ignoreWater = true;
+			Projectile.tileCollide = true;
+			Projectile.extraUpdates = 1;
+		}
+
+		public override void AI()
+		{
+			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+		}
+	}
+
+	public class MothqueenWingProjectile : ModProjectile
+	{
+		public override void SetDefaults()
+		{
+			Projectile.width = 22;
+			Projectile.height = 22;
+			Projectile.friendly = true;
+			Projectile.DamageType = DamageClass.Magic;
+			Projectile.penetrate = 3;
+			Projectile.timeLeft = 140;
+			Projectile.light = 0.55f;
+			Projectile.ignoreWater = true;
+			Projectile.tileCollide = false;
+			Projectile.extraUpdates = 1;
+		}
+
+		public override void AI()
+		{
+			if (Projectile.ai[0] < 80f)
+			{
+				Projectile.ai[0]++;
+				NPC target = null;
+				float best = 600f * 600f;
+				for (int i = 0; i < Main.maxNPCs; i++)
+				{
+					NPC npc = Main.npc[i];
+					if (npc == null || !npc.active || npc.friendly || npc.townNPC || npc.life <= 0 || npc.dontTakeDamage || npc.immortal)
+					{
+						continue;
+					}
+					float d = Vector2.DistanceSquared(npc.Center, Projectile.Center);
+					if (d < best)
+					{
+						best = d;
+						target = npc;
+					}
+				}
+				if (target != null)
+				{
+					Vector2 desired = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * 11f;
+					Projectile.velocity = Vector2.Lerp(Projectile.velocity, desired, 0.055f);
+				}
+			}
+			Projectile.rotation += 0.12f;
+			if (Main.rand.NextBool(4))
+			{
+				Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.GemTopaz, Vector2.Zero, 100, default, 0.9f);
+				dust.noGravity = true;
+			}
+		}
+	}
+
+	public class MothqueenSilkProjectile : ModProjectile
+	{
+		public override void SetDefaults()
+		{
+			Projectile.width = 16;
+			Projectile.height = 16;
+			Projectile.friendly = true;
+			Projectile.DamageType = DamageClass.Ranged;
+			Projectile.penetrate = 5;
+			Projectile.timeLeft = 90;
+			Projectile.light = 0.45f;
+			Projectile.ignoreWater = true;
+			Projectile.tileCollide = false;
+			Projectile.extraUpdates = 1;
+			Projectile.usesLocalNPCImmunity = true;
+			Projectile.localNPCHitCooldown = 8;
+		}
+
+		public override void AI()
+		{
+			Projectile.rotation += 0.24f;
+			if (Projectile.ai[0] < 55f)
+			{
+				Projectile.ai[0]++;
+				NPC target = null;
+				float best = 560f * 560f;
+				for (int i = 0; i < Main.maxNPCs; i++)
+				{
+					NPC npc = Main.npc[i];
+					if (npc == null || !npc.active || npc.friendly || npc.townNPC || npc.life <= 0 || npc.dontTakeDamage || npc.immortal)
+					{
+						continue;
+					}
+					float d = Vector2.DistanceSquared(npc.Center, Projectile.Center);
+					if (d < best)
+					{
+						best = d;
+						target = npc;
+					}
+				}
+				if (target != null)
+				{
+					Vector2 desired = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * 14f;
+					Projectile.velocity = Vector2.Lerp(Projectile.velocity, desired, 0.06f);
+				}
+			}
+		}
+
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+		{
+			target.AddBuff(BuffID.Venom, 180);
+		}
+	}
+}

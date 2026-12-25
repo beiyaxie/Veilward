@@ -765,6 +765,77 @@ Items: {
 		DisplayName: 升格织机守卫面具
 		Tooltip: 形似升格织机守卫的时装面具。
 	}
+
+	MothqueenScale: {
+		DisplayName: 蛾后鳞粉
+		Tooltip: 升格蛾后掉落的闪烁鳞粉，用于制作 PM2 装备。
+	}
+
+	MothqueenCrown: {
+		DisplayName: 蛾后王冠
+		Tooltip: 击败升格织机守卫后，在织机祭坛附近使用可召唤升格蛾后。使用后消耗。
+	}
+
+	MothqueenTalons: {
+		DisplayName: 蛾后之爪
+		Tooltip: 迅捷的双爪，挥击时释放短程爪波。
+	}
+
+	MothqueenNeedlebow: {
+		DisplayName: 蛾后针弓
+		Tooltip: 呈扇形射出三支可穿透的针箭。
+	}
+
+	MothqueenWingStaff: {
+		DisplayName: 蛾后翼杖
+		Tooltip: 发射可追踪并穿透敌人的翼刃。
+	}
+
+	MothqueenBroodStaff: {
+		DisplayName: 蛾后虫群杖
+		Tooltip: 召唤一只蛾群为你作战。
+	}
+
+	MothqueenSilk: {
+		DisplayName: 蛾后丝
+		Tooltip: 发射可追踪并使敌人中毒的蛾后丝。
+	}
+
+	AscendantMothwing: {
+		DisplayName: 升格蛾翼
+		Tooltip: 远程与召唤伤害 +8%，远程暴击率 +4%，移动速度 +10%。
+	}
+
+	MothqueenVisor: {
+		DisplayName: 蛾后护目镜
+		Tooltip: 远程暴击率 +6%，远程伤害 +4%。
+	}
+
+	MothqueenCowl: {
+		DisplayName: 蛾后兜帽
+		Tooltip: 召唤伤害 +8%，最大召唤栏 +1。
+	}
+
+	MothqueenBreastplate: {
+		DisplayName: 蛾后胸甲
+		Tooltip: 远程与召唤伤害 +5%。
+		SetBonus: 升格蛾后套装：远程与召唤伤害 +10%，移动速度 +10%，防御 +8。
+	}
+
+	MothqueenGreaves: {
+		DisplayName: 蛾后护胫
+		Tooltip: 移动速度 +8%，远程暴击率 +3%。
+	}
+
+	MothqueenTrophy: {
+		DisplayName: 升格蛾后奖杯
+		Tooltip: 形似升格蛾后的奖杯。
+	}
+
+	MothqueenMask: {
+		DisplayName: 升格蛾后面具
+		Tooltip: 形似升格蛾后的时装面具。
+	}
 }
 
 Projectiles: {
@@ -843,6 +914,14 @@ Projectiles: {
 	AscendantWarpLanceProjectile.DisplayName: 升格经线枪
 	AscendantThreadProjectile.DisplayName: 升格之线
 	LoomguardSentinelMinionProjectile.DisplayName: 织卫哨兵
+	MothqueenAscendantNeedleProjectile.DisplayName: 蛾后针翼
+	MothqueenScaleFieldProjectile.DisplayName: 鳞粉领域
+	MothqueenHomingNeedleProjectile.DisplayName: 追踪针
+	MothqueenClawProjectile.DisplayName: 蛾后爪波
+	MothqueenNeedleProjectile.DisplayName: 蛾后针箭
+	MothqueenWingProjectile.DisplayName: 蛾后翼刃
+	MothqueenSilkProjectile.DisplayName: 蛾后丝
+	MothqueenBroodMinionProjectile.DisplayName: 蛾群
 }
 
 NPCs: {
@@ -873,6 +952,8 @@ NPCs: {
 	TideWeaver.DisplayName: 潮汐织者
 	TideHerald.DisplayName: 潮汐先驱
 	LoomguardAscendant.DisplayName: 升格织机守卫
+	MothqueenAscendant.DisplayName: 升格蛾后
+	MothqueenBroodMoth.DisplayName: 蛾群
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -1020,6 +1101,11 @@ Buffs: {
 		DisplayName: 织卫哨兵
 		Description: 一尊织卫哨兵与你并肩作战。
 	}
+
+	MothqueenBroodMinionBuff: {
+		DisplayName: 蛾群
+		Description: 一只蛾群与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -1047,6 +1133,7 @@ Tiles: {
 	ColossusTrophyTile.MapEntry: 缝线巨像奖杯
 	HeraldTrophyTile.MapEntry: 散线先驱奖杯
 	AscendantTrophyTile.MapEntry: 升格织机守卫奖杯
+	MothqueenTrophyTile.MapEntry: 升格蛾后奖杯
 }
 
 Biomes: {
@@ -1101,6 +1188,8 @@ Events: {
 	StitchboundSigilNeedsBiome: 必须在散织深境使用缚线徽记。
 	AscendantSigilNeedsMoonLord: 必须在击败月之主后才能使用升格印记。
 	AscendantSigilNeedsAltar: 必须在织机圣所的织机祭坛附近使用升格印记。
+	MothqueenCrownNeedsAscendant: 必须先击败升格织机守卫才能使用蛾后王冠。
+	MothqueenCrownNeedsAltar: 必须在织机祭坛附近使用蛾后王冠。
 }
 
 Status: {
@@ -1114,6 +1203,7 @@ Status: {
 	StitchworkColossusDefeated: 缝线巨像的轰鸣归于沉寂…… 散织深境的尽头传来纺锤回响。
 	UnravelingHeraldDefeated: 散线先驱的帷幕被撕开…… 月之主仍在等待，而真正的终局才刚刚开始。
 	LoomguardAscendantDefeated: 升格织机守卫轰然解体…… 大织机的大门终于为你敞开。
+	MothqueenAscendantDefeated: 升格蛾后的鳞粉散尽…… 命织天幕的回响越来越近。
 }
 
 WorldGen: {
@@ -1133,6 +1223,7 @@ BossChecklist: {
 	StitchworkColossus.SpawnInfo: 在散织深境使用缝线神像。
 	TheUnravelingHerald.SpawnInfo: 在织机圣所的织机祭坛附近使用先驱信物。
 	LoomguardAscendant.SpawnInfo: 击败月之主后，在织机圣所的织机祭坛附近使用升格印记。
+	MothqueenAscendant.SpawnInfo: 击败升格织机守卫后，在织机圣所的织机祭坛附近使用蛾后王冠。
 }
 
 Configs: {

@@ -93,6 +93,7 @@ DownedFrayedChoir
 DownedStitchworkColossus
 DownedUnravelingHerald
 DownedLoomguardAscendant
+DownedMothqueenAscendant
 MothfallActive / MothfallTimeLeft / MothfallCooldownDays
 SilkstormActive / SilkstormWave / SilkstormWaveTimeLeft / SilkstormCooldownDays
 UnravelingTideActive / UnravelingTideWave / UnravelingTideWaveTimeLeft / UnravelingTideCooldownDays

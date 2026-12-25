@@ -220,6 +220,26 @@ namespace Veilward.Systems.Progression
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedLoomguardAscendant),
 					ModContent.NPCType<LoomguardAscendant>(),
 					loomguardAscendantData);
+
+				Dictionary<string, object> mothqueenAscendantData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<MothqueenCrown>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.MothqueenAscendant.SpawnInfo"),
+					["collectibles"] = new List<int>
+					{
+						ModContent.ItemType<MothqueenTrophy>(),
+						ModContent.ItemType<MothqueenMask>()
+					}
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"MothqueenAscendant",
+					12.0f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedMothqueenAscendant),
+					ModContent.NPCType<MothqueenAscendant>(),
+					mothqueenAscendantData);
 			}
 			catch (Exception exception)
 			{

@@ -19,6 +19,7 @@ namespace Veilward.Systems.Progression
 		public bool DownedStitchworkColossus { get; set; }
 		public bool DownedUnravelingHerald { get; set; }
 		public bool DownedLoomguardAscendant { get; set; }
+		public bool DownedMothqueenAscendant { get; set; }
 
 		public override void OnWorldUnload()
 		{
@@ -33,6 +34,7 @@ namespace Veilward.Systems.Progression
 			DownedStitchworkColossus = false;
 			DownedUnravelingHerald = false;
 			DownedLoomguardAscendant = false;
+			DownedMothqueenAscendant = false;
 		}
 
 		public override void SaveWorldData(TagCompound tag)
@@ -81,6 +83,10 @@ namespace Veilward.Systems.Progression
 			{
 				tag["downedLoomguardAscendant"] = true;
 			}
+			if (DownedMothqueenAscendant)
+			{
+				tag["downedMothqueenAscendant"] = true;
+			}
 		}
 
 		public override void LoadWorldData(TagCompound tag)
@@ -96,6 +102,7 @@ namespace Veilward.Systems.Progression
 			DownedStitchworkColossus = tag.GetBool("downedStitchworkColossus");
 			DownedUnravelingHerald = tag.GetBool("downedUnravelingHerald");
 			DownedLoomguardAscendant = tag.GetBool("downedLoomguardAscendant");
+			DownedMothqueenAscendant = tag.GetBool("downedMothqueenAscendant");
 		}
 
 		public override void NetSend(BinaryWriter writer)
@@ -145,6 +152,10 @@ namespace Veilward.Systems.Progression
 			{
 				flags |= 1024;
 			}
+			if (DownedMothqueenAscendant)
+			{
+				flags |= 2048;
+			}
 			writer.Write(flags);
 		}
 
@@ -162,6 +173,7 @@ namespace Veilward.Systems.Progression
 			DownedStitchworkColossus = (flags & 256) != 0;
 			DownedUnravelingHerald = (flags & 512) != 0;
 			DownedLoomguardAscendant = (flags & 1024) != 0;
+			DownedMothqueenAscendant = (flags & 2048) != 0;
 		}
 
 		public void MarkMothlightMatronDefeated()
@@ -227,6 +239,12 @@ namespace Veilward.Systems.Progression
 		public void MarkLoomguardAscendantDefeated()
 		{
 			DownedLoomguardAscendant = true;
+			SyncWorldData();
+		}
+
+		public void MarkMothqueenAscendantDefeated()
+		{
+			DownedMothqueenAscendant = true;
 			SyncWorldData();
 		}
 
