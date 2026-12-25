@@ -1138,6 +1138,11 @@ Items: {
 		DisplayName: 终线药剂
 		Tooltip: 恢复 150 生命与 100 魔力，会触发药水疾病。
 	}
+
+	TapestryStoneItem: {
+		DisplayName: 命织石
+		Tooltip: 可放置的命织天幕石材。
+	}
 }
 
 Projectiles: {
@@ -1521,6 +1526,9 @@ Tiles: {
 	LoomAltar: {
 		MapEntry: 织机祭坛
 		Message: 古老织机发出低沉嗡鸣，命运的丝线仍在石下流动。
+		LockedMessage: 大织机仍处于沉寂…… 请先击败月之主与散线先驱。
+		NoTapestryMessage: 这个世界中没有命织浮岛。
+		TeleportMessage: 织机祭坛展开丝线…… 你被带往命织天幕。
 	}
 
 	NeedlefangTrophyTile.MapEntry: 针牙奖杯
@@ -1541,6 +1549,8 @@ Tiles: {
 	EchoTrophyTile.MapEntry: 散线者回声奖杯
 	UnwovenKingTrophyTile.MapEntry: 未织之王奖杯
 	UnravelerTrophyTile.MapEntry: 散线者奖杯
+	TapestryStone.MapEntry: 命织石
+	StarWeftOre.MapEntry: 星纬矿
 }
 
 Biomes: {
@@ -1554,6 +1564,11 @@ Biomes: {
 	UnwovenDepthsBiome: {
 		DisplayName: 散织深境
 		TownNPCDialogueName: 散织深境
+	}
+
+	TapestryBiome: {
+		DisplayName: 命织天幕
+		TownNPCDialogueName: 命织天幕
 	}
 }
 
@@ -1632,6 +1647,7 @@ WorldGen: {
 	GossamerReach: 正在编织游丝原……
 	LoomSanctum: 正在唤醒织机圣所……
 	UnwovenDepths: 正在编织散织深境……
+	Tapestry: 正在编织命织天幕……
 }
 
 BossChecklist: {
@@ -1700,6 +1716,11 @@ Configs: {
 		EnableUnravelingTide: {
 			Label: 启用散线潮汐
 			Tooltip: 允许在散织深境中触发散线潮汐事件。
+		}
+
+		GenerateTapestry: {
+			Label: 生成命织天幕
+			Tooltip: 创建新世界时在天空层生成一组命织浮岛。
 		}
 	}
 }

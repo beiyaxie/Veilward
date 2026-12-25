@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -6,6 +7,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
+using Veilward.Systems.Progression;
 
 namespace Veilward.Content.Tiles
 {
@@ -41,11 +43,56 @@ namespace Veilward.Content.Tiles
 
 		public override bool RightClick(int i, int j)
 		{
-			if (Main.netMode != NetmodeID.Server)
+			if (Main.netMode == NetmodeID.Server)
 			{
-				Main.NewText(Language.GetTextValue("Mods.Veilward.Tiles.LoomAltar.Message"), new Color(237, 205, 108));
+				return true;
 			}
+
+			if (!NPC.downedMoonlord || !ModContent.GetInstance<VeilwardWorld>().DownedUnravelingHerald)
+			{
+				Main.NewText(Language.GetTextValue("Mods.Veilward.Tiles.LoomAltar.LockedMessage"), new Color(237, 205, 108));
+				return true;
+			}
+
+			if (!TryFindTapestrySurface(out int tileX, out int tileY))
+			{
+				Main.NewText(Language.GetTextValue("Mods.Veilward.Tiles.LoomAltar.NoTapestryMessage"), new Color(237, 205, 108));
+				return true;
+			}
+
+			Player player = Main.LocalPlayer;
+			player.Teleport(new Vector2(tileX * 16f, (tileY - 3) * 16f), TeleportationStyleID.TeleportationPotion);
+			player.velocity = Vector2.Zero;
+			Main.NewText(Language.GetTextValue("Mods.Veilward.Tiles.LoomAltar.TeleportMessage"), new Color(237, 205, 108));
 			return true;
+		}
+
+		public static bool TryFindTapestrySurface(out int tileX, out int tileY)
+		{
+			int stoneType = ModContent.TileType<TapestryStone>();
+			int maxY = Math.Min(480, Main.maxTilesY - 10);
+
+			for (int x = 100; x < Main.maxTilesX - 100; x += 6)
+			{
+				for (int y = 40; y < maxY; y++)
+				{
+					if (!WorldGen.InWorld(x, y, 2))
+					{
+						continue;
+					}
+					Tile tile = Main.tile[x, y];
+					if (tile.HasTile && tile.TileType == stoneType && !Main.tile[x, y - 1].HasTile && !Main.tile[x, y - 2].HasTile)
+					{
+						tileX = x;
+						tileY = y;
+						return true;
+					}
+				}
+			}
+
+			tileX = 0;
+			tileY = 0;
+			return false;
 		}
 	}
 }

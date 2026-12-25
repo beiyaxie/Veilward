@@ -14,7 +14,7 @@
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
-| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + 5 NPC 完成（PM1–PM7、Returned 原型完成；余 The Tapestry、Post-ML Mini、事件收尾） |
+| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + NPC + Tapestry 入口完成（PM1–PM7、Returned、命织浮岛原型；余 Great Loom、Post-ML Mini、事件收尾） |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
@@ -275,8 +275,17 @@
 - [x] 新物品：`Tapestry Thread / 命织丝`、`Star Weft / 星纬`、`Returned's Charm / 归线者护符`、`Last Thread Tonic / 终线药剂`；
 - [x] `/vtest returned` 与中英文本地化；
 - [x] 5 / 5 城镇 NPC 全部实现；
-- [ ] The Tapestry / Great Loom 世界功能与入口；
+- [x] The Tapestry 浮岛世界生成、命织石/星纬矿、命织天幕群落与织机祭坛传送（见 8I）；
+- [ ] Great Loom 核心竞技场与 PM2–PM7 召唤点迁移；
 - [ ] M5 Frayed Echo、M6 Loomguard Prime、Loomquake、Weft Trials。
+
+## 8I. M6 当前实现进度（第九批）
+- [x] `TheTapestryGenSystem` 命织浮岛生成（椭圆主岛、星纬矿簇、前哨宝箱）；
+- [x] 新图块/物品：`TapestryStone / 命织石`、`StarWeftOre / 星纬矿`、`TapestryStoneItem`；
+- [x] `TapestryBiome` 命织天幕群落计数；
+- [x] `LoomAltar` 解锁传送（Moon Lord + H5 后右键前往命织浮岛）；
+- [x] 配置 `GenerateTapestry`、`/vtest tapestry` 与中英文本地化；
+- [ ] Great Loom 核心竞技场、命织浮岛敌人/植被与 PM2–PM7 召唤点迁移。
 
 ---
 

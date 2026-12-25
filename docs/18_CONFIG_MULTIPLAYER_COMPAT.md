@@ -25,12 +25,12 @@ EnableSilkstorm = true
 GenerateUnwovenDepths = true
 UnwovenDepthsPatchCount = 2
 EnableUnravelingTide = true
+GenerateTapestry = true
 ```
 
 规划中（后续阶段扩展）：
 
 ```text
-GenerateTapestry = true
 BossMaterialDropMultiplier = 1.0
 ExtraDropMultiplier = 1.0
 SpawnRateMultiplier = 1.0

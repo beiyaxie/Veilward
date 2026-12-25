@@ -12,7 +12,7 @@
 | M4 Pre-Hardmode 主线 | 完成 | P2 The Needlefang、P3 Loomwarden、P4 The Unraveling Hand；Loom Sanctum；Spool Mimic；Silkstorm 基础；Mothkeeper；P1–P4 装备闭环与收藏品 |
 | M5 Hardmode 主线 H1–H5 | 完成 | Spindle Wraith、The Spoolwyrm、The Frayed Choir、Stitchwork Colossus、The Unraveling Herald；Unwoven Depths；Spindlewright；H1–H5 全部装备、收藏品、BossChecklist |
 | M5 Hardmode 收尾 | 基本完成 | M3 Stitchbound Knight、M4 Needlewing Matriarch、Archivist 城镇 NPC、Unraveling Tide 5 波事件、Tidecaller、Tide Herald |
-| M6 Post-Moon Lord | 主线 + NPC 完成 | PM1–PM7 与 5 个城镇 NPC 全部完成原型；余 The Tapestry / Great Loom、M5/M6 Post-ML Mini、Loomquake、Weft Trials |
+| M6 Post-Moon Lord | 主线 + NPC + Tapestry 入口完成 | PM1–PM7、5 城镇 NPC、命织浮岛生成与传送已完成原型；余 Great Loom 核心、M5/M6 Post-ML Mini、Loomquake、Weft Trials |
 | M7 Beta 收尾 | 未开始 | 平衡、正式美术/音频、完整 QA、工坊发布 |
 
 ## 2. 内容清单
@@ -31,10 +31,10 @@
 - The Weaver、Mothkeeper、Spindlewright、The Archivist、The Returned
 
 ### 区域 / 事件 / 结构
-- 区域：Gossamer Reach、Unwoven Depths（区域计数 + 敌人 + 宝箱 + 矿石）
-- 结构：Loom Sanctum（生成 + Loom Altar + 宝箱 + 战斗大厅）
+- 区域：Gossamer Reach、Unwoven Depths（区域计数 + 敌人 + 宝箱 + 矿石）、The Tapestry（命织浮岛 + 命织石 + 星纬矿 + 前哨宝箱）
+- 结构：Loom Sanctum（生成 + Loom Altar + 宝箱 + 战斗大厅 + 命织浮岛传送）
 - 事件：Mothfall、Silkstorm（基础）、Unraveling Tide（5 波 + 事件精英）
-- 待实现：The Tapestry / Great Loom、Loomquake、Weft Trials
+- 待实现：Great Loom 核心竞技场、Loomquake、Weft Trials
 
 ### 调试命令
 ```text
@@ -75,13 +75,13 @@
 ## 4. 当前已知限制 / 待办
 
 - 网络推送多次失败：本地 `master` 可能领先 `origin/master`，需在恢复后补推；
-- M5/M6 Post-ML Mini、The Tapestry / Great Loom、Loomquake、Weft Trials 尚未实现；
+- M5/M6 Post-ML Mini、Great Loom 核心竞技场、Loomquake、Weft Trials 尚未实现；
 - PM2–PM7 召唤物（`Mothqueen Crown`、`Star Spindle Key`、`Frayed Eye`、`Echo Chime`、`Unwoven Crown`、`Last Spindle`）暂借织机圣所祭坛作为使用地点，待 The Tapestry / Great Loom 落地后迁移；
 - 部分旧设计文档仍含历史 Weave 描述，但对应已实现的 Boss 文档均已重写为常规化版本；
 - 所有美术/音效为原型占位，平衡数值尚未经过完整实战验证。
 
 ## 5. 下一步（按顺序）
 
-1. The Tapestry / Great Loom 世界内容与入口；
+1. Great Loom 核心竞技场、命织浮岛敌人/植被与 PM2–PM7 召唤点迁移；
 2. Post-ML Mini（M5 Frayed Echo、M6 Loomguard Prime）、Loomquake、Weft Trials；
 3. M7 平衡、正式美术/音效、完整验收、工坊发布。

@@ -1138,6 +1138,11 @@ Items: {
 		DisplayName: Last Thread Tonic
 		Tooltip: Restores 150 life and 100 mana. Shares potion sickness.
 	}
+
+	TapestryStoneItem: {
+		DisplayName: Tapestry Stone
+		Tooltip: Placeable stone from The Tapestry.
+	}
 }
 
 Projectiles: {
@@ -1521,6 +1526,9 @@ Tiles: {
 	LoomAltar: {
 		MapEntry: Loom Altar
 		Message: The ancient loom hums softly. Threads of fate still move beneath the stone.
+		LockedMessage: The Great Loom is still dormant... Defeat Moon Lord and The Unraveling Herald first.
+		NoTapestryMessage: No Tapestry Strands exist in this world.
+		TeleportMessage: The Loom Altar unfolds the threads... You are carried to The Tapestry.
 	}
 
 	NeedlefangTrophyTile.MapEntry: Needlefang Trophy
@@ -1541,6 +1549,8 @@ Tiles: {
 	EchoTrophyTile.MapEntry: Echo of the Unraveler Trophy
 	UnwovenKingTrophyTile.MapEntry: Unwoven King Trophy
 	UnravelerTrophyTile.MapEntry: Unraveler Trophy
+	TapestryStone.MapEntry: Tapestry Stone
+	StarWeftOre.MapEntry: Star Weft Ore
 }
 
 Biomes: {
@@ -1554,6 +1564,11 @@ Biomes: {
 	UnwovenDepthsBiome: {
 		DisplayName: Unwoven Depths
 		TownNPCDialogueName: Unwoven Depths
+	}
+
+	TapestryBiome: {
+		DisplayName: The Tapestry
+		TownNPCDialogueName: The Tapestry
 	}
 }
 
@@ -1632,6 +1647,7 @@ WorldGen: {
 	GossamerReach: Weaving Gossamer Reach...
 	LoomSanctum: Raising the Loom Sanctum...
 	UnwovenDepths: Weaving the Unwoven Depths...
+	Tapestry: Weaving The Tapestry...
 }
 
 BossChecklist: {
@@ -1700,6 +1716,11 @@ Configs: {
 		EnableUnravelingTide: {
 			Label: Enable Unraveling Tide
 			Tooltip: Allows the Unraveling Tide event to start in the Unwoven Depths.
+		}
+
+		GenerateTapestry: {
+			Label: Generate The Tapestry
+			Tooltip: Generates a Tapestry sky island group when creating a new world.
 		}
 	}
 }

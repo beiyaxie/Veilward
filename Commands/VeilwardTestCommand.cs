@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -619,6 +619,10 @@ namespace Veilward.Commands
 					TryTeleportToUnwovenDepths(player, caller);
 					break;
 
+				case "tapestry":
+					TryTeleportToTapestry(player, caller);
+					break;
+
 				case "help":
 				default:
 					caller.Reply(Usage, Color.Yellow);
@@ -691,6 +695,19 @@ namespace Veilward.Commands
 			}
 
 			caller.Reply("No Unwoven Depths patch found nearby. Generate a new world to test worldgen.", Color.OrangeRed);
+		}
+
+		private static void TryTeleportToTapestry(Player player, CommandCaller caller)
+		{
+			if (!LoomAltar.TryFindTapestrySurface(out int tileX, out int tileY))
+			{
+				caller.Reply("No Tapestry island found. Generate a new world to test worldgen.", Color.OrangeRed);
+				return;
+			}
+
+			player.Teleport(new Vector2(tileX * 16f, (tileY - 3) * 16f), TeleportationStyleID.TeleportationPotion);
+			player.velocity = Vector2.Zero;
+			caller.Reply($"Teleported to The Tapestry at ({tileX}, {tileY}).", Color.LightGreen);
 		}
 
 		private static void GiveItem(Player player, int type, int stack)

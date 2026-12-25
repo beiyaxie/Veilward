@@ -33,5 +33,8 @@ namespace Veilward.Configs
 
 		[DefaultValue(true)]
 		public bool EnableUnravelingTide { get; set; }
+
+		[DefaultValue(true)]
+		public bool GenerateTapestry { get; set; }
 	}
 }
