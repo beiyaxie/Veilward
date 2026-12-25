@@ -89,7 +89,8 @@
 - M7 9N：矿石启用 `Main.tileSpelunker`（Spelunker/cheat 下高亮）；提高散织深境矿石与星纬矿数量并增加地表星纬矿露头；修复 `GreatLoomCore.TryFind` 步长导致 `/vtest tapestry` 落点偏移；命织花数量/亮度提高；新增 `/vtest spawn` 返回出生点；`MothwoodTree` 的 `tileCut` 方案已在 9O 纠正为仅斧头砍伐。
 - M7 9O：完成实机反馈问题的全局排查与收尾修复——`/vtest reach` 全图逐格搜索、`/vtest sanctum/depths/tapestry` 落点对齐地面（`TeleportToGround`）与 `LoomAltar` 传送同步；游丝原/命织天幕宝箱整平兜底；散织深境保证中央洞室+双矿露头+宝箱；游丝原全图兜底生成；`MothwoodTree` 改为原版树标记（`tileFrameImportant` + 仅斧砍，移除 `tileCut`）；命织天幕 `IsClearSky` 检查精细化；圣所节点避让宝箱；群落计数补充核心/节点；新增 `docs/26_ISSUE_LOG_AND_FIXES_zh-CN.md` 并同步 12/19/20/24/25 文档（保留测试清单已有勾选）。
 - M7 9P：重绘三种矿石贴图提高辨识度；为 UnwovenStone/TapestryStone/LoomSanctumBrick/Mothwood/LoomAltar 补明确 GetItemDrops；TapestryBloom 掉落 1～2 命织丝、GossamerLeaves 25% 掉游丝；GreatLoomCore/GreatLoomPillar 不可破坏；补齐 TapestryBloom/MothlightNode/VeilbloomPlant 的 `tileLighted` 与发光；MothwoodTree 增加 `tileNoFail` 使任意斧头一击砍断整棵树。
-- M7 9Q：修正 `/vtest cheat` 强光淹没 Spelunker 高亮（移除 Shine、自发光降至 0.45/0.42/0.38）；三种矿石增加微弱自发光；矿石材料物品名统一带“矿”（线轴石矿/散线晶矿/星纬矿，英文 Ore）；更新命织丝/星纬矿说明；GreatLoomCore/GreatLoomPillar 追加 KillTile fail 双保险。
+- M7 9Q：修正 `/vtest cheat` 强光淹没 Spelunker 高亮（移除 Shine、自发光降至 0.45/0.42/0.38）；三种矿石增加微弱自发光；矿石材料物品名统一带“矿”（线轴石矿/散线晶矿/星纬矿，英文 Ore）；更新命织丝/星纬矿说明；GreatLoomCore/GreatLoomPillar 追加 KillTile fail 双保险（9R 已因崩溃移除）。
+- M7 9R：核心/守卫柱挖掘崩溃修复——移除会触发 `TileLoader.CheckModTile ↔ TileFrame` 递归的 KillTile 覆写，改用 `CanKillTile=false + MinPick=9999 + CanExplode=false` 安全保护；新增 `/vtest testblade` 超充能终焉断刃（8000 伤害、8 ticks、50% 暴击、100 护甲穿透）便于 Boss 快速验收。
 
 ## 4. 当前已知限制 / 待办
 

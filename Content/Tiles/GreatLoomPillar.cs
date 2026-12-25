@@ -17,6 +17,7 @@ namespace Veilward.Content.Tiles
 			Main.tileSolid[Type] = false;
 			Main.tileBlockLight[Type] = false;
 			Main.tileLighted[Type] = true;
+			MinPick = 9999;
 
 			TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);
 			TileObjectData.newTile.Width = 2;
@@ -37,10 +38,9 @@ namespace Veilward.Content.Tiles
 			return false;
 		}
 
-		public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
+		public override bool CanExplode(int i, int j)
 		{
-			fail = true;
-			noItem = true;
+			return false;
 		}
 
 		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)

@@ -191,6 +191,8 @@ TileID.Sets.Ore[Type] = true;
 
 ## 7. 追加反馈修复（9Q：Spelunker 近距离失效、矿石物品命名与核心保护）
 
+（后接 9R 崩溃修复与测试武器，见第 8 节。）
+
 玩家在 9P 版本继续反馈：远处能看到 Spelunker 宝藏高亮，但一靠近高亮消失、矿石像和石块融为一体；挖出来的矿石物品名字没有“矿”字；能挖出命织丝但疑惑命织花和命织丝的关系；大织机核心/守卫柱挖掉仍消失且不掉落自身。
 
 ### 7.1 Spelunker 靠近后高亮消失（真实原因）
@@ -210,6 +212,30 @@ TileID.Sets.Ore[Type] = true;
 - 物品内部类名/配方/掉落逻辑不变，仅显示名与说明同步；挖矿后背包名称现在与图块名一致（类似“铁矿石”）。
 - 说明：`命织花 TapestryBloom` 是图块/植物，采挖掉落的是材料 **命织丝 `TapestryThread`**（1～2 个），两者不是同一个物品；`命织丝` 的说明已更新为“采挖命织花或击败命织天幕敌人获得，也可由归线者出售”。
 
-### 7.3 大织机核心 / 守卫柱保护加固
-- 除 `CanKillTile=false` 外，`GreatLoomCore` 与 `GreatLoomPillar` 追加 `KillTile` 钩子强制 `fail = true; noItem = true;`，即使某些伤害/工具路径绕过 `CanKillTile` 也不会被移除；
-- 二者属于不可破坏地标，不应掉落自身；若需要移动竞技场请放回 `WeftTrial` / 重新生成世界，不要尝试挖掉核心或守卫柱。
+### 7.3 大织机核心 / 守卫柱保护（初版方案，已由 9R 纠正）
+- 9Q 曾追加 `KillTile` 钩子强制 `fail = true; noItem = true;`；后续实机挖掘时触发**栈溢出崩溃**（tModLoader 多格图块 `TileLoader.CheckModTile ↔ WorldGen.TileFrame` 递归），详见第 8 节。9R 已移除该 `KillTile` 钩子，改用不会触发递归的 `CanKillTile=false + MinPick=9999 + CanExplode=false` 组合保护；
+- 二者属于不可破坏地标，不应掉落自身；请勿挖/炸核心与守卫柱。
+
+---
+
+## 8. 追加修复（9R：核心/守卫柱挖掘崩溃与 Boss 测试武器）
+
+### 8.1 挖掘核心/守卫柱导致卡死/进程关闭（栈溢出）
+- 现象：开启 `/vtest cheat` 后巡航挖掘 `GreatLoomCore` / `GreatLoomPillar`，游戏卡死然后进程退出。
+- 系统事件日志确认异常码 `0xc00000fd`（`STATUS_STACK_OVERFLOW`），位于 `coreclr.dll`；触发时间为 9Q 安装后的测试窗口。
+- 根因：9Q 在 `GreatLoomCore / GreatLoomPillar` 上新增的 `KillTile` 钩子无条件设置 `fail = true`。对 2×2 多格图块，tModLoader 的 `TileLoader.CheckModTile` 会调用 `WorldGen.KillTile(..., false, false, false)` 尝试移除图块；当 `KillTile` 钩子取消击杀、图块仍处于激活状态时，`TileFrame` 再次进入 `CheckModTile`，形成 `CheckModTile ↔ TileFrame` 递归直至栈溢出（与 tModLoader #5483 同类机制）。9P 的 `CanKillTile=false` 本身不会导致该递归。
+- 修复（9R）：
+  - **移除两个图块的 `KillTile` 覆写**，不再用“取消击杀”方式保护多格图块；
+  - 保留 `CanKillTile=false` 阻止镐类命中；
+  - 追加 `MinPick = 9999`（远超所有镐力，使普通镐/钻类无法造成有效挖掘伤害）；
+  - 追加 `CanExplode(i, j) => false` 阻止炸弹/爆炸物调用 `WorldGen.KillTile` 直接破坏；
+  - 文档/测试清单标注：核心与守卫柱应完全无法挖/炸破坏，也不会产生空掉落；右键交互不受影响。
+
+### 8.2 Boss 测试武器命令 `/vtest testblade`
+- 新增测试命令：`/vtest testblade`；
+- 发放一把 **超充能终焉断刃（Unraveler's End，PM7 近战毕业武器外观/行为）**：
+  - 基础伤害 8000、使用时间 8 ticks、50% 暴击、100 护甲穿透、击退 10、攻击范围 ×2、弹幕速度 20；
+  - 保留原版武器 `Shoot`（0.7 倍剑气弹幕）与自动连击，适合快速击杀 16 个主线 Boss 验证阶段/掉落/进度；
+  - 发放方式 `Player.QuickSpawnItem(source, Item)`，保留实例上的自定义数值；
+- 如需观察原版数值战斗，仍使用 `/vtest gear16`（正常 PM7 毕业套 + 武器）或各阶段 `gearN`；`testblade` 仅用于加速 Boss 验收；
+- 已同步 `README.md`、`docs/24_PLAYER_GUIDE_zh-CN.md`、`docs/25_TEST_PLAN_zh-CN.md` 的测试命令说明。

@@ -70,6 +70,7 @@ Use `/vtest` in chat (singleplayer host or server console with a player) for fas
 /vtest extra
 /vtest armor
 /vtest cheat                   5x move speed, fast mining, +5000 max life, fast respawn, bright glow + Night Owl + Spelunker + Mining
+/vtest testblade               Supercharged Unraveler's End for fast boss testing (8000 dmg, fast swing, 50% crit, 100 armor pen)
 /vtest hardmode | moonlord | allprogress
 /vtest status
 /vtest reach | sanctum | depths | tapestry

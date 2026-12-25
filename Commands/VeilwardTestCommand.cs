@@ -26,7 +26,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|cheat|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|cheat|testblade|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -302,6 +302,21 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<UnravelerRobe>(), 1);
 					GiveItem(player, ModContent.ItemType<UnravelerLeggings>(), 1);
 					caller.Reply("PM7 The Unraveler gear granted.", Color.LightGreen);
+					break;
+
+				case "testblade":
+					Item testBlade = new Item(ModContent.ItemType<UnravelersEnd>());
+					testBlade.damage = 8000;
+					testBlade.useTime = 8;
+					testBlade.useAnimation = 8;
+					testBlade.autoReuse = true;
+					testBlade.crit = 50;
+					testBlade.ArmorPenetration = 100;
+					testBlade.knockBack = 10f;
+					testBlade.scale = 2f;
+					testBlade.shootSpeed = 20f;
+					player.QuickSpawnItem(player.GetSource_FromThis(), testBlade);
+					caller.Reply("Test blade granted: supercharged Unraveler's End (8000 damage, fast swing, 50% crit, 100 armor pen).", Color.LightGreen);
 					break;
 
 				case "boss":

@@ -535,6 +535,12 @@
 - [x] 更新 `TapestryThread / 命织丝` 说明，明确其由命织花 `TapestryBloom` 采挖掉落，二者不是同一物品；
 - [x] `GreatLoomCore / GreatLoomPillar` 增加 `KillTile` 强制 `fail=true`，与 `CanKillTile=false` 双重保护不可破坏。
 
+### 9.18 M7 修正（9R，移除会导致栈溢出的 KillTile 覆写、安全保护地标与 Boss 测试武器）
+- [x] 定位核心/守卫柱挖掘崩溃：9Q 的 `KillTile` 覆写取消 2×2 图块击杀，触发 tModLoader `TileLoader.CheckModTile ↔ WorldGen.TileFrame` 递归（`0xc00000fd` 栈溢出）；
+- [x] **移除** `GreatLoomCore / GreatLoomPillar` 的 `KillTile` 覆写；改为 `CanKillTile=false + MinPick=9999 + CanExplode=false`，镐类与爆炸物均无法破坏且不触发递归；
+- [x] 新增 `/vtest testblade`：发放超充能终焉断刃（8000 伤害/8 ticks/50% 暴击/100 护甲穿透，保留剑气弹幕）便于快速击杀 Boss 验收；正常毕业装仍用 `/vtest gear16`；
+- [x] 文档同步：`docs/26_ISSUE_LOG_AND_FIXES_zh-CN.md` 第 8 节、`12_WORLDGEN.md`、`24_PLAYER_GUIDE_zh-CN.md`、`25_TEST_PLAN_zh-CN.md`（新增 1.4 复测，保留原有勾选）、`README.md`。
+
 ---
 
 ## 10. M8：1.0.0 发布
