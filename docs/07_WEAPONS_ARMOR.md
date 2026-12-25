@@ -1,5 +1,7 @@
 # Veilward 武器、护甲、饰品数值规格
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 > 状态：v0.2 常规化方向。取消 Weave / Oath / Sigil 独立系统与相关数值表；武器、护甲、饰品按原版四职业常规设计。  
 > 核心原则：四职业均有阶段装备；主题词只用于命名与视觉，不作为强制机制。
 

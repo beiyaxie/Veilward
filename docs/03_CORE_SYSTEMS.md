@@ -1,5 +1,7 @@
 # Veilward 核心系统与内容框架
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 > 状态：v0.2 常规化方向。  
 > **2026-12-24 决策：取消 Weave（织线）/ Oath（誓约）/ Sigil（符印）/ 织机张力等独立系统，改为彻底常规化的 Terraria 内容扩展。**
 

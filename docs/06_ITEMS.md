@@ -1,5 +1,7 @@
 # Veilward 物品总表与预算
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 > 状态：v0.1 内容框架草案。  
 > 目标：v1.0 最终物品数控制在 **345～360** 件；本文件锁定分类、来源和命名骨架，具体数值在 `07_WEAPONS_ARMOR.md` 与 `17_BALANCE_NUMBERS.md` 中确定。
 

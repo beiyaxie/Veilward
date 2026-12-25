@@ -1,5 +1,7 @@
 # Veilward 推进与内容总表
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 > **2026-12-24 方向调整**：本模组已改为彻底常规化内容扩展，取消 Weave / Oath / Sigil 独立系统。以下阶段表已移除 Oath/Sigil 解锁项；装备/区域/事件名称与内部 ID 保留。旧文档中残留的 Oath/Sigil 术语不再作为实现依据。
 
 本文件定义 v1.0 的完整通关时间线、Boss 槽位、Mini/精英、NPC、区域、事件、解锁关系和内容预算。

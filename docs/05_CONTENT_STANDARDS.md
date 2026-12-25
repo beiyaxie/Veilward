@@ -1,5 +1,7 @@
 # Veilward 内容与制作规范
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 本规范约束所有文档、代码、资源、本地化、测试和提交方式。
 
 ---

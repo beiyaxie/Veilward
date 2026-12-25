@@ -1,5 +1,7 @@
 # Veilward 项目立项书
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 ## 1. 一句话定位
 
 **Veilward（织命之幕）是一款以“命运织机、飞蛾、丝线与织造区域”为主题和视觉母题的 Terraria 大型内容扩展模组：玩家作为守幕人，在正在散线的命运之幕上重新织合世界，挑战 16 个主线 Boss、6 个 Mini-boss / 精英以及多个原创群落与事件。**

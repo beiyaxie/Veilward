@@ -1,5 +1,7 @@
 # Veilward 配置、多人同步与兼容性
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 > 状态：v0.2 常规化方向。已移除 Weave/Oath/Sigil 相关的客户端配置与玩家同步数据。
 
 ---

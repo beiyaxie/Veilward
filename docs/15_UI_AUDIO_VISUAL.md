@@ -1,5 +1,7 @@
 # Veilward UI、音频与视觉规格
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 > 状态：v0.2 常规化方向。取消 Weave 张力条、织痕 HUD、Oath/Sigil 面板等独立 UI。  
 > 美术/音乐可以先用占位资源；所有最终发布资源必须有授权记录。
 

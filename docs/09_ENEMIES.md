@@ -1,5 +1,7 @@
 # Veilward 敌人与 Mini-boss / 精英
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 本文件定义 v1.0 的 6 个 Mini-boss / 精英和三个区域/事件中的普通敌人框架。具体数值与掉落概率在 `17_BALANCE_NUMBERS.md` / `13_DROPS_SPAWN_RATES.md` 中锁定。
 
 ---

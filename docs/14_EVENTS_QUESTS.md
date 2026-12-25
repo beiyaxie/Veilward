@@ -1,5 +1,7 @@
 # Veilward 事件、任务与世界状态
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 > 状态：v0.1 事件/任务框架。所有事件必须可配置、可重复性明确，且不锁死主线。
 
 ---

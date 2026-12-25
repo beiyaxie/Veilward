@@ -1,5 +1,7 @@
 # Veilward 世界生成、生物群落与结构
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 > 状态：v0.1 世界生成规格。实现前必须按本文件检查中/小/大世界、多人、配置开关和模组冲突。
 
 ---

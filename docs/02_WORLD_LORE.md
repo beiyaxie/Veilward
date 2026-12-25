@@ -1,5 +1,7 @@
 # Veilward 世界观：织命之幕
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 ## 1. 核心设定
 
 宇宙并非自然形成，而是被一台被称为 **大织机（The Great Loom）** 的古老装置编织出来的。
@@ -17,13 +19,13 @@
 - 一些命丝从现实中脱落，形成 **散线（Frayed Threads）**；
 - 被散线侵蚀的生物变成 **散线造物（The Frayed）**；
 - 部分守幕人认为应当修复织机，另一些认为命运本身是牢笼，应当让一切散线；
-- 玩家在旅途中被卷入这场冲突，并获得“织线”的能力，成为新的守幕人 / 织命者。
+- 玩家在旅途中被卷入这场冲突，拿起武器与织机造物抗争，逐渐成为新的守幕人 / 织命者。
 
 核心冲突不是简单的“打败邪恶”，而是：
 
 > 命运应当被修复、守护、改写，还是被彻底拆解？
 
-这个问题不会通过大段说教呈现，而是通过 Boss、NPC、Lore、Oath、世界状态和事件让玩家体验。
+这个问题不会通过大段说教呈现，而是通过 Boss、NPC、Lore、世界状态和事件让玩家体验。
 
 ---
 
@@ -35,8 +37,8 @@
 | 命织 | The Tapestry | `tapestry` | 由命丝编织出的现实 |
 | 大织机 | The Great Loom | `great_loom` | 编织现实的古老装置 |
 | 命丝 | Fate-Thread | `thread` | 世界的基本命运线 |
-| 织机张力 | Loom Tension | `tension` | Weave 系统资源 |
-| 织痕 | Woven Mark | `woven` | 敌人身上的织线标记/层数 |
+| 织机张力 | Loom Tension | `tension` | 已取消的历史概念，不再作为游戏机制实现 |
+| 织痕 | Woven Mark | `woven` | 已取消的历史概念，不再作为游戏机制实现 |
 | 散线 | Unravel / Fray | `unravel` | 命丝断裂或被拆解的状态 |
 | 散线造物 | The Frayed | `frayed_` | 被散线侵蚀的敌人 |
 | 散线者 | The Unraveler | `boss_unraveler` | 终局 Boss / 散线意志的化身 |
@@ -88,13 +90,12 @@ v1.0 包含 **3 个主要生物群落 + 1 个核心结构**，以及终局区域
 
 - **类型**：全球生成的核心古代结构；
 - **位置**：洞穴层或地下纺锤形遗迹，可由地表裂口/地下通道发现；
-- **功能**：
-  - 提供 Lore；
-  - Oath Altar / 誓约祭坛：切换 Oath 与 Sigil；
-  - 解锁第一 Oath 槽；
-  - 提供织机相关合成站；
-  - 通向 Great Loom 的传送门（Post-ML 解锁）；
-  - 包含守卫 Boss `Loomwarden` 和部分 Mini-boss / 精英；
+- **功能（当前实现）**：
+  - 提供 Lore 与宝箱；
+  - `Loom Altar / 织机祭坛`：在附近使用织机印记、先驱信物、升格印记等召唤 Boss；
+  - 提供织机相关合成与探索提示；
+  - 击败 H5 与月之主后，右键祭坛传送到 The Tapestry / Great Loom Core；
+  - 包含守卫 Boss `Loomwarden` 和 Mini-boss / 精英遭遇；
 - **世界生成**：每世界 1 座；可配置禁用或只保留部分功能；必须避免与常见模组地下结构冲突。
 
 ### 4.5 The Great Loom / 大织机
@@ -143,13 +144,13 @@ v1.0 包含 **3 个主要生物群落 + 1 个核心结构**，以及终局区域
 ### 开局：发现散线
 - 玩家在 Gossamer Reach 发现脱落的命丝；
 - 遇到 `The Weaver` / `Mothkeeper`；
-- 击败 Mothlight Matron，第一次使用 Weave；
+- 击败 Mothlight Matron，第一次接触蛾裔与织命装备；
 - 进入 Loom Sanctum，了解守幕人历史。
 
 ### Pre-Hardmode：织机回应
 - 击败 Needlefang、Loomwarden；
 - 发现散线之灾不只在 Gossamer Reach；
-- 在 Loom Sanctum 解锁 Oath；
+- 在 Loom Sanctum 击败守卫并了解守幕人历史；
 - 面对 The Unraveling Hand，初次接触真正的散线意志。
 
 ### Hardmode：散织深境
@@ -170,7 +171,7 @@ v1.0 包含 **3 个主要生物群落 + 1 个核心结构**，以及终局区域
 ### 结局之后
 - 解锁 `Weft Trials` 可重复挑战；
 - 部分 NPC 对话更新；
-- 获得终局 Lore 物品和 Oath/Sigil；
+- 获得终局 Lore 物品、制作材料与收藏品；
 - 世界进入“重织”状态（视觉/状态变化，不做不可逆破坏）。
 
 ---

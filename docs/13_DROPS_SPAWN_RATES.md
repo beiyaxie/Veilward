@@ -1,5 +1,7 @@
 # Veilward 掉落、生成率与 RNG 保护
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 > 状态：v0.1 数值与规则草案。所有概率需在实现前与 `17_BALANCE_NUMBERS.md` 对齐，并在 QA 中验证。
 
 ---

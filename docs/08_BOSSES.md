@@ -1,5 +1,7 @@
 # Veilward Boss 总览
 
+> **状态更新（v0.8.0 Beta）**：本文保留历史设计草案；Weave / Oath / Sigil 系统已取消。当前实现、玩家流程与准确配方请以 [24_PLAYER_GUIDE_zh-CN.md](24_PLAYER_GUIDE_zh-CN.md)、[22_DEV_STATUS.md](22_DEV_STATUS.md) 及代码/本地化为准。
+
 > **2026-12-24 方向调整**：已改为彻底常规化战斗设计，取消 Weave / Woven / Pull / Sever 等系统。本文件及 docs/bosses/ 中残留的旧系统描述属于待改写草案，不再作为实现依据；P1 文档已按当前实现更新。
 
 > 状态：v0.1 Boss 框架草案。每只 Boss 的逐招式详细文档后续放入 `docs/bosses/BOSS_<ID>.md`，使用 `docs/templates/BOSS_TEMPLATE.md`。  
