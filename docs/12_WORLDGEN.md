@@ -79,6 +79,13 @@
 - 连通 Loom Sanctum 深层/裂隙的线索（如丝线引导）；
 - 激活后 spawn 池切换为 Unwoven 敌人。
 
+### 3.4 当前实现（M5 第一批原型）
+- `UnwovenDepthsGenSystem` 在洞穴层约 45%～75% 深度生成 1～3 片椭圆区域（默认 2 片）；
+- 将区域内的石头/泥土/雪/冰等天然固体替换为 `UnwovenStone / 散织石`，并生成 `SpoolstoneOre / 线轴石矿` 与 `FrayedCrystalOre / 散线晶矿` 簇，最多尝试放置一个宝箱（线轴石/散线晶/散丝/火把）；
+- 配置项：`GenerateUnwovenDepths`、`UnwovenDepthsPatchCount`；
+- 新增 `UnwovenDepthsBiome`（图块计数 ≥ 60 且进入 Hardmode 后激活）与区域敌人 `FrayedCrawler / 散线爬虫`；
+- 后续再补充 Loom Sanctum 深层连接与更多区域敌人。
+
 ### 3.3 保护与冲突
 - 不覆盖地狱、地牢、丛林神庙、大型岩浆池；
 - 不覆盖已有模组大型结构（若可检测）；

@@ -24,5 +24,11 @@ namespace Veilward.Configs
 
 		[DefaultValue(true)]
 		public bool EnableSilkstorm { get; set; }
+
+		[DefaultValue(true)]
+		public bool GenerateUnwovenDepths { get; set; }
+
+		[DefaultValue(2)]
+		public int UnwovenDepthsPatchCount { get; set; }
 	}
 }

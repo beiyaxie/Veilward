@@ -153,9 +153,12 @@
 - [x] `Wraith Spindle / 幽影纺锤` 与多人召唤包；
 - [x] H1 装备闭环：5 武器（幽影纺刃/幽影弓/幽影法杖/纺锤灵杖/幽丝）+ 纺锤幽影 4 件护甲 + 幽影张力；
 - [x] H1 Boss Checklist 注册与 `/vtest boss5|gear5|progress5`；
+- [x] `UnwovenDepthsGenSystem` 散织深境区域生成（散织石、线轴石矿、散线晶矿、宝箱）+ `UnwovenDepthsBiome` + 区域敌人 `FrayedCrawler`；
+- [x] `Spindlewright / 纺锤匠` 城镇 NPC（H1 后入住、材料商店、对话、重铸提示）；
+- [x] `/vtest spindlewright|depths` 与中英文本地化；
 - [ ] H1 奖杯/面具；
-- [ ] Unwoven Depths 世界生成与 H1 天候/区域细化；
-- [ ] Spindlewright NPC 与 HM 商店/合成站。
+- [ ] Loom Sanctum 深层连接与更多 Unwoven Depths 敌人；
+- [ ] H2 `The Spoolwyrm / 线轴蠕蛇`。
 
 ---
 

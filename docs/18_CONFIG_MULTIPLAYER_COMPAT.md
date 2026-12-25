@@ -22,13 +22,13 @@ EnableMothfall = true
 MothfallChance = 0.12
 GenerateLoomSanctum = true
 EnableSilkstorm = true
+GenerateUnwovenDepths = true
+UnwovenDepthsPatchCount = 2
 ```
 
 规划中（后续阶段扩展）：
 
 ```text
-GenerateUnwovenDepths = true
-UnwovenDepthsPatchCount = 2
 GenerateTapestry = true
 BossMaterialDropMultiplier = 1.0
 ExtraDropMultiplier = 1.0
@@ -88,6 +88,7 @@ DownedGossamerStalker
 DownedNeedlefang
 DownedLoomwarden
 DownedUnravelingHand
+DownedSpindleWraith
 MothfallActive / MothfallTimeLeft / MothfallCooldownDays
 SilkstormActive / SilkstormWave / SilkstormWaveTimeLeft / SilkstormCooldownDays
 （后续）DefeatedMainBosses / DefeatedMinibosses / UnlockedNPCs / EventCooldowns / SanctumSectionsUnlocked / TapestryUnlocked / WeftTrialsRecords / WorldGenConfigSnapshot

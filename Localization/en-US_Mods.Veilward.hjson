@@ -391,6 +391,21 @@ Items: {
 		DisplayName: Spindle Wraith Greaves
 		Tooltip: Increases movement speed by 5%.
 	}
+
+	UnwovenStoneItem: {
+		DisplayName: Unwoven Stone
+		Tooltip: Placeable stone from the Unwoven Depths.
+	}
+
+	FrayedCrystal: {
+		DisplayName: Frayed Crystal
+		Tooltip: A crystalline material found in the Unwoven Depths.
+	}
+
+	FrayedSilk: {
+		DisplayName: Frayed Silk
+		Tooltip: Frayed thread dropped by Unwoven Depths creatures.
+	}
 }
 
 Projectiles: {
@@ -443,6 +458,30 @@ NPCs: {
 	TheUnravelingHand.DisplayName: The Unraveling Hand
 	Handshard.DisplayName: Handshard
 	SpindleWraith.DisplayName: Spindle Wraith
+	FrayedCrawler.DisplayName: Frayed Crawler
+
+	Spindlewright: {
+		DisplayName: Spindlewright
+
+		Chat: {
+			First: The spindle's hum has stopped... You carry the chill of the depths with you.
+			Depths: Spoolstone and Frayed Crystal from the Unwoven Depths are fine materials for reforging gear.
+		}
+
+		GuideButton: Reforging Tips
+		GuideText: Gather Spoolstone, Frayed Crystal and Frayed Silk in the Unwoven Depths. After defeating the Spindle Wraith, I can offer more hardmode materials.
+
+		TownNPCMood: {
+			Content: I am content.
+			NoHome: I hate not having a home.
+			FarFromHome: I am too far from home.
+			LoveSpace: I love having so much space.
+			DislikeCrowded: I dislike how crowded I am.
+			HateCrowded: I hate how crowded I am.
+			LikeNPC_Princess: I like {NPCName}.
+			Princess_LovesNPC: I like {NPCName}.
+		}
+	}
 
 	Mothkeeper: {
 		DisplayName: Mothkeeper
@@ -534,6 +573,9 @@ Tiles: {
 	NeedlefangTrophyTile.MapEntry: Needlefang Trophy
 	LoomwardenTrophyTile.MapEntry: Loomwarden Trophy
 	UnravelingHandTrophyTile.MapEntry: Unraveling Hand Trophy
+	UnwovenStone.MapEntry: Unwoven Stone
+	SpoolstoneOre.MapEntry: Spoolstone Ore
+	FrayedCrystalOre.MapEntry: Frayed Crystal Ore
 }
 
 Biomes: {
@@ -542,6 +584,11 @@ Biomes: {
 	GossamerReachBiome: {
 		DisplayName: Gossamer Reach
 		TownNPCDialogueName: Gossamer Reach
+	}
+
+	UnwovenDepthsBiome: {
+		DisplayName: Unwoven Depths
+		TownNPCDialogueName: Unwoven Depths
 	}
 }
 
@@ -579,6 +626,7 @@ Status: {
 WorldGen: {
 	GossamerReach: Weaving Gossamer Reach...
 	LoomSanctum: Raising the Loom Sanctum...
+	UnwovenDepths: Weaving the Unwoven Depths...
 }
 
 BossChecklist: {
@@ -621,6 +669,16 @@ Configs: {
 		EnableSilkstorm: {
 			Label: Enable Silkstorm
 			Tooltip: Allows the Silkstorm event to start.
+		}
+
+		GenerateUnwovenDepths: {
+			Label: Generate Unwoven Depths
+			Tooltip: Generates Unwoven Depths patches in the cavern layer when creating a new world.
+		}
+
+		UnwovenDepthsPatchCount: {
+			Label: Unwoven Depths Patch Count
+			Tooltip: Number of Unwoven Depths patches per world (1-3).
 		}
 	}
 }

@@ -127,6 +127,13 @@
 - 每个 HM Boss 后的新材料提示；
 - Post-ML 后对 Star Weft / Loom Core 的提示。
 
+### 当前实现（M5 第一批原型）
+- 击败 `boss_spindle_wraith` 后、有空房屋即可入住，`CanTownNPCSpawn` 检查世界进度 `DownedSpindleWraith`；
+- 对话围绕纺锤、散织深境与重铸材料；
+- 按钮：Shop + “Reforging Tips / 重铸提示”；
+- 当前商店：`Spoolstone / 线轴石`（1 银）、`FrayedSilk / 散丝`（1 银）、`FrayedCrystal / 散线晶`（2 银）、火把、绳子；
+- Sigil 制作/升级、织机工作站与重铸服务在移除 Oath/Sigil 后改为常规商店/材料支持，后续可扩展。
+
 ### 任务/解锁
 - 首个 Sigil 教学配方；
 - 击败 H3 后解锁 Sigil Slot 2 的说明/配方；

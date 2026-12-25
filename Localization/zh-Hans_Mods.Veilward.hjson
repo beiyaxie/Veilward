@@ -391,6 +391,21 @@ Items: {
 		DisplayName: 纺锤幽影护胫
 		Tooltip: 移动速度 +5%。
 	}
+
+	UnwovenStoneItem: {
+		DisplayName: 散织石
+		Tooltip: 可放置的散织深境石材。
+	}
+
+	FrayedCrystal: {
+		DisplayName: 散线晶
+		Tooltip: 散织深境中出产的晶体材料。
+	}
+
+	FrayedSilk: {
+		DisplayName: 散丝
+		Tooltip: 散织深境生物掉落的散乱丝线。
+	}
 }
 
 Projectiles: {
@@ -443,6 +458,30 @@ NPCs: {
 	TheUnravelingHand.DisplayName: 散线之手
 	Handshard.DisplayName: 手骸
 	SpindleWraith.DisplayName: 纺锤幽影
+	FrayedCrawler.DisplayName: 散线爬虫
+
+	Spindlewright: {
+		DisplayName: 纺锤匠
+
+		Chat: {
+			First: 纺锤的嗡鸣停下了…… 你身上带着深境的寒意。
+			Depths: 散织深境里的线轴石、散线晶与散丝，都是重铸装备的好材料。
+		}
+
+		GuideButton: 重铸提示
+		GuideText: 在散织深境采集线轴石、散线晶与散丝；击败纺锤幽影后，我可以提供更多困难模式材料。
+
+		TownNPCMood: {
+			Content: 这里很舒适。
+			NoHome: 我不喜欢没有家的日子。
+			FarFromHome: 我离家太远了。
+			LoveSpace: 我喜欢宽敞的空间。
+			DislikeCrowded: 我不太喜欢这么拥挤。
+			HateCrowded: 我讨厌这么拥挤。
+			LikeNPC_Princess: 我喜欢{NPCName}。
+			Princess_LovesNPC: 我喜欢{NPCName}。
+		}
+	}
 
 	Mothkeeper: {
 		DisplayName: 守蛾人
@@ -534,6 +573,9 @@ Tiles: {
 	NeedlefangTrophyTile.MapEntry: 针牙奖杯
 	LoomwardenTrophyTile.MapEntry: 织机守望者奖杯
 	UnravelingHandTrophyTile.MapEntry: 散线之手奖杯
+	UnwovenStone.MapEntry: 散织石
+	SpoolstoneOre.MapEntry: 线轴石矿
+	FrayedCrystalOre.MapEntry: 散线晶矿
 }
 
 Biomes: {
@@ -542,6 +584,11 @@ Biomes: {
 	GossamerReachBiome: {
 		DisplayName: 游丝原
 		TownNPCDialogueName: 游丝原
+	}
+
+	UnwovenDepthsBiome: {
+		DisplayName: 散织深境
+		TownNPCDialogueName: 散织深境
 	}
 }
 
@@ -579,6 +626,7 @@ Status: {
 WorldGen: {
 	GossamerReach: 正在编织游丝原……
 	LoomSanctum: 正在唤醒织机圣所……
+	UnwovenDepths: 正在编织散织深境……
 }
 
 BossChecklist: {
@@ -621,6 +669,16 @@ Configs: {
 		EnableSilkstorm: {
 			Label: 启用丝暴
 			Tooltip: 允许丝暴事件触发。
+		}
+
+		GenerateUnwovenDepths: {
+			Label: 生成散织深境
+			Tooltip: 创建新世界时在洞穴层生成散织深境区域。
+		}
+
+		UnwovenDepthsPatchCount: {
+			Label: 散织深境生成片数
+			Tooltip: 每个世界生成的散织深境片数（1～3）。
 		}
 	}
 }

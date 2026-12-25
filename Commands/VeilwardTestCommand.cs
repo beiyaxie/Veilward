@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|boss|boss2|boss3|boss4|boss5|stalker|mimic|weaver|mothkeeper|mothfall|silkstorm|progress|progress2|progress3|progress4|progress5|reach|sanctum|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|boss|boss2|boss3|boss4|boss5|stalker|mimic|weaver|mothkeeper|spindlewright|mothfall|silkstorm|progress|progress2|progress3|progress4|progress5|reach|sanctum|depths|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -51,6 +51,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<FrayedOffering>(), 5);
 					GiveItem(player, ModContent.ItemType<SpindleWraithCore>(), 10);
 					GiveItem(player, ModContent.ItemType<WraithSpindle>(), 5);
+					GiveItem(player, ModContent.ItemType<FrayedCrystal>(), 10);
+					GiveItem(player, ModContent.ItemType<FrayedSilk>(), 10);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -204,6 +206,15 @@ namespace Veilward.Commands
 					caller.Reply("Spawned Mothkeeper.", Color.LightGreen);
 					break;
 
+				case "spindlewright":
+					int spindlewrightIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<Spindlewright>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, spindlewrightIndex);
+					}
+					caller.Reply("Spawned Spindlewright.", Color.LightGreen);
+					break;
+
 				case "mothfall":
 					ModContent.GetInstance<MothfallSystem>().ForceStart();
 					caller.Reply("Forced Mothfall event to start.", Color.LightGreen);
@@ -245,6 +256,10 @@ namespace Veilward.Commands
 
 				case "sanctum":
 					TryTeleportToLoomSanctum(player, caller);
+					break;
+
+				case "depths":
+					TryTeleportToUnwovenDepths(player, caller);
 					break;
 
 				case "help":
@@ -294,6 +309,31 @@ namespace Veilward.Commands
 			}
 
 			caller.Reply("No Loom Sanctum found. Generate a new world to test worldgen.", Color.OrangeRed);
+		}
+
+		private static void TryTeleportToUnwovenDepths(Player player, CommandCaller caller)
+		{
+			int minY = Math.Max(120, (int)(Main.maxTilesY * 0.42));
+			int maxY = Math.Min(Main.maxTilesY - 160, (int)(Main.maxTilesY * 0.78));
+			int minX = Math.Max(120, Main.spawnTileX - 900);
+			int maxX = Math.Min(Main.maxTilesX - 120, Main.spawnTileX + 900);
+
+			for (int x = minX; x < maxX; x += 4)
+			{
+				for (int y = minY; y < maxY; y += 4)
+				{
+					Tile tile = Main.tile[x, y];
+					if (tile.HasTile && tile.TileType == ModContent.TileType<UnwovenStone>())
+					{
+						player.Teleport(new Vector2(x * 16f, (y - 2) * 16f), TeleportationStyleID.TeleportationPotion);
+						player.velocity = Vector2.Zero;
+						caller.Reply($"Teleported to Unwoven Depths at ({x}, {y}).", Color.LightGreen);
+						return;
+					}
+				}
+			}
+
+			caller.Reply("No Unwoven Depths patch found nearby. Generate a new world to test worldgen.", Color.OrangeRed);
 		}
 
 		private static void GiveItem(Player player, int type, int stack)
