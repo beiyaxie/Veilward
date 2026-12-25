@@ -51,6 +51,13 @@ tools/qa_check.ps1
 
 Dedicated server + BossChecklist 2.2.4 smoke
 -> Veilward + BossChecklist loaded, no integration failure
+
+Dedicated server compatibility smoke (2026-12-25, M7 9D)
+-> Veilward 0.8.0 + BossChecklist 2.2.4 + RecipeBrowser 0.12.0.3
+   + MagicStorage 0.7.0.11 + ImproveGame 1.8.3 + OreExcavator 0.8.8
+   + SilkyUI 0.3.0 + SerousCommonLib 1.0.7
+-> all mods loaded, no load exceptions; OreExcavator auto-whitelisted
+   FrayedCrystalOre, SpoolstoneOre and StarWeftOre
 ```
 
 `tools/qa_check.ps1` 静态检查项：
@@ -87,7 +94,8 @@ Dedicated server + BossChecklist 2.2.4 smoke
 
 ### 4.3 存档 / 兼容
 - [ ] 存档退出重进后 `VeilwardWorld` 进度、事件冷却、Weft Trials 记录保留；
-- [ ] 与 Boss Checklist / Recipe Browser / Magic Storage / Quality of Terraria 联合加载无崩溃；
+- [x] 专用服务器与 Boss Checklist / Recipe Browser / Magic Storage / Quality of Terraria / Ore Excavator 联合加载无加载异常（9D 冒烟）；
+- [ ] 客户端界面下与上述模组交互无冲突（待实机）；
 - [ ] `en-US` / `zh-Hans` 切换后无缺字或键名外露。
 
 ### 4.4 性能

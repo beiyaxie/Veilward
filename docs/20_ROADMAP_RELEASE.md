@@ -414,6 +414,12 @@
 - [x] `tools/qa_check.ps1` 增加装备标记与装备贴图检查；
 - [x] 中英文本地化同步更新（1054 键对齐）；构建 0/0、QA PASS、服务器 + BossChecklist 冒烟通过。
 
+### 9.4 M7 第四批（9D，测试命令与兼容性冒烟）
+- [x] `/vtest extra`：一次发放 9C 全部新增 64 件物品，便于验收新内容；
+- [x] `/vtest armor`：一次发放全部 35 件护甲，便于验证穿戴、套装效果与贴图；
+- [x] 多模组专用服务器兼容冒烟通过（Veilward v0.8.0 + BossChecklist 2.2.4 + RecipeBrowser 0.12.0.3 + MagicStorage 0.7.0.11 + ImproveGame/QoT 1.8.3 + OreExcavator 0.8.8 + SilkyUI 0.3.0 + SerousCommonLib 1.0.7），无加载异常；OreExcavator 自动识别并白名单 Veilward 三种矿石；
+- [x] `README.md`、`docs/19_QA_ACCEPTANCE.md`、`docs/22_DEV_STATUS.md` 同步。
+
 ---
 
 ## 10. M8：1.0.0 发布

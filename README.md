@@ -67,9 +67,15 @@ Use `/vtest` in chat (singleplayer host or server console with a player) for fas
 /vtest weaver | mothkeeper | spindlewright | archivist | returned
 /vtest mothfall | silkstorm | tide | loomquake
 /vtest weft | weft2 | weft3 | weft4 | weft5
+/vtest extra
+/vtest armor
 /vtest status
 /vtest reach | sanctum | depths | tapestry
 ```
+
+## Compatibility
+
+Dedicated-server load smoke tested with Boss Checklist, Recipe Browser, Magic Storage, Quality of Terraria (ImproveGame), Ore Excavator, SilkyUI and SerousCommonLib. Ore Excavator automatically whitelists Veilward's three ores.
 
 ## Documentation
 
