@@ -20,6 +20,8 @@
 > 日志位置（Windows）：
 > - 客户端日志：`tModLoader-Logs/client.log`（通常在 tModLoader 安装目录或 `Documents\My Games\Terraria\tModLoader` 下）；
 > - 崩溃后优先保留最新一份日志。
+>
+> **测试效率建议**：进入测试世界后先输入 `/vtest cheat`（再输一次关闭）：获得 5 倍移速、快速挖矿/放置、最大生命 +5000、约 0.5 秒复活与无摔落伤害，跑图与验收 Boss 会快很多。
 
 ### 测试用命令速查（新增了 3 个救命命令）
 
@@ -31,6 +33,7 @@
 /vtest kit           发放全阶段 Boss 召唤物、材料、装备、药水
 /vtest extra         发放 9C 全部 64 件新物品
 /vtest armor         发放全部 35 件护甲
+/vtest cheat         测试加速模式开关：5 倍移速、挖矿/放置加速、生命上限 +5000、约 0.5 秒复活、无摔落伤害（再输一次关闭）
 /vtest gear / gear2 ... gear16     发放 P1..PM7 对应装备（gear16 = PM7）
 /vtest boss / boss2 ... boss16     直接生成 P1..PM7 Boss（boss10 = PM1，boss16 = PM7）
 /vtest progress / progress2 ... progress16  标记 P1..PM7 击败进度（仅世界标志）

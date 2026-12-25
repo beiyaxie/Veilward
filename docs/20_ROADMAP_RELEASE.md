@@ -453,6 +453,16 @@
 - [x] 新增 `docs/25_TEST_PLAN_zh-CN.md`：面面俱到的实机测试流程（世界生成、P1–P4、H1–H5、PM1–PM7、6 Mini、5 事件/试炼、9C 内容、NPC 商店、护甲、存档/语言、反馈模板与最小必测 12 项）；
 - [x] `README.md`、`docs/00_INDEX.md`、`docs/24_PLAYER_GUIDE_zh-CN.md` 同步测试命令与测试清单入口。
 
+### 9.10 M7 第十批（9J，测试加速模式）
+- [x] 新增 `TestCheatPlayer`（`Systems/Testing/TestCheatPlayer.cs`）与 `/vtest cheat` 开关：
+  - 移速约 5 倍（`moveSpeed +4`，跳跃加成 `+4`）；
+  - 挖矿速度约 6.7 倍（`pickSpeed` 上限 0.15），放置/墙体速度 +2；
+  - 最大生命 +5000；启用时立即补满至新上限；
+  - 死亡后复活计时缩短至约 0.5 秒（`respawnTimer <= 30`）；
+  - 无摔落伤害；
+- [x] `/vtest status` 增加 `cheat=True/False` 显示；README / 玩家指南 / 测试清单同步；
+- [x] 重新构建最新 `Mods\Veilward.tmod`（含 9I 测试命令与 9J 加速模式）。
+
 ---
 
 ## 10. M8：1.0.0 发布

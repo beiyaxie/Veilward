@@ -84,7 +84,8 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - 9F 商店与氛围：5 个城镇 NPC 接入 18 个新商品，三个群落绑定原版氛围音乐，QA 增加本地化格式参数一致性校验；
 - 9G 玩家引导：织机入门/织机抄本支持当前进度动态提示，事件/Mini 材料接入更多配方，新增玩家向完整中文指南 `docs/24_PLAYER_GUIDE_zh-CN.md`；
 - 9H M7 收尾：精修 4 个代表 Boss 与 2 把代表武器贴图；旧设计文档统一添加状态横幅并修正世界观文档中的过期系统描述；完成 Workshop 测试版发布前预检；
-- 9I 完整实机测试支持：新增 `/vtest hardmode`、`/vtest moonlord`、`/vtest allprogress`，并加入 `docs/25_TEST_PLAN_zh-CN.md` 完整实机测试清单。
+- 9I 完整实机测试支持：新增 `/vtest hardmode`、`/vtest moonlord`、`/vtest allprogress`，并加入 `docs/25_TEST_PLAN_zh-CN.md` 完整实机测试清单；
+- 9J 测试加速：新增 `/vtest cheat`（5 倍移速、快速挖矿/放置、+5000 生命上限、约 0.5 秒复活、无摔落伤害）。
 
 ### M0–M6 摘要
 - M1–M2：模组框架、配置、世界进度、测试命令、BossChecklist 接入，移除实验性 Weave/Oath/Sigil 机制；

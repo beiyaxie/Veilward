@@ -16,6 +16,7 @@ using Veilward.Content.NPCs.Town;
 using Veilward.Content.Tiles;
 using Veilward.Systems.Events;
 using Veilward.Systems.Progression;
+using Veilward.Systems.Testing;
 
 namespace Veilward.Commands
 {
@@ -25,7 +26,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|hardmode|moonlord|allprogress|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|cheat|hardmode|moonlord|allprogress|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -683,6 +684,20 @@ namespace Veilward.Commands
 					caller.Reply("All 35 armor pieces granted.", Color.LightGreen);
 					break;
 
+				case "cheat":
+					TestCheatPlayer cheatPlayer = player.GetModPlayer<TestCheatPlayer>();
+					cheatPlayer.TestCheats = !cheatPlayer.TestCheats;
+					if (cheatPlayer.TestCheats)
+					{
+						player.statLife = player.statLifeMax2 + 5000;
+						caller.Reply("Test cheats ON: 5x move speed, fast mining/placing, +5000 max life, ~0.5s respawn, no fall damage.", Color.LightGreen);
+					}
+					else
+					{
+						caller.Reply("Test cheats OFF.", Color.LightGreen);
+					}
+					break;
+
 				case "hardmode":
 					Main.hardMode = true;
 					caller.Reply("Hardmode flag enabled for testing.", Color.LightGreen);
@@ -739,7 +754,8 @@ namespace Veilward.Commands
 						statusWorld.DownedUnwovenKing ? "PM6 " : "",
 						statusWorld.DownedUnraveler ? "PM7 " : "");
 					caller.Reply($"Progress: {(flags.Length == 0 ? "(none)" : flags.Trim())}", Color.LightYellow);
-					caller.Reply($"World flags: hardMode={Main.hardMode} downedMoonlord={NPC.downedMoonlord}", Color.LightYellow);
+					bool cheatOn = player.GetModPlayer<TestCheatPlayer>().TestCheats;
+					caller.Reply($"World flags: hardMode={Main.hardMode} downedMoonlord={NPC.downedMoonlord} cheat={cheatOn}", Color.LightYellow);
 					caller.Reply($"Weft Trials: active={trialSystem.Active} tier={trialSystem.Tier} highestCleared={trialSystem.HighestClearedTier}/5", Color.LightYellow);
 					for (int tier = 1; tier <= WeftTrialSystem.TierCount; tier++)
 					{
