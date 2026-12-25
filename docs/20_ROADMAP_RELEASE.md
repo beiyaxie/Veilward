@@ -14,7 +14,7 @@
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
-| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + NPC + Tapestry + 6 Mini + GreatLoomCore + Loomquake 完成（余 Weft Trials、正式竞技场与美术/平衡收尾） |
+| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + NPC + Tapestry + 6 Mini + GreatLoomCore + Loomquake + Weft Trials 完成（余正式竞技场、浮岛敌人/植被与 M7 美术/平衡收尾） |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
@@ -297,7 +297,8 @@
 - [x] PM2–PM7 召唤物支持在 `LoomAltar` 或 `GreatLoomCore` 附近使用，并同步更新中英文提示；
 - [x] `docs/12_WORLDGEN.md`、`docs/22_DEV_STATUS.md` 同步；
 - [x] `Loomquake / 织机震荡` 事件（`Loom Pulse`、4 波、3 种震荡敌人、`Quake Thread`）已完成（见 8L）；
-- [ ] Great Loom 正式竞技场节点/锁定、浮岛敌人/植被、Weft Trials。
+- [x] `Weft Trials / 纬线试炼` 5 Tier 挑战、记录与奖励已完成（见 8M）；
+- [ ] Great Loom 正式竞技场节点/锁定、浮岛敌人/植被。
 
 ## 8L. M6 当前实现进度（第十二批）
 - [x] `LoomquakeSystem` 织机震荡事件（4 波、状态存档/同步、`EnableLoomquake` 配置）；
@@ -305,7 +306,17 @@
 - [x] 事件敌人：`Quake Shard / 震击碎片`、`Quake Wraith / 震线幻影`、`Loom Echo Construct / 织机回响构装`；
 - [x] 奖励材料 `Quake Thread / 震线`，回响构装概率掉落 `Loom Core`；
 - [x] `/vtest loomquake` 与中英文本地化；
-- [ ] Weft Trials 5 Tier 挑战与终局记录。
+- [x] Weft Trials 5 Tier 挑战与终局记录（见 8M）。
+
+## 8M. M6 当前实现进度（第十三批，Weft Trials）
+- [x] `WeftTrialSystem`：5 Tier 连续 Boss 回响挑战、服务器权威推进、状态存档/同步、`EnableWeftTrials` 配置；
+- [x] `TrialEchoGlobalNPC`：试炼回响标记与同步，击杀不推进主线进度、不掉落主线材料/奖杯/面具（16 个主线 Boss 的 `OnKill`/`ModifyNPCLoot` 已加试炼保护）；
+- [x] 5 个 Tier 回响序列：T1 P1/P2/P3、T2 H1/H2/H3、T3 H4/H5/PM1、T4 PM2/PM3/PM4、T5 PM5/PM6/PM7；生命按 Tier 缩放 55%～30%；
+- [x] `Trial Sigil 1..5 / 一至五阶试炼印记`（可重复使用，大织机核心/织机祭坛附近使用；`PacketStartWeftTrial` 多人同步）；
+- [x] `GreatLoomCore` 右键开启下一阶并显示最高通关记录；离开场地或全员死亡自动失败清理；
+- [x] 奖励：`Trial Thread / 试炼纬线`、`Star Weft`、`Quake Thread`，Tier 5 首通额外 `Weftbound Emblem / 纬缚徽记`；
+- [x] 记录最高通关阶数与各阶最佳用时（`WeftTrialsHighestCleared`、`WeftTrialsBest1..5`）；
+- [x] `/vtest weft|weft2|weft3|weft4|weft5`、`/vtest kit` 补充与中英文本地化。
 
 ## 8I. M6 当前实现进度（第九批）
 - [x] `TheTapestryGenSystem` 命织浮岛生成（椭圆主岛、星纬矿簇、前哨宝箱）；

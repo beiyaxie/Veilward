@@ -7,6 +7,8 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
+using Veilward.Systems.Events;
+using Veilward.Systems.Progression;
 
 namespace Veilward.Content.Tiles
 {
@@ -42,10 +44,46 @@ namespace Veilward.Content.Tiles
 
 		public override bool RightClick(int i, int j)
 		{
-			if (Main.netMode != NetmodeID.Server)
+			if (Main.netMode == NetmodeID.Server)
 			{
-				Main.NewText(Language.GetTextValue("Mods.Veilward.Tiles.GreatLoomCore.Message"), new Color(180, 230, 230));
+				return true;
 			}
+
+			Main.NewText(Language.GetTextValue("Mods.Veilward.Tiles.GreatLoomCore.Message"), new Color(180, 230, 230));
+
+			Player player = Main.LocalPlayer;
+			VeilwardWorld world = ModContent.GetInstance<VeilwardWorld>();
+			if (!world.DownedLoomguardAscendant)
+			{
+				Main.NewText(Language.GetTextValue("Mods.Veilward.Events.WeftTrials.NeedsAscendant"), new Color(180, 230, 230));
+				return true;
+			}
+
+			WeftTrialSystem system = ModContent.GetInstance<WeftTrialSystem>();
+			if (system.Active)
+			{
+				Main.NewText(Language.GetTextValue("Mods.Veilward.Events.WeftTrials.AlreadyActive"), new Color(180, 230, 230));
+				return true;
+			}
+
+			if (system.HighestClearedTier > 0)
+			{
+				Main.NewText(Language.GetTextValue("Mods.Veilward.Events.WeftTrials.Record", system.HighestClearedTier, WeftTrialSystem.FormatTime(system.GetBestTicks(system.HighestClearedTier))), new Color(180, 230, 230));
+			}
+
+			int nextTier = system.NextTier;
+			if (Main.netMode == NetmodeID.SinglePlayer)
+			{
+				system.StartTrial(nextTier, player.Center);
+			}
+			else if (Main.netMode == NetmodeID.MultiplayerClient)
+			{
+				ModPacket packet = Mod.GetPacket();
+				packet.Write(global::Veilward.Veilward.PacketStartWeftTrial);
+				packet.Write((byte)nextTier);
+				packet.Send();
+			}
+
 			return true;
 		}
 

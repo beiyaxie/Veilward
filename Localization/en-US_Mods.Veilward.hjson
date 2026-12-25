@@ -1183,6 +1183,41 @@ Items: {
 		DisplayName: Quake Thread
 		Tooltip: A vibrating thread dropped during the Loomquake event.
 	}
+
+	TrialSigil1: {
+		DisplayName: Tier I Trial Sigil
+		Tooltip: Starts Weft Trial Tier I when used near the Great Loom Core or a Loom Altar after defeating the Loomguard Ascendant.
+	}
+
+	TrialSigil2: {
+		DisplayName: Tier II Trial Sigil
+		Tooltip: Starts Weft Trial Tier II when used near the Great Loom Core or a Loom Altar after defeating the Loomguard Ascendant.
+	}
+
+	TrialSigil3: {
+		DisplayName: Tier III Trial Sigil
+		Tooltip: Starts Weft Trial Tier III when used near the Great Loom Core or a Loom Altar after defeating the Loomguard Ascendant.
+	}
+
+	TrialSigil4: {
+		DisplayName: Tier IV Trial Sigil
+		Tooltip: Starts Weft Trial Tier IV when used near the Great Loom Core or a Loom Altar after defeating the Loomguard Ascendant.
+	}
+
+	TrialSigil5: {
+		DisplayName: Tier V Trial Sigil
+		Tooltip: Starts Weft Trial Tier V when used near the Great Loom Core or a Loom Altar after defeating the Loomguard Ascendant.
+	}
+
+	TrialThread: {
+		DisplayName: Trial Thread
+		Tooltip: A strand woven from the echoes of the Weft Trials.
+	}
+
+	WeftboundEmblem: {
+		DisplayName: Weftbound Emblem
+		Tooltip: Increases all class damage by 12%, defense by 6 and movement speed by 10%.
+	}
 }
 
 Projectiles: {
@@ -1684,6 +1719,20 @@ Events: {
 
 	LoomPulseNeedsSpindle: The Loom Pulse can only be used after defeating The Spindle of Stars.
 	LoomPulseNeedsTapestry: The Loom Pulse must be used in The Tapestry.
+
+	WeftTrials: {
+		AlreadyActive: The Weft Trials are already underway.
+		NeedsAscendant: Defeat the Loomguard Ascendant to unlock the Weft Trials.
+		NeedsCore: Trial Sigils must be used near the Great Loom Core or a Loom Altar.
+		TierLocked: Clear the previous Weft Trial tier first.
+		Start: Weft Trial Tier {0} begins! Defeat all echoes to claim the weave.
+		BossSpawn: Echo of {0} materializes...
+		StepCleared: The echo dissolves... ({0}/{1})
+		Complete: Weft Trial Tier {0} complete! Time: {1}. Best: {2}.
+		FirstClear: First clear rewards granted.
+		FailLeft: You left the trial arena. The Weft Trial has ended.
+		Record: Weft Trials — highest cleared tier: {0}/5, best time: {1}.
+	}
 }
 
 Status: {
@@ -1788,6 +1837,11 @@ Configs: {
 		EnableLoomquake: {
 			Label: Enable Loomquake
 			Tooltip: Allows the Loomquake event to start in The Tapestry.
+		}
+
+		EnableWeftTrials: {
+			Label: Enable Weft Trials
+			Tooltip: Allows the Weft Trials to be started at the Great Loom Core.
 		}
 	}
 }

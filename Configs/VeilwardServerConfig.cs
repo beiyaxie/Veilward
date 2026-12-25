@@ -39,5 +39,8 @@ namespace Veilward.Configs
 
 		[DefaultValue(true)]
 		public bool EnableLoomquake { get; set; }
+
+		[DefaultValue(true)]
+		public bool EnableWeftTrials { get; set; }
 	}
 }

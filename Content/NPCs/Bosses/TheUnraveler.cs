@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 using Veilward.Content.Items.Materials;
 using Veilward.Content.Items.Placeables;
 using Veilward.Content.Items.Vanity;
+using Veilward.Systems.Events;
 using Veilward.Systems.Progression;
 
 namespace Veilward.Content.NPCs.Bosses
@@ -458,12 +459,22 @@ namespace Veilward.Content.NPCs.Bosses
 
 		public override void ModifyNPCLoot(NPCLoot npcLoot)
 		{
+			if (WeftTrialSystem.IsTrialEcho(NPC))
+			{
+				return;
+			}
+
 			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<UnravelerTrophy>(), 10));
 			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<UnravelerMask>(), 7));
 		}
 
 		public override void OnKill()
 		{
+			if (WeftTrialSystem.IsTrialEcho(NPC))
+			{
+				return;
+			}
+
 			VeilwardWorld world = ModContent.GetInstance<VeilwardWorld>();
 			bool firstKill = !world.DownedUnraveler;
 			world.MarkUnravelerDefeated();

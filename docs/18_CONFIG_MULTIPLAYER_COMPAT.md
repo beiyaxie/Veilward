@@ -27,6 +27,7 @@ UnwovenDepthsPatchCount = 2
 EnableUnravelingTide = true
 GenerateTapestry = true
 EnableLoomquake = true
+EnableWeftTrials = true
 ```
 
 规划中（后续阶段扩展）：
@@ -35,7 +36,6 @@ EnableLoomquake = true
 BossMaterialDropMultiplier = 1.0
 ExtraDropMultiplier = 1.0
 SpawnRateMultiplier = 1.0
-EnableWeftTrials = true
 ```
 
 - 世界生成配置在创建世界时确定并保存（后续实现配置快照）；
@@ -103,7 +103,8 @@ MothfallActive / MothfallTimeLeft / MothfallCooldownDays
 SilkstormActive / SilkstormWave / SilkstormWaveTimeLeft / SilkstormCooldownDays
 UnravelingTideActive / UnravelingTideWave / UnravelingTideWaveTimeLeft / UnravelingTideCooldownDays
 LoomquakeActive / LoomquakeWave / LoomquakeWaveTimeLeft / LoomquakeCooldownDays
-（后续）DefeatedMainBosses / DefeatedMinibosses / UnlockedNPCs / EventCooldowns / SanctumSectionsUnlocked / TapestryUnlocked / WeftTrialsRecords / WorldGenConfigSnapshot
+WeftTrialsHighestCleared / WeftTrialsBest1..5
+（后续）DefeatedMainBosses / DefeatedMinibosses / UnlockedNPCs / EventCooldowns / SanctumSectionsUnlocked / TapestryUnlocked / WorldGenConfigSnapshot
 ```
 
 玩家数据：

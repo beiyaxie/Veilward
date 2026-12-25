@@ -1183,6 +1183,41 @@ Items: {
 		DisplayName: 震线
 		Tooltip: 织机震荡事件中掉落的震荡丝线。
 	}
+
+	TrialSigil1: {
+		DisplayName: 一阶试炼印记
+		Tooltip: 击败升格织机守卫后，在大织机核心或织机祭坛附近使用可开启一阶纬线试炼。
+	}
+
+	TrialSigil2: {
+		DisplayName: 二阶试炼印记
+		Tooltip: 击败升格织机守卫后，在大织机核心或织机祭坛附近使用可开启二阶纬线试炼。
+	}
+
+	TrialSigil3: {
+		DisplayName: 三阶试炼印记
+		Tooltip: 击败升格织机守卫后，在大织机核心或织机祭坛附近使用可开启三阶纬线试炼。
+	}
+
+	TrialSigil4: {
+		DisplayName: 四阶试炼印记
+		Tooltip: 击败升格织机守卫后，在大织机核心或织机祭坛附近使用可开启四阶纬线试炼。
+	}
+
+	TrialSigil5: {
+		DisplayName: 五阶试炼印记
+		Tooltip: 击败升格织机守卫后，在大织机核心或织机祭坛附近使用可开启五阶纬线试炼。
+	}
+
+	TrialThread: {
+		DisplayName: 试炼纬线
+		Tooltip: 从纬线试炼回响中织出的丝线。
+	}
+
+	WeftboundEmblem: {
+		DisplayName: 纬缚徽记
+		Tooltip: 全职业伤害 +12%，防御 +6，移动速度 +10%。
+	}
 }
 
 Projectiles: {
@@ -1684,6 +1719,20 @@ Events: {
 
 	LoomPulseNeedsSpindle: 必须先击败星纺锤才能使用织机脉冲。
 	LoomPulseNeedsTapestry: 必须在命织天幕使用织机脉冲。
+
+	WeftTrials: {
+		AlreadyActive: 纬线试炼已经正在进行。
+		NeedsAscendant: 必须先击败升格织机守卫才能开启纬线试炼。
+		NeedsCore: 必须在大织机核心或织机祭坛附近使用试炼印记。
+		TierLocked: 必须先通过上一阶纬线试炼。
+		Start: 第 {0} 阶纬线试炼开始！击败所有回响以取得纬线。
+		BossSpawn: "{0}的回响显现了……"
+		StepCleared: 回响消散了……（{0}/{1}）
+		Complete: 第 {0} 阶纬线试炼完成！用时：{1}。最佳：{2}。
+		FirstClear: 已发放首次通关奖励。
+		FailLeft: 你离开了试炼场地。纬线试炼已结束。
+		Record: 纬线试炼——最高通关阶数：{0}/5，最佳用时：{1}。
+	}
 }
 
 Status: {
@@ -1788,6 +1837,11 @@ Configs: {
 		EnableLoomquake: {
 			Label: 启用织机震荡
 			Tooltip: 允许在命织天幕中触发织机震荡事件。
+		}
+
+		EnableWeftTrials: {
+			Label: 启用纬线试炼
+			Tooltip: 允许在大织机核心开启纬线试炼。
 		}
 	}
 }

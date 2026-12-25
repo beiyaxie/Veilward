@@ -4,6 +4,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Veilward.Content.NPCs.Bosses;
 using Veilward.Content.NPCs.Minibosses;
+using Veilward.Content.Tiles;
 using Veilward.Systems.Events;
 using Veilward.Systems.Progression;
 
@@ -33,6 +34,7 @@ namespace Veilward
 		public const byte PacketSpawnFrayedEcho = 21;
 		public const byte PacketSpawnLoomguardPrime = 22;
 		public const byte PacketStartLoomquake = 23;
+		public const byte PacketStartWeftTrial = 24;
 
 		public override void PostSetupContent()
 		{
@@ -525,6 +527,40 @@ namespace Veilward
 					return;
 				}
 				ModContent.GetInstance<LoomquakeSystem>().ForceStart();
+			}
+			else if (packetType == PacketStartWeftTrial)
+			{
+				if (Main.netMode != NetmodeID.Server)
+				{
+					return;
+				}
+
+				byte tier = reader.ReadByte();
+				Player player = Main.player[whoAmI];
+				if (player == null || !player.active || player.dead)
+				{
+					return;
+				}
+
+				WeftTrialSystem system = ModContent.GetInstance<WeftTrialSystem>();
+				if (system.Active || tier < 1 || tier > WeftTrialSystem.TierCount)
+				{
+					return;
+				}
+				if (!ModContent.GetInstance<VeilwardWorld>().DownedLoomguardAscendant)
+				{
+					return;
+				}
+				if (tier > system.HighestClearedTier + 1)
+				{
+					return;
+				}
+				if (!LoomAltar.IsNear(player) && !GreatLoomCore.IsNear(player))
+				{
+					return;
+				}
+
+				system.StartTrial(tier, player.Center);
 			}
 		}
 	}

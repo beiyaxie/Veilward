@@ -90,7 +90,7 @@
 | E2 Silkstorm | 召唤/武器材料 | `Silkstorm Spool` | 丝暴线轴 |
 | E3 Unraveling Tide | 武器材料 | `Tidebound Weft` | 潮缚纬线 |
 | E4 Loomquake | 武器材料 | `Quake Thread` | 震荡线 |
-| E5 Weft Trials | 终局武器奖励 | `Trial of the Weft` | 纬线试炼之证 |
+| E5 Weft Trials | 终局材料/饰品 | `Trial Thread / Weftbound Emblem` | 试炼纬线 / 纬缚徽记 |
 
 > 说明：表中已列出 16×5 + 14 件核心武器/工具；剩余武器/工具数量由 Boss 变体/事件奖励/NPC 商店补齐，最终在 `07_WEAPONS_ARMOR.md` 逐项确认。
 

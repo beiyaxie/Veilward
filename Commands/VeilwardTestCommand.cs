@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -92,6 +92,13 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<EchoCoreBand>(), 1);
 					GiveItem(player, ModContent.ItemType<LoomPulse>(), 5);
 					GiveItem(player, ModContent.ItemType<QuakeThread>(), 10);
+					GiveItem(player, ModContent.ItemType<TrialSigil1>(), 1);
+					GiveItem(player, ModContent.ItemType<TrialSigil2>(), 1);
+					GiveItem(player, ModContent.ItemType<TrialSigil3>(), 1);
+					GiveItem(player, ModContent.ItemType<TrialSigil4>(), 1);
+					GiveItem(player, ModContent.ItemType<TrialSigil5>(), 1);
+					GiveItem(player, ModContent.ItemType<TrialThread>(), 10);
+					GiveItem(player, ModContent.ItemType<WeftboundEmblem>(), 1);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -555,6 +562,16 @@ namespace Veilward.Commands
 				case "loomquake":
 					ModContent.GetInstance<LoomquakeSystem>().ForceStart();
 					caller.Reply("Forced Loomquake event to start.", Color.LightGreen);
+					break;
+
+				case "weft":
+				case "weft2":
+				case "weft3":
+				case "weft4":
+				case "weft5":
+					int weftTier = sub == "weft" ? 1 : sub[4] - '0';
+					ModContent.GetInstance<WeftTrialSystem>().ForceStart(weftTier);
+					caller.Reply($"Forced Weft Trial Tier {weftTier} to start.", Color.LightGreen);
 					break;
 
 				case "progress":

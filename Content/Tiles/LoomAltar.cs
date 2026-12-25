@@ -68,6 +68,30 @@ namespace Veilward.Content.Tiles
 			return true;
 		}
 
+		public static bool IsNear(Player player)
+		{
+			int centerX = (int)(player.Center.X / 16f);
+			int centerY = (int)(player.Center.Y / 16f);
+			int altarType = ModContent.TileType<LoomAltar>();
+
+			for (int x = centerX - 60; x <= centerX + 60; x++)
+			{
+				for (int y = centerY - 45; y <= centerY + 45; y++)
+				{
+					if (!WorldGen.InWorld(x, y))
+					{
+						continue;
+					}
+					Tile tile = Main.tile[x, y];
+					if (tile.HasTile && tile.TileType == altarType)
+					{
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
 		public static bool TryFindTapestrySurface(out int tileX, out int tileY)
 		{
 			int stoneType = ModContent.TileType<TapestryStone>();

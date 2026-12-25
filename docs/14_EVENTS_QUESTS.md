@@ -72,24 +72,24 @@
 - 失败/退出：事件超时或配置关闭时结束并清除事件敌人，不惩罚存档。
 
 ### 2.5 Weft Trials / 纬线试炼
-- 解锁：击败 PM1 后，通过 `Trial Sigil` 或 Great Loom 核心室交互进入；
-- 结构：5 个 Tier，每 Tier 为 2～4 个 Boss/Mini 回响的连续战；
-- Tier 草案：
-  - Tier 1：P1/P2/P3 回响（基础规则）；
-  - Tier 2：H1/H2/H3 回响（+攻击频率/场地节点）；
-  - Tier 3：H4/H5/PM1 回响；
-  - Tier 4：PM2/PM3/PM4 回响；
-  - Tier 5：PM5/PM6 + 终局强化规则（可包含 PM7 简化回响，视平衡）；
+- 解锁：击败 PM1 `Loomguard Ascendant` 后开启；在大织机核心或织机祭坛附近使用对应阶级 `Trial Sigil`，或右键 `GreatLoomCore` 开启下一阶；
+- 结构：5 个 Tier，每 Tier 为 3 个主线 Boss 回响的连续战：
+  - Tier 1：P1 Mothlight Matron → P2 The Needlefang → P3 Loomwarden；
+  - Tier 2：H1 Spindle Wraith → H2 The Spoolwyrm → H3 The Frayed Choir；
+  - Tier 3：H4 Stitchwork Colossus → H5 The Unraveling Herald → PM1 Loomguard Ascendant；
+  - Tier 4：PM2 Mothqueen Ascendant → PM3 The Spindle of Stars → PM4 The Frayed Oracle；
+  - Tier 5：PM5 Echo of the Unraveler → PM6 The Unwoven King → PM7 The Unraveler；
 - 规则：
-  - 每 Tier 独立进入，可重复；
-  - 不与主线进度冲突，不消耗主线唯一物品；
-  - 限制场地/禁止逃课（离开场地视为失败/结束）；
-  - 失败可立即重试，无持久惩罚；
+  - 试炼回响由 `TrialEchoGlobalNPC` 标记，击杀不推进主线 `VeilwardWorld` 进度、不掉落主线材料/奖杯/面具；
+  - 回响生命按阶级缩放（55% / 50% / 45% / 40% / 30%）；
+  - 离开试炼场地（距起点 > 4200 像素）或全员死亡视为失败并清理回响，无持久惩罚；
+  - 每阶独立进入、可重复；解锁下一阶需先通关上一阶；
+  - 服务器权威生成与推进，`EnableWeftTrials` 可关闭；
 - 奖励：
-  - 首次通过每 Tier 给予时装/装饰/Sigil 材料/记录；
-  - 重复通关提供少量材料和记录；
-  - Tier 5 给予终局展示性奖励，不影响后续主线；
-- 记录：保存最佳时间/最高 Tier，显示在 UI/状态消息。
+  - 首次通关每阶给予 `Trial Thread / 试炼纬线`（2+阶数）、`Star Weft` ×2、`Quake Thread` ×1；重复通关给予 `Trial Thread` ×1、`Star Weft` ×1；
+  - 首次通关 Tier 5 额外给予 `Weftbound Emblem / 纬缚徽记`（全职业伤害 +12%、防御 +6、移速 +10%）；
+  - 记录最高通关阶数与每阶最佳用时（存档并同步）；
+- 当前实现（M6 收尾批次）：`WeftTrialSystem` + `TrialSigil1..5`（五阶试炼印记，配方见 `06_ITEMS.md`）+ `TrialThread` + `WeftboundEmblem` + `PacketStartWeftTrial`；`/vtest weft|weft2|weft3|weft4|weft5` 可强制开启对应阶级。
 
 ---
 
