@@ -14,7 +14,7 @@
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
-| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + NPC + Tapestry + 6 Mini + GreatLoomCore 完成（余正式竞技场、Loomquake、Weft Trials 与美术/平衡收尾） |
+| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + NPC + Tapestry + 6 Mini + GreatLoomCore + Loomquake 完成（余 Weft Trials、正式竞技场与美术/平衡收尾） |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
@@ -296,7 +296,16 @@
 - [x] `LoomAltar` 传送优先落点改为 `GreatLoomCore` 附近；
 - [x] PM2–PM7 召唤物支持在 `LoomAltar` 或 `GreatLoomCore` 附近使用，并同步更新中英文提示；
 - [x] `docs/12_WORLDGEN.md`、`docs/22_DEV_STATUS.md` 同步；
-- [ ] Great Loom 正式竞技场节点/锁定、浮岛敌人/植被、Loomquake、Weft Trials。
+- [x] `Loomquake / 织机震荡` 事件（`Loom Pulse`、4 波、3 种震荡敌人、`Quake Thread`）已完成（见 8L）；
+- [ ] Great Loom 正式竞技场节点/锁定、浮岛敌人/植被、Weft Trials。
+
+## 8L. M6 当前实现进度（第十二批）
+- [x] `LoomquakeSystem` 织机震荡事件（4 波、状态存档/同步、`EnableLoomquake` 配置）；
+- [x] `Loom Pulse / 织机脉冲`（需击败 PM3 + 命织天幕使用，远古操纵机制作）与多人包 `PacketStartLoomquake`；
+- [x] 事件敌人：`Quake Shard / 震击碎片`、`Quake Wraith / 震线幻影`、`Loom Echo Construct / 织机回响构装`；
+- [x] 奖励材料 `Quake Thread / 震线`，回响构装概率掉落 `Loom Core`；
+- [x] `/vtest loomquake` 与中英文本地化；
+- [ ] Weft Trials 5 Tier 挑战与终局记录。
 
 ## 8I. M6 当前实现进度（第九批）
 - [x] `TheTapestryGenSystem` 命织浮岛生成（椭圆主岛、星纬矿簇、前哨宝箱）；

@@ -1173,6 +1173,16 @@ Items: {
 		DisplayName: 织机守卫原型遗物
 		Tooltip: 织机守卫原型留下的稀有核心遗物。
 	}
+
+	LoomPulse: {
+		DisplayName: 织机脉冲
+		Tooltip: 击败星纺锤后，在命织天幕使用可引发织机震荡。使用后消耗。
+	}
+
+	QuakeThread: {
+		DisplayName: 震线
+		Tooltip: 织机震荡事件中掉落的震荡丝线。
+	}
 }
 
 Projectiles: {
@@ -1343,6 +1353,9 @@ NPCs: {
 	TheUnraveler.DisplayName: 散线者·织末
 	FrayedEcho.DisplayName: 散线残响
 	LoomguardPrime.DisplayName: 织机守卫原型
+	QuakeShard.DisplayName: 震击碎片
+	QuakeWraith.DisplayName: 震线幻影
+	QuakeLoomEcho.DisplayName: 织机回响构装
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -1661,6 +1674,16 @@ Events: {
 	LastSpindleNeedsAltar: 必须在织机祭坛或大织机核心附近使用终焉纺锤。
 	EchoShardNeedsTapestry: 必须在命织天幕使用回声碎片。
 	PrimeLoomKeyNeedsAltar: 必须在织机祭坛附近使用原型织机钥。
+
+	Loomquake: {
+		Start: 织机震荡撼动了命织天幕！
+		WaveStart: 又一阵震荡席卷命织天幕！
+		End: 织机震荡平息了……
+		AlreadyActive: 织机震荡已经处于激活状态。
+	}
+
+	LoomPulseNeedsSpindle: 必须先击败星纺锤才能使用织机脉冲。
+	LoomPulseNeedsTapestry: 必须在命织天幕使用织机脉冲。
 }
 
 Status: {
@@ -1760,6 +1783,11 @@ Configs: {
 		GenerateTapestry: {
 			Label: 生成命织天幕
 			Tooltip: 创建新世界时在天空层生成一组命织浮岛。
+		}
+
+		EnableLoomquake: {
+			Label: 启用织机震荡
+			Tooltip: 允许在命织天幕中触发织机震荡事件。
 		}
 	}
 }

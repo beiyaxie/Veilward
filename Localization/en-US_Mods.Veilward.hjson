@@ -1173,6 +1173,16 @@ Items: {
 		DisplayName: Loomguard Prime Relic
 		Tooltip: A rare core relic left behind by Loomguard Prime.
 	}
+
+	LoomPulse: {
+		DisplayName: Loom Pulse
+		Tooltip: Starts the Loomquake event when used in The Tapestry after The Spindle of Stars is defeated. Consumed on use.
+	}
+
+	QuakeThread: {
+		DisplayName: Quake Thread
+		Tooltip: A vibrating thread dropped during the Loomquake event.
+	}
 }
 
 Projectiles: {
@@ -1343,6 +1353,9 @@ NPCs: {
 	TheUnraveler.DisplayName: The Unraveler
 	FrayedEcho.DisplayName: Frayed Echo
 	LoomguardPrime.DisplayName: Loomguard Prime
+	QuakeShard.DisplayName: Quake Shard
+	QuakeWraith.DisplayName: Quake Wraith
+	QuakeLoomEcho.DisplayName: Loom Echo Construct
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -1661,6 +1674,16 @@ Events: {
 	LastSpindleNeedsAltar: The Last Spindle must be used near a Loom Altar or the Great Loom Core.
 	EchoShardNeedsTapestry: The Echo Shard must be used in The Tapestry.
 	PrimeLoomKeyNeedsAltar: The Prime Loom Key must be used near a Loom Altar.
+
+	Loomquake: {
+		Start: The Loomquake shakes The Tapestry!
+		WaveStart: Another tremor rolls across The Tapestry!
+		End: The Loomquake subsides...
+		AlreadyActive: The Loomquake is already active.
+	}
+
+	LoomPulseNeedsSpindle: The Loom Pulse can only be used after defeating The Spindle of Stars.
+	LoomPulseNeedsTapestry: The Loom Pulse must be used in The Tapestry.
 }
 
 Status: {
@@ -1760,6 +1783,11 @@ Configs: {
 		GenerateTapestry: {
 			Label: Generate The Tapestry
 			Tooltip: Generates a Tapestry sky island group when creating a new world.
+		}
+
+		EnableLoomquake: {
+			Label: Enable Loomquake
+			Tooltip: Allows the Loomquake event to start in The Tapestry.
 		}
 	}
 }

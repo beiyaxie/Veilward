@@ -26,6 +26,7 @@ GenerateUnwovenDepths = true
 UnwovenDepthsPatchCount = 2
 EnableUnravelingTide = true
 GenerateTapestry = true
+EnableLoomquake = true
 ```
 
 规划中（后续阶段扩展）：
@@ -34,7 +35,6 @@ GenerateTapestry = true
 BossMaterialDropMultiplier = 1.0
 ExtraDropMultiplier = 1.0
 SpawnRateMultiplier = 1.0
-EnableLoomquake = true
 EnableWeftTrials = true
 ```
 
@@ -102,6 +102,7 @@ DownedUnraveler
 MothfallActive / MothfallTimeLeft / MothfallCooldownDays
 SilkstormActive / SilkstormWave / SilkstormWaveTimeLeft / SilkstormCooldownDays
 UnravelingTideActive / UnravelingTideWave / UnravelingTideWaveTimeLeft / UnravelingTideCooldownDays
+LoomquakeActive / LoomquakeWave / LoomquakeWaveTimeLeft / LoomquakeCooldownDays
 （后续）DefeatedMainBosses / DefeatedMinibosses / UnlockedNPCs / EventCooldowns / SanctumSectionsUnlocked / TapestryUnlocked / WeftTrialsRecords / WorldGenConfigSnapshot
 ```
 

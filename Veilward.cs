@@ -32,6 +32,7 @@ namespace Veilward
 		public const byte PacketSpawnUnraveler = 20;
 		public const byte PacketSpawnFrayedEcho = 21;
 		public const byte PacketSpawnLoomguardPrime = 22;
+		public const byte PacketStartLoomquake = 23;
 
 		public override void PostSetupContent()
 		{
@@ -510,6 +511,20 @@ namespace Veilward
 				{
 					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);
 				}
+			}
+			else if (packetType == PacketStartLoomquake)
+			{
+				if (Main.netMode != NetmodeID.Server)
+				{
+					return;
+				}
+
+				Player player = Main.player[whoAmI];
+				if (player == null || !player.active || player.dead)
+				{
+					return;
+				}
+				ModContent.GetInstance<LoomquakeSystem>().ForceStart();
 			}
 		}
 	}

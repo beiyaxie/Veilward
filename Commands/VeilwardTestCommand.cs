@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -90,6 +90,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<FrayedEchoCore>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomCore>(), 10);
 					GiveItem(player, ModContent.ItemType<EchoCoreBand>(), 1);
+					GiveItem(player, ModContent.ItemType<LoomPulse>(), 5);
+					GiveItem(player, ModContent.ItemType<QuakeThread>(), 10);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -548,6 +550,11 @@ namespace Veilward.Commands
 				case "tide":
 					ModContent.GetInstance<UnravelingTideSystem>().ForceStart();
 					caller.Reply("Forced Unraveling Tide event to start.", Color.LightGreen);
+					break;
+
+				case "loomquake":
+					ModContent.GetInstance<LoomquakeSystem>().ForceStart();
+					caller.Reply("Forced Loomquake event to start.", Color.LightGreen);
 					break;
 
 				case "progress":

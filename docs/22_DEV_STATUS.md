@@ -32,14 +32,14 @@
 ### 区域 / 事件 / 结构
 - 区域：Gossamer Reach、Unwoven Depths（区域计数 + 敌人 + 宝箱 + 矿石）、The Tapestry（命织浮岛 + 命织石 + 星纬矿 + 前哨宝箱）
 - 结构：Loom Sanctum（生成 + Loom Altar + 宝箱 + 战斗大厅 + 命织浮岛传送）；The Tapestry（命织浮岛 + 前哨宝箱 + GreatLoomCore 入口原型）
-- 事件：Mothfall、Silkstorm（基础）、Unraveling Tide（5 波 + 事件精英）
-- 待实现：Great Loom 核心竞技场、Loomquake、Weft Trials
+- 事件：Mothfall、Silkstorm（基础）、Unraveling Tide（5 波 + 事件精英）、Loomquake（4 波 + 3 种震荡敌人）
+- 待实现：Great Loom 核心竞技场正式场地、Weft Trials
 
 ### 调试命令
 ```text
 /vtest kit|gear..gear11|boss..boss11|progress..progress11
 /vtest stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned
-/vtest mothfall|silkstorm|tide|reach|sanctum|depths
+/vtest mothfall|silkstorm|tide|loomquake|reach|sanctum|depths|tapestry
 ```
 
 > 注：`gear11..16`、`boss11..16`、`progress11..16` 分别对应 PM2 / PM3 / PM4 / PM5 / PM6 / PM7。
@@ -74,13 +74,13 @@
 ## 4. 当前已知限制 / 待办
 
 - 网络推送多次失败：本地 `master` 可能领先 `origin/master`，需在恢复后补推；
-- Great Loom 核心竞技场、Loomquake、Weft Trials 尚未实现；
+- Great Loom 核心竞技场正式场地、Weft Trials 尚未实现；
 - PM2–PM7 召唤物已同时支持织机圣所祭坛与命织浮岛 `GreatLoomCore` 附近使用，后续可正式迁移到 Great Loom 核心竞技场；
 - 部分旧设计文档仍含历史 Weave 描述，但对应已实现的 Boss 文档均已重写为常规化版本；
 - 所有美术/音效为原型占位，平衡数值尚未经过完整实战验证。
 
 ## 5. 下一步（按顺序）
 
-1. Great Loom 核心竞技场、命织浮岛敌人/植被与 PM2–PM7 召唤点迁移；
-2. Loomquake、Weft Trials；
+1. Weft Trials 5 Tier 挑战与终局记录；
+2. Great Loom 核心竞技场正式场地、命织浮岛敌人/植被；
 3. M7 平衡、正式美术/音效、完整验收、工坊发布。

@@ -60,15 +60,16 @@
 - 失败/退出：事件超时或配置关闭时结束并清除事件敌人，不惩罚存档。
 
 ### 2.4 Loomquake / 织机震荡
-- 触发：击败 PM3 后，在 Tapestry/Great Loom 使用 `Loom Pulse`；
-- 结构：4 波，高机动敌人 + 环境碎片；
-- 机制：
-  - 场地出现移动安全区提示；
-  - `Loom Echo` 会复制玩家当前武器弹幕，需要换位/打断；
+- 触发：击败 PM3 `The Spindle of Stars` 后，在 **The Tapestry** 使用 `Loom Pulse / 织机脉冲`；
+- 结构：4 波，每波 45 秒，波次间有状态提示；
+- 敌人：`Quake Shard / 震击碎片`、`Quake Wraith / 震线幻影`，第 3～4 波加入 `Loom Echo Construct / 织机回响构装`；
+- 机制：常规高机动波次生存；旧草案中的“移动安全区提示 / 复制玩家弹幕”改为常规追击与扇形弹幕，无 Weft/Weave 依赖；
 - 奖励：
-  - `Star Weft`、`Loom Core`、`Quake Thread`；
-  - 首次完成解锁挑战记录/装饰；
-- 冷却：1 天；可配置。
+  - 敌人掉落 `Tapestry Thread`、`Star Weft`、`Quake Thread`；
+  - `Loom Echo Construct` 额外概率掉落 `Loom Core`（25%，1 个）；
+- 冷却：1 个游戏日；服务器权威触发；
+- 当前实现（M6 收尾批次）：`LoomquakeSystem`（4 波、状态存档/同步、`EnableLoomquake` 配置）+ `LoomPulse`（`1 星纺核 + 5 命织丝 + 5 星纬`，远古操纵机制作，需先击败 PM3，多人包 `PacketStartLoomquake`）+ 3 种震荡敌人，`/vtest loomquake` 可强制开始；
+- 失败/退出：事件超时或配置关闭时结束并清除事件敌人，不惩罚存档。
 
 ### 2.5 Weft Trials / 纬线试炼
 - 解锁：击败 PM1 后，通过 `Trial Sigil` 或 Great Loom 核心室交互进入；
