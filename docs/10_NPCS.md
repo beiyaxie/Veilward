@@ -169,6 +169,13 @@
 - 提示 Mini-boss / 隐藏房间 / 事件触发条件；
 - 终局 Boss 前置条件（已击败 15 个主线 Boss）。
 
+### 当前实现（M5 收尾批次）
+- 击败 `boss_frayed_choir` 后、有空房屋即可入住，`CanTownNPCSpawn` 检查世界进度 `DownedFrayedChoir`；
+- 对话围绕守幕人历史、散线潮汐与缚线骑士线索；
+- 按钮：Shop + “Archivist's Notes / 记线人的笔记”；
+- 当前商店：`Loom Codex / 织机抄本`（1 金）、`Torn Tapestry Page / 命织残页`（2 金）、`Archivist's Lens / 记线人透镜`（3 金）、`Frayed Crystal / 散线晶`（4 银）、`Frayed Silk / 散丝`（2 银）、书、火把；
+- `Loom Codex` 可阅读当前探索提示；`Archivist's Lens` 为饰品（最大魔力 +20、魔法暴击 +4%、防御 +2）。
+
 ### 任务/解锁
 - 记录已发现的 Lore 条目；
 - 击败特定 Mini-boss 后给予额外线索/折扣；

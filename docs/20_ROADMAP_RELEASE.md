@@ -13,7 +13,7 @@
 | M2 | 0.2.x | ~~核心机制原型：Weave + Oath/Sigil~~ | 已取消（2026-12-24 常规化决策，代码已移除） |
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
-| M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 进行中（H1–H5 主线原型完成） |
+| M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 进行中（H1–H5 主线 + Archivist + M3 已完成，收尾中） |
 | M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 未开始 |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
@@ -188,6 +188,16 @@
 - [x] `/vtest boss9|gear9|progress9` 与中英文本地化；
 - [x] Hardmode 主线 Boss H1–H5 垂直切片全部完成；
 - [ ] Hardmode 收尾：Mini Boss、Archivist NPC、Unraveling Tide 事件、更多区域敌人与平衡/美术。
+
+## 6F. M5 当前实现进度（Hardmode 收尾第一批）
+- [x] `The Archivist / 记线人` 城镇 NPC（H3 后入住、Lore 对话、Archivist's Notes、材料/抄本商店）；
+- [x] 新物品：`Loom Codex / 织机抄本`、`Torn Tapestry Page / 命织残页`、`Archivist's Lens / 记线人透镜`；
+- [x] M3 `Stitchbound Knight / 缚线骑士` Mini-boss（盾牌冲撞、缝线扫射、瞬移斩、`Stitchbound Sigil` 召唤）；
+- [x] M3 奖励：`Stitchbound Plate / 缚线甲片` 与 `Stitchbound Buckler / 缚线圆盾`；
+- [x] `/vtest knight|archivist` 与中英文本地化；
+- [ ] M4 `Needlewing Matriarch / 针翼主母`；
+- [ ] `The Unraveling Tide / 散线潮汐` 事件（`Tidecaller` 召唤物、5 波、事件敌人/精英）；
+- [ ] 更多 Unwoven Depths 常规敌人与平衡/美术。
 
 ---
 

@@ -3,6 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Veilward.Content.NPCs.Bosses;
+using Veilward.Content.NPCs.Minibosses;
 using Veilward.Systems.Progression;
 
 namespace Veilward
@@ -19,6 +20,7 @@ namespace Veilward
 		public const byte PacketSpawnFrayedChoir = 9;
 		public const byte PacketSpawnStitchworkColossus = 10;
 		public const byte PacketSpawnUnravelingHerald = 11;
+		public const byte PacketSpawnStitchboundKnight = 12;
 
 		public override void PostSetupContent()
 		{
@@ -249,6 +251,29 @@ namespace Veilward
 				}
 
 				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 240, ModContent.NPCType<TheUnravelingHerald>());
+				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
+				{
+					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);
+				}
+			}
+			else if (packetType == PacketSpawnStitchboundKnight)
+			{
+				if (Main.netMode != NetmodeID.Server)
+				{
+					return;
+				}
+
+				Player player = Main.player[whoAmI];
+				if (player == null || !player.active || player.dead)
+				{
+					return;
+				}
+				if (NPC.AnyNPCs(ModContent.NPCType<StitchboundKnight>()))
+				{
+					return;
+				}
+
+				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 200, ModContent.NPCType<StitchboundKnight>());
 				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
 				{
 					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);

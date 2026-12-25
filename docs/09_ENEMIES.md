@@ -40,10 +40,12 @@
 - 掉落：`Spoolstone`、Sigil 初期材料、`Spool Mimic Trophy`（可选）。
 
 #### M3 Stitchbound Knight / 缚线骑士
-- 出现：Unwoven Depths 房室或使用 `Stitchbound Sigil` 召唤；
-- 攻击：盾冲、缝线横扫、短距离瞬移、召唤针翼；
-- 机制：盾牌可由 Pull 拉偏或 Weave 连接后破防；
-- 掉落：`Frayed Silk`、中期 Sigil 材料、`Stitchbound Plate` 材料。
+- 出现：在 Unwoven Depths 使用 `Stitchbound Sigil` 召唤；
+- 生命 14,000（随专家/大师缩放）、防御 24、接触 38；
+- 攻击：盾牌冲撞（前摇后直线冲锋）、缝线扇形扫射（5 道缚线刃）、短距离瞬移斩（瞬移到玩家侧后方并发出 3 道刃弹）；
+- 机制：常规前摇 + 粉尘/音效提示，无 Weave / Pull 依赖，任何构筑均可直接击杀；
+- 掉落：`Stitchbound Plate`（必掉 1）、`Frayed Silk`（2～4）、`Frayed Crystal`（50%，1～2）、`Spoolstone`（3～5）；
+- 当前实现（M5 收尾批次）：`StitchboundKnight` + `StitchboundBladeProjectile` + `Stitchbound Sigil` 召唤物；`Stitchbound Plate` 可制作 `Stitchbound Buckler / 缚线圆盾`（防御 +6，全职业伤害 +4%）。
 
 #### M4 Needlewing Matriarch / 针翼主母
 - 出现：Gossamer Reach 夜间或 Silkstorm 事件；

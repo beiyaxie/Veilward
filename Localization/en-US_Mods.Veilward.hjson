@@ -653,6 +653,37 @@ Items: {
 		DisplayName: Unraveling Herald Mask
 		Tooltip: A vanity mask shaped like The Unraveling Herald.
 	}
+
+	LoomCodex: {
+		DisplayName: Loom Codex
+		Tooltip: Use to read the Archivist's notes.
+		ReadMessage: The Unwoven Depths answer to the Loom. Seek Spoolstone, Frayed Crystal and Frayed Silk there. After the Frayed Choir falls, the Archivist can point you toward the Stitchbound Knight.
+	}
+
+	TornTapestryPage: {
+		DisplayName: Torn Tapestry Page
+		Tooltip: A fragment of the Tapestry recovered from the Unwoven Depths.
+	}
+
+	ArchivistLens: {
+		DisplayName: Archivist's Lens
+		Tooltip: Increases maximum mana by 20, magic critical strike chance by 4% and defense by 2.
+	}
+
+	StitchboundSigil: {
+		DisplayName: Stitchbound Sigil
+		Tooltip: Summons the Stitchbound Knight when used in the Unwoven Depths. Consumed on use.
+	}
+
+	StitchboundPlate: {
+		DisplayName: Stitchbound Plate
+		Tooltip: A heavy plate torn from a Stitchbound Knight. Used to forge a sturdy buckler.
+	}
+
+	StitchboundBuckler: {
+		DisplayName: Stitchbound Buckler
+		Tooltip: Increases defense by 6 and all class damage by 4%.
+	}
 }
 
 Projectiles: {
@@ -721,6 +752,7 @@ Projectiles: {
 	HeraldsSplitBoltProjectile.DisplayName: Unraveling Shard
 	HeraldsWarpProjectile.DisplayName: Herald's Warp
 	HeraldEnvoyMinionProjectile.DisplayName: Herald's Envoy
+	StitchboundBladeProjectile.DisplayName: Stitchbound Blade
 }
 
 NPCs: {
@@ -744,6 +776,7 @@ NPCs: {
 	StitchworkColossus.DisplayName: Stitchwork Colossus
 	StitchRepairer.DisplayName: Stitch Repairer
 	TheUnravelingHerald.DisplayName: The Unraveling Herald
+	StitchboundKnight.DisplayName: Stitchbound Knight
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -756,6 +789,31 @@ NPCs: {
 
 		GuideButton: Reforging Tips
 		GuideText: Gather Spoolstone, Frayed Crystal and Frayed Silk in the Unwoven Depths. After defeating the Spindle Wraith, I can offer more hardmode materials.
+
+		TownNPCMood: {
+			Content: I am content.
+			NoHome: I hate not having a home.
+			FarFromHome: I am too far from home.
+			LoveSpace: I love having so much space.
+			DislikeCrowded: I dislike how crowded I am.
+			HateCrowded: I hate how crowded I am.
+			LikeNPC_Princess: I like {NPCName}.
+			Princess_LovesNPC: I like {NPCName}.
+		}
+	}
+
+	Archivist: {
+		DisplayName: The Archivist
+		Name: Archivist
+
+		Chat: {
+			Lore: Long before the Loomwardens, the Loomwrights wove the first veil between fate and void.
+			Tide: The Unraveling Tide is no natural storm. Its waves carry names that were never allowed to exist.
+			MiniBoss: A Stitchbound Knight still patrols the Unwoven Depths. Carry a Stitchbound Sigil if you wish to face one.
+		}
+
+		GuideButton: Archivist's Notes
+		GuideText: Defeat the Frayed Choir to open the way to deeper lore. Stitchbound Knights roam the Unwoven Depths; their plates can be forged into a sturdy buckler.
 
 		TownNPCMood: {
 			Content: I am content.
@@ -928,6 +986,8 @@ Events: {
 	HymnalOfFrayingNeedsBiome: The Hymnal of Fraying must be used in the Unwoven Depths.
 	StitchworkIdolNeedsBiome: The Stitchwork Idol must be used in the Unwoven Depths.
 	HeraldTokenNeedsAltar: The Herald Token must be used near a Loom Altar in the Loom Sanctum.
+	MiniBossAlreadyActive: A mini-boss is already active.
+	StitchboundSigilNeedsBiome: The Stitchbound Sigil must be used in the Unwoven Depths.
 }
 
 Status: {
