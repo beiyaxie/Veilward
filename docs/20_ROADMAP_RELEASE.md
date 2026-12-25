@@ -14,7 +14,7 @@
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
-| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 进行中（PM1–PM6 原型完成） |
+| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线推进完成（PM1–PM7 原型全部完成；余 The Tapestry 等收尾） |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
@@ -258,7 +258,16 @@
 - [x] PM6 装备闭环：5 武器（未织王刃/未织王弩/未织王冠杖/未织王庭杖/未织之线）+ 未织王披风；
 - [x] PM6 奖杯/面具与 Boss Checklist 注册；
 - [x] `/vtest boss15|gear15|progress15` 与中英文本地化；
-- [ ] PM7 `The Unraveler / 散线者`（最终 Boss）。
+- [x] PM7 `The Unraveler / 散线者` 原型（见 8G）。
+
+## 8G. M6 当前实现进度（第七批，主线 Boss 全闭环）
+- [x] PM7 `The Unraveler / 散线者` 最终 Boss 原型（四阶段破绽、四条剪切命线、6 枚命运回响、四臂核心旋转、四阶段终末散线安全扇区、必掉终末散线）；
+- [x] `Last Spindle / 终焉纺锤`（需击败 PM6 + 织机祭坛附近使用，远古操纵机制作）与多人召唤包 `PacketSpawnUnraveler`；
+- [x] PM7 装备闭环：5 武器（终焉断刃/终线弓/散线者法杖/终织法杖/织末之线）+ 散线者套 3 件护甲 + 散线者之泪；
+- [x] PM7 奖杯/面具与 Boss Checklist 注册；
+- [x] `/vtest boss16|gear16|progress16` 与中英文本地化；
+- [x] **16 / 16 主线 Boss 原型全部完成**；
+- [ ] The Tapestry / Great Loom 世界内容、The Returned NPC、M5/M6 Post-ML Mini、Loomquake、Weft Trials 与平衡/美术收尾。
 
 ---
 

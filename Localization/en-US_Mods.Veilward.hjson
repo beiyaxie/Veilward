@@ -1052,6 +1052,72 @@ Items: {
 		DisplayName: Unwoven King Mask
 		Tooltip: A vanity mask shaped like The Unwoven King.
 	}
+
+	TheFinalFray: {
+		DisplayName: The Final Fray
+		Tooltip: The last strand of the Tapestry, dropped by The Unraveler. Used to craft PM7 gear.
+	}
+
+	LastSpindle: {
+		DisplayName: Last Spindle
+		Tooltip: Summons The Unraveler near a Loom Altar after The Unwoven King is defeated. Consumed on use.
+	}
+
+	UnravelersEnd: {
+		DisplayName: Unraveler's End
+		Tooltip: A colossal final blade that releases a wide unraveling slash.
+	}
+
+	LastThreadBow: {
+		DisplayName: Last Thread Bow
+		Tooltip: Fires a high-velocity piercing final thread arrow.
+	}
+
+	TheUnravelersStaff: {
+		DisplayName: The Unraveler's Staff
+		Tooltip: Fires a homing unraveling bolt that pierces enemies.
+	}
+
+	FinalTapestryStaff: {
+		DisplayName: Final Tapestry Staff
+		Tooltip: Summons a Final Tapestry Guardian to fight for you.
+	}
+
+	EndOfTheTapestry: {
+		DisplayName: End of the Tapestry
+		Tooltip: Fires a seeking thread that chains between enemies and scorches them with daybreak.
+	}
+
+	UnravelersTear: {
+		DisplayName: Unraveler's Tear
+		Tooltip: Increases all class damage by 10%, all class critical strike chance by 6%, defense by 6 and maximum life by 20.
+	}
+
+	UnravelerHood: {
+		DisplayName: Unraveler Hood
+		Tooltip: Increases all class critical strike chance by 6%.
+	}
+
+	UnravelerRobe: {
+		DisplayName: Unraveler Robe
+		Tooltip: Increases all class damage by 8%.
+		SetBonus: Unraveler set: increases all class damage by 12%, defense by 8 and damage reduction by 5%.
+	}
+
+	UnravelerLeggings: {
+		DisplayName: Unraveler Leggings
+		Tooltip: Increases movement speed by 8% and all class critical strike chance by 3%.
+	}
+
+	UnravelerTrophy: {
+		DisplayName: Unraveler Trophy
+		Tooltip: A trophy shaped like The Unraveler.
+	}
+
+	UnravelerMask: {
+		DisplayName: Unraveler Mask
+		Tooltip: A vanity mask shaped like The Unraveler.
+	}
 }
 
 Projectiles: {
@@ -1174,6 +1240,13 @@ Projectiles: {
 	UnwovenCrownBoltProjectile.DisplayName: Crown Bolt
 	UnwovenThreadProjectile.DisplayName: Unwoven Thread
 	UnwovenCourtMinionProjectile.DisplayName: Court Guardian
+	UnravelerBeamProjectile.DisplayName: Unraveler Beam
+	UnravelerEchoProjectile.DisplayName: Fate Echo
+	UnravelersEndSlashProjectile.DisplayName: Unraveler's End Slash
+	LastThreadArrowProjectile.DisplayName: Last Thread Arrow
+	UnravelerStaffBoltProjectile.DisplayName: Unraveler Bolt
+	EndOfTapestryProjectile.DisplayName: End of the Tapestry
+	FinalTapestryMinionProjectile.DisplayName: Final Tapestry Guardian
 }
 
 NPCs: {
@@ -1212,6 +1285,7 @@ NPCs: {
 	EchoOfTheUnraveler.DisplayName: Echo of the Unraveler
 	TheUnwovenKing.DisplayName: The Unwoven King
 	UnwovenKnight.DisplayName: Unwoven Knight
+	TheUnraveler.DisplayName: The Unraveler
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -1384,6 +1458,11 @@ Buffs: {
 		DisplayName: Court Guardian
 		Description: A Court Guardian fights alongside you.
 	}
+
+	FinalTapestryMinionBuff: {
+		DisplayName: Final Tapestry Guardian
+		Description: A Final Tapestry Guardian fights alongside you.
+	}
 }
 
 Tiles: {
@@ -1416,6 +1495,7 @@ Tiles: {
 	OracleTrophyTile.MapEntry: Frayed Oracle Trophy
 	EchoTrophyTile.MapEntry: Echo of the Unraveler Trophy
 	UnwovenKingTrophyTile.MapEntry: Unwoven King Trophy
+	UnravelerTrophyTile.MapEntry: Unraveler Trophy
 }
 
 Biomes: {
@@ -1480,6 +1560,8 @@ Events: {
 	EchoChimeNeedsAltar: The Echo Chime must be used near a Loom Altar.
 	UnwovenCrownNeedsEcho: The Unwoven Crown can only be used after defeating Echo of the Unraveler.
 	UnwovenCrownNeedsAltar: The Unwoven Crown must be used near a Loom Altar.
+	LastSpindleNeedsKing: The Last Spindle can only be used after defeating The Unwoven King.
+	LastSpindleNeedsAltar: The Last Spindle must be used near a Loom Altar.
 }
 
 Status: {
@@ -1498,6 +1580,7 @@ Status: {
 	FrayedOracleDefeated: The Frayed Oracle's whispers fall silent... Behind the mirrors, the final door begins to open.
 	EchoOfTheUnravelerDefeated: Echo of the Unraveler fades into silence... At the end of the Great Loom's corridor, The Returned is waiting.
 	UnwovenKingDefeated: The Unwoven King's throne collapses... Beyond the final veil, The Unraveler is waiting.
+	UnravelerDefeated: The Unraveler closes his eyes... The Great Loom turns once more, and the choice of fate returns to your hands.
 }
 
 WorldGen: {
@@ -1522,6 +1605,7 @@ BossChecklist: {
 	TheFrayedOracle.SpawnInfo: After defeating The Spindle of Stars, use the Frayed Eye near a Loom Altar in the Loom Sanctum.
 	EchoOfTheUnraveler.SpawnInfo: After defeating The Frayed Oracle, use the Echo Chime near a Loom Altar in the Loom Sanctum.
 	TheUnwovenKing.SpawnInfo: After defeating Echo of the Unraveler, use the Unwoven Crown near a Loom Altar in the Loom Sanctum.
+	TheUnraveler.SpawnInfo: After defeating The Unwoven King, use the Last Spindle near a Loom Altar in the Loom Sanctum.
 }
 
 Configs: {

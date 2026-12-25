@@ -24,6 +24,7 @@ namespace Veilward.Systems.Progression
 		public bool DownedFrayedOracle { get; set; }
 		public bool DownedEchoOfTheUnraveler { get; set; }
 		public bool DownedUnwovenKing { get; set; }
+		public bool DownedUnraveler { get; set; }
 
 		public override void OnWorldUnload()
 		{
@@ -43,6 +44,7 @@ namespace Veilward.Systems.Progression
 			DownedFrayedOracle = false;
 			DownedEchoOfTheUnraveler = false;
 			DownedUnwovenKing = false;
+			DownedUnraveler = false;
 		}
 
 		public override void SaveWorldData(TagCompound tag)
@@ -111,6 +113,10 @@ namespace Veilward.Systems.Progression
 			{
 				tag["downedUnwovenKing"] = true;
 			}
+			if (DownedUnraveler)
+			{
+				tag["downedUnraveler"] = true;
+			}
 		}
 
 		public override void LoadWorldData(TagCompound tag)
@@ -131,6 +137,7 @@ namespace Veilward.Systems.Progression
 			DownedFrayedOracle = tag.GetBool("downedFrayedOracle");
 			DownedEchoOfTheUnraveler = tag.GetBool("downedEchoOfTheUnraveler");
 			DownedUnwovenKing = tag.GetBool("downedUnwovenKing");
+			DownedUnraveler = tag.GetBool("downedUnraveler");
 		}
 
 		public override void NetSend(BinaryWriter writer)
@@ -200,6 +207,10 @@ namespace Veilward.Systems.Progression
 			{
 				flags |= 32768;
 			}
+			if (DownedUnraveler)
+			{
+				flags |= 65536;
+			}
 			writer.Write(flags);
 		}
 
@@ -222,6 +233,7 @@ namespace Veilward.Systems.Progression
 			DownedFrayedOracle = (flags & 8192) != 0;
 			DownedEchoOfTheUnraveler = (flags & 16384) != 0;
 			DownedUnwovenKing = (flags & 32768) != 0;
+			DownedUnraveler = (flags & 65536) != 0;
 		}
 
 		public void MarkMothlightMatronDefeated()
@@ -317,6 +329,12 @@ namespace Veilward.Systems.Progression
 		public void MarkUnwovenKingDefeated()
 		{
 			DownedUnwovenKing = true;
+			SyncWorldData();
+		}
+
+		public void MarkUnravelerDefeated()
+		{
+			DownedUnraveler = true;
 			SyncWorldData();
 		}
 

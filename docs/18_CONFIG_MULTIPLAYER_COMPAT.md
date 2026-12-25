@@ -98,6 +98,7 @@ DownedSpindleOfStars
 DownedFrayedOracle
 DownedEchoOfTheUnraveler
 DownedUnwovenKing
+DownedUnraveler
 MothfallActive / MothfallTimeLeft / MothfallCooldownDays
 SilkstormActive / SilkstormWave / SilkstormWaveTimeLeft / SilkstormCooldownDays
 UnravelingTideActive / UnravelingTideWave / UnravelingTideWaveTimeLeft / UnravelingTideCooldownDays

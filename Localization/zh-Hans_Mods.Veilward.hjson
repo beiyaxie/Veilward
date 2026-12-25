@@ -1052,6 +1052,72 @@ Items: {
 		DisplayName: 未织之王面具
 		Tooltip: 形似未织之王的时装面具。
 	}
+
+	TheFinalFray: {
+		DisplayName: 终末散线
+		Tooltip: 散线者掉落的命织天幕最后丝线，用于制作 PM7 装备。
+	}
+
+	LastSpindle: {
+		DisplayName: 终焉纺锤
+		Tooltip: 击败未织之王后，在织机祭坛附近使用可召唤散线者。使用后消耗。
+	}
+
+	UnravelersEnd: {
+		DisplayName: 终焉断刃
+		Tooltip: 巨大的终局长刃，挥砍时释放宽幅散线斩击波。
+	}
+
+	LastThreadBow: {
+		DisplayName: 终线弓
+		Tooltip: 发射高速穿透的终线箭。
+	}
+
+	TheUnravelersStaff: {
+		DisplayName: 散线者法杖
+		Tooltip: 发射可追踪并穿透敌人的散线法球。
+	}
+
+	FinalTapestryStaff: {
+		DisplayName: 终织法杖
+		Tooltip: 召唤一尊终织守卫为你作战。
+	}
+
+	EndOfTheTapestry: {
+		DisplayName: 织末之线
+		Tooltip: 发射可追踪并在敌人间弹射的丝线，并施加破晓。
+	}
+
+	UnravelersTear: {
+		DisplayName: 散线者之泪
+		Tooltip: 全职业伤害 +10%，全职业暴击率 +6%，防御 +6，最大生命 +20。
+	}
+
+	UnravelerHood: {
+		DisplayName: 散线者兜帽
+		Tooltip: 全职业暴击率 +6%。
+	}
+
+	UnravelerRobe: {
+		DisplayName: 散线者长袍
+		Tooltip: 全职业伤害 +8%。
+		SetBonus: 散线者套装：全职业伤害 +12%，防御 +8，伤害减免 +5%。
+	}
+
+	UnravelerLeggings: {
+		DisplayName: 散线者护腿
+		Tooltip: 移动速度 +8%，全职业暴击率 +3%。
+	}
+
+	UnravelerTrophy: {
+		DisplayName: 散线者奖杯
+		Tooltip: 形似散线者的奖杯。
+	}
+
+	UnravelerMask: {
+		DisplayName: 散线者面具
+		Tooltip: 形似散线者的时装面具。
+	}
 }
 
 Projectiles: {
@@ -1174,6 +1240,13 @@ Projectiles: {
 	UnwovenCrownBoltProjectile.DisplayName: 王冠光弹
 	UnwovenThreadProjectile.DisplayName: 未织之线
 	UnwovenCourtMinionProjectile.DisplayName: 王庭守卫
+	UnravelerBeamProjectile.DisplayName: 终焉光束
+	UnravelerEchoProjectile.DisplayName: 命运回响
+	UnravelersEndSlashProjectile.DisplayName: 终焉断斩
+	LastThreadArrowProjectile.DisplayName: 终线箭
+	UnravelerStaffBoltProjectile.DisplayName: 散线者法球
+	EndOfTapestryProjectile.DisplayName: 织末之线
+	FinalTapestryMinionProjectile.DisplayName: 终织守卫
 }
 
 NPCs: {
@@ -1212,6 +1285,7 @@ NPCs: {
 	EchoOfTheUnraveler.DisplayName: 散线者回声
 	TheUnwovenKing.DisplayName: 未织之王
 	UnwovenKnight.DisplayName: 未织骑士
+	TheUnraveler.DisplayName: 散线者·织末
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -1384,6 +1458,11 @@ Buffs: {
 		DisplayName: 王庭守卫
 		Description: 一尊王庭守卫与你并肩作战。
 	}
+
+	FinalTapestryMinionBuff: {
+		DisplayName: 终织守卫
+		Description: 一尊终织守卫与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -1416,6 +1495,7 @@ Tiles: {
 	OracleTrophyTile.MapEntry: 散线先知奖杯
 	EchoTrophyTile.MapEntry: 散线者回声奖杯
 	UnwovenKingTrophyTile.MapEntry: 未织之王奖杯
+	UnravelerTrophyTile.MapEntry: 散线者奖杯
 }
 
 Biomes: {
@@ -1480,6 +1560,8 @@ Events: {
 	EchoChimeNeedsAltar: 必须在织机祭坛附近使用回声铃。
 	UnwovenCrownNeedsEcho: 必须先击败散线者回声才能使用未织王冠。
 	UnwovenCrownNeedsAltar: 必须在织机祭坛附近使用未织王冠。
+	LastSpindleNeedsKing: 必须先击败未织之王才能使用终焉纺锤。
+	LastSpindleNeedsAltar: 必须在织机祭坛附近使用终焉纺锤。
 }
 
 Status: {
@@ -1498,6 +1580,7 @@ Status: {
 	FrayedOracleDefeated: 散线先知的低语归于寂静…… 镜面之后，终局的门扉缓缓开启。
 	EchoOfTheUnravelerDefeated: 散线者回声渐渐消散…… 大织机的回廊尽头，归线者正在等待。
 	UnwovenKingDefeated: 未织之王的王座轰然崩塌…… 最后一道帷幕之后，散线者正在等待。
+	UnravelerDefeated: 散线者缓缓合上双眼…… 大织机重新开始转动，命运的选择权回到了你手中。
 }
 
 WorldGen: {
@@ -1522,6 +1605,7 @@ BossChecklist: {
 	TheFrayedOracle.SpawnInfo: 击败星纺锤后，在织机圣所的织机祭坛附近使用散线之眼。
 	EchoOfTheUnraveler.SpawnInfo: 击败散线先知后，在织机圣所的织机祭坛附近使用回声铃。
 	TheUnwovenKing.SpawnInfo: 击败散线者回声后，在织机圣所的织机祭坛附近使用未织王冠。
+	TheUnraveler.SpawnInfo: 击败未织之王后，在织机圣所的织机祭坛附近使用终焉纺锤。
 }
 
 Configs: {

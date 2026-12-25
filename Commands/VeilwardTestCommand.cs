@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|reach|sanctum|depths|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -79,6 +79,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<EchoChime>(), 5);
 					GiveItem(player, ModContent.ItemType<UnwovenCrownShard>(), 10);
 					GiveItem(player, ModContent.ItemType<UnwovenCrown>(), 5);
+					GiveItem(player, ModContent.ItemType<TheFinalFray>(), 10);
+					GiveItem(player, ModContent.ItemType<LastSpindle>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -268,6 +270,19 @@ namespace Veilward.Commands
 					caller.Reply("PM6 The Unwoven King gear granted.", Color.LightGreen);
 					break;
 
+				case "gear16":
+					GiveItem(player, ModContent.ItemType<UnravelersEnd>(), 1);
+					GiveItem(player, ModContent.ItemType<LastThreadBow>(), 1);
+					GiveItem(player, ModContent.ItemType<TheUnravelersStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<FinalTapestryStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<EndOfTheTapestry>(), 1);
+					GiveItem(player, ModContent.ItemType<UnravelersTear>(), 1);
+					GiveItem(player, ModContent.ItemType<UnravelerHood>(), 1);
+					GiveItem(player, ModContent.ItemType<UnravelerRobe>(), 1);
+					GiveItem(player, ModContent.ItemType<UnravelerLeggings>(), 1);
+					caller.Reply("PM7 The Unraveler gear granted.", Color.LightGreen);
+					break;
+
 				case "boss":
 					int bossIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<MothlightMatron>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -401,6 +416,15 @@ namespace Veilward.Commands
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss15Index);
 					}
 					caller.Reply("Spawned The Unwoven King.", Color.LightGreen);
+					break;
+
+				case "boss16":
+					int boss16Index = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<TheUnraveler>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss16Index);
+					}
+					caller.Reply("Spawned The Unraveler.", Color.LightGreen);
 					break;
 
 				case "stalker":
@@ -563,6 +587,11 @@ namespace Veilward.Commands
 				case "progress15":
 					ModContent.GetInstance<VeilwardWorld>().MarkUnwovenKingDefeated();
 					caller.Reply("Marked The Unwoven King as defeated.", Color.LightGreen);
+					break;
+
+				case "progress16":
+					ModContent.GetInstance<VeilwardWorld>().MarkUnravelerDefeated();
+					caller.Reply("Marked The Unraveler as defeated.", Color.LightGreen);
 					break;
 
 				case "reach":
