@@ -31,6 +31,12 @@ namespace Veilward.Content.Tiles
 			HitSound = SoundID.Tink;
 		}
 
+		public override bool CanKillTile(int i, int j, ref bool blockDamaged)
+		{
+			// Arena gateway pillars are landmarks; prevent accidental removal.
+			return false;
+		}
+
 		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
 		{
 			r = 0.24f;

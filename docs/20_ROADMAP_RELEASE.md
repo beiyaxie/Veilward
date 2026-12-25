@@ -520,6 +520,14 @@
 - [x] **文档**：新增 `docs/26_ISSUE_LOG_AND_FIXES_zh-CN.md` 记录问题、根因、修复、全局排查与防复发规则；同步 `docs/00_INDEX.md`、`12_WORLDGEN.md`、`19_QA_ACCEPTANCE.md`、`24_PLAYER_GUIDE_zh-CN.md`、`25_TEST_PLAN_zh-CN.md`（保留玩家勾选）、`22_DEV_STATUS.md`；
 - [x] **验证**：`dotnet build` 0 错误 0 警告、QA PASS、服务器 + BossChecklist 冒烟通过、重建 `Mods\Veilward.tmod` 并提交推送。
 
+### 9.16 M7 修正（9P，矿石辨识度/掉落、发光标记、蛾木树必砍与核心保护）
+- [x] 重绘三种矿石贴图：砖石底 + 高对比亮色矿块/晶簇/星点（`SpoolstoneOre / FrayedCrystalOre / StarWeftOre`），显著提升无高亮/暗处辨识度；
+- [x] 明确图块掉落：`UnwovenStone → UnwovenStoneItem`、`TapestryStone → TapestryStoneItem`、`LoomSanctumBrick → LoomSanctumBrickItem`、`Mothwood → MothwoodItem`、`LoomAltar → LoomAltarItem`；
+- [x] 命织花 `TapestryBloom` 采挖掉落 1～2 命织丝；游丝叶 `GossamerLeaves` 25% 掉落 1 游丝；`GreatLoomCore / GreatLoomPillar` 设为不可破坏；
+- [x] 修复 `TapestryBloom / MothlightNode / VeilbloomPlant` 缺少 `Main.tileLighted[Type] = true` 导致实际不发光的问题，并补齐节点/幕花的 `ModifyLight`；
+- [x] `MothwoodTree` 追加 `Main.tileNoFail[Type] = true`：任意斧头一次砍断整棵树并掉落整棵树数量的蛾木；镐/剑不可砍；
+- [x] 文档同步：`docs/12_WORLDGEN.md`、`docs/24_PLAYER_GUIDE_zh-CN.md`、`docs/26_ISSUE_LOG_AND_FIXES_zh-CN.md`、`25_TEST_PLAN_zh-CN.md`（保留勾选）。
+
 ---
 
 ## 10. M8：1.0.0 发布

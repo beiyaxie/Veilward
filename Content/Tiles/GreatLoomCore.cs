@@ -35,6 +35,12 @@ namespace Veilward.Content.Tiles
 			HitSound = SoundID.Tink;
 		}
 
+		public override bool CanKillTile(int i, int j, ref bool blockDamaged)
+		{
+			// Great Loom arenas rely on this landmark; prevent accidental pickaxe/bomb removal.
+			return false;
+		}
+
 		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
 		{
 			r = 0.28f;

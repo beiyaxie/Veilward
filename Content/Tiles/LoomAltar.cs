@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -7,6 +8,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
+using Veilward.Content.Items.Placeables;
 using Veilward.Systems.Progression;
 
 namespace Veilward.Content.Tiles
@@ -39,6 +41,11 @@ namespace Veilward.Content.Tiles
 			r = 0.45f;
 			g = 0.38f;
 			b = 0.18f;
+		}
+
+		public override IEnumerable<Item> GetItemDrops(int i, int j)
+		{
+			yield return new Item(ModContent.ItemType<LoomAltarItem>());
 		}
 
 		public override bool RightClick(int i, int j)

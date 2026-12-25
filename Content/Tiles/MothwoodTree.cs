@@ -15,6 +15,7 @@ namespace Veilward.Content.Tiles
 			Main.tileBlockLight[Type] = true;
 			Main.tileNoAttach[Type] = true;
 			Main.tileAxe[Type] = true;
+			Main.tileNoFail[Type] = true;
 			// Match vanilla tree trunk flags: axe-only chopping, no tileCut (swords/pickaxes must not cut it).
 			Main.tileFrameImportant[Type] = true;
 			Main.tileMergeDirt[Type] = false;

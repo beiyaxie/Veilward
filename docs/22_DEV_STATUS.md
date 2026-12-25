@@ -88,6 +88,7 @@
 - M7 9M：修复 `/vtest sanctum|depths|tapestry` 搜索范围/步长导致找不到区域的问题（全图搜索、优先传大织机核心）；新增 `/vtest worldcheck`；修复 4 处世界生成箱子坐标（PlaceChest 左下角坐标）；命织天幕与散织深境加生成兜底；`/vtest cheat` 增加 NightOwl + Spelunker + Mining 与更强照明；
 - M7 9N：矿石启用 `Main.tileSpelunker`（Spelunker/cheat 下高亮）；提高散织深境矿石与星纬矿数量并增加地表星纬矿露头；修复 `GreatLoomCore.TryFind` 步长导致 `/vtest tapestry` 落点偏移；命织花数量/亮度提高；新增 `/vtest spawn` 返回出生点；`MothwoodTree` 的 `tileCut` 方案已在 9O 纠正为仅斧头砍伐。
 - M7 9O：完成实机反馈问题的全局排查与收尾修复——`/vtest reach` 全图逐格搜索、`/vtest sanctum/depths/tapestry` 落点对齐地面（`TeleportToGround`）与 `LoomAltar` 传送同步；游丝原/命织天幕宝箱整平兜底；散织深境保证中央洞室+双矿露头+宝箱；游丝原全图兜底生成；`MothwoodTree` 改为原版树标记（`tileFrameImportant` + 仅斧砍，移除 `tileCut`）；命织天幕 `IsClearSky` 检查精细化；圣所节点避让宝箱；群落计数补充核心/节点；新增 `docs/26_ISSUE_LOG_AND_FIXES_zh-CN.md` 并同步 12/19/20/24/25 文档（保留测试清单已有勾选）。
+- M7 9P：重绘三种矿石贴图提高辨识度；为 UnwovenStone/TapestryStone/LoomSanctumBrick/Mothwood/LoomAltar 补明确 GetItemDrops；TapestryBloom 掉落 1～2 命织丝、GossamerLeaves 25% 掉游丝；GreatLoomCore/GreatLoomPillar 不可破坏；补齐 TapestryBloom/MothlightNode/VeilbloomPlant 的 `tileLighted` 与发光；MothwoodTree 增加 `tileNoFail` 使任意斧头一击砍断整棵树。
 
 ## 4. 当前已知限制 / 待办
 

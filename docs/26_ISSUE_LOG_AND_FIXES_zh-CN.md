@@ -154,3 +154,35 @@ TileID.Sets.Ore[Type] = true;
 2. `/vtest depths` 落点是否在明亮洞室中；洞室地板左右是否能看到线轴石矿与散线晶矿（Spelunker 下更明显）；洞室中央是否有宝箱。
 3. `/vtest tapestry` 是否直接落在大织机核心旁；中央竞技场、两侧守卫柱、核心、命织花、前哨宝箱、地表星纬矿露头是否可见。
 4. `/vtest spawn` 是否回到出生点；`/vtest sanctum` 是否稳定找到织机祭坛。
+
+---
+
+## 6. 追加反馈修复（9P，2026-12-25 第二轮）
+
+玩家继续反馈：旧版本矿石看不见、蛾木树仍砍不动、命织天幕有东西挖掉无掉落直接消失。排查确认包含两部分：**客户端仍在运行 15:25 的旧 `.tmod`**（9N/9O 未安装），以及几处真实逻辑/美术问题，本轮继续修复：
+
+### 6.1 矿石辨识度与掉落
+- 旧矿图块背景为平铺暗紫色（几乎无矿石高光），辨识度差；重绘三种矿石为“散织石/命织石砖底 + 大面积高对比亮色矿块 + 深色描边 + 高光”：
+  - `SpoolstoneOre / 线轴石矿`：冰蓝/银白矿块，采挖掉落 `Spoolstone / 线轴石`；
+  - `FrayedCrystalOre / 散线晶矿`：亮洋红晶簇，采挖掉落 `FrayedCrystal / 散线晶`；
+  - `StarWeftOre / 星纬矿`：亮青蓝晶簇 + 金色星点，采挖掉落 `StarWeft / 星纬`。
+- 说明：**矿图块名与掉落材料名不同是刻意对应关系**（如“线轴石矿”块 → 掉落“线轴石”物品）；散织深境洞室左侧固定是线轴石矿，右侧固定是散线晶矿。
+- 所有可开采建筑图块补齐明确 `GetItemDrops`，避免默认映射失败导致“挖掉无掉落”：
+  - `TapestryStone` → `TapestryStoneItem`；`UnwovenStone` → `UnwovenStoneItem`；`LoomSanctumBrick` → `LoomSanctumBrickItem`；`Mothwood` → `MothwoodItem`；`LoomAltar` → `LoomAltarItem`。
+- `TapestryBloom / 命织花`：新增采挖掉落 1～2 `TapestryThread / 命织丝`；`GossamerLeaves / 游丝叶`：被挥砍时 25% 概率掉落 1 `GossamerSilk / 游丝`。
+- `GreatLoomCore` 与 `GreatLoomPillar` 设为不可破坏（`CanKillTile=false`），避免误挖后无掉落直接永久消失。
+
+### 6.2 实际发光修复
+- 排查发现 `TapestryBloom`、`MothlightNode`、`VeilbloomPlant` 虽然有的写了 `ModifyLight`，但**未设置 `Main.tileLighted[Type] = true`**，实际不发光；现已全部补齐：
+  - `TapestryBloom`：0.28 / 0.36 / 0.50（蓝白）；
+  - `MothlightNode`：0.45 / 0.35 / 0.16（暖金）；
+  - `VeilbloomPlant`：0.20 / 0.28 / 0.46（淡蓝）。
+
+### 6.3 蛾木树砍伐
+- 确认前一次反馈时客户端仍在运行旧 `.tmod`；9O 已改为原版树标记（`tileFrameImportant=true`、`tileAxe=true`、`IsATreeTrunk=true`、移除 `tileCut`、放置时 frameX/Y=0）。
+- 9P 追加 `Main.tileNoFail[Type] = true`：**任意斧头一次即可砍断整棵树**并掉落整棵树数量的 `MothwoodItem / 蛾木`；镐子/剑仍不能砍伐（原版规则）。
+- 再次强调：**必须使用斧头，不是镐子**；若斧头仍无效请反馈所用斧头与截图。
+
+### 6.4 复测与安装提醒
+- 再次确认：tModLoader 运行时锁定 `Mods\Veilward.tmod`，必须完全关闭游戏后重新构建/覆盖；旧 `.tmod` 不包含 9N/9O/9P 修复。
+- 新世界生成后：`/vtest depths` 看亮色双矿与洞室宝箱；`/vtest tapestry` 看核心旁竞技场、命织花/星纬矿露头与宝箱；用斧头砍蛾木树；采挖命织花/命织石确认有掉落。
