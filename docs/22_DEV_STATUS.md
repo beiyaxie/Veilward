@@ -12,16 +12,16 @@
 | M4 Pre-Hardmode 主线 | 完成 | P2 The Needlefang、P3 Loomwarden、P4 The Unraveling Hand；Loom Sanctum；Spool Mimic；Silkstorm 基础；Mothkeeper；P1–P4 装备闭环与收藏品 |
 | M5 Hardmode 主线 H1–H5 | 完成 | Spindle Wraith、The Spoolwyrm、The Frayed Choir、Stitchwork Colossus、The Unraveling Herald；Unwoven Depths；Spindlewright；H1–H5 全部装备、收藏品、BossChecklist |
 | M5 Hardmode 收尾 | 基本完成 | M3 Stitchbound Knight、M4 Needlewing Matriarch、Archivist 城镇 NPC、Unraveling Tide 5 波事件、Tidecaller、Tide Herald |
-| M6 Post-Moon Lord | 进行中 | PM1 Loomguard Ascendant、PM2 Mothqueen Ascendant 垂直切片；PM3 起待实现 |
+| M6 Post-Moon Lord | 进行中 | PM1 Loomguard Ascendant、PM2 Mothqueen Ascendant、PM3 The Spindle of Stars 垂直切片；PM4 起待实现 |
 | M7 Beta 收尾 | 未开始 | 平衡、正式美术/音频、完整 QA、工坊发布 |
 
 ## 2. 内容清单
 
-### 主线 Boss（已实现 12 / 16）
+### 主线 Boss（已实现 13 / 16）
 - Pre-HM：P1 Mothlight Matron、P2 The Needlefang、P3 Loomwarden、P4 The Unraveling Hand
 - HM：H1 Spindle Wraith、H2 The Spoolwyrm、H3 The Frayed Choir、H4 Stitchwork Colossus、H5 The Unraveling Herald
-- Post-ML：PM1 Loomguard Ascendant、PM2 Mothqueen Ascendant
-- 待实现：PM3 The Spindle of Stars、PM4 The Frayed Oracle、PM5 Echo of the Unraveler、PM6 The Unwoven King、PM7 The Unraveler
+- Post-ML：PM1 Loomguard Ascendant、PM2 Mothqueen Ascendant、PM3 The Spindle of Stars
+- 待实现：PM4 The Frayed Oracle、PM5 Echo of the Unraveler、PM6 The Unwoven King、PM7 The Unraveler
 
 ### Mini / 精英（已实现 4 / 6）
 - 已完成：Gossamer Stalker (M1)、Spool Mimic (M2)、Stitchbound Knight (M3)、Needlewing Matriarch (M4)
@@ -44,7 +44,7 @@
 /vtest mothfall|silkstorm|tide|reach|sanctum|depths
 ```
 
-> 注：`gear11` / `boss11` / `progress11` 对应 PM2，已在本批次加入。
+> 注：`gear11` / `boss11` / `progress11` 对应 PM2；`gear12` / `boss12` / `progress12` 对应 PM3。
 
 ## 3. 开发思路与架构约定
 
@@ -83,9 +83,8 @@
 
 ## 5. 下一步（按顺序）
 
-1. PM3 The Spindle of Stars；
-2. PM4 The Frayed Oracle；
-3. PM5 Echo of the Unraveler；
+1. PM4 The Frayed Oracle；
+2. PM5 Echo of the Unraveler；
 4. PM6 The Unwoven King；
 5. PM7 The Unraveler + The Tapestry / Great Loom；
 6. Post-ML Mini（M5 Frayed Echo、M6 Loomguard Prime）、The Returned NPC、Loomquake、Weft Trials；

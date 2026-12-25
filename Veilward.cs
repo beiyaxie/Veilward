@@ -25,6 +25,7 @@ namespace Veilward
 		public const byte PacketStartUnravelingTide = 13;
 		public const byte PacketSpawnLoomguardAscendant = 14;
 		public const byte PacketSpawnMothqueenAscendant = 15;
+		public const byte PacketSpawnSpindleOfStars = 16;
 
 		public override void PostSetupContent()
 		{
@@ -338,6 +339,29 @@ namespace Veilward
 				}
 
 				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 260, ModContent.NPCType<MothqueenAscendant>());
+				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
+				{
+					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);
+				}
+			}
+			else if (packetType == PacketSpawnSpindleOfStars)
+			{
+				if (Main.netMode != NetmodeID.Server)
+				{
+					return;
+				}
+
+				Player player = Main.player[whoAmI];
+				if (player == null || !player.active || player.dead)
+				{
+					return;
+				}
+				if (NPC.AnyNPCs(ModContent.NPCType<TheSpindleOfStars>()))
+				{
+					return;
+				}
+
+				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 260, ModContent.NPCType<TheSpindleOfStars>());
 				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
 				{
 					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);

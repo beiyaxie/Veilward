@@ -240,6 +240,26 @@ namespace Veilward.Systems.Progression
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedMothqueenAscendant),
 					ModContent.NPCType<MothqueenAscendant>(),
 					mothqueenAscendantData);
+
+				Dictionary<string, object> spindleOfStarsData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<StarSpindleKey>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.TheSpindleOfStars.SpawnInfo"),
+					["collectibles"] = new List<int>
+					{
+						ModContent.ItemType<StarspindleTrophy>(),
+						ModContent.ItemType<StarspindleMask>()
+					}
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"TheSpindleOfStars",
+					13.0f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedSpindleOfStars),
+					ModContent.NPCType<TheSpindleOfStars>(),
+					spindleOfStarsData);
 			}
 			catch (Exception exception)
 			{

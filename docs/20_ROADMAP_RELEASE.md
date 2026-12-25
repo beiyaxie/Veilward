@@ -14,7 +14,7 @@
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
-| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 进行中（PM1–PM2 原型完成） |
+| M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 进行中（PM1–PM3 原型完成） |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
@@ -224,8 +224,16 @@
 - [x] PM2 装备闭环：5 武器（蛾后之爪/蛾后针弓/蛾后翼杖/蛾后虫群杖/蛾后丝）+ 升格蛾后套 4 件护甲 + 升格蛾翼；
 - [x] PM2 奖杯/面具与 Boss Checklist 注册；
 - [x] `/vtest boss11|gear11|progress11` 与中英文本地化；
-- [ ] PM3 `The Spindle of Stars / 星纺之轴`。
+- [x] PM3 `The Spindle of Stars / 星纺锤` 原型（见 8C）。
 - [ ] The Great Loom / The Tapestry 入口与探索内容。
+
+## 8C. M6 当前实现进度（第三批）
+- [x] PM3 `The Spindle of Stars / 星纺锤` 原型（两阶段破绽、四臂旋转星束、星丝双环轨道、追踪星点、三阶段星图收束、必掉星纺核）；
+- [x] `Star Spindle Key / 星纺钥匙`（需击败 PM2 + 织机祭坛附近使用，远古操纵机制作）与多人召唤包 `PacketSpawnSpindleOfStars`；
+- [x] PM3 装备闭环：5 武器（星纺刃/星纬弓/星纺法杖/星灵法杖/星丝）+ 星织套 3 件护甲 + 星纺护符；
+- [x] PM3 奖杯/面具与 Boss Checklist 注册；
+- [x] `/vtest boss12|gear12|progress12` 与中英文本地化；
+- [ ] PM4 `The Frayed Oracle / 散线先知`。
 
 ---
 

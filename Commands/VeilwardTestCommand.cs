@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|reach|sanctum|depths|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|reach|sanctum|depths|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -71,6 +71,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<AscendantSigil>(), 5);
 					GiveItem(player, ModContent.ItemType<MothqueenScale>(), 10);
 					GiveItem(player, ModContent.ItemType<MothqueenCrown>(), 5);
+					GiveItem(player, ModContent.ItemType<StarSpindleCore>(), 10);
+					GiveItem(player, ModContent.ItemType<StarSpindleKey>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -217,6 +219,19 @@ namespace Veilward.Commands
 					caller.Reply("PM2 Mothqueen Ascendant gear granted.", Color.LightGreen);
 					break;
 
+				case "gear12":
+					GiveItem(player, ModContent.ItemType<StarspindleBlade>(), 1);
+					GiveItem(player, ModContent.ItemType<StarweftBow>(), 1);
+					GiveItem(player, ModContent.ItemType<StarspindleStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<StarlingStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<StarThread>(), 1);
+					GiveItem(player, ModContent.ItemType<StarspindleCharm>(), 1);
+					GiveItem(player, ModContent.ItemType<StarweaveHood>(), 1);
+					GiveItem(player, ModContent.ItemType<StarweaveRobe>(), 1);
+					GiveItem(player, ModContent.ItemType<StarweaveLeggings>(), 1);
+					caller.Reply("PM3 The Spindle of Stars gear granted.", Color.LightGreen);
+					break;
+
 				case "boss":
 					int bossIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<MothlightMatron>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -314,6 +329,15 @@ namespace Veilward.Commands
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss11Index);
 					}
 					caller.Reply("Spawned Mothqueen Ascendant.", Color.LightGreen);
+					break;
+
+				case "boss12":
+					int boss12Index = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<TheSpindleOfStars>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss12Index);
+					}
+					caller.Reply("Spawned The Spindle of Stars.", Color.LightGreen);
 					break;
 
 				case "stalker":
@@ -456,6 +480,11 @@ namespace Veilward.Commands
 				case "progress11":
 					ModContent.GetInstance<VeilwardWorld>().MarkMothqueenAscendantDefeated();
 					caller.Reply("Marked Mothqueen Ascendant as defeated.", Color.LightGreen);
+					break;
+
+				case "progress12":
+					ModContent.GetInstance<VeilwardWorld>().MarkSpindleOfStarsDefeated();
+					caller.Reply("Marked The Spindle of Stars as defeated.", Color.LightGreen);
 					break;
 
 				case "reach":

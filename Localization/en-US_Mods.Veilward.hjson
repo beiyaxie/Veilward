@@ -836,6 +836,72 @@ Items: {
 		DisplayName: Mothqueen Ascendant Mask
 		Tooltip: A vanity mask shaped like the Mothqueen Ascendant.
 	}
+
+	StarSpindleCore: {
+		DisplayName: Star Spindle Core
+		Tooltip: A stellar core dropped by The Spindle of Stars. Used to craft PM3 gear.
+	}
+
+	StarSpindleKey: {
+		DisplayName: Star Spindle Key
+		Tooltip: Summons The Spindle of Stars near a Loom Altar after the Mothqueen Ascendant is defeated. Consumed on use.
+	}
+
+	StarspindleBlade: {
+		DisplayName: Starspindle Blade
+		Tooltip: A radiant star blade that releases a wide star slash.
+	}
+
+	StarweftBow: {
+		DisplayName: Starweft Bow
+		Tooltip: Fires a piercing star arrow that splits into two shards.
+	}
+
+	StarspindleStaff: {
+		DisplayName: Starspindle Staff
+		Tooltip: Fires a piercing stellar beam.
+	}
+
+	StarlingStaff: {
+		DisplayName: Starling Staff
+		Tooltip: Summons a Starling to fight for you.
+	}
+
+	StarThread: {
+		DisplayName: Star Thread
+		Tooltip: Fires a seeking star thread that chains between enemies and burns them with shadowflame.
+	}
+
+	StarspindleCharm: {
+		DisplayName: Starspindle Charm
+		Tooltip: Increases magic damage by 10%, magic critical strike chance by 6% and maximum mana by 20.
+	}
+
+	StarweaveHood: {
+		DisplayName: Starweave Hood
+		Tooltip: Increases magic critical strike chance by 7%.
+	}
+
+	StarweaveRobe: {
+		DisplayName: Starweave Robe
+		Tooltip: Increases magic damage by 8%.
+		SetBonus: Starweave set: increases magic damage by 12%, magic critical strike chance by 8% and maximum mana by 40.
+	}
+
+	StarweaveLeggings: {
+		DisplayName: Starweave Leggings
+		Tooltip: Reduces mana cost by 8% and increases movement speed by 6%.
+	}
+
+	StarspindleTrophy: {
+		DisplayName: Spindle of Stars Trophy
+		Tooltip: A trophy shaped like The Spindle of Stars.
+	}
+
+	StarspindleMask: {
+		DisplayName: Spindle of Stars Mask
+		Tooltip: A vanity mask shaped like The Spindle of Stars.
+	}
 }
 
 Projectiles: {
@@ -922,6 +988,15 @@ Projectiles: {
 	MothqueenWingProjectile.DisplayName: Mothqueen Wing Blade
 	MothqueenSilkProjectile.DisplayName: Mothqueen Silk
 	MothqueenBroodMinionProjectile.DisplayName: Mothqueen Brood
+	StarBeamProjectile.DisplayName: Star Beam
+	StarOrbitProjectile.DisplayName: Star Thread Orbit
+	StarHomingProjectile.DisplayName: Homing Star
+	StarSlashProjectile.DisplayName: Star Slash
+	StarArrowProjectile.DisplayName: Star Arrow
+	StarShardArrowProjectile.DisplayName: Star Shard
+	StarBeamFriendlyProjectile.DisplayName: Stellar Beam
+	StarThreadProjectile.DisplayName: Star Thread
+	StarlingMinionProjectile.DisplayName: Starling
 }
 
 NPCs: {
@@ -954,6 +1029,7 @@ NPCs: {
 	LoomguardAscendant.DisplayName: Loomguard Ascendant
 	MothqueenAscendant.DisplayName: Mothqueen Ascendant
 	MothqueenBroodMoth.DisplayName: Mothqueen Brood
+	TheSpindleOfStars.DisplayName: The Spindle of Stars
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -1106,6 +1182,11 @@ Buffs: {
 		DisplayName: Mothqueen Brood
 		Description: A Mothqueen Brood fights alongside you.
 	}
+
+	StarlingMinionBuff: {
+		DisplayName: Starling
+		Description: A Starling fights alongside you.
+	}
 }
 
 Tiles: {
@@ -1134,6 +1215,7 @@ Tiles: {
 	HeraldTrophyTile.MapEntry: Unraveling Herald Trophy
 	AscendantTrophyTile.MapEntry: Loomguard Ascendant Trophy
 	MothqueenTrophyTile.MapEntry: Mothqueen Ascendant Trophy
+	StarspindleTrophyTile.MapEntry: Spindle of Stars Trophy
 }
 
 Biomes: {
@@ -1190,6 +1272,8 @@ Events: {
 	AscendantSigilNeedsAltar: The Ascendant Sigil must be used near a Loom Altar in the Loom Sanctum.
 	MothqueenCrownNeedsAscendant: The Mothqueen Crown can only be used after defeating the Loomguard Ascendant.
 	MothqueenCrownNeedsAltar: The Mothqueen Crown must be used near a Loom Altar.
+	StarSpindleKeyNeedsMothqueen: The Star Spindle Key can only be used after defeating the Mothqueen Ascendant.
+	StarSpindleKeyNeedsAltar: The Star Spindle Key must be used near a Loom Altar.
 }
 
 Status: {
@@ -1204,6 +1288,7 @@ Status: {
 	UnravelingHeraldDefeated: The Herald's veil is torn asunder... The Moon Lord still waits, but the true endgame has begun.
 	LoomguardAscendantDefeated: The Ascendant Loomguard collapses... The gates of the Great Loom stand open at last.
 	MothqueenAscendantDefeated: The Ascendant Mothqueen's scales scatter to the wind... The echo of the Tapestry draws nearer.
+	SpindleOfStarsDefeated: The Spindle of Stars falls still... Its stolen threads drift back toward the Tapestry.
 }
 
 WorldGen: {
@@ -1224,6 +1309,7 @@ BossChecklist: {
 	TheUnravelingHerald.SpawnInfo: Use a Herald Token near a Loom Altar in the Loom Sanctum.
 	LoomguardAscendant.SpawnInfo: Defeat the Moon Lord, then use an Ascendant Sigil near a Loom Altar in the Loom Sanctum.
 	MothqueenAscendant.SpawnInfo: After defeating the Loomguard Ascendant, use the Mothqueen Crown near a Loom Altar in the Loom Sanctum.
+	TheSpindleOfStars.SpawnInfo: After defeating the Mothqueen Ascendant, use the Star Spindle Key near a Loom Altar in the Loom Sanctum.
 }
 
 Configs: {

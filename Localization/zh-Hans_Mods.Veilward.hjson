@@ -836,6 +836,72 @@ Items: {
 		DisplayName: 升格蛾后面具
 		Tooltip: 形似升格蛾后的时装面具。
 	}
+
+	StarSpindleCore: {
+		DisplayName: 星纺核
+		Tooltip: 星纺锤掉落的星体核心，用于制作 PM3 装备。
+	}
+
+	StarSpindleKey: {
+		DisplayName: 星纺钥匙
+		Tooltip: 击败升格蛾后后，在织机祭坛附近使用可召唤星纺锤。使用后消耗。
+	}
+
+	StarspindleBlade: {
+		DisplayName: 星纺刃
+		Tooltip: 辉光星刃，挥砍时释放宽幅星斩。
+	}
+
+	StarweftBow: {
+		DisplayName: 星纬弓
+		Tooltip: 射出可穿透并在命中后分裂成两枚碎片的星箭。
+	}
+
+	StarspindleStaff: {
+		DisplayName: 星纺法杖
+		Tooltip: 发射可穿透的星体光束。
+	}
+
+	StarlingStaff: {
+		DisplayName: 星灵法杖
+		Tooltip: 召唤一只星灵为你作战。
+	}
+
+	StarThread: {
+		DisplayName: 星丝
+		Tooltip: 发射可追踪并在敌人间弹射的星丝，施加暗影焰。
+	}
+
+	StarspindleCharm: {
+		DisplayName: 星纺护符
+		Tooltip: 魔法伤害 +10%，魔法暴击率 +6%，最大魔力 +20。
+	}
+
+	StarweaveHood: {
+		DisplayName: 星织兜帽
+		Tooltip: 魔法暴击率 +7%。
+	}
+
+	StarweaveRobe: {
+		DisplayName: 星织长袍
+		Tooltip: 魔法伤害 +8%。
+		SetBonus: 星织套装：魔法伤害 +12%，魔法暴击率 +8%，最大魔力 +40。
+	}
+
+	StarweaveLeggings: {
+		DisplayName: 星织护腿
+		Tooltip: 魔力消耗 -8%，移动速度 +6%。
+	}
+
+	StarspindleTrophy: {
+		DisplayName: 星纺锤奖杯
+		Tooltip: 形似星纺锤的奖杯。
+	}
+
+	StarspindleMask: {
+		DisplayName: 星纺锤面具
+		Tooltip: 形似星纺锤的时装面具。
+	}
 }
 
 Projectiles: {
@@ -922,6 +988,15 @@ Projectiles: {
 	MothqueenWingProjectile.DisplayName: 蛾后翼刃
 	MothqueenSilkProjectile.DisplayName: 蛾后丝
 	MothqueenBroodMinionProjectile.DisplayName: 蛾群
+	StarBeamProjectile.DisplayName: 星星光束
+	StarOrbitProjectile.DisplayName: 星丝轨道
+	StarHomingProjectile.DisplayName: 追踪星点
+	StarSlashProjectile.DisplayName: 星斩
+	StarArrowProjectile.DisplayName: 星箭
+	StarShardArrowProjectile.DisplayName: 星箭碎片
+	StarBeamFriendlyProjectile.DisplayName: 星体光束
+	StarThreadProjectile.DisplayName: 星丝
+	StarlingMinionProjectile.DisplayName: 星灵
 }
 
 NPCs: {
@@ -954,6 +1029,7 @@ NPCs: {
 	LoomguardAscendant.DisplayName: 升格织机守卫
 	MothqueenAscendant.DisplayName: 升格蛾后
 	MothqueenBroodMoth.DisplayName: 蛾群
+	TheSpindleOfStars.DisplayName: 星纺锤
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -1106,6 +1182,11 @@ Buffs: {
 		DisplayName: 蛾群
 		Description: 一只蛾群与你并肩作战。
 	}
+
+	StarlingMinionBuff: {
+		DisplayName: 星灵
+		Description: 一只星灵与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -1134,6 +1215,7 @@ Tiles: {
 	HeraldTrophyTile.MapEntry: 散线先驱奖杯
 	AscendantTrophyTile.MapEntry: 升格织机守卫奖杯
 	MothqueenTrophyTile.MapEntry: 升格蛾后奖杯
+	StarspindleTrophyTile.MapEntry: 星纺锤奖杯
 }
 
 Biomes: {
@@ -1190,6 +1272,8 @@ Events: {
 	AscendantSigilNeedsAltar: 必须在织机圣所的织机祭坛附近使用升格印记。
 	MothqueenCrownNeedsAscendant: 必须先击败升格织机守卫才能使用蛾后王冠。
 	MothqueenCrownNeedsAltar: 必须在织机祭坛附近使用蛾后王冠。
+	StarSpindleKeyNeedsMothqueen: 必须先击败升格蛾后才能使用星纺钥匙。
+	StarSpindleKeyNeedsAltar: 必须在织机祭坛附近使用星纺钥匙。
 }
 
 Status: {
@@ -1204,6 +1288,7 @@ Status: {
 	UnravelingHeraldDefeated: 散线先驱的帷幕被撕开…… 月之主仍在等待，而真正的终局才刚刚开始。
 	LoomguardAscendantDefeated: 升格织机守卫轰然解体…… 大织机的大门终于为你敞开。
 	MothqueenAscendantDefeated: 升格蛾后的鳞粉散尽…… 命织天幕的回响越来越近。
+	SpindleOfStarsDefeated: 星纺锤停止了转动…… 被窃取的丝线正飘回命织天幕。
 }
 
 WorldGen: {
@@ -1224,6 +1309,7 @@ BossChecklist: {
 	TheUnravelingHerald.SpawnInfo: 在织机圣所的织机祭坛附近使用先驱信物。
 	LoomguardAscendant.SpawnInfo: 击败月之主后，在织机圣所的织机祭坛附近使用升格印记。
 	MothqueenAscendant.SpawnInfo: 击败升格织机守卫后，在织机圣所的织机祭坛附近使用蛾后王冠。
+	TheSpindleOfStars.SpawnInfo: 击败升格蛾后后，在织机圣所的织机祭坛附近使用星纺钥匙。
 }
 
 Configs: {
