@@ -1,0 +1,212 @@
+param(
+    [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot)
+)
+
+$ErrorActionPreference = 'Stop'
+$script:FailList = New-Object System.Collections.Generic.List[string]
+$script:CheckResults = New-Object System.Collections.Generic.List[string]
+
+function Add-Failure([string]$message) {
+    $script:FailList.Add($message)
+}
+
+function Add-Check([string]$name, [string]$detail) {
+    $script:CheckResults.Add("- $name : $detail")
+}
+
+function Parse-HjsonKeys([string]$path) {
+    $stack = New-Object System.Collections.Generic.List[string]
+    $keys = New-Object System.Collections.Generic.HashSet[string]
+    foreach ($line in [IO.File]::ReadAllLines($path)) {
+        if ($line -match '^\s*#' -or $line.Trim().Length -eq 0) { continue }
+        $tabs = ([regex]::Match($line, '^\t*')).Value.Length
+        $content = $line.Trim()
+        if ($content.StartsWith('}')) { continue }
+        $m = [regex]::Match($content, '^([A-Za-z0-9_.]+):\s*(.*)$')
+        if (-not $m.Success) { continue }
+        $key = $m.Groups[1].Value
+        $rest = $m.Groups[2].Value.Trim()
+        while ($stack.Count -gt $tabs) {
+            $stack.RemoveAt($stack.Count - 1)
+        }
+        if ($rest.StartsWith('{') -and $rest.Length -eq 1) {
+            $stack.Add($key)
+        }
+        else {
+            $full = @($stack) + @($key)
+            [void]$keys.Add(($full -join '.'))
+        }
+    }
+    return $keys
+}
+
+$contentRoot = Join-Path $RepoRoot 'Content'
+$csFiles = Get-ChildItem $contentRoot -Recurse -Filter '*.cs'
+$classRegex = [regex]'public\s+(?:abstract\s+|sealed\s+)?class\s+(\w+)\s*:\s*(ModItem|ModNPC|ModProjectile|ModTile|ModBuff)'
+$classes = New-Object System.Collections.Generic.List[object]
+foreach ($file in $csFiles) {
+    $text = [IO.File]::ReadAllText($file.FullName)
+    foreach ($m in $classRegex.Matches($text)) {
+        $classes.Add([pscustomobject]@{
+            Name = $m.Groups[1].Value
+            Kind = $m.Groups[2].Value
+            Path = $file.FullName
+            Dir  = $file.DirectoryName
+            Text = $text
+        })
+    }
+}
+Add-Check 'Content classes' "found $($classes.Count) ModItem/NPC/Projectile/Tile/Buff classes"
+
+# 1. Release metadata
+$buildPath = Join-Path $RepoRoot 'build.txt'
+if (-not (Test-Path $buildPath)) {
+    Add-Failure 'build.txt missing'
+}
+else {
+    $buildText = [IO.File]::ReadAllText($buildPath)
+    if ($buildText -notmatch '(?m)^version\s*=\s*\d+\.\d+\.\d+') {
+        Add-Failure 'build.txt missing valid version'
+    }
+    else {
+        $version = [regex]::Match($buildText, '(?m)^version\s*=\s*(\S+)').Groups[1].Value
+        Add-Check 'Version' "build.txt version=$version"
+    }
+}
+foreach ($required in @('description.txt', 'description_workshop.txt', 'icon.png', 'icon_small.png')) {
+    $p = Join-Path $RepoRoot $required
+    if (-not (Test-Path $p)) {
+        Add-Failure "Missing release file: $required"
+    }
+    elseif ((Get-Item $p).Length -lt 60) {
+        Add-Failure "Release file too small: $required"
+    }
+}
+$descPath = Join-Path $RepoRoot 'description.txt'
+if (Test-Path $descPath) {
+    $desc = [IO.File]::ReadAllText($descPath)
+    if ($desc -match 'Modify this file') {
+        Add-Failure 'description.txt still has template placeholder'
+    }
+}
+$workshopPath = Join-Path $RepoRoot 'description_workshop.txt'
+if (Test-Path $workshopPath) {
+    $wd = [IO.File]::ReadAllText($workshopPath)
+    if ($wd -match 'This description will show up') {
+        Add-Failure 'description_workshop.txt still has template placeholder'
+    }
+}
+
+# 2. HJSON key parity
+$enPath = Join-Path $RepoRoot 'Localization\en-US_Mods.Veilward.hjson'
+$zhPath = Join-Path $RepoRoot 'Localization\zh-Hans_Mods.Veilward.hjson'
+if (-not (Test-Path $enPath) -or -not (Test-Path $zhPath)) {
+    Add-Failure 'Missing localization hjson files'
+}
+else {
+    $enKeys = Parse-HjsonKeys $enPath
+    $zhKeys = Parse-HjsonKeys $zhPath
+    $missingZh = @($enKeys | Where-Object { -not $zhKeys.Contains($_) })
+    $missingEn = @($zhKeys | Where-Object { -not $enKeys.Contains($_) })
+    if ($missingZh.Count -gt 0) {
+        Add-Failure "zh-Hans missing $($missingZh.Count) keys, e.g. $($missingZh[0])"
+    }
+    if ($missingEn.Count -gt 0) {
+        Add-Failure "en-US missing $($missingEn.Count) keys, e.g. $($missingEn[0])"
+    }
+    if ($missingZh.Count -eq 0 -and $missingEn.Count -eq 0) {
+        Add-Check 'Localization key parity' "en-US=$($enKeys.Count), zh-Hans=$($zhKeys.Count), diff=0"
+    }
+
+    # 3. Content localization presence
+    $missingLoc = New-Object System.Collections.Generic.List[string]
+    foreach ($c in $classes) {
+        if ($c.Kind -ne 'ModItem' -and $c.Kind -ne 'ModNPC' -and $c.Kind -ne 'ModTile') { continue }
+        if ($c.Name -eq 'TrialSigilBase') { continue }
+        if ($c.Kind -eq 'ModItem') {
+            $k = "Items.$($c.Name).DisplayName"
+            if (-not $enKeys.Contains($k) -or -not $zhKeys.Contains($k)) { $missingLoc.Add($k) }
+        }
+        elseif ($c.Kind -eq 'ModNPC') {
+            $k = "NPCs.$($c.Name).DisplayName"
+            if (-not $enKeys.Contains($k) -or -not $zhKeys.Contains($k)) { $missingLoc.Add($k) }
+        }
+        elseif ($c.Kind -eq 'ModTile') {
+            $prefix = "Tiles.$($c.Name)."
+            $enHas = @($enKeys | Where-Object { $_.StartsWith($prefix) }).Count -gt 0
+            $zhHas = @($zhKeys | Where-Object { $_.StartsWith($prefix) }).Count -gt 0
+            if (-not $enHas -or -not $zhHas) { $missingLoc.Add($prefix + '*') }
+        }
+    }
+    if ($missingLoc.Count -gt 0) {
+        Add-Failure "Missing $($missingLoc.Count) content localization keys, e.g. $($missingLoc[0])"
+    }
+    else {
+        Add-Check 'Content localization coverage' 'all ModItem/ModNPC/ModTile have en-US and zh-Hans entries'
+    }
+}
+
+# 4. Textures and boss heads
+$missingTex = New-Object System.Collections.Generic.List[string]
+foreach ($c in $classes) {
+    if ($c.Name -eq 'TrialSigilBase') { continue }
+    $png = Join-Path $c.Dir ($c.Name + '.png')
+    if (-not (Test-Path $png)) {
+        if ($c.Text -notmatch 'override\s+string\s+Texture') {
+            $missingTex.Add("$($c.Name) ($($c.Kind))")
+        }
+    }
+}
+foreach ($file in $csFiles) {
+    $text = [IO.File]::ReadAllText($file.FullName)
+    if ($text -notmatch '\[AutoloadBossHead\]') { continue }
+    $name = $file.BaseName
+    $head = Join-Path $file.DirectoryName ($name + '_Head_Boss.png')
+    if (-not (Test-Path $head)) {
+        $missingTex.Add("$name _Head_Boss.png")
+    }
+}
+if ($missingTex.Count -gt 0) {
+    Add-Failure "Missing $($missingTex.Count) textures/boss heads, e.g. $($missingTex[0])"
+}
+else {
+    Add-Check 'Textures and boss heads' 'no missing assets'
+}
+
+# 5. Placeholder scan
+$scanFiles = @()
+$scanFiles += Get-ChildItem $contentRoot -Recurse -Filter '*.cs'
+$scanFiles += Get-ChildItem (Join-Path $RepoRoot 'Systems') -Recurse -Filter '*.cs'
+$scanFiles += Get-ChildItem (Join-Path $RepoRoot 'Commands') -Recurse -Filter '*.cs'
+$scanFiles += Get-ChildItem (Join-Path $RepoRoot 'Configs') -Recurse -Filter '*.cs'
+$scanFiles += Get-Item $descPath, $workshopPath -ErrorAction SilentlyContinue
+$placeholders = New-Object System.Collections.Generic.List[string]
+foreach ($file in $scanFiles) {
+    $text = [IO.File]::ReadAllText($file.FullName)
+    if ($text -match 'Modify this file|TBD-Test|TODO|FIXME') {
+        $placeholders.Add($file.Name)
+    }
+}
+if ($placeholders.Count -gt 0) {
+    Add-Failure "Placeholder markers found: $($placeholders -join ', ')"
+}
+else {
+    Add-Check 'Placeholder scan' 'no TODO/FIXME/TBD-Test/template placeholders'
+}
+
+# Summary
+Write-Output '=== Veilward QA Check ==='
+foreach ($line in $script:CheckResults) {
+    Write-Output $line
+}
+if ($script:FailList.Count -gt 0) {
+    Write-Output ''
+    Write-Output 'FAILURES:'
+    foreach ($f in $script:FailList) {
+        Write-Output "- $f"
+    }
+    exit 1
+}
+Write-Output ''
+Write-Output 'QA_RESULT=PASS'
+exit 0

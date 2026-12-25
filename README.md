@@ -1,0 +1,85 @@
+# Veilward / 织命之幕
+
+A conventional Terraria content expansion for tModLoader built around the threads of fate. All content uses the four vanilla classes (Melee, Ranged, Magic, Summon) with standard items, biomes, town NPCs, bosses and events.
+
+## Current Status
+
+- Version: **0.8.0 Beta** (`build.txt`)
+- Content: 16 main bosses, 6 minibosses, 5 town NPCs, 3 biomes/structures, 5 events/challenges, 170+ items
+- Localization: `en-US` and `zh-Hans`
+- Automated QA: `tools/qa_check.ps1`
+- Full status and next steps: `docs/22_DEV_STATUS.md`
+
+## Repository Layout
+
+```text
+Veilward.cs                 Mod entry, packet handlers
+Content/Items/              Weapons, armor, accessories, consumables, materials, placeables, vanity
+Content/NPCs/               Bosses, minibosses, enemies, town NPCs
+Content/Projectiles/        Projectiles and minions
+Content/Tiles/              Tiles and furniture/trophy tiles
+Systems/Biomes/             Mod biomes and tile counters
+Systems/Events/             Mothfall, Silkstorm, Unraveling Tide, Loomquake, Weft Trials
+Systems/Progression/        World progress flags and Boss Checklist integration
+Systems/WorldGen/           Gossamer Reach, Loom Sanctum, Unwoven Depths, The Tapestry
+Localization/               en-US and zh-Hans HJSON files
+docs/                       Design, balance, QA and release documentation
+tools/                      QA helper scripts
+```
+
+## Build
+
+Close the tModLoader client, then run from the mod source directory:
+
+```powershell
+dotnet build Veilward.csproj -c Debug -v:minimal -nologo
+```
+
+The built mod is written to `tModLoader/Mods/Veilward.tmod`.
+
+Temporary-save-dir build and dedicated-server smoke test:
+
+```powershell
+dotnet build Veilward.csproj -c Debug -v:minimal -nologo "-p:ExtraBuildModFlags=-tmlsavedirectory C:\path\to\temp"
+dotnet "D:\Steam\steamapps\common\tModLoader\tModLoader.dll" -server -nosteam -tmlsavedirectory "C:\path\to\temp"
+```
+
+## QA
+
+Run the static QA checks:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\qa_check.ps1
+```
+
+The script checks release metadata, localization key parity, content localization coverage, missing textures/boss heads and placeholder markers. HJSON syntax is also validated during the build/test workflow.
+
+## Developer Commands
+
+Use `/vtest` in chat (singleplayer host or server console with a player) for fast testing:
+
+```text
+/vtest kit
+/vtest gear | gear2 .. gear16
+/vtest boss | boss2 .. boss16
+/vtest progress | progress2 .. progress16
+/vtest stalker | mimic | knight | matriarch | echo | prime
+/vtest weaver | mothkeeper | spindlewright | archivist | returned
+/vtest mothfall | silkstorm | tide | loomquake
+/vtest weft | weft2 | weft3 | weft4 | weft5
+/vtest reach | sanctum | depths | tapestry
+```
+
+## Documentation
+
+Key documents:
+
+- `docs/20_ROADMAP_RELEASE.md` - milestone and batch progress
+- `docs/22_DEV_STATUS.md` - current implementation inventory and next steps
+- `docs/19_QA_ACCEPTANCE.md` - QA acceptance checklist and automated results
+- `docs/17_BALANCE_NUMBERS.md` - current balance baseline
+- `docs/23_WORKSHOP_PAGE.md` - Steam Workshop page draft and release checklist
+
+## Credits
+
+Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic; this mod is not affiliated with Re-Logic.

@@ -15,7 +15,7 @@
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
 | M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 接近完成（H1–H5、2 Mini、Archivist、Silkstorm/Unraveling Tide 已实现；余常规敌人与美术/平衡） |
 | M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 主线 + NPC + Tapestry + 6 Mini + GreatLoomCore + Loomquake + Weft Trials + 正式竞技场/浮岛敌人与植被完成（余 M7 美术/平衡/验收收尾） |
-| M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
+| M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 进行中（v0.8.0 Beta：发布元数据/图标/自动化 QA 已落地，余实机验收、正式美术/音效与平衡微调） |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
 
 ---
@@ -383,6 +383,16 @@
 - 创意工坊页面准备。
 
 发布版本：0.8.x Beta（Workshop 可先发布测试版/私密测试）。
+
+### 9.1 M7 第一批（9A，v0.8.0 Beta 发布准备）
+- [x] `build.txt` 升级到 `0.8.0`，补齐 `description.txt` 与 `description_workshop.txt`；
+- [x] 生成正式 `icon.png`（80×80）与 `icon_small.png`（30×30）；
+- [x] 新增 `README.md`、`docs/23_WORKSHOP_PAGE.md`（Workshop 页面与更新日志/发布清单）；
+- [x] 新增 `tools/qa_check.ps1` 自动化静态 QA 并通过；
+- [x] 重写 `docs/19_QA_ACCEPTANCE.md` 为常规化验收清单与自动化结果；
+- [x] 重写 `docs/17_BALANCE_NUMBERS.md` 移除历史 Weave/Oath/Sigil 描述并对齐当前 Boss/Mini 数值；
+- [x] 中英文本地化 926 键对齐、内容类本地化覆盖、贴图/Boss 头部图标、无占位符检查全部通过；
+- [ ] M7 后续：数值实机验证与微调、正式美术/音效、多人/专用服务器全流程验收、Workshop 上传。
 
 ---
 

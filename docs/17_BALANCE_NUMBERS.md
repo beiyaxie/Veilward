@@ -1,6 +1,6 @@
 # Veilward 数值与平衡基准
 
-> 状态：v0.1 数值草案。所有数值标记为 `TBD-Test`，需在实现后通过试玩调整，不能直接当最终平衡。
+> 状态：v0.8.0 Beta 数值基线。已完成代码静态核对；真实 TTK/DPS 与多人缩放仍待 M7 集中实机验证后微调。
 
 ---
 
@@ -9,139 +9,117 @@
 | 阶段 | 玩家目标生命 | 玩家目标防御 | 目标持续 DPS | 说明 |
 |---|---:|---:|---:|---|
 | 开局 Pre-HM | 100～140 | 0～8 | 25～45 | 基础武器/饰品 |
-| 早期 Pre-HM（P1） | 140～180 | 6～14 | 45～80 | 第一套 Weave 装备 |
+| 早期 Pre-HM（P1） | 140～180 | 6～14 | 45～80 | 第一套 Boss 装备 |
 | 中期 Pre-HM（P2） | 180～240 | 12～22 | 80～140 | 洞穴/地下探索 |
 | 后期 Pre-HM（P3/P4） | 240～320 | 18～32 | 140～240 | WoF 前 |
 | 早期 HM（H1） | 300～380 | 30～45 | 240～420 | 新三矿/过渡 |
 | 中期 HM（H2/H3） | 380～500 | 42～65 | 420～780 | 机械后/世花前 |
 | 后期 HM（H4/H5） | 500～650 | 60～90 | 750～1,300 | 石巨人/月前 |
 | Post-ML 前期（PM1/PM2） | 600～750 | 80～120 | 1,300～2,400 | 月后天界 |
-| Post-ML 中期（PM3/PM4） | 700～900 | 110～150 | 2,300～4,000 | Tapestry 深层 |
+| Post-ML 中期（PM3/PM4） | 700～900 | 110～150 | 2,300～4,000 | 命织天幕 |
 | 终局（PM5–PM7） | 800～1,000 | 140～200 | 4,000～7,000 | 终局构筑 |
 
 ---
 
-## 2. Boss 目标生命/TTK（普通模式草案）
+## 2. 主线 Boss 当前生命值（与代码一致）
 
-| Boss | 目标生命 | 目标 TTK | 备注入场阶段 |
-|---|---:|---:|---|
-| P1 Mothlight Matron | 1,800 | 45～70 秒 | 开局教学 |
-| P2 The Needlefang | 3,600 | 60～90 秒 | 洞穴 |
-| P3 Loomwarden | 6,000 | 70～110 秒 | Pre-HM 后段 |
-| P4 The Unraveling Hand | 9,500 | 80～130 秒 | Pre-HM 终段 |
-| H1 Spindle Wraith | 18,000 | 70～120 秒 | HM 入门 |
-| H2 The Spoolwyrm | 30,000 | 80～140 秒 | HM 中段 |
-| H3 The Frayed Choir | 46,000 | 90～150 秒 | HM 中后段 |
-| H4 Stitchwork Colossus | 65,000 | 90～160 秒 | HM 后段 |
-| H5 The Unraveling Herald | 95,000 | 100～170 秒 | HM 终段 |
-| PM1 Loomguard Ascendant | 200,000 | 100～160 秒 | 月后起点 |
-| PM2 Mothqueen Ascendant | 290,000 | 100～170 秒 | 月后前段 |
-| PM3 The Spindle of Stars | 380,000 | 110～180 秒 | 月后中段 |
-| PM4 The Frayed Oracle | 500,000 | 110～180 秒 | 月后中段 |
-| PM5 Echo of the Unraveler | 620,000 | 120～190 秒 | 月后后段 |
-| PM6 The Unwoven King | 850,000 | 130～200 秒 | 终局前 |
-| PM7 The Unraveler | 1,600,000 | 180～300 秒 | 终局多阶段 |
+| Boss | 当前生命 | 接触伤害 | 防御 | 目标 TTK（Normal） |
+|---|---:|---:|---:|---|
+| P1 Mothlight Matron | 1,800 | 22 | 4 | 45～70 秒 |
+| P2 The Needlefang | 3,600 | 28 | 6 | 60～90 秒 |
+| P3 Loomwarden | 6,000 | 32 | 8 | 70～110 秒 |
+| P4 The Unraveling Hand | 9,500 | 36 | 10 | 80～130 秒 |
+| H1 Spindle Wraith | 18,000 | 42 | 15 | 70～120 秒 |
+| H2 The Spoolwyrm | 30,000 | 45 | 18 | 80～140 秒 |
+| H3 The Frayed Choir | 46,000 | 48 | 22 | 90～150 秒 |
+| H4 Stitchwork Colossus | 65,000 | 52 | 28 | 90～160 秒 |
+| H5 The Unraveling Herald | 95,000 | 58 | 32 | 100～170 秒 |
+| PM1 Loomguard Ascendant | 200,000 | 85 | 40 | 100～160 秒 |
+| PM2 Mothqueen Ascendant | 290,000 | 90 | 45 | 100～170 秒 |
+| PM3 The Spindle of Stars | 380,000 | 95 | 50 | 110～180 秒 |
+| PM4 The Frayed Oracle | 500,000 | 100 | 55 | 110～180 秒 |
+| PM5 Echo of the Unraveler | 620,000 | 105 | 60 | 120～190 秒 |
+| PM6 The Unwoven King | 850,000 | 115 | 65 | 130～200 秒 |
+| PM7 The Unraveler | 1,600,000 | 130 | 75 | 180～300 秒 |
 
-- 以上为 Normal 模式基准；Expert/Master 按原版/本模组规则缩放；
-- 多人生命值按 `13_DROPS_SPAWN_RATES` 与 tModLoader 标准缩放，测试后锁定；
-- 实际血量以 Boss 文档为准，允许 ±15% 测试调整。
-
----
-
-## 3. 伤害/防御计算约定
-
-- 所有伤害类型使用 tModLoader 标准 `DamageClass`（Melee/Ranged/Magic/Summon，Plus 通用/Weave 不使用独立职业）；
-- 防御减伤按原版公式，不额外叠加过强隐藏减伤；
-- 玩家减伤（DR）上限默认 60%，不允许 Oath/Sigil 无脑叠到 90%+；
-- Weave 爆发伤害必须受对应武器伤害类型/通用伤害加成，且设内建间隔；
-- DoT/持续伤害不允许同屏无限叠加；
-- 每次攻击的织痕施加、引爆、张力获取必须有冷却或内置计时；
-- 反弹/吸血类效果需测试不无限循环；
-- 同一物品不提供多个超出预算的独立乘区。
+- 以上为 Normal 模式基础值；Expert/Master 通过 `ApplyDifficultyAndPlayerScaling` 与原版/模组伤害倍率缩放；
+- 允许在实机测试后做 ±15% 生命或伤害微调，并同步更新本表与 Boss 文档。
 
 ---
 
-## 4. 职业预算
+## 3. Mini-boss 当前生命值
 
-### 4.1 四职业通用
-- 每个阶段至少 1 把四职业可用武器；
+| Mini-boss | 当前生命 | 定位 |
+|---|---:|---|
+| Gossamer Stalker | 1,000 | Pre-HM 早期突袭 |
+| Spool Mimic | 800 | Loom Sanctum 宝箱陷阱 |
+| Stitchbound Knight | 14,000 | HM 开场精英 |
+| Needlewing Matriarch | 9,000 | HM 空中精英 |
+| Frayed Echo | 15,000 | Post-ML 命织天幕回响 |
+| Loomguard Prime | 24,000 | Post-ML 圣所构装精英 |
+
+---
+
+## 4. 职业与武器约定
+
+- 仅使用四种原版职业（Melee / Ranged / Magic / Summon），不新增职业、资源条或强制系统；
+- 每个主线 Boss 提供 5 把武器，覆盖四职业 + 1 把共享/特殊武器；
 - 单目标 DPS 差距控制在 ±20% 内，范围/辅助职业允许特殊定位但不可全面取代；
-- 近战生存/远程安全/魔法资源/召唤自动化各自有明确权衡；
-- Weave 武器不作为唯一输出答案；
-- Oath/Sigil 不能极端放大单一职业。
-
-### 4.2 武器特殊效果预算
-- 追踪弹：单发伤害降低；同屏追踪弹上限；
-- 穿透：按穿透数量衰减伤害或限制穿透数；
-- 多弹幕：总 DPS 不超过同阶段非多弹幕基准 1.25 倍；
-- 召唤物：数量上限/伤害分配遵循原版召唤槽规则；
-- 范围伤害：单体 DPS 降低 10%～30%；
-- 吸血：总回复量上限，Boss 战限制；
-- 防御/无敌：冷却长于无敌持续时间，禁止无限无敌。
+- 追踪弹单发伤害降低并限制同屏数量；多弹幕总 DPS 不超过同阶段非多弹幕基准 1.25 倍；
+- 召唤物遵循原版召唤槽规则；
+- 不保留 Weave/Oath/Sigil 机制、隐藏乘区或额外强制玩法。
 
 ---
 
-## 5. Oath / Sigil 预算
+## 5. 饰品预算
 
-- Oath 提供明显代价，不能纯增益压过其他选择；
-- 单个 Oath 强度目标：总输出/生存提升 10%～25%，带明确代价；
-- Sigil 单个强度目标：总输出/生存提升 3%～8%；
-- 同时装备 2～3 个 Sigil 总增益控制在 15%～25%；
-- 所有百分比乘区要测试叠加，避免 >100% 伤害提升；
-- 切换 Oath/Sigil 不允许在 Boss 战/事件中生效；
-- Oath/Sigil 不能锁死唯一通关构筑。
+- 单件常规输出饰品提供约 4%～12% 全职业或分职业伤害加成，并搭配防御/移速/功能属性；
+- 示例：`Echo Core Band` 全职业 +8%、防御 +4、移速 +8%；`Weftbound Emblem` 全职业 +12%、防御 +6、移速 +10%；`UnravelersTear` 全职业 +10%；
+- 不设置唯一最优、覆盖全部构筑的万能饰品；
+- 不允许无限无敌、无限回血或无冷却高倍率爆发循环。
 
 ---
 
-## 6. 经济与掉落预算
+## 6. 事件 / 试炼基准
 
-- Boss 主材料：Normal 4、Expert/Master 6（宝藏袋额外 +2）；
+| 事件 / 挑战 | 波次 / 结构 | 建议进度 | 主要奖励 |
+|---|---|---|---|
+| Mothfall | 环境事件 | Pre-HM | 蛾落之翼、材料 |
+| Silkstorm | 3 波基础 | Pre-HM 中后期 | 丝暴线轴、材料 |
+| Unraveling Tide | 5 波 + 事件精英 | HM 中期 | 潮缚纬线、Tide 装备 |
+| Loomquake | 4 波 × 45 秒 | Post-ML 中期 | 震线、命织丝、星纬，概率织机核心 |
+| Weft Trials Tier 1–5 | 每阶 3 个 Boss 回响 | PM1 后逐步解锁 | 试炼纬线、星纬、震线，Tier 5 首通纬缚徽记 |
+
+- Weft Trials 回响生命倍率：T1 55% / T2 50% / T3 45% / T4 40% / T5 30%；
+- 试炼击杀不推进主线进度、不掉主线材料；离开场地 > 4200 像素或全员死亡失败，无持久惩罚；
+- 事件与试炼失败不惩罚存档或金币。
+
+---
+
+## 7. 经济与掉落预算
+
+- Boss 主材料：Normal 4～6、Expert/Master 6～8，随队伍人数略增；
 - 1 次 Boss 击杀材料 ≥ 制作 1 把武器或 1 件护甲；
-- 稀有掉落率：5%～20% 为主；50% 以下不用于主线唯一；
-- 普通敌人材料掉率：常见 33%～50%，进阶 10%～20%，稀有 2%～5%；
-- 商店价格建议：
-  - Pre-HM 普通：50 铜～5 金；
-  - HM：5～30 金；
-  - Post-ML：1～10 铂金；
-  - 关键合成材料不售卖唯一来源；
-- 事件重复奖励只能带来适量材料，不制造无限金币漏洞；
-- 不设置需要数百万金币的唯一门槛。
+- 稀有掉落率以 5%～25% 为主，主线唯一材料不放在低概率掉落；
+- 商店价格：Pre-HM 50 铜～5 金；HM 5～30 金；Post-ML 1～10 铂金；
+- 事件重复奖励提供适量材料，不制造无限金币漏洞。
 
 ---
 
-## 7. 事件/试炼难度基准
+## 8. 难度模式与配置
 
-| 事件 | 波次 | 建议 DPS 需求 | 奖励强度 |
-|---|---:|---|---|
-| Mothfall | 环境 | 低 | 少量材料/时装 |
-| Silkstorm | 3 波 | Pre-HM 中后期 | 早期材料 |
-| Unraveling Tide | 5 波 | HM 中期 | HM Sigil 材料 |
-| Loomquake | 4 波 | Post-ML 中期 | Post-ML 材料 |
-| Weft Trials Tier 1–5 | 2～4 Boss/波 | 逐 Tier 提升 | 额外/时装/记录 |
-
-- Weft Trials 不要求高于当前主线进度装备才能通过；
-- Tier 5 可设计为终极挑战，但不锁唯一主线奖励；
-- 事件失败不惩罚存档/金币。
+- 支持原版 Classic / Expert / Master；不新增强制独立难度层；
+- 服务器配置可关闭世界生成（`GenerateGossamerReach`、`GenerateLoomSanctum`、`GenerateUnwovenDepths`、`GenerateTapestry`）与事件/试炼（`EnableMothfall`、`EnableSilkstorm`、`EnableUnravelingTide`、`EnableLoomquake`、`EnableWeftTrials`）；
+- 配置开关不影响已生成存档内容与已有记录。
 
 ---
 
-## 8. 难度模式
-
-- v1.0 不新增强制独立难度层（如 Revengeance/Death）；
-- 支持原版 Classic/Expert/Master；Boss 的 Expert/Master 差异：
-  - 生命/伤害按标准缩放；
-  - 额外阶段/招式仅在关键 Boss 增加；
-  - 不强制把全部 Boss 做成完全不同的高难版本；
-- 服务器配置可提供 `WeaveAssist` 或降低刷取选项，但不替代原版难度。
-
----
-
-## 9. 待测试项
+## 9. M7 待验证项
 
 - [ ] 每个 Boss 实际 TTK 与玩家装备曲线；
 - [ ] 四职业在每阶段 DPS 差距；
-- [ ] Oath/Sigil 组合是否有唯一最优解；
-- [ ] 事件波次压力；
-- [ ] 多人缩放难度；
+- [ ] 饰品叠加是否出现唯一最优解；
+- [ ] 事件波次压力与奖励效率；
+- [ ] 多人缩放难度与掉落分配；
 - [ ] 材料消耗与刷取时间；
 - [ ] 数值表与 `06_ITEMS`、`07_WEAPONS_ARMOR`、`11_RECIPES`、`13_DROPS_SPAWN_RATES` 一致。

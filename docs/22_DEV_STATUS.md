@@ -13,7 +13,7 @@
 | M5 Hardmode 主线 H1–H5 | 完成 | Spindle Wraith、The Spoolwyrm、The Frayed Choir、Stitchwork Colossus、The Unraveling Herald；Unwoven Depths；Spindlewright；H1–H5 全部装备、收藏品、BossChecklist |
 | M5 Hardmode 收尾 | 基本完成 | M3 Stitchbound Knight、M4 Needlewing Matriarch、Archivist 城镇 NPC、Unraveling Tide 5 波事件、Tidecaller、Tide Herald |
 | M6 Post-Moon Lord | 完成（原型闭环） | PM1–PM7、5 城镇 NPC、6 Mini、命织浮岛/GreatLoomCore、Loomquake、Weft Trials、正式竞技场与浮岛敌人/植被全部完成 |
-| M7 Beta 收尾 | 未开始 | 平衡、正式美术/音频、完整 QA、工坊发布 |
+| M7 Beta 收尾 | 进行中（v0.8.0 Beta） | 发布元数据/图标/描述/README/Workshop 页面草案与自动化 QA 已落地；余实机验收、正式美术/音频、平衡微调与上传 |
 
 ## 2. 内容清单
 
@@ -71,15 +71,21 @@
    - 每次批量：设计文档 → 代码/资源 → 本地化 → 临时目录构建 → 服务器 + BossChecklist 冒烟 → 真实 `Veilward.tmod` 构建 → 文档/路线图 → 本地提交（网络恢复时推送）。
    - 网络不稳定时先本地提交积累，不阻塞内容开发。
 
+### 发布与自动化 QA（M7 9A）
+- 版本：`build.txt` = `0.8.0`；`description.txt`、`description_workshop.txt`、`icon.png`（80×80）、`icon_small.png`（30×30）已补齐；
+- `tools/qa_check.ps1`：`QA_RESULT=PASS`（版本号、本地化键 926/926 对齐、内容本地化覆盖、贴图/Boss 头图、占位符扫描）；
+- 新增 `README.md`、`docs/23_WORKSHOP_PAGE.md`；`docs/17_BALANCE_NUMBERS.md`、`docs/19_QA_ACCEPTANCE.md` 已更新到常规化 v0.8.0 基线。
+
 ## 4. 当前已知限制 / 待办
 
 - 部分旧设计文档仍含历史 Weave 描述，但对应已实现的 Boss 文档均已重写为常规化版本；
-- 所有美术/音效为原型占位，平衡数值尚未经过完整实战验证；
+- 所有美术/音效仍为原型占位，平衡数值尚未经过完整实机验证；
 - PM2–PM7 召唤物已同时支持织机圣所祭坛与命织浮岛 `GreatLoomCore` 附近使用；
-- Weft Trials 试炼回响仅保护主线 Boss 本体不掉主线进度/掉落，Boss 召唤的小怪未单独屏蔽普通掉落（原型阶段可接受）。
+- Weft Trials 试炼回响仅保护主线 Boss 本体不掉主线进度/掉落，Boss 召唤的小怪未单独屏蔽普通掉落（原型阶段可接受）；
+- 多人/专用服务器完整实机验收与 Workshop 上传尚未执行。
 
 ## 5. 下一步（按顺序）
 
-1. M7 平衡：回顾各阶段数值、掉落、配方、Boss 实战节奏，补齐调试命令与文档；
-2. 正式美术/音效替换与本地化补全；
-3. 完整验收（单人/多人/专用服务器 + 常用模组兼容）、Workshop 发布准备。
+1. M7 平衡与实机抽测：Boss TTK/四职业 DPS/掉落与配方核对，按结果微调；
+2. 正式美术/音效替换与本地化细节检查；
+3. 完整验收记录（单人/多人/专用服务器 + 常用模组兼容）与 Workshop 测试版上传。

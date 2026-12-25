@@ -3,7 +3,7 @@
 > 项目：Veilward（中文名：织命之幕）  
 > 仓库：`https://github.com/beiyaxie/Veilward`  
 > 本地开发目录：`ModSources/Veilward`  
-> 草案状态：v0.1 常规化方向设计文档  
+> 当前版本：v0.8.0 Beta（常规化方向设计文档）  
 > 文档语言：中文正文 + 英文内部 ID / 英文名称 / 中文名称
 
 ---
@@ -66,6 +66,8 @@
 | `19_QA_ACCEPTANCE.md` | 验收标准、测试矩阵、性能/多人/存档/本地化测试 |
 | `20_ROADMAP_RELEASE.md` | 里程碑、批次实现顺序、版本号、创意工坊发布计划 |
 | `21_CREDITS_LICENSES.md` | 美术/音乐/音效/代码来源、授权、署名、占位资源清单 |
+| `22_DEV_STATUS.md` | 当前开发状态、实现清单、架构约定与下一步 |
+| `23_WORKSHOP_PAGE.md` | Steam Workshop 页面内容、更新日志与发布检查清单 |
 
 ### 模板
 

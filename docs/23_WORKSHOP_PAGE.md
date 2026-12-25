@@ -1,0 +1,82 @@
+# Veilward Steam Workshop 页面与发布清单
+
+> 状态：v0.8.0 Beta 发布准备。`description_workshop.txt` 为最终上传文本，本文件同步保存副本与发布检查项。
+
+---
+
+## 1. Workshop 简介（与 `description_workshop.txt` 同步）
+
+### 标题
+Veilward / 织命之幕
+
+### 正文
+
+```bbcode
+[h1]Veilward / 织命之幕[/h1]
+[b]A conventional Terraria content expansion woven around the threads of fate.[/b]
+
+Veilward adds a complete progression line for the four vanilla classes - Melee, Ranged, Magic and Summon - without custom classes, resource bars, or mandatory menus. Everything is built from standard Terraria weapons, armor, accessories, biomes, NPCs, bosses and events.
+
+[h2]Content[/h2]
+[list]
+[*][b]16 main bosses[/b] - 4 Pre-Hardmode (P1-P4), 5 Hardmode (H1-H5) and 7 Post-Moon Lord (PM1-PM7), each with a summon item, 5 weapons, an accessory, optional armor, trophy, mask and Boss Checklist entry.
+[*][b]6 minibosses[/b] - Gossamer Stalker, Spool Mimic, Stitchbound Knight, Needlewing Matriarch, Frayed Echo and Loomguard Prime.
+[*][b]5 town NPCs[/b] - The Weaver, Mothkeeper, Spindlewright, The Archivist and The Returned.
+[*][b]3 biomes and structures[/b] - Gossamer Reach, the underground Unwoven Depths and Loom Sanctum, and the sky island The Tapestry with the Great Loom arena.
+[*][b]Events and challenges[/b] - Mothfall, Silkstorm, Unraveling Tide, Loomquake and the 5-tier Weft Trials with best-time records and rewards.
+[*][b]170+ items[/b] - weapons, armor, accessories, materials, summon items, trophies and masks.
+[/list]
+
+[h2]Progression[/h2]
+Start in Gossamer Reach and defeat the Mothlight Matron, descend through the caverns and Loom Sanctum, face the Unraveling Hand to open Hardmode, explore the Unwoven Depths and its five Hardmode bosses, then challenge the Moon Lord and The Unraveling Herald to unlock The Tapestry. From there, climb through PM1-PM7 and test your build in the Weft Trials.
+
+[h2]Multiplayer and Configuration[/h2]
+Boss summons, events and trials are server-authoritative and synchronized for multiplayer. World generation, event toggles and trial toggles can be configured in the server config.
+
+[h2]Localization[/h2]
+English (en-US) and Simplified Chinese (zh-Hans) are included.
+
+[h2]Compatibility and Testing[/h2]
+Boss Checklist integration is included. Developer test commands (/vtest) are available to singleplayer hosts and server operators for jumping directly to bosses, gear, events and trials.
+
+[h2]Status[/h2]
+Version 0.8.0 Beta. All main content is implemented; visual and audio assets are still prototype-quality and will be refined toward 1.0.0. Balance feedback is welcome.
+
+[h2]Credits[/h2]
+Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic; this mod is not affiliated with Re-Logic.
+```
+
+### 建议标签
+`Content`, `Bosses`, `Items`, `NPCs`, `World Generation`
+
+---
+
+## 2. 发布文件检查清单
+
+- [x] `build.txt`：`displayName = Veilward`、`author = beiyaxie`、`version = 0.8.0`
+- [x] `description.txt`：Mod 浏览器简介，已移除模板占位
+- [x] `description_workshop.txt`：Steam 页面 BBCode，已移除模板占位
+- [x] `icon.png`：80×80 正式模组图标
+- [x] `icon_small.png`：30×30 小图标
+- [x] `tools/qa_check.ps1`：静态 QA 通过
+- [x] 本地中英文本地化：926 键对齐
+- [ ] 0.8.0 Beta 实机通测（单人/多人/服务器）通过后上传
+- [ ] Workshop 页面上传后核对标题、简介、图标、标签与版本号
+- [ ] 1.0.0 正式发布前替换正式美术/音效并再次运行全部 QA
+
+---
+
+## 3. 更新日志
+
+### 0.8.0 Beta（M7 第一批）
+- 发布元数据：更新 `build.txt` 为 `0.8.0`，补齐 `description.txt`、`description_workshop.txt` 与正式图标；
+- 新增 `README.md`、`docs/23_WORKSHOP_PAGE.md` 与发布检查清单；
+- 新增 `tools/qa_check.ps1` 自动化静态 QA：版本号、发布文件、本地化键对齐、内容本地化覆盖、贴图/Boss 头部图标与占位标记检查；
+- 同步更新 `docs/17_BALANCE_NUMBERS.md`、`docs/19_QA_ACCEPTANCE.md`、`docs/20_ROADMAP_RELEASE.md`、`docs/22_DEV_STATUS.md`；
+- M0–M6 全部内容原型已完成：16 主线 Boss、6 Mini、5 城镇 NPC、3 区域/结构、5 事件/挑战、170+ 物品。
+
+### M0–M6 摘要
+- M1–M2：模组框架、配置、世界进度、测试命令、BossChecklist 接入，移除实验性 Weave/Oath/Sigil 机制；
+- M3–M4：Gossamer Reach、P1–P4、Loom Sanctum、Spool Mimic、Silkstorm、The Weaver、Mothkeeper；
+- M5：H1–H5、Unwoven Depths、Spindlewright、Stitchbound Knight、Needlewing Matriarch、The Archivist、Unraveling Tide；
+- M6：PM1–PM7、The Tapestry、GreatLoomCore 正式竞技场、Frayed Echo、Loomguard Prime、The Returned、Loomquake、Weft Trials、命织天幕敌人与植被。
