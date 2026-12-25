@@ -49,15 +49,15 @@
 
 ### 2.3 The Unraveling Tide / 散线潮汐
 - 触发：击败 H2 后，在 Unwoven Depths 使用 `Tidecaller`（或自然触发，极低概率/仅未完成时）；
-- 结构：5 波敌人，波次间有短暂安全提示；
+- 结构：5 波敌人，每波 45 秒；波次间有状态提示；
 - 敌人：`Tide Frayed`、`Tide Spool`、`Tide Weaver`，第 5 波出现 `Tide Herald` 精英；
-- 机制：场地出现 2～3 个织线节点，连接/切断可削弱波次；
+- 机制：常规波次推进，无 Weave 节点依赖；波次敌人数量随波次提高，同屏有上限；
 - 奖励：
-  - 每波保底 `Unraveled Crystal` / `Frayed Silk`；
-  - 完成奖励 `Tidebound Weft` + Sigil 材料；
-  - 首次完成额外奖励；
+  - 敌人掉落 `Frayed Crystal` / `Frayed Silk` / `Spoolstone`；
+  - `Tide Herald` 必掉 `Tidebound Weft / 潮缚纬线`（1 个）与额外材料；
 - 冷却：1 个游戏日；服务器权威触发；
-- 失败/退出：事件结束，下次重新开始，不惩罚存档。
+- 当前实现（M5 收尾批次）：`UnravelingTideSystem`（5 波、状态存档/同步、`EnableUnravelingTide` 配置）+ `Tidecaller`（`1 线轴蠕鳞 + 5 散丝 + 3 散线晶`，秘银砧制作，散织深境使用，多人包 `PacketStartUnravelingTide`）+ 4 种潮汐敌人 + `TideBoltProjectile`，`/vtest tide` 可强制开始；
+- 失败/退出：事件超时或配置关闭时结束并清除事件敌人，不惩罚存档。
 
 ### 2.4 Loomquake / 织机震荡
 - 触发：击败 PM3 后，在 Tapestry/Great Loom 使用 `Loom Pulse`；

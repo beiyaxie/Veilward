@@ -30,5 +30,8 @@ namespace Veilward.Configs
 
 		[DefaultValue(2)]
 		public int UnwovenDepthsPatchCount { get; set; }
+
+		[DefaultValue(true)]
+		public bool EnableUnravelingTide { get; set; }
 	}
 }

@@ -4,6 +4,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Veilward.Content.NPCs.Bosses;
 using Veilward.Content.NPCs.Minibosses;
+using Veilward.Systems.Events;
 using Veilward.Systems.Progression;
 
 namespace Veilward
@@ -21,6 +22,7 @@ namespace Veilward
 		public const byte PacketSpawnStitchworkColossus = 10;
 		public const byte PacketSpawnUnravelingHerald = 11;
 		public const byte PacketSpawnStitchboundKnight = 12;
+		public const byte PacketStartUnravelingTide = 13;
 
 		public override void PostSetupContent()
 		{
@@ -278,6 +280,20 @@ namespace Veilward
 				{
 					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);
 				}
+			}
+			else if (packetType == PacketStartUnravelingTide)
+			{
+				if (Main.netMode != NetmodeID.Server)
+				{
+					return;
+				}
+
+				Player player = Main.player[whoAmI];
+				if (player == null || !player.active || player.dead)
+				{
+					return;
+				}
+				ModContent.GetInstance<UnravelingTideSystem>().ForceStart();
 			}
 		}
 	}

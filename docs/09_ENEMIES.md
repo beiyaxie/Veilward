@@ -48,10 +48,12 @@
 - 当前实现（M5 收尾批次）：`StitchboundKnight` + `StitchboundBladeProjectile` + `Stitchbound Sigil` 召唤物；`Stitchbound Plate` 可制作 `Stitchbound Buckler / 缚线圆盾`（防御 +6，全职业伤害 +4%）。
 
 #### M4 Needlewing Matriarch / 针翼主母
-- 出现：Gossamer Reach 夜间或 Silkstorm 事件；
-- 攻击：针翼风暴、俯冲、召唤 Needlewing Swarm、追踪毒针；
-- 机制：多只小型针翼可通过 Weave 连接传导伤害；
-- 掉落：`Moth Amber`、飞行饰品/材料、Silkstorm 召唤物线索。
+- 出现：Hardmode 夜晚的 Gossamer Reach 稀有的自然生成（约 2.5% 生成权重），或 `/vtest matriarch` 生成；Silkstorm 事件期间也可出现；
+- 生命值：9,000（随专家/大师缩放）、防御 16、接触 32；
+- 攻击：针翼风暴（10 枚 / 半血后 12 枚环形针羽）、俯冲冲刺（前摇后朝玩家直线冲刺）、召唤 2 只 Silkstorm Needlewing（同屏上限 4）；
+- 机制：常规前摇 + 粉尘/音效提示，无 Weave 依赖；半血后针羽环数量提升；
+- 掉落：`Matriarch Plume / 针翼主母翎羽`（必掉 1，饰品：远程伤害 +10%、远程暴击 +6%、移速 +8%）、`Moth Amber`（2～4）、`Gossamer Silk`（4～6）、`Frayed Crystal`（50%，1～2）；
+- 当前实现（M5 收尾批次）：`NeedlewingMatriarch` + `NeedlewingFeatherProjectile` + `MatriarchPlume`。
 
 #### M5 Frayed Echo / 散线残响
 - 出现：The Tapestry 随机遭遇或使用 `Echo Shard` 召唤；

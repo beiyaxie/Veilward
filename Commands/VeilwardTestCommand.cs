@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|stalker|mimic|knight|weaver|mothkeeper|spindlewright|archivist|mothfall|silkstorm|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|reach|sanctum|depths|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|stalker|mimic|knight|matriarch|weaver|mothkeeper|spindlewright|archivist|mothfall|silkstorm|tide|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|reach|sanctum|depths|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -65,6 +65,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<StitchboundPlate>(), 10);
 					GiveItem(player, ModContent.ItemType<TornTapestryPage>(), 5);
 					GiveItem(player, ModContent.ItemType<LoomCodex>(), 1);
+					GiveItem(player, ModContent.ItemType<Tidecaller>(), 5);
+					GiveItem(player, ModContent.ItemType<TideboundWeft>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -292,6 +294,15 @@ namespace Veilward.Commands
 					caller.Reply("Spawned Stitchbound Knight.", Color.LightGreen);
 					break;
 
+				case "matriarch":
+					int matriarchIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<NeedlewingMatriarch>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, matriarchIndex);
+					}
+					caller.Reply("Spawned Needlewing Matriarch.", Color.LightGreen);
+					break;
+
 				case "weaver":
 					int weaverIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<TheWeaver>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -336,6 +347,11 @@ namespace Veilward.Commands
 				case "silkstorm":
 					ModContent.GetInstance<SilkstormSystem>().ForceStart();
 					caller.Reply("Forced Silkstorm event to start.", Color.LightGreen);
+					break;
+
+				case "tide":
+					ModContent.GetInstance<UnravelingTideSystem>().ForceStart();
+					caller.Reply("Forced Unraveling Tide event to start.", Color.LightGreen);
 					break;
 
 				case "progress":

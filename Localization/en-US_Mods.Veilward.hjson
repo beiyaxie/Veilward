@@ -684,6 +684,21 @@ Items: {
 		DisplayName: Stitchbound Buckler
 		Tooltip: Increases defense by 6 and all class damage by 4%.
 	}
+
+	MatriarchPlume: {
+		DisplayName: Needlewing Matriarch's Plume
+		Tooltip: Increases ranged damage by 10%, ranged critical strike chance by 6% and movement speed by 8%.
+	}
+
+	Tidecaller: {
+		DisplayName: Tidecaller
+		Tooltip: Summons the Unraveling Tide when used in the Unwoven Depths. Consumed on use.
+	}
+
+	TideboundWeft: {
+		DisplayName: Tidebound Weft
+		Tooltip: A tide-bound thread dropped by the Tide Herald.
+	}
 }
 
 Projectiles: {
@@ -753,6 +768,8 @@ Projectiles: {
 	HeraldsWarpProjectile.DisplayName: Herald's Warp
 	HeraldEnvoyMinionProjectile.DisplayName: Herald's Envoy
 	StitchboundBladeProjectile.DisplayName: Stitchbound Blade
+	NeedlewingFeatherProjectile.DisplayName: Needlewing Feather
+	TideBoltProjectile.DisplayName: Tide Bolt
 }
 
 NPCs: {
@@ -777,6 +794,11 @@ NPCs: {
 	StitchRepairer.DisplayName: Stitch Repairer
 	TheUnravelingHerald.DisplayName: The Unraveling Herald
 	StitchboundKnight.DisplayName: Stitchbound Knight
+	NeedlewingMatriarch.DisplayName: Needlewing Matriarch
+	TideFrayed.DisplayName: Tide Frayed
+	TideSpool.DisplayName: Tide Spool
+	TideWeaver.DisplayName: Tide Weaver
+	TideHerald.DisplayName: Tide Herald
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -979,6 +1001,15 @@ Events: {
 	}
 
 	SilkLureNeedsBiome: The Silk Lure must be used in Gossamer Reach.
+
+	UnravelingTide: {
+		Start: The Unraveling Tide surges through the Unwoven Depths!
+		WaveStart: Another wave of the Unraveling Tide crashes in!
+		End: The Unraveling Tide recedes...
+		AlreadyActive: The Unraveling Tide is already active.
+	}
+
+	TidecallerNeedsBiome: The Tidecaller must be used in the Unwoven Depths.
 	LoomSealNeedsAltar: The Loom Seal must be used near a Loom Altar in the Loom Sanctum.
 	FrayedOfferingNeedsBiome: The Frayed Offering must be used in Gossamer Reach.
 	WraithSpindleNeedsUnderground: The Wraith Spindle must be used underground or in the cavern layer.
@@ -1062,6 +1093,11 @@ Configs: {
 		UnwovenDepthsPatchCount: {
 			Label: Unwoven Depths Patch Count
 			Tooltip: Number of Unwoven Depths patches per world (1-3).
+		}
+
+		EnableUnravelingTide: {
+			Label: Enable Unraveling Tide
+			Tooltip: Allows the Unraveling Tide event to start in the Unwoven Depths.
 		}
 	}
 }

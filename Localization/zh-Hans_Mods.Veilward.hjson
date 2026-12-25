@@ -684,6 +684,21 @@ Items: {
 		DisplayName: 缚线圆盾
 		Tooltip: 防御 +6，全职业伤害 +4%。
 	}
+
+	MatriarchPlume: {
+		DisplayName: 针翼主母翎羽
+		Tooltip: 远程伤害 +10%，远程暴击率 +6%，移动速度 +8%。
+	}
+
+	Tidecaller: {
+		DisplayName: 潮汐唤者
+		Tooltip: 在散织深境使用可唤起散线潮汐。使用后消耗。
+	}
+
+	TideboundWeft: {
+		DisplayName: 潮缚纬线
+		Tooltip: 散线潮汐事件精英掉落的潮缚纬线。
+	}
 }
 
 Projectiles: {
@@ -753,6 +768,8 @@ Projectiles: {
 	HeraldsWarpProjectile.DisplayName: 先驱经线
 	HeraldEnvoyMinionProjectile.DisplayName: 先驱使徒
 	StitchboundBladeProjectile.DisplayName: 缚线刃
+	NeedlewingFeatherProjectile.DisplayName: 针翼羽
+	TideBoltProjectile.DisplayName: 潮汐弹
 }
 
 NPCs: {
@@ -777,6 +794,11 @@ NPCs: {
 	StitchRepairer.DisplayName: 修补体
 	TheUnravelingHerald.DisplayName: 散线先驱
 	StitchboundKnight.DisplayName: 缚线骑士
+	NeedlewingMatriarch.DisplayName: 针翼主母
+	TideFrayed.DisplayName: 潮蚀散线体
+	TideSpool.DisplayName: 潮汐线轴
+	TideWeaver.DisplayName: 潮汐织者
+	TideHerald.DisplayName: 潮汐先驱
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -979,6 +1001,15 @@ Events: {
 	}
 
 	SilkLureNeedsBiome: 必须在游丝原使用丝暴诱饵。
+
+	UnravelingTide: {
+		Start: 散线潮汐正在席卷散织深境！
+		WaveStart: 散线潮汐的下一波浪潮涌来了！
+		End: 散线潮汐退去了……
+		AlreadyActive: 散线潮汐已经处于激活状态。
+	}
+
+	TidecallerNeedsBiome: 必须在散织深境使用潮汐唤者。
 	LoomSealNeedsAltar: 必须在织机圣所的织机祭坛附近使用织机印记。
 	FrayedOfferingNeedsBiome: 必须在游丝原使用散线祭品。
 	WraithSpindleNeedsUnderground: 必须在洞穴或地下层使用幽影纺锤。
@@ -1062,6 +1093,11 @@ Configs: {
 		UnwovenDepthsPatchCount: {
 			Label: 散织深境生成片数
 			Tooltip: 每个世界生成的散织深境片数（1～3）。
+		}
+
+		EnableUnravelingTide: {
+			Label: 启用散线潮汐
+			Tooltip: 允许在散织深境中触发散线潮汐事件。
 		}
 	}
 }
