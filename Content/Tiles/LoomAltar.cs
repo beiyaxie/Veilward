@@ -62,7 +62,8 @@ namespace Veilward.Content.Tiles
 			}
 
 			Player player = Main.LocalPlayer;
-			player.Teleport(new Vector2(tileX * 16f, (tileY - 3) * 16f), TeleportationStyleID.TeleportationPotion);
+			int groundY = foundCore ? tileY + 2 : tileY;
+			player.Teleport(new Vector2(tileX * 16f + 8f - player.width / 2f, groundY * 16f - player.height), TeleportationStyleID.TeleportationPotion);
 			player.velocity = Vector2.Zero;
 			Main.NewText(Language.GetTextValue("Mods.Veilward.Tiles.LoomAltar.TeleportMessage"), new Color(237, 205, 108));
 			return true;

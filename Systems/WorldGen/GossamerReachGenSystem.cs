@@ -72,6 +72,101 @@ namespace Veilward.Systems.WorldGeneration
 				{
 				}
 			}
+
+			if (generated == 0)
+			{
+				const int fallbackWidth = 72;
+				const int fallbackDepth = 28;
+				if (!TryGenerateFallbackPatch(fallbackWidth, fallbackDepth))
+				{
+					// Last-resort guarantee: build a patch on any solid surface near spawn.
+					int forceX = Math.Clamp(Main.spawnTileX + 180, 160, Main.maxTilesX - 160);
+					int maxSurfaceY = Math.Min(Main.maxTilesY - 160, (int)(Main.maxTilesY * 0.42));
+					int forceY = FindSurfaceY(forceX, 80, maxSurfaceY);
+					if (forceY < 80)
+					{
+						forceY = Math.Min(200, Main.maxTilesY - 160);
+					}
+					BuildPatch(forceX, forceY, fallbackWidth, fallbackDepth);
+				}
+
+				try
+				{
+					progress.Set(1f);
+				}
+				catch
+				{
+				}
+			}
+		}
+
+		private static bool TryGenerateFallbackPatch(int width, int depth)
+		{
+			int half = width / 2;
+			int maxSurfaceY = Math.Min(Main.maxTilesY - 160, (int)(Main.maxTilesY * 0.42));
+
+			// First search near spawn, then scan the whole world.
+			for (int pass = 0; pass < 2; pass++)
+			{
+				int minX = pass == 0 ? Math.Max(150 + half, Main.spawnTileX - 1200) : 150 + half;
+				int maxX = pass == 0 ? Math.Min(Main.maxTilesX - 150 - half, Main.spawnTileX + 1200) : Main.maxTilesX - 150 - half;
+				for (int centerX = minX; centerX <= maxX; centerX += 8)
+				{
+					if (Math.Abs(centerX - Main.spawnTileX) < 120)
+					{
+						continue;
+					}
+					int centerY = FindSurfaceY(centerX, 80, maxSurfaceY);
+					if (centerY < 80 || !IsFallbackSurface(centerX, centerY, half, maxSurfaceY))
+					{
+						continue;
+					}
+					BuildPatch(centerX, centerY, width, depth);
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		private static bool IsFallbackSurface(int centerX, int centerY, int half, int maxSurfaceY)
+		{
+			for (int offset = -half; offset <= half; offset += 4)
+			{
+				int x = centerX + offset;
+				if (x < 140 || x > Main.maxTilesX - 140)
+				{
+					return false;
+				}
+				int y = FindSurfaceY(x, 80, maxSurfaceY);
+				if (y < 80 || Math.Abs(y - centerY) > 24)
+				{
+					return false;
+				}
+				int type = Main.tile[x, y].TileType;
+				if (type == TileID.BlueDungeonBrick || type == TileID.GreenDungeonBrick || type == TileID.PinkDungeonBrick)
+				{
+					return false;
+				}
+				for (int checkY = y - 8; checkY < y; checkY++)
+				{
+					if (!WorldGen.InWorld(x, checkY))
+					{
+						return false;
+					}
+					Tile above = Main.tile[x, checkY];
+					if (above.LiquidAmount > 0)
+					{
+						return false;
+					}
+					int aboveType = above.TileType;
+					if (above.HasTile && (aboveType == TileID.BlueDungeonBrick || aboveType == TileID.GreenDungeonBrick || aboveType == TileID.PinkDungeonBrick))
+					{
+						return false;
+					}
+				}
+			}
+			return true;
 		}
 
 		private static int FindSurfaceY(int x, int startY, int maxY)
@@ -204,35 +299,24 @@ namespace Veilward.Systems.WorldGeneration
 					if (WorldGen.InWorld(x, clearY))
 					{
 						Tile clearTile = Main.tile[x, clearY];
-						if (clearTile.HasTile)
-						{
-							clearTile.HasTile = false;
-						}
+						clearTile.HasTile = false;
+						clearTile.LiquidAmount = 0;
 					}
 				}
 
 				if (WorldGen.InWorld(x, y))
 				{
 					Tile target = Main.tile[x, y];
-					if (target.HasTile && IsNaturalDirtOrGrass(target.TileType))
+					target.HasTile = true;
+					target.TileType = (ushort)grassType;
+					target.LiquidAmount = 0;
+					if (WorldGen.InWorld(x, y + 1) && !Main.tile[x, y + 1].HasTile)
 					{
-						target.TileType = (ushort)grassType;
-						target.HasTile = true;
-						WorldGen.TileFrame(x, y);
+						Tile support = Main.tile[x, y + 1];
+						support.HasTile = true;
+						support.TileType = (ushort)TileID.Dirt;
 					}
-
-					for (int d = 1; d < Math.Min(depth, 12); d++)
-					{
-						int belowY = y + d;
-						if (WorldGen.InWorld(x, belowY))
-						{
-							Tile below = Main.tile[x, belowY];
-							if (below.HasTile && below.TileType == TileID.Dirt)
-							{
-								// Leave soil mostly natural; only the surface is converted for the M3 prototype.
-							}
-						}
-					}
+					WorldGen.TileFrame(x, y);
 				}
 			}
 
@@ -335,6 +419,12 @@ namespace Veilward.Systems.WorldGeneration
 					if (!tile.HasTile)
 					{
 						WorldGen.PlaceTile(x, y, woodType, mute: true, forced: true);
+						Tile placed = Main.tile[x, y];
+						if (placed.HasTile && placed.TileType == woodType)
+						{
+							placed.TileFrameX = 0;
+							placed.TileFrameY = 0;
+						}
 					}
 				}
 			}
@@ -405,16 +495,18 @@ namespace Veilward.Systems.WorldGeneration
 
 			if (chosen < 0)
 			{
-				return;
+				// Guaranteed fallback: flatten two central columns so the chest always has support.
+				chosen = Math.Clamp(centerIndex, 6, width - 8);
 			}
 
 			int x = centerX - half + chosen;
 			int y = surfaceHeights[chosen];
-			if (y < 5 || !WorldGen.InWorld(x, y - 4, 2) || !WorldGen.InWorld(x + 1, y - 1, 2))
+			if (y < 5 || !WorldGen.InWorld(x - 1, y - 4, 2) || !WorldGen.InWorld(x + 2, y, 2))
 			{
 				return;
 			}
 
+			int grassType = ModContent.TileType<GossamerGrass>();
 			for (int cx = x - 1; cx <= x + 2; cx++)
 			{
 				for (int cy = y - 4; cy <= y - 1; cy++)
@@ -423,9 +515,27 @@ namespace Veilward.Systems.WorldGeneration
 					{
 						Tile clearTile = Main.tile[cx, cy];
 						clearTile.HasTile = false;
+						clearTile.LiquidAmount = 0;
 					}
 				}
 			}
+
+			for (int cx = x; cx <= x + 1; cx++)
+			{
+				Tile floor = Main.tile[cx, y];
+				floor.HasTile = true;
+				floor.TileType = (ushort)grassType;
+				floor.LiquidAmount = 0;
+				if (WorldGen.InWorld(cx, y + 1) && !Main.tile[cx, y + 1].HasTile)
+				{
+					Tile support = Main.tile[cx, y + 1];
+					support.HasTile = true;
+					support.TileType = (ushort)TileID.Dirt;
+				}
+				WorldGen.TileFrame(cx, y);
+			}
+			surfaceHeights[chosen] = y;
+			surfaceHeights[chosen + 1] = y;
 
 			int chestIndex = WorldGen.PlaceChest(x, y - 1, TileID.Containers, false, 1);
 			if (chestIndex >= 0 && chestIndex < Main.maxChests && Main.chest[chestIndex] != null)

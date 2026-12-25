@@ -866,8 +866,7 @@ namespace Veilward.Commands
 					break;
 
 				case "spawn":
-					player.Teleport(new Vector2(Main.spawnTileX * 16f, (Main.spawnTileY - 2) * 16f), TeleportationStyleID.TeleportationPotion);
-					player.velocity = Vector2.Zero;
+					TeleportToGround(player, Main.spawnTileX, Main.spawnTileY);
 					caller.Reply($"Teleported back to world spawn at ({Main.spawnTileX}, {Main.spawnTileY}).", Color.LightGreen);
 					break;
 
@@ -880,22 +879,44 @@ namespace Veilward.Commands
 
 		private static void TryTeleportToGossamerReach(Player player, CommandCaller caller)
 		{
-			for (int x = Math.Max(20, Main.spawnTileX - 700); x < Math.Min(Main.maxTilesX - 20, Main.spawnTileX + 700); x += 4)
+			int grassType = ModContent.TileType<GossamerGrass>();
+			int minY = Math.Max(4, 60);
+			int maxY = Math.Min(Main.maxTilesY - 100, (int)(Main.maxTilesY * 0.45));
+			int fallbackX = -1;
+			int fallbackY = -1;
+
+			// Full-world scan: GossamerGrass is a single-tile-thick surface layer, so step through every y.
+			for (int x = 100; x < Main.maxTilesX - 100; x += 2)
 			{
-				for (int y = 80; y < Math.Min(Main.maxTilesY - 100, (int)(Main.maxTilesY * 0.45)); y += 4)
+				for (int y = minY; y < maxY; y++)
 				{
 					Tile tile = Main.tile[x, y];
-					if (tile.HasTile && tile.TileType == ModContent.TileType<GossamerGrass>())
+					if (!tile.HasTile || tile.TileType != grassType)
 					{
-						player.Teleport(new Vector2(x * 16f, (y - 1) * 16f), TeleportationStyleID.TeleportationPotion);
-						player.velocity = Vector2.Zero;
+						continue;
+					}
+					if (fallbackX < 0)
+					{
+						fallbackX = x;
+						fallbackY = y;
+					}
+					if (!Main.tile[x, y - 1].HasTile && !Main.tile[x, y - 2].HasTile && !Main.tile[x, y - 3].HasTile)
+					{
+						TeleportToGround(player, x, y);
 						caller.Reply($"Teleported to Gossamer Reach at ({x}, {y}).", Color.LightGreen);
 						return;
 					}
 				}
 			}
 
-			caller.Reply("No Gossamer Reach patch found nearby. Generate a new world to test worldgen.", Color.OrangeRed);
+			if (fallbackX >= 0)
+			{
+				TeleportToGround(player, fallbackX, fallbackY);
+				caller.Reply($"Teleported to Gossamer Reach at ({fallbackX}, {fallbackY}).", Color.LightGreen);
+				return;
+			}
+
+			caller.Reply("No Gossamer Reach found in this world. Use a NEW world generated with Veilward enabled (or check /vtest worldcheck).", Color.OrangeRed);
 		}
 
 		private static void TryTeleportToLoomSanctum(Player player, CommandCaller caller)
@@ -912,8 +933,8 @@ namespace Veilward.Commands
 					Tile tile = Main.tile[x, y];
 					if (tile.HasTile && tile.TileType == altarType)
 					{
-						player.Teleport(new Vector2(x * 16f, (y - 2) * 16f), TeleportationStyleID.TeleportationPotion);
-						player.velocity = Vector2.Zero;
+						// First altar tile found is the top row; support floor is 2 tiles below it.
+						TeleportToGround(player, x, y + 2);
 						caller.Reply($"Teleported to Loom Sanctum altar at ({x}, {y}).", Color.LightGreen);
 						return;
 					}
@@ -946,10 +967,9 @@ namespace Veilward.Commands
 						fallbackX = x;
 						fallbackY = y;
 					}
-					if (!Main.tile[x, y - 1].HasTile && !Main.tile[x, y - 2].HasTile)
+					if (!Main.tile[x, y - 1].HasTile && !Main.tile[x, y - 2].HasTile && !Main.tile[x, y - 3].HasTile)
 					{
-						player.Teleport(new Vector2(x * 16f, (y - 2) * 16f), TeleportationStyleID.TeleportationPotion);
-						player.velocity = Vector2.Zero;
+						TeleportToGround(player, x, y);
 						caller.Reply($"Teleported to Unwoven Depths at ({x}, {y}).", Color.LightGreen);
 						return;
 					}
@@ -958,8 +978,7 @@ namespace Veilward.Commands
 
 			if (fallbackX >= 0)
 			{
-				player.Teleport(new Vector2(fallbackX * 16f, (fallbackY - 2) * 16f), TeleportationStyleID.TeleportationPotion);
-				player.velocity = Vector2.Zero;
+				TeleportToGround(player, fallbackX, fallbackY);
 				caller.Reply($"Teleported to Unwoven Depths at ({fallbackX}, {fallbackY}).", Color.LightGreen);
 				return;
 			}
@@ -969,42 +988,65 @@ namespace Veilward.Commands
 
 		private static void TryTeleportToTapestry(Player player, CommandCaller caller)
 		{
-			int tileX;
-			int tileY;
-			int coreOffset = 3;
-			if (!GreatLoomCore.TryFind(out tileX, out tileY) && !LoomAltar.TryFindTapestrySurface(out tileX, out tileY))
+			if (GreatLoomCore.TryFind(out int tileX, out int tileY))
 			{
-				caller.Reply("No Tapestry island found in this world. Use a NEW world generated with Veilward enabled (or check /vtest worldcheck).", Color.OrangeRed);
+				// First core tile found is the top row; arena floor is 2 tiles below it.
+				TeleportToGround(player, tileX, tileY + 2);
+				caller.Reply($"Teleported to The Tapestry Great Loom Core at ({tileX}, {tileY}).", Color.LightGreen);
 				return;
 			}
 
-			player.Teleport(new Vector2(tileX * 16f, (tileY - coreOffset) * 16f), TeleportationStyleID.TeleportationPotion);
+			if (LoomAltar.TryFindTapestrySurface(out tileX, out tileY))
+			{
+				TeleportToGround(player, tileX, tileY);
+				caller.Reply($"Teleported to The Tapestry island at ({tileX}, {tileY}).", Color.LightGreen);
+				return;
+			}
+
+			caller.Reply("No Tapestry island found in this world. Use a NEW world generated with Veilward enabled (or check /vtest worldcheck).", Color.OrangeRed);
+		}
+
+		private static void TeleportToGround(Player player, int tileX, int groundTileY)
+		{
+			float x = tileX * 16f + 8f - player.width / 2f;
+			float y = groundTileY * 16f - player.height;
+			player.Teleport(new Vector2(x, y), TeleportationStyleID.TeleportationPotion);
 			player.velocity = Vector2.Zero;
-			caller.Reply($"Teleported to The Tapestry at ({tileX}, {tileY}).", Color.LightGreen);
 		}
 
 		private static void ReportWorldGeneration(CommandCaller caller)
 		{
-			int grass = CountTileInRange(ModContent.TileType<GossamerGrass>(), 2, 60, (int)(Main.maxTilesY * 0.45));
-			int altar = CountTileInRange(ModContent.TileType<LoomAltar>(), 2, (int)(Main.maxTilesY * 0.25), (int)(Main.maxTilesY * 0.70));
-			int brick = CountTileInRange(ModContent.TileType<LoomSanctumBrick>(), 2, (int)(Main.maxTilesY * 0.25), (int)(Main.maxTilesY * 0.70));
-			int unwoven = CountTileInRange(ModContent.TileType<UnwovenStone>(), 2, (int)(Main.maxTilesY * 0.30), (int)(Main.maxTilesY * 0.85));
-			int tapestry = CountTileInRange(ModContent.TileType<TapestryStone>(), 2, 40, Math.Min(400, Main.maxTilesY - 10));
-			int core = CountTileInRange(ModContent.TileType<GreatLoomCore>(), 2, 40, Math.Min(400, Main.maxTilesY - 10));
+			int grass = CountTileInRange(ModContent.TileType<GossamerGrass>(), 2, 2, 60, (int)(Main.maxTilesY * 0.45));
+			int trees = CountTileInRange(ModContent.TileType<MothwoodTree>(), 1, 2, 60, (int)(Main.maxTilesY * 0.45));
+			int brick = CountTileInRange(ModContent.TileType<LoomSanctumBrick>(), 2, 2, (int)(Main.maxTilesY * 0.25), (int)(Main.maxTilesY * 0.70));
+			int altar = CountTileInRange(ModContent.TileType<LoomAltar>(), 2, 2, (int)(Main.maxTilesY * 0.25), (int)(Main.maxTilesY * 0.70));
+			int unwoven = CountTileInRange(ModContent.TileType<UnwovenStone>(), 2, 2, (int)(Main.maxTilesY * 0.30), (int)(Main.maxTilesY * 0.85));
+			int spoolOre = CountTileInRange(ModContent.TileType<SpoolstoneOre>(), 2, 2, (int)(Main.maxTilesY * 0.30), (int)(Main.maxTilesY * 0.85));
+			int crystalOre = CountTileInRange(ModContent.TileType<FrayedCrystalOre>(), 2, 2, (int)(Main.maxTilesY * 0.30), (int)(Main.maxTilesY * 0.85));
+			int tapestry = CountTileInRange(ModContent.TileType<TapestryStone>(), 2, 2, 40, Math.Min(600, Main.maxTilesY - 10));
+			int starWeft = CountTileInRange(ModContent.TileType<StarWeftOre>(), 2, 2, 40, Math.Min(600, Main.maxTilesY - 10));
+			int core = CountTileInRange(ModContent.TileType<GreatLoomCore>(), 2, 2, 40, Math.Min(600, Main.maxTilesY - 10));
+			int pillar = CountTileInRange(ModContent.TileType<GreatLoomPillar>(), 2, 2, 40, Math.Min(600, Main.maxTilesY - 10));
+			int bloom = CountTileInRange(ModContent.TileType<TapestryBloom>(), 1, 1, 40, Math.Min(600, Main.maxTilesY - 10));
 
-			caller.Reply($"Worldgen counts (sampled 2x2): GossamerGrass={grass} LoomSanctumBrick={brick} LoomAltar={altar} UnwovenStone={unwoven} TapestryStone={tapestry} GreatLoomCore={core}", Color.LightYellow);
-			bool allOk = grass > 0 && altar > 0 && brick > 0 && unwoven > 0 && tapestry > 0 && core > 0;
-			caller.Reply(allOk ? "Worldgen check: all Veilward areas are present." : "Worldgen check: at least one area is missing. This world may be old or generation was disabled.", allOk ? Color.LightGreen : Color.OrangeRed);
+			caller.Reply($"Gossamer Reach: GossamerGrass={grass} MothwoodTree={trees}", Color.LightYellow);
+			caller.Reply($"Loom Sanctum: LoomSanctumBrick={brick} LoomAltar={altar}", Color.LightYellow);
+			caller.Reply($"Unwoven Depths: UnwovenStone={unwoven} SpoolstoneOre={spoolOre} FrayedCrystalOre={crystalOre}", Color.LightYellow);
+			caller.Reply($"The Tapestry: TapestryStone={tapestry} StarWeftOre={starWeft} GreatLoomCore={core} GreatLoomPillar={pillar} TapestryBloom={bloom}", Color.LightYellow);
+
+			bool allOk = grass > 0 && trees > 0 && brick > 0 && altar > 0 && unwoven > 0 && spoolOre > 0 && crystalOre > 0 &&
+				tapestry > 0 && starWeft > 0 && core > 0 && pillar > 0 && bloom > 0;
+			caller.Reply(allOk ? "Worldgen check: all Veilward areas are present." : "Worldgen check: at least one area or key feature is missing. This world may be old or generation was disabled.", allOk ? Color.LightGreen : Color.OrangeRed);
 		}
 
-		private static int CountTileInRange(int tileType, int step, int minY, int maxY)
+		private static int CountTileInRange(int tileType, int xStep, int yStep, int minY, int maxY)
 		{
 			int count = 0;
 			minY = Math.Max(1, minY);
 			maxY = Math.Min(Main.maxTilesY - 1, maxY);
-			for (int x = 100; x < Main.maxTilesX - 100; x += step)
+			for (int x = 100; x < Main.maxTilesX - 100; x += xStep)
 			{
-				for (int y = minY; y < maxY; y += step)
+				for (int y = minY; y < maxY; y += yStep)
 				{
 					Tile tile = Main.tile[x, y];
 					if (tile.HasTile && tile.TileType == tileType)

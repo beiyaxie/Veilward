@@ -1,0 +1,156 @@
+# Veilward 问题日志与修复记录（实机测试反馈）
+
+> 适用版本：**0.8.0 Beta**
+> 记录范围：2026-12-25 实机测试阶段发现的问题（9K～9O 批次）及全局同类逻辑排查结果。
+> 目的：保留问题现象、根因、修复方式与防复发规则；玩家测试进度仍以 [25_TEST_PLAN_zh-CN.md](25_TEST_PLAN_zh-CN.md) 为准。
+
+> **重要提示**：世界生成类修复只在**新建世界**时执行；已有旧世界不会补生成新区域、宝箱或新增矿脉。测试区域生成请务必新建世界。
+
+---
+
+## 1. 问题总览
+
+| 编号 | 现象 | 根因 | 修复 |
+|---:|---|---|---|
+| 1 | 游丝原世界生成失败，找不到区域 | 生成条件/地表检测过严，地表植被/树木干扰落点 | 放宽地表判定，跳过非固体植被，生成后清理上层 | 
+| 2 | 游丝原传送 `/vtest reach` 偶尔“找不到” | 只搜索出生点 ±700 且 x/y 步长 4；游丝草只有 1 格厚，y 步长经常直接跳过 | 改为全图搜索、y 逐格扫描，并检查上方 3 格空气 |
+| 3 | 游丝原树木挡路、后续又“砍不动” | `MothwoodTree` 与可放置 `Mothwood` 未拆分；树木标记与斧头判定不匹配 | 拆分为可穿行 `MothwoodTree`（仅斧头砍伐）与实心 `Mothwood`；修正 `tileFrameImportant`、`tileAxe`、`IsATreeTrunk`，移除 `tileCut` |
+| 4 | 游丝原金箱看不到 / 宝箱生成位置错误 | `WorldGen.PlaceChest(x, y, ...)` 的 `y` 是箱子**底行**，不是地面行；旧代码偏移 1 格导致 `CanPlace` 失败 | 4 处世界生成宝箱统一按“箱子底行 = 地面行 - 1”放置并校验索引；增加平地兜底 |
+| 5 | 散织深境看不到线轴石矿 / 散线晶矿高亮 | 自定义矿石未设置 `Main.tileSpelunker` / `TileID.Sets.Ore`，Spelunker/测试药水不发光 | 3 种自定义矿石全部补上 Spelunker 高亮与矿石标记；增加矿量 |
+| 6 | 散织深境可能没有宝箱/无法安全传送 | 原逻辑只在现有洞穴空隙中找 2×2 平地，实心岩层中必然失败；传送搜索也可能落在实心块里 | 每片深境生成保证开挖中央洞室、石质地面、可见双矿露头与宝箱；传送扫描全图并检查上方空气 |
+| 7 | `/vtest sanctum` 偶尔找不到祭坛 | `LoomAltar` 只有 2×2，搜索 x/y 步长 4 会直接跳过 | 全图逐格扫描祭坛；落点对齐圣所地面 |
+| 8 | `/vtest depths` 找不到 / 传送到实心岩层 | 只在出生点 ±900 搜索，但深境可在全图任意位置；无空气判断 | 全图扫描 `UnwovenStone`，优先上方有空气的暴露面；洞室生成保证可用落点 |
+| 9 | `/vtest tapestry` 没看到大织机核心/守卫柱/命织花 | `GreatLoomCore.TryFind` 搜索步长 6 跳过 2×2 核心，回退到浮岛边缘；命织花数量少且暗 | 核心搜索改为逐格；核心优先传送并落到竞技场地面；命织花 26→36 并提高亮度 |
+| 10 | 命织天幕星纬矿看不到 | 星纬矿全部埋在椭圆岛内，且簇数量偏少；生成检查步长粗 | 矿簇 12→24；新增 7 处地表星纬矿露头；`IsClearSky` 检查步长 6/4→2/2；前哨宝箱加平地兜底 |
+| 11 | 命织天幕/游丝原宝箱可能缺失 | 斜坡/起伏地形找不到天然 2 格同高平面；`PlaceChest` 坐标偏移 | 宝箱候选失败时强制整平两列并铺支撑地面，保证宝箱放置 |
+| 12 | `/vtest cheat` 地下视野太暗 | 只有微弱 `AddLight` + Shine，缺少夜视/矿石高亮/挖矿加速 | 持续 `Shine + NightOwl + Spelunker + Mining`，`Lighting.AddLight` 提高至 2.5/2.4/2.0 |
+| 13 | 测试完无法快速回出生点 | 缺少返回命令 | 新增 `/vtest spawn` |
+| 14 | 难以判断当前世界是否生成齐全 | 原命令不显示区域计数 | 新增 `/vtest worldcheck`，分行统计 4 个区域关键图块/矿/核心/宝箱标识物 |
+
+---
+
+## 2. 关键根因与修复细节
+
+### 2.1 世界生成宝箱坐标（全局 4 处）
+
+Terraria 的 `WorldGen.PlaceChest(int x, int y, ...)` 中 `y` 表示宝箱的**底行**（箱子占据 `y-1` 与 `y` 两行，需要 `y+1` 为实心支撑）。此前代码把地面行或偏移值直接传入，可能少/多 1 格导致 `TileObject.CanPlace` 返回失败，宝箱完全不会生成。
+
+统一修复后：
+
+| 区域 | 宝箱支撑地面 | `PlaceChest` 传入 `y` | 宝箱内容 |
+|---|---|---|---|
+| 游丝原 | `y`（GossamerGrass） | `y - 1` | 6 游丝、4 蛾珀、4 幕花、3 弱效治疗药水、10 火把 |
+| 织机圣所 | `bottom - 1`（圣所地板） | `bottom - 2` | 6 线轴石、4 游丝、织机入门、20 圣所砖、10 火把 |
+| 散织深境 | `chamberFloorY`（洞室石地面） | `chamberFloorY - 1` | 5 线轴石、3 散线晶、2 散丝、8 火把 |
+| 命织天幕 | `y`（命织浮岛表面） | `y - 1` | 6 命织丝、4 星纬、5 散线晶、3 强效治疗药水 |
+
+同时，游丝原/命织天幕在找不到天然 2 格同高地面时会**强制整平两列**并铺好支撑方块，保证 `PlaceChest` 必成；散织深境直接生成带地板/天花板的中央洞室。
+
+### 2.2 小目标传送搜索步长（全局 4 个区域命令）
+
+- `LoomAltar` 与 `GreatLoomCore` 都是 2×2 物体；以 `x += 4`、`y += 4` 或 `x += 6` 扫描会因奇偶对齐问题直接跳过。
+- `GossamerGrass` 只有地表 1 格厚；`y += 4` 扫描 75% 概率漏掉整条草地。
+- 散织深境本来允许在全图洞穴层生成，只在出生点 ±900 搜索会误报“不存在”。
+
+修复后所有 `/vtest` 区域传送均使用全图搜索 + 合适步长，并校验落点上方有足够空间；同时新增 `TeleportToGround` 统一定位到地面（而不是把玩家脚部埋进方块）。
+
+### 2.3 自定义矿石高亮
+
+Terraria 的 Spelunker / 洞穴探险发光依赖 `Main.tileSpelunker[type] = true`，而 `Main.tileOreFinderPriority[type]` 只影响部分矿石探测逻辑，不足以驱动发光。`SpoolstoneOre`、`FrayedCrystalOre`、`StarWeftOre` 已补齐：
+
+```csharp
+Main.tileSpelunker[Type] = true;
+TileID.Sets.Ore[Type] = true;
+```
+
+因此 `/vtest cheat`（持续 Spelunker）与玩家自备洞穴探险药水都会高亮这三种矿石。
+
+> 注意：**挖矿药水（Mining Potion）只提高挖掘速度，不会让矿石发光**；负责矿石/宝藏高亮的是 **洞穴探险药水（Spelunker Potion）**。`/vtest cheat` 同时提供两者以及夜视/强光。
+
+### 2.4 散织深境洞室与矿石可见性
+
+- 生成椭圆区域时只转换天然石/土/雪/冰等固体；之后在区域中央强制开挖一个**带锥形两端的水平洞室**（中央平顶/平底，外圈用 UnwovenStone 封顶与铺 2 层地板）。
+- 洞室地板左右分别固定嵌入 3×2 的**线轴石矿露头**与**散线晶矿露头**，保证每片深境肉眼可见两种矿石。
+- 随机矿簇改为在椭圆内部采样（之前在全矩形范围随机，很多簇落在椭圆外或空气中被浪费），线轴石 40 组、散线晶 26 组。
+- 洞室中央放置宝箱；传送命令会优先落到上方有 3 格空气的 UnwovenStone 表面。
+
+### 2.5 命织天幕可见性
+
+- 竞技场中央 `GreatLoomCore` 与两侧 `GreatLoomPillar` 均为 2×2 交互图块；`GreatLoomCore.TryFind` 改为逐格扫描（原 `x += 6` 会跳过核心）。
+- 新增 `PlaceArenaObject` 之外的地表 `PlaceStarWeftOutcrops`：7 处（x 偏移 -54/-47/-40/-33/-28/+47/+53）生成 3×3 星纬矿露头；岛内随机矿簇从 12→24 簇。
+- `TapestryBloom` 数量 26→36，发光亮度提高至 0.28/0.36/0.50，避开中央竞技场。
+
+### 2.6 `MothwoodTree` 树木行为
+
+- **可穿行**：`Main.tileSolid = false`，不阻挡玩家。
+- **斧头砍伐**：保留 `Main.tileAxe = true`、`TileID.Sets.IsATreeTrunk = true`、`Main.tileFrameImportant = true`（与Terraria树一致）。
+- **移除 `Main.tileCut`**：之前为修复“挖不动”临时加入的 `tileCut` 会让近战挥砍/部分工具直接把树当草切掉，不符合原版树木行为；现已移除，**只接受斧头**（镐子/剑不能砍树，与原版一致）。
+- 砍断任意树干后：`KillTile` 会向上/向下清理同列所有 `MothwoodTree`，清理树冠 `GossamerLeaves`，并一次性掉落等于树干格数的 `MothwoodItem / 蛾木`（可放置为实心 `Mothwood` 木块）。
+
+> 实机说明：如果手持**镐子**点击蛾木树没有反应，这是原版树木预期行为；请换**斧头**（任意斧头可砍，斧力越高越快）。
+
+### 2.7 `/vtest cheat` 视野与 `/vtest spawn`
+
+- `TestCheatPlayer.PostUpdateEquips` 每次刷新：
+  - `Shine`（自身发光）
+  - `NightOwl`（夜视）
+  - `Spelunker`（矿石/宝箱高亮）
+  - `Mining`（挖矿速度）
+  - `Lighting.AddLight(Player.Center, 2.5f, 2.4f, 2.0f)`
+- `/vtest spawn`：使用统一地面落点回到 `Main.spawnTileX / spawnTileY`。
+
+---
+
+## 3. 全局同类逻辑排查
+
+针对上述问题，对全项目做了一次静态排查：
+
+1. **所有 `WorldGen.PlaceChest` 调用**（4 处）逐个核对坐标语义、支撑地面与内容物品；全部用 `chestIndex` 校验，失败时无越界访问。
+2. **所有 `WorldGen.PlaceObject` / `PlaceTile` 调用**检查 `InWorld` 与锚点；`MothwoodTree`、`GossamerLeaves`、`TapestryBloom`、`VeilbloomPlant`、`GossamerCocoon`、`MothlightNode` 锚点/碰撞设置复核。
+3. **所有自定义矿石图块**（3 种）核对 `tileSpelunker`、`TileID.Sets.Ore`、`tileOreFinderPriority`、`tileSolid`、`tileBlockLight`。
+4. **所有 `for` 扫描步长**：
+   - 世界生成/传送中残留的大步长扫描已改为逐格/2 格并配合 2×2/3×3 目标尺寸；
+   - `GossamerReachGenSystem.IsSuitableSurface` 仍按 6 格采样，但仅用于地表坡度预检，后续 `BuildPatch` 会逐列修正地面并铺设草地，不会漏生成草方块；
+   - `UnwovenDepthsGenSystem.IsSafeArea` 保留抽样预检（只用于避开地牢/神庙），不影响实际生成。
+5. **多图块结构尺寸与纹理**核对：`LoomAltar`、`GreatLoomCore`、`GreatLoomPillar` 使用 2×2 `TileObjectData` 且 `Origin=(0,1)`，`PlaceObject` 坐标为底行；圣所祭坛/宝箱/浮岛核心/守卫柱均按此坐标放置。
+6. **图块计数生态**：`GossamerReachBiomeSystem` 补入 `MothlightNode`，`TapestryBiomeSystem` 补入 `GreatLoomCore`，避免仅剩核心/节点时群落误判。
+7. **测试命令一致性**：`/vtest worldcheck` 同时统计稀有/单格目标时使用合适步长（如 `MothwoodTree` 用 x 步长 1/y 步长 2，`TapestryBloom` 用 1/1），避免采样漏报。
+8. **编译与 QA**：每次修复后运行 `dotnet build`（0 错误 0 警告）与 `tools/qa_check.ps1`（本地化键、PNG、装备图集、占位符扫描）。
+
+---
+
+## 4. 防复发规则（后续内容开发遵循）
+
+1. **放置 2×2/多格物体**：`PlaceObject(x, y, type)` 与 `PlaceChest(x, y, ...)` 的 `(x,y)` 必须按 `TileObjectData.Origin` 换算；宝箱 `y` 是底行，支撑在 `y+1`。
+2. **搜索小物体**：2×2 目标可以用步长 2 或逐格；1×1/1 格厚的表面目标（草、花、矿露头）必须逐格扫描，不能按大步长跳。
+3. **自定义矿石**：必须同时设置 `Main.tileSpelunker[Type] = true` 与 `TileID.Sets.Ore[Type] = true`；否则玩家/测试药水不会高亮。
+4. **有世界生成的结构要有兜底**：随机尝试全部失败时仍要保证至少生成 1 个可用区域；宝箱/交互物体必须有强制整形（平地/洞室/支撑）兜底。
+5. **不要依赖自然洞穴给宝箱或传送落点**：需要宝箱/落点的结构应主动生成可站立的空地/地板/天花板。
+6. **自定义可砍树木**：遵循原版树标记（`tileAxe`、`IsATreeTrunk`、`tileFrameImportant`），不要用 `tileCut` 代替斧头逻辑；如希望镐也有效，需专门设计而不能靠 `tileCut` 副作用。
+7. **修复后同步文档与测试清单**：保留玩家在测试清单中已打勾的状态；世界生成修复标注“需新世界”。
+
+---
+
+## 5. 复测建议（新世界）
+
+```text
+/vtest cheat
+/vtest worldcheck
+/vtest reach
+/vtest sanctum
+/vtest depths
+/vtest tapestry
+/vtest spawn
+```
+
+`/vtest worldcheck` 应显示所有计数均 > 0，至少包括：
+- `GossamerGrass / MothwoodTree`
+- `LoomSanctumBrick / LoomAltar`
+- `UnwovenStone / SpoolstoneOre / FrayedCrystalOre`
+- `TapestryStone / StarWeftOre / GreatLoomCore / GreatLoomPillar / TapestryBloom`
+
+重点人工确认：
+1. 游丝原金箱是否可见可开；蛾木树用斧头砍时整棵掉落蛾木；幕花/游丝茧/蛾光节点/游丝草均有掉落。
+2. `/vtest depths` 落点是否在明亮洞室中；洞室地板左右是否能看到线轴石矿与散线晶矿（Spelunker 下更明显）；洞室中央是否有宝箱。
+3. `/vtest tapestry` 是否直接落在大织机核心旁；中央竞技场、两侧守卫柱、核心、命织花、前哨宝箱、地表星纬矿露头是否可见。
+4. `/vtest spawn` 是否回到出生点；`/vtest sanctum` 是否稳定找到织机祭坛。

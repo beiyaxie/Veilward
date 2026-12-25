@@ -38,7 +38,10 @@
 /vtest weaver | mothkeeper | spindlewright | archivist | returned  生成城镇 NPC
 /vtest mothfall | silkstorm | tide | loomquake               强制开始事件
 /vtest weft | weft2 | weft3 | weft4 | weft5                  强制开始 Tier 1..5 试炼
-/vtest reach | sanctum | depths | tapestry                   传送到对应区域
+/vtest cheat                                                 测试加速开关：5 倍移速/快速挖矿/生命上限 +5000/快速复活/无摔落伤害/强光+夜视+洞穴探险+挖矿加速
+/vtest reach | sanctum | depths | tapestry                   传送到对应区域（会自动对齐地面；tapestry 优先落在大织机核心旁）
+/vtest worldcheck                                            统计 4 个区域的关键图块/矿/核心/花/树是否生成齐全
+/vtest spawn                                                 传送回世界出生点
 ```
 
 > 说明：`/vtest progressN` 只改世界进度标志；从 H 阶段开始，还需要 `/vtest hardmode` 或真实击败血肉墙；月后内容还需要 `/vtest moonlord`（或真实击败月之主）。`/vtest allprogress` 一次满足所有前置，适合快速验收终局，但会跳过流程检查，建议先用分阶段流程测一遍，再用它快速复测。
@@ -56,16 +59,27 @@
 - [x] `/vtest reach`：应传送到游丝原，能看到游丝草/丝线/蛾木/敌人；
 - [x] 在游丝原采集几份 **游丝 / 蛾珀 / 幕花**，确认可拾取、有名字；
 - [x] `/vtest sanctum`：传送到织机圣所，确认有砖石大厅、`织机祭坛`、宝箱、平台；
-- [ ] `/vtest depths`：传送到散织深境，确认有散织石、线轴石矿、散线晶矿（困难模式前可作为地形检查）；
-- [ ] `/vtest tapestry`：传送到命织天幕，确认有命织浮岛、星纬矿、中央平整竞技场、大织机核心、两侧大织机守卫柱、前哨宝箱、树木与命织花；
+- [ ] `/vtest depths`：传送到散织深境，确认落在中央洞室石地面上，洞室地板左侧能直接看到 **线轴石矿露头**、右侧能看到 **散线晶矿露头**，中央有宝箱；开 `/vtest cheat`（含洞穴探险 Spelunker 高亮）后两种矿明显发光（注意：挖矿药水只加挖矿速度，高亮矿石的是洞穴探险药水/Spelunker）；
+- [ ] `/vtest tapestry`：传送到命织天幕，应直接落在中央竞技场大织机核心旁；确认有命织浮岛、中央平整竞技场、大织机核心、两侧大织机守卫柱、前哨宝箱、地表星纬矿露头、树木与命织花（命织花有发光，数量约 36 株；岛内共 24 簇星纬矿 + 7 处地表矿露头）；
 - [ ] 在三个区域分别听环境音乐：游丝原 = 原版地表白天，散织深境（困难模式后进入）= 原版地下，命织天幕 = 原版太空；
-- [ ] 回到主世界或传送回来，确认没有报错提示。
+- [ ] 使用 `/vtest spawn` 返回世界出生点，确认没有报错提示；也可用 `/vtest sanctum` 回织机圣所再确认传送稳定。
+
+### 1.1 9O 修复重点复测（请使用新建世界）
+
+- [ ] 进入新世界先执行 `/vtest worldcheck`：应分 4 行显示所有计数 > 0，最后提示 `Worldgen check: all Veilward areas are present.`（包含 `GossamerGrass/MothwoodTree`、`LoomSanctumBrick/LoomAltar`、`UnwovenStone/SpoolstoneOre/FrayedCrystalOre`、`TapestryStone/StarWeftOre/GreatLoomCore/GreatLoomPillar/TapestryBloom`）；
+- [ ] `/vtest cheat` 后视野明显变亮，具备夜视、矿石高亮（Spelunker）、挖矿加速；地下/洞室不再一片漆黑；
+- [ ] `/vtest reach`：能稳定找到游丝原；能看到**金黄色宝箱**（6 游丝、4 蛾珀、4 幕花、3 弱效治疗药水、10 火把），幕花/游丝茧/蛾光节点/游丝草均可采集掉落，游丝草块可放置；
+- [ ] 游丝原**蛾木树**：玩家可从树干穿过；用**斧头**砍伐任意树干会清理整棵树并一次性掉落整棵树的蛾木（可放置为实心蛾木块）；用镐子/剑点击不应砍断（与原版树规则一致，镐挖不动属正常）；
+- [ ] `/vtest depths`：稳定落在明亮洞室，中央有宝箱（5 线轴石、3 散线晶、2 散丝、8 火把），洞室两侧地板能直接看到两种矿石露头且高亮明显；
+- [ ] `/vtest tapestry`：稳定落在大织机核心旁，核心/两侧守卫柱/命织花/前哨宝箱/地表星纬矿露头均可见；`/vtest tapestry` 不再回退到浮岛边缘；
+- [ ] `/vtest sanctum`：稳定落在祭坛旁；圣所内 4 个蛾光节点不被宝箱覆盖，祭坛右键传送（满足月之主 + H5 后）落在大织机核心附近的竞技场地面；
+- [ ] `/vtest spawn` 可稳定回到世界出生点；`/vtest status`、其他区域命令不再出现“找不到区域”的误报。
 
 ---
 
-## 2. 阶段 1：Pre-Hardmode 主线（P1～P4）+ 前期 NPC / 事件 / Mini-boss
+## 2. 阶段 1：Pre-Hardmode 主线（P1～P4）+ 前期 NPC / 事件 / Mini-boss 
 
-### 2.1 常规开局准备
+### 2.1 常规开局准备 
 
 - [ ] 收集游丝/蛾珀/蛛网，在工作台确认 **游丝诱饵** 配方：`3 游丝 + 1 蛾珀 + 1 蛛网`；
 - [ ] 在游丝原使用游丝诱饵，确认能召唤 **蛾光之母（P1）**；在错误地点使用应提示需要游丝原；

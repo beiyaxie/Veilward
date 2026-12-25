@@ -58,6 +58,15 @@
 - 少量原版药水/火把；
 - 不包含唯一主线 Boss 召唤物（避免跳过探索）。
 
+### 2.4 当前实现（v0.8.0，9K～9O 修正后）
+- `GossamerReachGenSystem` 默认尝试生成 2 片（配置 `GossamerReachPatchCount` 1～2）；第一片在出生点左右 120～350 格，第二片 460～900 格；
+- 地表检测会跳过树木/草/藤蔓/蛛网等非固体植被，只识别天然固体地面；生成时逐列清理地表上方 14 格并把表面统一铺成 `GossamerGrass`，避免斜坡/植被造成空洞；
+- 若随机尝试全部失败，会先在全图寻找 64 格宽、无液体、非地牢的可用地表生成兜底片，仍失败时在出生点附近强制生成，保证新世界至少有 1 片；
+- 树木为可穿行的 `MothwoodTree`（1～4 棵，树干不阻挡移动，**只能用斧头砍伐**，砍断整棵掉落 `MothwoodItem / 蛾木`）；可放置的实心木块为 `Mothwood`；
+- 地表资源：`VeilbloomPlant` 6～10 株、`MothlightNode` 3～5 个、`GossamerCocoon` 4～7 个、蛛网 3 处；
+- 金箱 `Gossamer Chest`（金箱样式 style=1）放在中央平地附近，内容 6 游丝、4 蛾珀、4 幕花、3 弱效治疗药水、10 火把；若天然找不到 2 格同高地面，会强制整平两列保证宝箱生成；
+- `/vtest reach` 使用全图扫描寻找草地并检查上方 3 格空气；`/vtest worldcheck` 可检查 `GossamerGrass` 与 `MothwoodTree` 数量。
+
 ---
 
 ## 3. Unwoven Depths / 散织深境
@@ -81,11 +90,15 @@
 - 连通 Loom Sanctum 深层/裂隙的线索（如丝线引导）；
 - 激活后 spawn 池切换为 Unwoven 敌人。
 
-### 3.4 当前实现（M5 第一批原型）
-- `UnwovenDepthsGenSystem` 在洞穴层约 45%～75% 深度生成 1～3 片椭圆区域（默认 2 片）；
-- 将区域内的石头/泥土/雪/冰等天然固体替换为 `UnwovenStone / 散织石`，并生成 `SpoolstoneOre / 线轴石矿` 与 `FrayedCrystalOre / 散线晶矿` 簇，最多尝试放置一个宝箱（线轴石/散线晶/散丝/火把）；
+### 3.4 当前实现（M5 原型，9M～9O 修正后）
+- `UnwovenDepthsGenSystem` 在洞穴层约 45%～75% 深度生成 1～3 片椭圆区域（默认 2 片；全图 X 任意位置，避开出生点 180 格和地牢/神庙）；
+- 将区域内石头/泥土/雪/冰/泥沙等天然固体替换为 `UnwovenStone / 散织石`；
+- **保证中央洞室**：每片椭圆中心开挖带锥形两端的水平洞室（中央 21 格平坦、净高 9 格），并用 UnwovenStone 封顶与铺设 2 层地板，保证可站立、可传送、可放宝箱；
+- **保证双矿可见**：洞室地板左侧固定生成 3×2 线轴石矿露头，右侧固定生成 3×2 散线晶矿露头；并在椭圆内部采样额外生成 40 组线轴石矿簇与 26 组散线晶矿簇；
+- `SpoolstoneOre / 线轴石矿`、`FrayedCrystalOre / 散线晶矿`、`StarWeftOre / 星纬矿` 均已启用 `Main.tileSpelunker` 与 `TileID.Sets.Ore`，在 Spelunker / 洞穴探险 / `/vtest cheat` 下会发光高亮；
+- 洞室中央放置宝箱（5 线轴石、3 散线晶、2 散丝、8 火把），按 `PlaceChest(x, floorY - 1)` 正确坐标放置；
 - 配置项：`GenerateUnwovenDepths`、`UnwovenDepthsPatchCount`；
-- 新增 `UnwovenDepthsBiome`（图块计数 ≥ 60 且进入 Hardmode 后激活）与区域敌人 `FrayedCrawler / 散线爬虫`；
+- `UnwovenDepthsBiome`（图块计数 ≥ 60 且进入 Hardmode 后激活）与区域敌人 `FrayedCrawler / 散线爬虫`；`/vtest depths` 全图扫描并优先落到上方有空气的 UnwovenStone 地面；
 - 后续再补充 Loom Sanctum 深层连接与更多区域敌人。
 
 ### 3.3 保护与冲突
@@ -116,8 +129,9 @@
 - **Great Loom 核心室**：Post-ML 传送门，通向 The Tapestry / Great Loom；
 - **安全房**：可再生资源/存档安全点（可选）。
 
-### 4.4 当前实现（M4 第一批原型）
-- `LoomSanctumGenSystem` 在洞穴层生成约 72×40 的砖石大厅（`LoomSanctumBrick` + 普通石墙背景），带两侧入口、内部立柱/平台、中央 `LoomAltar`、宝箱（线轴石/游丝/织机入门/圣所砖/火把）与蛾光节点；
+### 4.4 当前实现（M4 原型，9M～9O 修正后）
+- `LoomSanctumGenSystem` 在洞穴层生成约 72×40 的砖石大厅（`LoomSanctumBrick` + 普通石墙背景），带两侧入口、内部立柱/平台、中央 `LoomAltar`（2×2，底行落在圣所地板上）、宝箱（6 线轴石/4 游丝/织机入门/20 圣所砖/10 火把）与 4 个 `MothlightNode`（位置已避开宝箱，不会覆盖）；
+- `/vtest sanctum` 对 2×2 祭坛使用全图逐格扫描；`/vtest worldcheck` 检查 `LoomSanctumBrick` 与 `LoomAltar` 计数；
 - 配置项：`GenerateLoomSanctum`；
 - 后续再补充真正连接地表的入口、主厅/祭坛厅分区与深层通道。
 
@@ -159,17 +173,17 @@ v1.0 采用 **预生成浮空区域 + 传送门访问** 的简化方案，不强
 - 不生成在海洋/世界边界/地牢上方关键区域；
 - 所有新结构可被玩家用配置或兼容性补丁禁用。
 
-### 5.4 当前实现（M6 收尾批次，第十四批）
-- `TheTapestryGenSystem` 在天空层（约 y=110～200）随机一侧生成 1 座命织浮岛（约 120×38 椭圆），生成前对范围做无方块/无墙/无液体检查，冲突则重试；
-- 浮岛由 `TapestryStone / 命织石` 构成，内部生成 12 簇 `StarWeftOre / 星纬矿`（掉落 `Star Weft / 星纬`）；
-- **Great Loom 正式竞技场**：在浮岛顶部中央整平 53 格宽（±26）的平坦 `TapestryStone` 战斗平台，中央放置 2×2 `GreatLoomCore / 大织机核心`，两侧各放置 1 座 2×2 发光 `GreatLoomPillar / 大织机守卫柱`；
-- 前哨宝箱移至核心右侧约 36 格处（命织丝/星纬/散线晶/强效治疗药水）；
-- **命织天幕植被**：岛表生成 3 棵 `Mothwood + GossamerLeaves` 树、最多约 26 株发光 `TapestryBloom / 命织花` 与约 10 个 `MothlightNode` 光源，避开中央竞技场；
-- 新增 `TapestryBiome`（图块计数 ≥ 60 激活，计数包含命织石/星纬矿/守卫柱/命织花）与 `TapestryStoneItem / 命织石` 可放置物品；
+### 5.4 当前实现（M6 收尾，9M～9O 修正后）
+- `TheTapestryGenSystem` 在天空层（约 y=110～200，中心 y 100～210）随机一侧生成 1 座命织浮岛（约 120×38 椭圆）；`IsClearSky` 以 2 格步长检查无方块/无墙/无液体，随机尝试 200 次，全部失败时在出生点侧上方强制生成兜底岛；
+- 浮岛由 `TapestryStone / 命织石` 构成，内部生成 24 簇 `StarWeftOre / 星纬矿`（掉落 `Star Weft / 星纬`），并在地表 7 处（x 偏移 -54/-47/-40/-33/-28/+47/+53）生成 3×3 星纬矿露头，肉眼可见；
+- **Great Loom 正式竞技场**：在浮岛顶部中央整平 53 格宽（±26）的平坦 `TapestryStone` 战斗平台，中央放置 2×2 `GreatLoomCore / 大织机核心`，两侧各放置 1 座 2×2 发光 `GreatLoomPillar / 大织机守卫柱`；`GreatLoomCore.TryFind` 逐格扫描核心；
+- 前哨宝箱位于核心右侧约 36 格（6 命织丝/4 星纬/5 散线晶/3 强效治疗药水）；若天然无 2 格同高地面会强制整平两列保证生成；
+- **命织天幕植被**：岛表生成 3 棵可穿行 `MothwoodTree + GossamerLeaves` 树（树仍需斧头砍伐，掉落蛾木）、最多 36 株发光 `TapestryBloom / 命织花`（亮度 0.28/0.36/0.50）与最多 10 个 `MothlightNode` 光源，避开中央竞技场；
+- 新增 `TapestryBiome`（图块计数 ≥ 60 激活，计数包含命织石/星纬矿/守卫柱/大织机核心/命织花）与 `TapestryStoneItem / 命织石` 可放置物品；
 - 新增命织天幕自然敌人：`Tapestry Wisp`、`Tapestry Mirror Moth`、`Tapestry Loom Sentinel`（详见 `09_ENEMIES.md`）；
-- `LoomAltar.RightClick`：击败 Moon Lord 与 H5 后右键可将玩家传送至命织浮岛（优先传送到 `GreatLoomCore` 附近）；未解锁或无浮岛时显示明确本地化提示；
+- `LoomAltar.RightClick`：击败 Moon Lord 与 H5 后右键可将玩家传送至命织浮岛（优先传送到 `GreatLoomCore` 附近并落到竞技场地面，否则回退到浮岛地表）；未解锁或无浮岛时显示明确本地化提示；
 - `WeftTrialSystem` 开启试炼时会优先将场地中心解析到附近 `GreatLoomCore`，使试炼以正式竞技场为中心；
-- 配置项：`GenerateTapestry`（默认开启）；`/vtest tapestry` 可直接定位并传送用于测试；
+- 配置项：`GenerateTapestry`（默认开启）；`/vtest tapestry` 优先定位并传送大织机核心，`/vtest worldcheck` 检查命织石/星纬矿/核心/守卫柱/命织花计数；
 - PM2–PM7 召唤物（`Mothqueen Crown`、`Star Spindle Key`、`Frayed Eye`、`Echo Chime`、`Unwoven Crown`、`Last Spindle`）已同时支持在 `LoomAltar` 或 `GreatLoomCore` 附近使用；
 - 后续仅需在 M7 做正式美术与平衡验收。
 

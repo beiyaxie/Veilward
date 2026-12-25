@@ -168,96 +168,165 @@ namespace Veilward.Systems.WorldGeneration
 				}
 			}
 
-			// Spoolstone clusters.
+			// Guaranteed open chamber: provides an accessible teleport/chest room and exposes both ore types.
+			const int chamberHalfWidth = 13;
+			const int chamberHalfHeight = 4;
+			int chamberCenterY = centerY + 1;
+			int chamberFloorY = chamberCenterY + chamberHalfHeight + 1;
+			CarveChamber(centerX, chamberCenterY, chamberHalfWidth, chamberHalfHeight, stoneType);
+
+			// Spoolstone clusters sampled inside the converted ellipse.
 			for (int i = 0; i < 40; i++)
 			{
-				int cx = Main.rand.Next(left + 4, right - 4);
-				int cy = Main.rand.Next(top + 4, bottom - 4);
-				for (int ox = 0; ox < 3; ox++)
-				{
-					for (int oy = 0; oy < 3; oy++)
-					{
-						if (Main.rand.NextBool(3))
-						{
-							continue;
-						}
-						int x = cx + ox;
-						int y = cy + oy;
-						if (WorldGen.InWorld(x, y) && Main.tile[x, y].HasTile && Main.tile[x, y].TileType == stoneType)
-						{
-							Tile tile = Main.tile[x, y];
-							tile.TileType = (ushort)spoolOreType;
-							tile.HasTile = true;
-						}
-					}
-				}
+				RandomPointInEllipse(centerX, centerY, width, height, 0.82, out int cx, out int cy);
+				cx = Math.Clamp(cx, left + 2, right - 4);
+				cy = Math.Clamp(cy, top + 2, bottom - 4);
+				PlaceOreCluster(cx, cy, 3, 3, 3, stoneType, spoolOreType);
 			}
 
-			// Frayed crystal clusters.
+			// Frayed crystal clusters sampled inside the converted ellipse.
 			for (int i = 0; i < 26; i++)
 			{
-				int cx = Main.rand.Next(left + 4, right - 4);
-				int cy = Main.rand.Next(top + 4, bottom - 4);
-				for (int ox = 0; ox < 2; ox++)
+				RandomPointInEllipse(centerX, centerY, width, height, 0.82, out int cx, out int cy);
+				cx = Math.Clamp(cx, left + 2, right - 3);
+				cy = Math.Clamp(cy, top + 2, bottom - 4);
+				PlaceOreCluster(cx, cy, 2, 3, 4, stoneType, crystalOreType);
+			}
+
+			PlaceVisibleOreOutcrops(centerX, chamberFloorY, spoolOreType, crystalOreType);
+			PlaceDepthsChest(centerX - 1, chamberFloorY);
+		}
+
+		private static void RandomPointInEllipse(int centerX, int centerY, int width, int height, double maxRadius, out int x, out int y)
+		{
+			double angle = Main.rand.NextDouble() * Math.PI * 2.0;
+			double radius = Math.Sqrt(Main.rand.NextDouble()) * maxRadius;
+			x = centerX + (int)Math.Round(Math.Cos(angle) * radius * width * 0.5);
+			y = centerY + (int)Math.Round(Math.Sin(angle) * radius * height * 0.5);
+		}
+
+		private static void PlaceOreCluster(int cx, int cy, int sizeX, int sizeY, int skipDenominator, int stoneType, int oreType)
+		{
+			for (int ox = 0; ox < sizeX; ox++)
+			{
+				for (int oy = 0; oy < sizeY; oy++)
 				{
-					for (int oy = 0; oy < 3; oy++)
+					if (Main.rand.NextBool(skipDenominator))
 					{
-						if (Main.rand.NextBool(4))
-						{
-							continue;
-						}
-						int x = cx + ox;
-						int y = cy + oy;
-						if (WorldGen.InWorld(x, y) && Main.tile[x, y].HasTile && Main.tile[x, y].TileType == stoneType)
-						{
-							Tile tile = Main.tile[x, y];
-							tile.TileType = (ushort)crystalOreType;
-							tile.HasTile = true;
-						}
+						continue;
+					}
+					int x = cx + ox;
+					int y = cy + oy;
+					if (!WorldGen.InWorld(x, y))
+					{
+						continue;
+					}
+					Tile tile = Main.tile[x, y];
+					if (tile.HasTile && tile.TileType == stoneType)
+					{
+						tile.TileType = (ushort)oreType;
+						tile.HasTile = true;
 					}
 				}
 			}
-
-			PlaceDepthsChest(left, right, top, bottom, stoneType);
 		}
 
-		private static void PlaceDepthsChest(int left, int right, int top, int bottom, int stoneType)
+		private static void CarveChamber(int centerX, int centerY, int halfWidth, int halfHeight, int stoneType)
 		{
-			for (int attempt = 0; attempt < 30; attempt++)
+			for (int dx = -halfWidth; dx <= halfWidth; dx++)
 			{
-				int x = Main.rand.Next(left + 8, right - 8);
-				int y = Main.rand.Next(top + 8, bottom - 8);
-				if (!WorldGen.InWorld(x, y) || !WorldGen.InWorld(x + 1, y + 3))
+				int taper = Math.Max(0, Math.Abs(dx) - (halfWidth - 3));
+				int localHalfHeight = Math.Max(1, halfHeight - taper);
+				int x = centerX + dx;
+				if (x < 4 || x >= Main.maxTilesX - 4)
 				{
 					continue;
 				}
-
-				Tile floor0 = Main.tile[x, y + 2];
-				Tile floor1 = Main.tile[x + 1, y + 2];
-				if (!floor0.HasTile || floor0.TileType != stoneType || !floor1.HasTile || floor1.TileType != stoneType)
+				int ceilY = centerY - localHalfHeight - 1;
+				int floorY = centerY + localHalfHeight + 1;
+				for (int y = ceilY; y <= floorY + 1; y++)
 				{
-					continue;
+					if (!WorldGen.InWorld(x, y))
+					{
+						continue;
+					}
+					Tile tile = Main.tile[x, y];
+					if (y > ceilY && y < floorY)
+					{
+						tile.HasTile = false;
+						tile.LiquidAmount = 0;
+					}
+					else
+					{
+						tile.HasTile = true;
+						tile.TileType = (ushort)stoneType;
+						tile.LiquidAmount = 0;
+					}
 				}
+			}
+		}
 
-				if (Main.tile[x, y].HasTile || Main.tile[x + 1, y].HasTile || Main.tile[x, y + 1].HasTile || Main.tile[x + 1, y + 1].HasTile)
-				{
-					continue;
-				}
+		private static void PlaceVisibleOreOutcrops(int centerX, int floorY, int spoolOreType, int crystalOreType)
+		{
+			for (int ox = -9; ox <= -7; ox++)
+			{
+				SetOreTile(centerX + ox, floorY, spoolOreType);
+				SetOreTile(centerX + ox, floorY + 1, spoolOreType);
+			}
+			for (int ox = 5; ox <= 7; ox++)
+			{
+				SetOreTile(centerX + ox, floorY, crystalOreType);
+				SetOreTile(centerX + ox, floorY + 1, crystalOreType);
+			}
+		}
 
-				int chestIndex = WorldGen.PlaceChest(x, y + 1, TileID.Containers, false, 0);
-				if (chestIndex >= 0 && chestIndex < Main.maxChests && Main.chest[chestIndex] != null)
+		private static void SetOreTile(int x, int y, int oreType)
+		{
+			if (!WorldGen.InWorld(x, y))
+			{
+				return;
+			}
+			Tile tile = Main.tile[x, y];
+			tile.HasTile = true;
+			tile.TileType = (ushort)oreType;
+			tile.LiquidAmount = 0;
+		}
+
+		private static void PlaceDepthsChest(int chestX, int floorY)
+		{
+			int chestBottomY = floorY - 1;
+			if (!WorldGen.InWorld(chestX, chestBottomY, 2) || !WorldGen.InWorld(chestX + 1, floorY, 2))
+			{
+				return;
+			}
+
+			int stoneType = ModContent.TileType<UnwovenStone>();
+			for (int x = chestX; x <= chestX + 1; x++)
+			{
+				for (int y = chestBottomY - 1; y <= chestBottomY; y++)
 				{
-					Chest chest = Main.chest[chestIndex];
-					chest.item[0].SetDefaults(ModContent.ItemType<Spoolstone>());
-					chest.item[0].stack = 5;
-					chest.item[1].SetDefaults(ModContent.ItemType<FrayedCrystal>());
-					chest.item[1].stack = 3;
-					chest.item[2].SetDefaults(ModContent.ItemType<FrayedSilk>());
-					chest.item[2].stack = 2;
-					chest.item[3].SetDefaults(ItemID.Torch);
-					chest.item[3].stack = 8;
-					return;
+					Tile clear = Main.tile[x, y];
+					clear.HasTile = false;
+					clear.LiquidAmount = 0;
 				}
+				Tile support = Main.tile[x, floorY];
+				support.HasTile = true;
+				support.TileType = (ushort)stoneType;
+				support.LiquidAmount = 0;
+			}
+
+			int chestIndex = WorldGen.PlaceChest(chestX, chestBottomY, TileID.Containers, false, 0);
+			if (chestIndex >= 0 && chestIndex < Main.maxChests && Main.chest[chestIndex] != null)
+			{
+				Chest chest = Main.chest[chestIndex];
+				chest.item[0].SetDefaults(ModContent.ItemType<Spoolstone>());
+				chest.item[0].stack = 5;
+				chest.item[1].SetDefaults(ModContent.ItemType<FrayedCrystal>());
+				chest.item[1].stack = 3;
+				chest.item[2].SetDefaults(ModContent.ItemType<FrayedSilk>());
+				chest.item[2].stack = 2;
+				chest.item[3].SetDefaults(ItemID.Torch);
+				chest.item[3].stack = 8;
 			}
 		}
 	}

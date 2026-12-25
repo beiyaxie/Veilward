@@ -167,7 +167,7 @@ namespace Veilward.Systems.WorldGeneration
 			int nodeType = ModContent.TileType<MothlightNode>();
 			for (int i = 0; i < 4; i++)
 			{
-				int nodeX = left + 8 + i * 16;
+				int nodeX = left + 12 + i * 14;
 				int nodeY = bottom - 2;
 				if (WorldGen.InWorld(nodeX, nodeY))
 				{

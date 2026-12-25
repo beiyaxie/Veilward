@@ -14,6 +14,7 @@ namespace Veilward.Systems.Biomes
 				tileCounts[ModContent.TileType<TapestryStone>()] +
 				tileCounts[ModContent.TileType<StarWeftOre>()] +
 				tileCounts[ModContent.TileType<GreatLoomPillar>()] +
+				tileCounts[ModContent.TileType<GreatLoomCore>()] +
 				tileCounts[ModContent.TileType<TapestryBloom>()];
 		}
 

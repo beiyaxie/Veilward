@@ -114,7 +114,7 @@ namespace Veilward.Content.Tiles
 		public static bool TryFind(out int tileX, out int tileY)
 		{
 			int coreType = ModContent.TileType<GreatLoomCore>();
-			int maxY = Math.Min(480, Main.maxTilesY - 10);
+			int maxY = Math.Min(600, Main.maxTilesY - 10);
 
 			for (int x = 100; x < Main.maxTilesX - 100; x++)
 			{

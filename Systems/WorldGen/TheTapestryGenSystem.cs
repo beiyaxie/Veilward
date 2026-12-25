@@ -89,9 +89,9 @@ namespace Veilward.Systems.WorldGeneration
 			int top = centerY - height / 2 - 8;
 			int bottom = centerY + height / 2 + 8;
 
-			for (int x = left; x <= right; x += 6)
+			for (int x = left; x <= right; x += 2)
 			{
-				for (int y = top; y <= bottom; y += 4)
+				for (int y = top; y <= bottom; y += 2)
 				{
 					if (!WorldGen.InWorld(x, y, 2))
 					{
@@ -376,6 +376,12 @@ namespace Veilward.Systems.WorldGeneration
 				if (WorldGen.InWorld(x, y))
 				{
 					WorldGen.PlaceTile(x, y, woodType, mute: true, forced: true);
+					Tile placed = Main.tile[x, y];
+					if (placed.HasTile && placed.TileType == woodType)
+					{
+						placed.TileFrameX = 0;
+						placed.TileFrameY = 0;
+					}
 				}
 			}
 
@@ -428,22 +434,64 @@ namespace Veilward.Systems.WorldGeneration
 						continue;
 					}
 
-					int chestIndex = WorldGen.PlaceChest(x, y - 1, TileID.Containers, false, 0);
-					if (chestIndex >= 0 && chestIndex < Main.maxChests && Main.chest[chestIndex] != null)
+					if (TryPlaceOutpostChest(x, y, stoneType))
 					{
-						Chest chest = Main.chest[chestIndex];
-						chest.item[0].SetDefaults(ModContent.ItemType<TapestryThread>());
-						chest.item[0].stack = 6;
-						chest.item[1].SetDefaults(ModContent.ItemType<StarWeft>());
-						chest.item[1].stack = 4;
-						chest.item[2].SetDefaults(ModContent.ItemType<FrayedCrystal>());
-						chest.item[2].stack = 5;
-						chest.item[3].SetDefaults(ItemID.GreaterHealingPotion);
-						chest.item[3].stack = 3;
 						return;
 					}
 				}
 			}
+
+			// Guaranteed fallback: flatten two columns around startX so the chest always spawns.
+			int fallbackX = startX;
+			int fallbackY = FindIslandSurface(fallbackX, top, bottom, stoneType);
+			if (fallbackY < 0 || !WorldGen.InWorld(fallbackX, fallbackY, 4) || !WorldGen.InWorld(fallbackX + 1, fallbackY, 4))
+			{
+				return;
+			}
+			for (int x = fallbackX; x <= fallbackX + 1; x++)
+			{
+				for (int y = fallbackY - 4; y <= fallbackY - 1; y++)
+				{
+					if (WorldGen.InWorld(x, y))
+					{
+						Tile clear = Main.tile[x, y];
+						clear.HasTile = false;
+						clear.LiquidAmount = 0;
+					}
+				}
+				Tile floor = Main.tile[x, fallbackY];
+				floor.HasTile = true;
+				floor.TileType = (ushort)stoneType;
+				floor.LiquidAmount = 0;
+				if (WorldGen.InWorld(x, fallbackY + 1))
+				{
+					Tile support = Main.tile[x, fallbackY + 1];
+					support.HasTile = true;
+					support.TileType = (ushort)stoneType;
+					support.LiquidAmount = 0;
+				}
+				WorldGen.TileFrame(x, fallbackY);
+			}
+			TryPlaceOutpostChest(fallbackX, fallbackY, stoneType);
+		}
+
+		private static bool TryPlaceOutpostChest(int x, int y, int stoneType)
+		{
+			int chestIndex = WorldGen.PlaceChest(x, y - 1, TileID.Containers, false, 0);
+			if (chestIndex < 0 || chestIndex >= Main.maxChests || Main.chest[chestIndex] == null)
+			{
+				return false;
+			}
+			Chest chest = Main.chest[chestIndex];
+			chest.item[0].SetDefaults(ModContent.ItemType<TapestryThread>());
+			chest.item[0].stack = 6;
+			chest.item[1].SetDefaults(ModContent.ItemType<StarWeft>());
+			chest.item[1].stack = 4;
+			chest.item[2].SetDefaults(ModContent.ItemType<FrayedCrystal>());
+			chest.item[2].stack = 5;
+			chest.item[3].SetDefaults(ItemID.GreaterHealingPotion);
+			chest.item[3].stack = 3;
+			return true;
 		}
 	}
 }

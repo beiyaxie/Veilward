@@ -500,8 +500,25 @@
 - [x] 矿量提升：散织深境线轴石簇 28→40、散线晶簇 16→26；命织天幕星纬矿簇 12→24，并保证生成 7 处地表星纬矿露头（便于肉眼发现）；
 - [x] `GreatLoomCore.TryFind` 修复：2×2 大织机核心搜索步长 6→1（之前经常跳过核心导致 `/vtest tapestry` 回退传送到浮岛边缘，看不到中央竞技场/核心/守卫柱/命织花）；
 - [x] 命织花数量 26→36 且发光亮度提高（`ModifyLight` 0.28/0.36/0.50），配合核心传送后在竞技场周边更易看到；
-- [x] `MothwoodTree` 增加 `Main.tileCut[Type] = true`（保留斧头树标记/掉落逻辑，斧或镐都可砍动，砍全树掉对应数量蛾木）；
+- [x] `MothwoodTree` 曾临时加入 `Main.tileCut[Type] = true`（9O 已纠正：这会让挥砍/部分工具把树当草切掉，现改为与原版树一致的 `tileFrameImportant=true` + 仅斧头砍伐）；
 - [x] 新增 `/vtest spawn`：一键传送回世界出生点，便于测试“回到主世界/返回出生点”流程。
+
+### 9.15 M7 修正（9O，宝箱/深境洞室/传送落点/全项目同类逻辑排查）
+- [x] **传送命令鲁棒性**：
+  - `/vtest reach` 改为全图搜索、y 逐格扫描（游丝草仅 1 格厚），并检查上方 3 格空气；
+  - `/vtest depths` 全图扫描并检查上方 3 格空气（新世界深境洞室保证可用落点）；
+  - 新增统一 `TeleportToGround`，所有区域命令与 `LoomAltar.RightClick` 按玩家碰撞箱高度精确站到地面，避免脚部嵌块；
+- [x] **宝箱必成兜底**：
+  - 游丝原：天然找不到 2 格同高地面时强制整平中央两列；
+  - 命织天幕前哨：扫描失败时在核心右侧强制整平两列并铺命织石地板；
+  - 散织深境：改为保证生成中央洞室 + 2 层 UnwovenStone 地板后由 `PlaceDepthsChest` 在洞室中央放置宝箱；
+- [x] **散织深境洞室与双矿露头**：每片椭圆中心生成 21 格平坦、净高 9 格、带封顶与地板的洞室；地板左侧固定 3×2 线轴石矿、右侧固定 3×2 散线晶矿；随机矿簇改为椭圆内采样（40 组线轴石 / 26 组散线晶），不再大量落在椭圆外；
+- [x] **命织天幕**：`IsClearSky` 检查步长 6/4→2/2；前哨宝箱加整平兜底；`GreatLoomCore.TryFind` y 范围 480→600；保留 24 簇星纬矿 + 7 处地表露头与 36 株命织花；
+- [x] **游丝原生成兜底**：主尝试全部失败时全图寻找 64 格宽、无液体、非地牢的可用地表生成兜底片，仍失败则在出生点附近强制生成，保证至少 1 片；
+- [x] **`MothwoodTree` 最终行为**：移除 `tileCut`，设置 `tileFrameImportant=true`，明确为可穿行、仅斧头砍伐掉落蛾木（镐/剑不可砍，与原版一致）；
+- [x] **其他排查**：圣所 4 个蛾光节点偏移避开宝箱；`GossamerReachBiomeSystem` 纳入 `MothlightNode`，`TapestryBiomeSystem` 纳入 `GreatLoomCore`；全项目 `PlaceChest` 4 处/矿石标记 3 种/扫描步长静态核对；
+- [x] **文档**：新增 `docs/26_ISSUE_LOG_AND_FIXES_zh-CN.md` 记录问题、根因、修复、全局排查与防复发规则；同步 `docs/00_INDEX.md`、`12_WORLDGEN.md`、`19_QA_ACCEPTANCE.md`、`24_PLAYER_GUIDE_zh-CN.md`、`25_TEST_PLAN_zh-CN.md`（保留玩家勾选）、`22_DEV_STATUS.md`；
+- [x] **验证**：`dotnet build` 0 错误 0 警告、QA PASS、服务器 + BossChecklist 冒烟通过、重建 `Mods\Veilward.tmod` 并提交推送。
 
 ---
 
