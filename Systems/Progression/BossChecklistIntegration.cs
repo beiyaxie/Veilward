@@ -180,6 +180,26 @@ namespace Veilward.Systems.Progression
 					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedStitchworkColossus),
 					ModContent.NPCType<StitchworkColossus>(),
 					stitchworkColossusData);
+
+				Dictionary<string, object> unravelingHeraldData = new Dictionary<string, object>
+				{
+					["spawnItems"] = ModContent.ItemType<HeraldToken>(),
+					["spawnInfo"] = Language.GetText("Mods.Veilward.BossChecklist.TheUnravelingHerald.SpawnInfo"),
+					["collectibles"] = new List<int>
+					{
+						ModContent.ItemType<HeraldTrophy>(),
+						ModContent.ItemType<HeraldMask>()
+					}
+				};
+
+				bossChecklist.Call(
+					"LogBoss",
+					mod,
+					"TheUnravelingHerald",
+					10.0f,
+					(Func<bool>)(() => ModContent.GetInstance<VeilwardWorld>().DownedUnravelingHerald),
+					ModContent.NPCType<TheUnravelingHerald>(),
+					unravelingHeraldData);
 			}
 			catch (Exception exception)
 			{

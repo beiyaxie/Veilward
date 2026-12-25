@@ -13,7 +13,7 @@
 | M2 | 0.2.x | ~~核心机制原型：Weave + Oath/Sigil~~ | 已取消（2026-12-24 常规化决策，代码已移除） |
 | M3 | 0.3.x | 垂直切片：Gossamer Reach + P1 + 首个 NPC + 装备闭环 | 进行中 |
 | M4 | 0.4.x | Pre-Hardmode 完整内容（P1–P4、2 Mini、1 NPC 等） | 进行中（主线 P1–P4 与装备闭环已实现） |
-| M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 进行中（H1–H4 原型） |
+| M5 | 0.5.x | Hardmode 完整内容（H1–H5、2 Mini、NPC、事件） | 进行中（H1–H5 主线原型完成） |
 | M6 | 0.6.x | Post-Moon Lord 内容（PM1–PM7、2 Mini、终局） | 未开始 |
 | M7 | 0.8.x | 内容齐全 beta：世界生成、事件/试炼、平衡、本地化、多人 | 未开始 |
 | M8 | 1.0.0 | 完整基础版发布 Steam 创意工坊 | 未开始 |
@@ -178,8 +178,16 @@
 - [x] `Stitchwork Idol / 缝线神像`（散织深境使用）与多人召唤包 `PacketSpawnStitchworkColossus`；
 - [x] H4 装备闭环：5 武器（巨像缝针/缝线炮/缝线符杖/缝卫法杖/巨像锚线）+ 巨像甲壳；
 - [x] H4 奖杯/面具与 Boss Checklist 注册；
-- [x] `/vtest boss8|gear8|progress8` 与中英文本地化；
-- [ ] H5 `The Unraveling Herald / 散线先驱`。
+- [x] `/vtest boss8|gear8|progress8` 与中英文本地化。
+
+## 6E. M5 当前实现进度（第五批，Hardmode 主线完成）
+- [x] H5 `The Unraveling Herald / 散线先驱` 原型（两阶段破绽、散线贯穿、空间裂缝、潮汐波、审判收束、必掉先驱散线）；
+- [x] `Herald Token / 先驱信物`（织机圣所祭坛附近使用）与多人召唤包 `PacketSpawnUnravelingHerald`；
+- [x] H5 装备闭环：5 武器（先驱断裁/先驱长弓/先驱散线杖/先驱使徒杖/先驱经线）+ 先驱套 3 件护甲 + 先驱封印；
+- [x] H5 奖杯/面具与 Boss Checklist 注册；
+- [x] `/vtest boss9|gear9|progress9` 与中英文本地化；
+- [x] Hardmode 主线 Boss H1–H5 垂直切片全部完成；
+- [ ] Hardmode 收尾：Mini Boss、Archivist NPC、Unraveling Tide 事件、更多区域敌人与平衡/美术。
 
 ---
 

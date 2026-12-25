@@ -23,7 +23,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|stalker|mimic|weaver|mothkeeper|spindlewright|mothfall|silkstorm|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|reach|sanctum|depths|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|stalker|mimic|weaver|mothkeeper|spindlewright|mothfall|silkstorm|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|reach|sanctum|depths|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -59,6 +59,8 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<HymnalOfFraying>(), 5);
 					GiveItem(player, ModContent.ItemType<ColossusStitch>(), 10);
 					GiveItem(player, ModContent.ItemType<StitchworkIdol>(), 5);
+					GiveItem(player, ModContent.ItemType<HeraldsFray>(), 10);
+					GiveItem(player, ModContent.ItemType<HeraldToken>(), 5);
 					GiveItem(player, ModContent.ItemType<WeaversThread>(), 10);
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
@@ -165,6 +167,19 @@ namespace Veilward.Commands
 					caller.Reply("H4 Stitchwork Colossus gear granted.", Color.LightGreen);
 					break;
 
+				case "gear9":
+					GiveItem(player, ModContent.ItemType<HeraldsSeverance>(), 1);
+					GiveItem(player, ModContent.ItemType<HeraldsLongbow>(), 1);
+					GiveItem(player, ModContent.ItemType<HeraldsUnraveling>(), 1);
+					GiveItem(player, ModContent.ItemType<HeraldsEnvoyStaff>(), 1);
+					GiveItem(player, ModContent.ItemType<HeraldsWarp>(), 1);
+					GiveItem(player, ModContent.ItemType<HeraldsSeal>(), 1);
+					GiveItem(player, ModContent.ItemType<HeraldHelm>(), 1);
+					GiveItem(player, ModContent.ItemType<HeraldBreastplate>(), 1);
+					GiveItem(player, ModContent.ItemType<HeraldGreaves>(), 1);
+					caller.Reply("H5 Unraveling Herald gear granted.", Color.LightGreen);
+					break;
+
 				case "boss":
 					int bossIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<MothlightMatron>());
 					if (Main.netMode != NetmodeID.SinglePlayer)
@@ -235,6 +250,15 @@ namespace Veilward.Commands
 						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss8Index);
 					}
 					caller.Reply("Spawned Stitchwork Colossus.", Color.LightGreen);
+					break;
+
+				case "boss9":
+					int boss9Index = NPC.NewNPC(player.GetSource_FromThis(), (int)Main.MouseWorld.X, (int)Main.MouseWorld.Y, ModContent.NPCType<TheUnravelingHerald>());
+					if (Main.netMode != NetmodeID.SinglePlayer)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, boss9Index);
+					}
+					caller.Reply("Spawned The Unraveling Herald.", Color.LightGreen);
 					break;
 
 				case "stalker":
@@ -330,6 +354,11 @@ namespace Veilward.Commands
 				case "progress8":
 					ModContent.GetInstance<VeilwardWorld>().MarkStitchworkColossusDefeated();
 					caller.Reply("Marked Stitchwork Colossus as defeated.", Color.LightGreen);
+					break;
+
+				case "progress9":
+					ModContent.GetInstance<VeilwardWorld>().MarkUnravelingHeraldDefeated();
+					caller.Reply("Marked The Unraveling Herald as defeated.", Color.LightGreen);
 					break;
 
 				case "reach":

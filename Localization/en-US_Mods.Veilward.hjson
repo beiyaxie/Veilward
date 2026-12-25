@@ -587,6 +587,72 @@ Items: {
 		DisplayName: Stitchwork Colossus Mask
 		Tooltip: A vanity mask shaped like the Stitchwork Colossus.
 	}
+
+	HeraldsFray: {
+		DisplayName: Herald's Fray
+		Tooltip: A strand of unraveled fate dropped by The Unraveling Herald. Used to craft H5 gear.
+	}
+
+	HeraldToken: {
+		DisplayName: Herald Token
+		Tooltip: Summons The Unraveling Herald when used near a Loom Altar in the Loom Sanctum. Consumed on use.
+	}
+
+	HeraldsSeverance: {
+		DisplayName: Herald's Severance
+		Tooltip: A heavy sweeping blade that releases a wide severance wave.
+	}
+
+	HeraldsLongbow: {
+		DisplayName: Herald's Longbow
+		Tooltip: Fires a piercing herald arrow.
+	}
+
+	HeraldsUnraveling: {
+		DisplayName: Herald's Unraveling
+		Tooltip: Fires a piercing unraveling bolt that splits into two smaller bolts.
+	}
+
+	HeraldsEnvoyStaff: {
+		DisplayName: Herald's Envoy Staff
+		Tooltip: Summons a Herald's Envoy to fight for you.
+	}
+
+	HeraldsWarp: {
+		DisplayName: Herald's Warp
+		Tooltip: Fires a piercing warp line that curses enemies.
+	}
+
+	HeraldsSeal: {
+		DisplayName: Herald's Seal
+		Tooltip: Increases all class damage by 6%, attack speed by 8% and defense by 4.
+	}
+
+	HeraldHelm: {
+		DisplayName: Herald Helm
+		Tooltip: Increases all class critical strike chance by 3%.
+	}
+
+	HeraldBreastplate: {
+		DisplayName: Herald Breastplate
+		Tooltip: Increases all class damage by 4%.
+		SetBonus: Herald set: increases all class damage by 8% and defense by 8.
+	}
+
+	HeraldGreaves: {
+		DisplayName: Herald Greaves
+		Tooltip: Increases movement speed by 6% and all class critical strike chance by 2%.
+	}
+
+	HeraldTrophy: {
+		DisplayName: Unraveling Herald Trophy
+		Tooltip: A trophy shaped like The Unraveling Herald.
+	}
+
+	HeraldMask: {
+		DisplayName: Unraveling Herald Mask
+		Tooltip: A vanity mask shaped like The Unraveling Herald.
+	}
 }
 
 Projectiles: {
@@ -646,6 +712,15 @@ Projectiles: {
 	StitchSigilProjectile.DisplayName: Stitchwork Sigil
 	ColossusAnchorProjectile.DisplayName: Colossus Anchor
 	StitchedGuardianMinionProjectile.DisplayName: Stitched Guardian
+	HeraldBeamProjectile.DisplayName: Herald Line
+	HeraldRiftProjectile.DisplayName: Spatial Rift
+	HeraldTideProjectile.DisplayName: Fraying Tide
+	HeraldsSeveranceProjectile.DisplayName: Severance Wave
+	HeraldsArrowProjectile.DisplayName: Herald Arrow
+	HeraldsUnravelingProjectile.DisplayName: Unraveling Bolt
+	HeraldsSplitBoltProjectile.DisplayName: Unraveling Shard
+	HeraldsWarpProjectile.DisplayName: Herald's Warp
+	HeraldEnvoyMinionProjectile.DisplayName: Herald's Envoy
 }
 
 NPCs: {
@@ -668,6 +743,7 @@ NPCs: {
 	Choirling.DisplayName: Choirling
 	StitchworkColossus.DisplayName: Stitchwork Colossus
 	StitchRepairer.DisplayName: Stitch Repairer
+	TheUnravelingHerald.DisplayName: The Unraveling Herald
 	FrayedCrawler.DisplayName: Frayed Crawler
 
 	Spindlewright: {
@@ -780,6 +856,11 @@ Buffs: {
 		DisplayName: Stitched Guardian
 		Description: A Stitched Guardian fights alongside you.
 	}
+
+	HeraldEnvoyMinionBuff: {
+		DisplayName: Herald's Envoy
+		Description: A Herald's Envoy fights alongside you.
+	}
 }
 
 Tiles: {
@@ -805,6 +886,7 @@ Tiles: {
 	SpindleWraithTrophyTile.MapEntry: Spindle Wraith Trophy
 	FrayedChoirTrophyTile.MapEntry: Frayed Choir Trophy
 	ColossusTrophyTile.MapEntry: Stitchwork Colossus Trophy
+	HeraldTrophyTile.MapEntry: Unraveling Herald Trophy
 }
 
 Biomes: {
@@ -845,6 +927,7 @@ Events: {
 	SpoolwyrmBaitNeedsBiome: The Spoolwyrm Bait must be used in the Unwoven Depths.
 	HymnalOfFrayingNeedsBiome: The Hymnal of Fraying must be used in the Unwoven Depths.
 	StitchworkIdolNeedsBiome: The Stitchwork Idol must be used in the Unwoven Depths.
+	HeraldTokenNeedsAltar: The Herald Token must be used near a Loom Altar in the Loom Sanctum.
 }
 
 Status: {
@@ -856,6 +939,7 @@ Status: {
 	SpoolwyrmDefeated: The great spool unwinds at last... The Unwoven Depths grow quieter.
 	FrayedChoirDefeated: The Frayed Choir's hymn finally falls silent... Something deeper in the Loom stirs.
 	StitchworkColossusDefeated: The Stitchwork Colossus grinds to a halt... A spindle echoes from the far end of the Unwoven Depths.
+	UnravelingHeraldDefeated: The Herald's veil is torn asunder... The Moon Lord still waits, but the true endgame has begun.
 }
 
 WorldGen: {
@@ -873,6 +957,7 @@ BossChecklist: {
 	TheSpoolwyrm.SpawnInfo: Use Spoolwyrm Bait in the Unwoven Depths.
 	TheFrayedChoir.SpawnInfo: Use the Hymnal of Fraying in the Unwoven Depths.
 	StitchworkColossus.SpawnInfo: Use a Stitchwork Idol in the Unwoven Depths.
+	TheUnravelingHerald.SpawnInfo: Use a Herald Token near a Loom Altar in the Loom Sanctum.
 }
 
 Configs: {

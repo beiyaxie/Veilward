@@ -18,6 +18,7 @@ namespace Veilward
 		public const byte PacketSpawnSpoolwyrm = 8;
 		public const byte PacketSpawnFrayedChoir = 9;
 		public const byte PacketSpawnStitchworkColossus = 10;
+		public const byte PacketSpawnUnravelingHerald = 11;
 
 		public override void PostSetupContent()
 		{
@@ -225,6 +226,29 @@ namespace Veilward
 				}
 
 				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 240, ModContent.NPCType<StitchworkColossus>());
+				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
+				{
+					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);
+				}
+			}
+			else if (packetType == PacketSpawnUnravelingHerald)
+			{
+				if (Main.netMode != NetmodeID.Server)
+				{
+					return;
+				}
+
+				Player player = Main.player[whoAmI];
+				if (player == null || !player.active || player.dead)
+				{
+					return;
+				}
+				if (NPC.AnyNPCs(ModContent.NPCType<TheUnravelingHerald>()))
+				{
+					return;
+				}
+
+				int npcIndex = NPC.NewNPC(player.GetSource_FromThis(), (int)player.Center.X, (int)player.Center.Y - 240, ModContent.NPCType<TheUnravelingHerald>());
 				if (npcIndex >= 0 && npcIndex < Main.maxNPCs)
 				{
 					NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, npcIndex);

@@ -587,6 +587,72 @@ Items: {
 		DisplayName: 缝线巨像面具
 		Tooltip: 形似缝线巨像的时装面具。
 	}
+
+	HeraldsFray: {
+		DisplayName: 先驱散线
+		Tooltip: 散线先驱掉落的命运残丝，用于制作 H5 装备。
+	}
+
+	HeraldToken: {
+		DisplayName: 先驱信物
+		Tooltip: 在织机圣所的织机祭坛附近使用可召唤散线先驱。使用后消耗。
+	}
+
+	HeraldsSeverance: {
+		DisplayName: 先驱断裁
+		Tooltip: 沉重的大范围长刃，挥砍时释放断裁波。
+	}
+
+	HeraldsLongbow: {
+		DisplayName: 先驱长弓
+		Tooltip: 射出可穿透敌人的先驱箭。
+	}
+
+	HeraldsUnraveling: {
+		DisplayName: 先驱散线杖
+		Tooltip: 发射可分裂成两枚弹体的穿透散线弹。
+	}
+
+	HeraldsEnvoyStaff: {
+		DisplayName: 先驱使徒杖
+		Tooltip: 召唤一名先驱使徒为你作战。
+	}
+
+	HeraldsWarp: {
+		DisplayName: 先驱经线
+		Tooltip: 发射贯穿多个敌人的先驱经线并施加诅咒。
+	}
+
+	HeraldsSeal: {
+		DisplayName: 先驱封印
+		Tooltip: 全职业伤害 +6%，攻击速度 +8%，防御 +4。
+	}
+
+	HeraldHelm: {
+		DisplayName: 先驱头盔
+		Tooltip: 全职业暴击率 +3%。
+	}
+
+	HeraldBreastplate: {
+		DisplayName: 先驱胸甲
+		Tooltip: 全职业伤害 +4%。
+		SetBonus: 先驱套装：全职业伤害 +8%，防御 +8。
+	}
+
+	HeraldGreaves: {
+		DisplayName: 先驱护腿
+		Tooltip: 移动速度 +6%，全职业暴击率 +2%。
+	}
+
+	HeraldTrophy: {
+		DisplayName: 散线先驱奖杯
+		Tooltip: 形似散线先驱的奖杯。
+	}
+
+	HeraldMask: {
+		DisplayName: 散线先驱面具
+		Tooltip: 形似散线先驱的时装面具。
+	}
 }
 
 Projectiles: {
@@ -646,6 +712,15 @@ Projectiles: {
 	StitchSigilProjectile.DisplayName: 缝线法阵
 	ColossusAnchorProjectile.DisplayName: 巨像锚线
 	StitchedGuardianMinionProjectile.DisplayName: 缝卫
+	HeraldBeamProjectile.DisplayName: 散线贯穿
+	HeraldRiftProjectile.DisplayName: 空间裂缝
+	HeraldTideProjectile.DisplayName: 散线潮汐
+	HeraldsSeveranceProjectile.DisplayName: 断裁波
+	HeraldsArrowProjectile.DisplayName: 先驱箭
+	HeraldsUnravelingProjectile.DisplayName: 散线弹
+	HeraldsSplitBoltProjectile.DisplayName: 分裂散线弹
+	HeraldsWarpProjectile.DisplayName: 先驱经线
+	HeraldEnvoyMinionProjectile.DisplayName: 先驱使徒
 }
 
 NPCs: {
@@ -668,6 +743,7 @@ NPCs: {
 	Choirling.DisplayName: 唱诗灵
 	StitchworkColossus.DisplayName: 缝线巨像
 	StitchRepairer.DisplayName: 修补体
+	TheUnravelingHerald.DisplayName: 散线先驱
 	FrayedCrawler.DisplayName: 散线爬虫
 
 	Spindlewright: {
@@ -780,6 +856,11 @@ Buffs: {
 		DisplayName: 缝卫
 		Description: 一尊缝卫与你并肩作战。
 	}
+
+	HeraldEnvoyMinionBuff: {
+		DisplayName: 先驱使徒
+		Description: 一名先驱使徒与你并肩作战。
+	}
 }
 
 Tiles: {
@@ -805,6 +886,7 @@ Tiles: {
 	SpindleWraithTrophyTile.MapEntry: 纺锤幽影奖杯
 	FrayedChoirTrophyTile.MapEntry: 散线唱诗班奖杯
 	ColossusTrophyTile.MapEntry: 缝线巨像奖杯
+	HeraldTrophyTile.MapEntry: 散线先驱奖杯
 }
 
 Biomes: {
@@ -845,6 +927,7 @@ Events: {
 	SpoolwyrmBaitNeedsBiome: 必须在散织深境使用线轴蠕饵。
 	HymnalOfFrayingNeedsBiome: 必须在散织深境使用散线赞美诗。
 	StitchworkIdolNeedsBiome: 必须在散织深境使用缝线神像。
+	HeraldTokenNeedsAltar: 必须在织机圣所的织机祭坛附近使用先驱信物。
 }
 
 Status: {
@@ -856,6 +939,7 @@ Status: {
 	SpoolwyrmDefeated: 巨大的线轴终于停止了转动…… 散织深境恢复了片刻宁静。
 	FrayedChoirDefeated: 散线唱诗班的合唱终于停息…… 织机深处有什么东西正在苏醒。
 	StitchworkColossusDefeated: 缝线巨像的轰鸣归于沉寂…… 散织深境的尽头传来纺锤回响。
+	UnravelingHeraldDefeated: 散线先驱的帷幕被撕开…… 月之主仍在等待，而真正的终局才刚刚开始。
 }
 
 WorldGen: {
@@ -873,6 +957,7 @@ BossChecklist: {
 	TheSpoolwyrm.SpawnInfo: 在散织深境使用线轴蠕饵。
 	TheFrayedChoir.SpawnInfo: 在散织深境使用散线赞美诗。
 	StitchworkColossus.SpawnInfo: 在散织深境使用缝线神像。
+	TheUnravelingHerald.SpawnInfo: 在织机圣所的织机祭坛附近使用先驱信物。
 }
 
 Configs: {
