@@ -447,6 +447,12 @@
 - [x] 旧设计文档清理：为 `01/02/03/04/05/06/07/08/09/11/12/13/14/15/16/18` 添加 v0.8.0 Beta 状态横幅，指向玩家指南与当前实现；修正 `02_WORLD_LORE.md` 中已取消的 Weave/Oath/Sigil 机制描述（圣所功能、术语表、故事推进）；
 - [x] Workshop 测试版发布前预检：`build.txt` 0.8.0、描述/图标/1073 本地化键/607 PNG/装备图集/兼容加载/构建/服务器冒烟全部核对，`docs/23_WORKSHOP_PAGE.md` 检查清单更新（仅剩用户实机测试与上传）。
 
+### 9.9 M7 第九批（9I，完整实机测试支持）
+- [x] `/vtest` 新增 `hardmode`（开启困难模式标志）、`moonlord`（困难模式 + 标记月之主）、`allprogress`（标记全部主线 Boss + 困难模式 + 月之主）三个快速测试命令；
+- [x] `/vtest status` 增加 `hardMode` / `downedMoonlord` 显示；
+- [x] 新增 `docs/25_TEST_PLAN_zh-CN.md`：面面俱到的实机测试流程（世界生成、P1–P4、H1–H5、PM1–PM7、6 Mini、5 事件/试炼、9C 内容、NPC 商店、护甲、存档/语言、反馈模板与最小必测 12 项）；
+- [x] `README.md`、`docs/00_INDEX.md`、`docs/24_PLAYER_GUIDE_zh-CN.md` 同步测试命令与测试清单入口。
+
 ---
 
 ## 10. M8：1.0.0 发布

@@ -543,6 +543,9 @@ Boss 主材料掉落数量：普通模式约 4～6 个，专家/大师约 6～8 
 /vtest kit                     发放全阶段测试物品
 /vtest extra                   发放 9C 全部 64 件新物品
 /vtest armor                   发放全部 35 件护甲
+/vtest hardmode                开启困难模式标志
+/vtest moonlord                开启困难模式并标记月之主已击败
+/vtest allprogress             标记全部主线 Boss + 困难模式 + 月之主
 /vtest gear | gear2 .. gear16  发放 P1..PM7 阶段装备
 /vtest boss | boss2 .. boss16  生成 P1..PM7 Boss
 /vtest progress | progress2..16 标记 Boss 击败进度

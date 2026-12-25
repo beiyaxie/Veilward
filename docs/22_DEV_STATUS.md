@@ -39,7 +39,7 @@
 ```text
 /vtest kit|gear..gear11|boss..boss11|progress..progress11
 /vtest stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned
-/vtest mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|status|reach|sanctum|depths|tapestry
+/vtest mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|hardmode|moonlord|allprogress|status|reach|sanctum|depths|tapestry
 ```
 
 > 注：`gear11..16`、`boss11..16`、`progress11..16` 分别对应 PM2 / PM3 / PM4 / PM5 / PM6 / PM7。
@@ -80,7 +80,8 @@
 - M7 9E：QA 新增加全量 PNG 校验与装备图集尺寸校验；完成 9C 新物品平衡微调；`docs/21_CREDITS_LICENSES.md` 登记资源来源/许可（当前均为原创程序化美术 + 原版音乐音效引用）；
 - M7 9F：5 个城镇 NPC 商店接入 18 个 9C 新商品；三群落绑定原版音乐（OverworldDay / Underground / Space）；护甲 10 套套装效果与本地化核对完整；QA 新增本地化 `{0}/{1}` 格式参数中英文一致性校验；
 - M7 9G：织机入门/织机抄本新增随进度变化的下一步提示（19 条阶段提示）；5 种事件/Mini 材料接入现有配方不再闲置；新增玩家向完整中文指南 `docs/24_PLAYER_GUIDE_zh-CN.md`；
-- M7 9H：精修 P1/P3/PM1/PM7 Boss 本体与头部图标、`Unraveler's End` 与 `Tapestry Breaker` 图标；16 份旧设计文档添加状态横幅并修正世界观文档过期系统描述；完成 Workshop 测试版发布前预检。
+- M7 9H：精修 P1/P3/PM1/PM7 Boss 本体与头部图标、`Unraveler's End` 与 `Tapestry Breaker` 图标；16 份旧设计文档添加状态横幅并修正世界观文档过期系统描述；完成 Workshop 测试版发布前预检；
+- M7 9I：新增 `/vtest hardmode`、`/vtest moonlord`、`/vtest allprogress` 快速测试命令与 status 世界标志输出；新增 `docs/25_TEST_PLAN_zh-CN.md` 完整实机测试清单（含最小必测 12 项与问题反馈模板）。
 
 ## 4. 当前已知限制 / 待办
 

@@ -25,7 +25,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|hardmode|moonlord|allprogress|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -683,6 +683,41 @@ namespace Veilward.Commands
 					caller.Reply("All 35 armor pieces granted.", Color.LightGreen);
 					break;
 
+				case "hardmode":
+					Main.hardMode = true;
+					caller.Reply("Hardmode flag enabled for testing.", Color.LightGreen);
+					break;
+
+				case "moonlord":
+					Main.hardMode = true;
+					NPC.downedMoonlord = true;
+					caller.Reply("Hardmode and Moon Lord defeat flagged for testing.", Color.LightGreen);
+					break;
+
+				case "allprogress":
+					Main.hardMode = true;
+					NPC.downedMoonlord = true;
+					VeilwardWorld allWorld = ModContent.GetInstance<VeilwardWorld>();
+					allWorld.MarkMothlightMatronDefeated();
+					allWorld.MarkGossamerStalkerDefeated();
+					allWorld.MarkNeedlefangDefeated();
+					allWorld.MarkLoomwardenDefeated();
+					allWorld.MarkUnravelingHandDefeated();
+					allWorld.MarkSpindleWraithDefeated();
+					allWorld.MarkSpoolwyrmDefeated();
+					allWorld.MarkFrayedChoirDefeated();
+					allWorld.MarkStitchworkColossusDefeated();
+					allWorld.MarkUnravelingHeraldDefeated();
+					allWorld.MarkLoomguardAscendantDefeated();
+					allWorld.MarkMothqueenAscendantDefeated();
+					allWorld.MarkSpindleOfStarsDefeated();
+					allWorld.MarkFrayedOracleDefeated();
+					allWorld.MarkEchoOfTheUnravelerDefeated();
+					allWorld.MarkUnwovenKingDefeated();
+					allWorld.MarkUnravelerDefeated();
+					caller.Reply("All Veilward boss flags, Hardmode and Moon Lord defeat marked.", Color.LightGreen);
+					break;
+
 				case "status":
 					VeilwardWorld statusWorld = ModContent.GetInstance<VeilwardWorld>();
 					WeftTrialSystem trialSystem = ModContent.GetInstance<WeftTrialSystem>();
@@ -704,6 +739,7 @@ namespace Veilward.Commands
 						statusWorld.DownedUnwovenKing ? "PM6 " : "",
 						statusWorld.DownedUnraveler ? "PM7 " : "");
 					caller.Reply($"Progress: {(flags.Length == 0 ? "(none)" : flags.Trim())}", Color.LightYellow);
+					caller.Reply($"World flags: hardMode={Main.hardMode} downedMoonlord={NPC.downedMoonlord}", Color.LightYellow);
 					caller.Reply($"Weft Trials: active={trialSystem.Active} tier={trialSystem.Tier} highestCleared={trialSystem.HighestClearedTier}/5", Color.LightYellow);
 					for (int tier = 1; tier <= WeftTrialSystem.TierCount; tier++)
 					{

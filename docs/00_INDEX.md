@@ -69,6 +69,7 @@
 | `22_DEV_STATUS.md` | 当前开发状态、实现清单、架构约定与下一步 |
 | `23_WORKSHOP_PAGE.md` | Steam Workshop 页面内容、更新日志与发布检查清单 |
 | `24_PLAYER_GUIDE_zh-CN.md` | 面向玩家的完整中文指南：剧情、流程、Boss、区域、NPC、事件、工具与合成 |
+| `25_TEST_PLAN_zh-CN.md` | 完整实机测试清单：世界生成、全 Boss、NPC、事件、试炼、9C 内容、存档与反馈模板 |
 
 ### 模板
 
