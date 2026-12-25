@@ -74,6 +74,7 @@ Use `/vtest` in chat (singleplayer host or server console with a player) for fas
 /vtest status
 /vtest reach | sanctum | depths | tapestry
 /vtest worldcheck
+/vtest spawn
 ```
 
 ## Compatibility

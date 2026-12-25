@@ -495,6 +495,14 @@
 - [x] 生成兜底：命织天幕尝试 60 → 200 次并加最坏情况兜底生成；散织深境尝试 12 → 40 次并加零生成兜底；游丝原保持 30 次尝试/片；
 - [x] 测试加速 `/vtest cheat` 增强视野：自身发光（`Lighting.AddLight` 提高至 2.5/2.4/2.0）+ `Shine` + `NightOwl` + `Spelunker`（洞穴探险荧光）+ `Mining`（挖矿药水加速）；跳转地下不再看不清。
 
+### 9.14 M7 修正（9N，矿石荧光、命织天幕可见性与传送回出生点）
+- [x] 矿石 Spelunker 高亮修复：`SpoolstoneOre`、`FrayedCrystalOre`、`StarWeftOre` 增加 `Main.tileSpelunker[Type] = true` 与 `TileID.Sets.Ore[Type] = true`（原先只设 `tileOreFinderPriority`，因此 `/vtest cheat` 的 Spelunker 不发光）；
+- [x] 矿量提升：散织深境线轴石簇 28→40、散线晶簇 16→26；命织天幕星纬矿簇 12→24，并保证生成 7 处地表星纬矿露头（便于肉眼发现）；
+- [x] `GreatLoomCore.TryFind` 修复：2×2 大织机核心搜索步长 6→1（之前经常跳过核心导致 `/vtest tapestry` 回退传送到浮岛边缘，看不到中央竞技场/核心/守卫柱/命织花）；
+- [x] 命织花数量 26→36 且发光亮度提高（`ModifyLight` 0.28/0.36/0.50），配合核心传送后在竞技场周边更易看到；
+- [x] `MothwoodTree` 增加 `Main.tileCut[Type] = true`（保留斧头树标记/掉落逻辑，斧或镐都可砍动，砍全树掉对应数量蛾木）；
+- [x] 新增 `/vtest spawn`：一键传送回世界出生点，便于测试“回到主世界/返回出生点”流程。
+
 ---
 
 ## 10. M8：1.0.0 发布

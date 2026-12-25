@@ -31,9 +31,9 @@ namespace Veilward.Content.Tiles
 
 		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
 		{
-			r = 0.14f;
-			g = 0.20f;
-			b = 0.26f;
+			r = 0.28f;
+			g = 0.36f;
+			b = 0.50f;
 		}
 	}
 }

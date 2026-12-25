@@ -85,7 +85,8 @@
 - M7 9J：新增 `TestCheatPlayer` 与 `/vtest cheat` 测试加速模式（5 倍移速、快速挖矿/放置、生命上限 +5000、约 0.5 秒复活、无摔落伤害）；重新构建 `.tmod` 含全部测试命令；
 - M7 9K：修复游丝原世界生成 `FindSurfaceY` 被自然植被阻挡的问题；`/vtest cheat` 增加 `Shine` 增益与玩家位置照明；
 - M7 9L：拆分不可阻挡/可斧砍的 `MothwoodTree` 与实心可放置 `Mothwood`；新增幕花/游丝茧/可掉落蛾珀的蛾光节点/可掉落游丝草块的游丝草；游丝宝箱改为中央平地金箱并保证生成；植被与节点占位去重；本地化 1078 键；
-- M7 9M：修复 `/vtest sanctum|depths|tapestry` 搜索范围/步长导致找不到区域的问题（全图搜索、优先传大织机核心）；新增 `/vtest worldcheck`；修复 4 处世界生成箱子坐标（PlaceChest 左下角坐标）；命织天幕与散织深境加生成兜底；`/vtest cheat` 增加 NightOwl + Spelunker + Mining 与更强照明。
+- M7 9M：修复 `/vtest sanctum|depths|tapestry` 搜索范围/步长导致找不到区域的问题（全图搜索、优先传大织机核心）；新增 `/vtest worldcheck`；修复 4 处世界生成箱子坐标（PlaceChest 左下角坐标）；命织天幕与散织深境加生成兜底；`/vtest cheat` 增加 NightOwl + Spelunker + Mining 与更强照明；
+- M7 9N：矿石启用 `Main.tileSpelunker`（Spelunker/cheat 下高亮）；提高散织深境矿石与星纬矿数量并增加地表星纬矿露头；修复 `GreatLoomCore.TryFind` 步长导致 `/vtest tapestry` 落点偏移；命织花数量/亮度提高；`MothwoodTree` 加 `tileCut` 可用斧/镐砍动；新增 `/vtest spawn` 返回出生点。
 
 ## 4. 当前已知限制 / 待办
 

@@ -14,6 +14,8 @@ namespace Veilward.Content.Tiles
 			Main.tileSolid[Type] = true;
 			Main.tileBlockLight[Type] = true;
 			Main.tileOreFinderPriority[Type] = 410;
+			Main.tileSpelunker[Type] = true;
+			TileID.Sets.Ore[Type] = true;
 
 			DustType = DustID.Stone;
 			HitSound = SoundID.Tink;

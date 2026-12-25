@@ -14,6 +14,7 @@ namespace Veilward.Content.Tiles
 			Main.tileSolid[Type] = false;
 			Main.tileBlockLight[Type] = true;
 			Main.tileNoAttach[Type] = true;
+			Main.tileCut[Type] = true;
 			Main.tileAxe[Type] = true;
 			Main.tileFrameImportant[Type] = false;
 			Main.tileMergeDirt[Type] = false;

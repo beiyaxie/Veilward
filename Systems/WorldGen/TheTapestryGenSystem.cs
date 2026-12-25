@@ -143,10 +143,10 @@ namespace Veilward.Systems.WorldGeneration
 			}
 
 			// Star Weft ore clusters near the upper half of the island.
-			for (int i = 0; i < 12; i++)
+			for (int i = 0; i < 24; i++)
 			{
-				int cx = Main.rand.Next(left + 14, right - 14);
-				int cy = Main.rand.Next(top + 8, centerY);
+				int cx = Main.rand.Next(left + 12, right - 12);
+				int cy = Main.rand.Next(top + 4, centerY + 4);
 				for (int ox = 0; ox < 3; ox++)
 				{
 					for (int oy = 0; oy < 3; oy++)
@@ -167,9 +167,56 @@ namespace Veilward.Systems.WorldGeneration
 				}
 			}
 
+			PlaceStarWeftOutcrops(centerX, top, centerY, stoneType, oreType);
 			BuildArena(centerX, top, centerY, bottom, stoneType);
 			PlaceOutpostChest(centerX + 36, top, centerY, stoneType);
 			DecorateIsland(centerX, top, centerY, bottom, stoneType);
+		}
+
+		private static void PlaceStarWeftOutcrops(int centerX, int top, int centerY, int stoneType, int oreType)
+		{
+			int[] offsets = { -54, -47, -40, -33, -28, 47, 53 };
+			for (int i = 0; i < offsets.Length; i++)
+			{
+				int x = centerX + offsets[i];
+				int surfaceY = -1;
+				for (int y = top - 2; y <= centerY; y++)
+				{
+					if (!WorldGen.InWorld(x, y, 2))
+					{
+						continue;
+					}
+					Tile tile = Main.tile[x, y];
+					if (tile.HasTile && tile.TileType == stoneType)
+					{
+						surfaceY = y;
+						break;
+					}
+				}
+				if (surfaceY < 0)
+				{
+					continue;
+				}
+
+				for (int ox = -1; ox <= 1; ox++)
+				{
+					for (int oy = 0; oy <= 2; oy++)
+					{
+						int tx = x + ox;
+						int ty = surfaceY + oy;
+						if (!WorldGen.InWorld(tx, ty, 2))
+						{
+							continue;
+						}
+						Tile tile = Main.tile[tx, ty];
+						if (tile.HasTile && tile.TileType == stoneType)
+						{
+							tile.TileType = (ushort)oreType;
+							tile.HasTile = true;
+						}
+					}
+				}
+			}
 		}
 
 		private static void BuildArena(int centerX, int top, int centerY, int bottom, int stoneType)
@@ -253,7 +300,7 @@ namespace Veilward.Systems.WorldGeneration
 			int right = centerX + 56;
 
 			int placedFlowers = 0;
-			for (int attempt = 0; attempt < 140 && placedFlowers < 26; attempt++)
+			for (int attempt = 0; attempt < 220 && placedFlowers < 36; attempt++)
 			{
 				int x = Main.rand.Next(left, right + 1);
 				if (Math.Abs(x - centerX) <= 30)

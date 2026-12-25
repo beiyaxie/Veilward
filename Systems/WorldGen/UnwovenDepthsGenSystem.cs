@@ -169,7 +169,7 @@ namespace Veilward.Systems.WorldGeneration
 			}
 
 			// Spoolstone clusters.
-			for (int i = 0; i < 28; i++)
+			for (int i = 0; i < 40; i++)
 			{
 				int cx = Main.rand.Next(left + 4, right - 4);
 				int cy = Main.rand.Next(top + 4, bottom - 4);
@@ -194,7 +194,7 @@ namespace Veilward.Systems.WorldGeneration
 			}
 
 			// Frayed crystal clusters.
-			for (int i = 0; i < 16; i++)
+			for (int i = 0; i < 26; i++)
 			{
 				int cx = Main.rand.Next(left + 4, right - 4);
 				int cy = Main.rand.Next(top + 4, bottom - 4);
