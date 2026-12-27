@@ -405,3 +405,25 @@ TileID.Sets.Ore[Type] = true;
   - `docs/20_ROADMAP_RELEASE.md`：新增 9.25 M7 归档；
   - `README.md`：增加实机验收状态；
 - 当前剩余发布前项：多人/专用服务器完整实机、常用模组客户端交互抽测、正式美术/音效打磨、自然通关与性能验证、Workshop 上传。
+
+---
+
+## 16. 追加打磨（9AA：Mothfall 强制白天持续与事件 HUD 美化）
+
+### 16.1 Mothfall 强制开启修复
+- 原问题：`/vtest mothfall` 在白天执行时，`MothfallSystem` 的 `if (Main.dayTime || TimeLeft <= 0)` 会在下一 tick 立即结束事件，无法完整测试 3 分钟；
+- 修复：新增 `Forced` 状态（`SaveWorldData` 保存 `mothfallForced`，`NetSend/NetReceive` 追加 1 字节同步）；`ForceStart()` 调用 `StartMothfall(forced: true)`；
+- 行为：`Forced=true` 时仅按 `TimeLeft <= 0` 结束（无视白天），持续 3 分钟；自然触发 `Forced=false`，保持夜晚触发与天亮结束；结束/重载时清空 `Forced`；
+- `/vtest status` 的 Mothfall 输出在强制状态下显示 `True(timeLeft=m:ss forced)`。
+
+### 16.2 事件 HUD 美化与避让
+- `EventProgressHudSystem.DrawProgressBar` 改为 356×62 面板：
+  - 左侧显示事件对应物品图标（MothfallWing / SilkstormSpool / TideboundWeft / LoomPulse / TrialThread，24×24）；
+  - 面板左侧 3px 彩色侧边条；
+  - 进度条增加顶部高光、底部暗边和边框线；
+  - 原版 `Main.invasionProgress` 显示中（`invasionProgressAlpha > 0.05`）时底部偏移从 26 提升到 96，避免与原生入侵进度条重叠；
+- 多事件仍按 slot 纵向排列，底部偏移与图标不改变原有波数/时间/进度逻辑。
+
+### 16.3 文档
+- 同步 `docs/20_ROADMAP_RELEASE.md`、`docs/22_DEV_STATUS.md`、`docs/23_WORKSHOP_PAGE.md`、`docs/24_PLAYER_GUIDE_zh-CN.md`；
+- `docs/25_TEST_PLAN_zh-CN.md` 仅追加 1.11 未勾选复测项，保留既有全部勾选记录不变。

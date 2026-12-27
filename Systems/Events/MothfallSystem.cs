@@ -19,6 +19,7 @@ namespace Veilward.Systems.Events
 		public bool Active { get; private set; }
 		public int TimeLeft { get; private set; }
 		public int CooldownDays { get; private set; }
+		public bool Forced { get; private set; }
 
 		private int _dayCounter;
 		private int _lastAttemptNight = -1;
@@ -29,6 +30,7 @@ namespace Veilward.Systems.Events
 			Active = false;
 			TimeLeft = 0;
 			CooldownDays = 0;
+			Forced = false;
 			_dayCounter = 0;
 			_lastAttemptNight = -1;
 			_wasDay = false;
@@ -48,6 +50,10 @@ namespace Veilward.Systems.Events
 			{
 				tag["mothfallCooldownDays"] = CooldownDays;
 			}
+			if (Forced)
+			{
+				tag["mothfallForced"] = true;
+			}
 			if (_dayCounter > 0)
 			{
 				tag["mothfallDayCounter"] = _dayCounter;
@@ -63,6 +69,7 @@ namespace Veilward.Systems.Events
 			Active = tag.GetBool("mothfallActive");
 			TimeLeft = tag.GetInt("mothfallTimeLeft");
 			CooldownDays = tag.GetInt("mothfallCooldownDays");
+			Forced = tag.GetBool("mothfallForced");
 			_dayCounter = tag.GetInt("mothfallDayCounter");
 			_lastAttemptNight = tag.ContainsKey("mothfallLastAttemptNight") ? tag.GetInt("mothfallLastAttemptNight") : -1;
 		}
@@ -72,6 +79,7 @@ namespace Veilward.Systems.Events
 			writer.Write((byte)(Active ? 1 : 0));
 			writer.Write((ushort)Math.Clamp(TimeLeft, 0, ushort.MaxValue));
 			writer.Write((ushort)Math.Clamp(CooldownDays, 0, ushort.MaxValue));
+			writer.Write((byte)(Forced ? 1 : 0));
 		}
 
 		public override void NetReceive(BinaryReader reader)
@@ -79,6 +87,7 @@ namespace Veilward.Systems.Events
 			Active = reader.ReadByte() != 0;
 			TimeLeft = reader.ReadUInt16();
 			CooldownDays = reader.ReadUInt16();
+			Forced = reader.ReadByte() != 0;
 		}
 
 		public override void PostUpdateEverything()
@@ -113,7 +122,7 @@ namespace Veilward.Systems.Events
 			if (Active)
 			{
 				TimeLeft--;
-				if (Main.dayTime || TimeLeft <= 0)
+				if (TimeLeft <= 0 || (!Forced && Main.dayTime))
 				{
 					EndMothfall();
 				}
@@ -144,12 +153,13 @@ namespace Veilward.Systems.Events
 			{
 				return;
 			}
-			StartMothfall();
+			StartMothfall(forced: true);
 		}
 
-		private void StartMothfall()
+		private void StartMothfall(bool forced = false)
 		{
 			Active = true;
+			Forced = forced;
 			TimeLeft = DurationTicks;
 			CooldownDays = CooldownDayCount;
 			Notify("Mods.Veilward.Events.Mothfall.Start", new Color(237, 205, 108));
@@ -159,6 +169,7 @@ namespace Veilward.Systems.Events
 		private void EndMothfall(bool silent = false)
 		{
 			Active = false;
+			Forced = false;
 			TimeLeft = 0;
 			if (!silent)
 			{

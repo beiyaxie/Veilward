@@ -827,7 +827,7 @@ namespace Veilward.Commands
 					SilkstormSystem statusSilkstorm = ModContent.GetInstance<SilkstormSystem>();
 					UnravelingTideSystem statusTide = ModContent.GetInstance<UnravelingTideSystem>();
 					LoomquakeSystem statusLoomquake = ModContent.GetInstance<LoomquakeSystem>();
-					string mothfallText = statusMothfall.Active ? $"True(timeLeft={FormatEventTime(statusMothfall.TimeLeft)})" : "False";
+					string mothfallText = statusMothfall.Active ? $"True(timeLeft={FormatEventTime(statusMothfall.TimeLeft)}{(statusMothfall.Forced ? " forced" : "")})" : "False";
 					string silkstormText = statusSilkstorm.Active ? $"True(wave={statusSilkstorm.Wave}/{SilkstormSystem.WaveCount} timeLeft={FormatEventTime(statusSilkstorm.WaveTimeLeft)})" : "False";
 					string tideText = statusTide.Active ? $"True(wave={statusTide.Wave}/{UnravelingTideSystem.WaveCount} timeLeft={FormatEventTime(statusTide.WaveTimeLeft)})" : "False";
 					string loomquakeText = statusLoomquake.Active ? $"True(wave={statusLoomquake.Wave}/{LoomquakeSystem.WaveCount} timeLeft={FormatEventTime(statusLoomquake.WaveTimeLeft)})" : "False";
