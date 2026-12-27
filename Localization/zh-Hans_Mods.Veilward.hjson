@@ -1546,82 +1546,82 @@ Items: {
 
 	MothlightMatronBag: {
 		DisplayName: 蛾光之母礼盒
-		Tooltip: 右键打开，内含蛾光粉、奖杯与面具判定。
+		Tooltip: 右键打开：必得蛾光粉（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	TheNeedlefangBag: {
 		DisplayName: 针牙礼盒
-		Tooltip: 右键打开，内含针牙、奖杯与面具判定。
+		Tooltip: 右键打开：必得针牙（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	LoomwardenBag: {
 		DisplayName: 织机守望者礼盒
-		Tooltip: 右键打开，内含守望纬线、奖杯与面具判定。
+		Tooltip: 右键打开：必得守望纬线（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	TheUnravelingHandBag: {
 		DisplayName: 散线之手礼盒
-		Tooltip: 右键打开，内含散线结、奖杯与面具判定。
+		Tooltip: 右键打开：必得散线结（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	SpindleWraithBag: {
 		DisplayName: 纺锤幽影礼盒
-		Tooltip: 右键打开，内含纺锤幽核、奖杯与面具判定。
+		Tooltip: 右键打开：必得纺锤幽核（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	TheSpoolwyrmBag: {
 		DisplayName: 线轴蠕蛇礼盒
-		Tooltip: 右键打开，内含线轴蠕鳞、奖杯与面具判定。
+		Tooltip: 右键打开：必得线轴蠕鳞（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	TheFrayedChoirBag: {
 		DisplayName: 散线唱诗班礼盒
-		Tooltip: 右键打开，内含唱诗碎片、奖杯与面具判定。
+		Tooltip: 右键打开：必得唱诗碎片（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	StitchworkColossusBag: {
 		DisplayName: 缝线巨像礼盒
-		Tooltip: 右键打开，内含巨像缝线、奖杯与面具判定。
+		Tooltip: 右键打开：必得巨像缝线（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	TheUnravelingHeraldBag: {
 		DisplayName: 散线先驱礼盒
-		Tooltip: 右键打开，内含先驱散线、奖杯与面具判定。
+		Tooltip: 右键打开：必得先驱散线（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	LoomguardAscendantBag: {
 		DisplayName: 升格织机守卫礼盒
-		Tooltip: 右键打开，内含升格织核、奖杯与面具判定。
+		Tooltip: 右键打开：必得升格织核（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	MothqueenAscendantBag: {
 		DisplayName: 升格蛾后礼盒
-		Tooltip: 右键打开，内含蛾后鳞粉、奖杯与面具判定。
+		Tooltip: 右键打开：必得蛾后鳞粉（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	TheSpindleOfStarsBag: {
 		DisplayName: 星纺锤礼盒
-		Tooltip: 右键打开，内含星纺核、奖杯与面具判定。
+		Tooltip: 右键打开：必得星纺核（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	TheFrayedOracleBag: {
 		DisplayName: 散线先知礼盒
-		Tooltip: 右键打开，内含先知之眼、奖杯与面具判定。
+		Tooltip: 右键打开：必得先知之眼（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	EchoOfTheUnravelerBag: {
 		DisplayName: 散线者回声礼盒
-		Tooltip: 右键打开，内含回响散线、奖杯与面具判定。
+		Tooltip: 右键打开：必得回响散线（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	TheUnwovenKingBag: {
 		DisplayName: 未织之王礼盒
-		Tooltip: 右键打开，内含未织王冠碎片、奖杯与面具判定。
+		Tooltip: 右键打开：必得未织王冠碎片（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 
 	TheUnravelerBag: {
 		DisplayName: 散线者·织末礼盒
-		Tooltip: 右键打开，内含终末散线、奖杯与面具判定。
+		Tooltip: 右键打开：必得终末散线（普通 6 / 专家 8），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
 	}
 }
 

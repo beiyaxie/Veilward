@@ -291,7 +291,7 @@ TileID.Sets.Ore[Type] = true;
 ### 10.3 凋落物“捡起来背包没有”的逻辑核查
 - 审计 `MothlightMatron`（P1）与全部 Boss 的掉落逻辑：
   - 主材料由 `OnKill` 使用 `Item.NewItem(NPC.GetSource_Death(), NPC.getRect(), itemType, amount)` 生成（P1：`MothlightDust` 4/6+人数加成）；
-  - 奖杯/面具由 `ModifyNPCLoot` 使用标准 `ItemDropRule.Common` 生成（P1：奖杯 10%、面具 7%）；
+  - 奖杯/面具由 `ModifyNPCLoot` 使用标准 `ItemDropRule.Common` 生成（P1：奖杯 10%、面具 1/7 ≈ 14.3%）；
   - 物品类（`MothlightDust` 等）没有自定义拾取钩子、没有 `Item.ammo/questItem` 特殊设置；模组内没有 `GlobalItem`/`ModPlayer` 修改拾取或删除背包物品的代码。
 - 最可能原因：**主背包 50 格被测试物品占满**（`/vtest kit`、`/vtest extra`、`/vtest armor`、`/vtest gear*` 等会快速塞满背包；`/vtest extra` 的 64 件物品放不下会掉在脚边）；原版背包满时新拾取物无法进入背包，只能留在地上或合并到已有同物品堆叠；如果物品消失，通常是合并进了现有堆叠（数量增加）而非新格子。
 - 9U 已在 `/vtest kit`、`/vtest extra`、`/vtest armor` 执行后检测主背包并提示：
@@ -309,7 +309,7 @@ TileID.Sets.Ore[Type] = true;
   - `LoomguardAscendantBag`、`MothqueenAscendantBag`、`TheSpindleOfStarsBag`、`TheFrayedOracleBag`、`EchoOfTheUnravelerBag`、`TheUnwovenKingBag`、`TheUnravelerBag`。
 - 每个礼盒设置 `ItemID.Sets.BossBag[Type] = true`（前四个额外设置 `PreHardmodeLikeBossBag`）、`Item.expert = true`、`CanRightClick() => true`、`ModifyItemLoot`：
   - 右键打开后必得 Boss 主材料：普通模式 4 个 / 专家 6 个（PM7 为 6 / 8）；
-  - 10% 概率奖杯、7% 概率面具（均移入礼盒内）；
+  - 10% 概率奖杯、1/7（约 14.3%）概率面具（均移入礼盒内）；
   - 奖杯/面具不再作为独立掉落散落；主材料也不再由 `OnKill` 直接 `Item.NewItem`。
 - 16 个主线 Boss 的 `ModifyNPCLoot` 改为掉落对应礼盒：`ItemDropRule.BossBag(bag)`（专家/大师模式原版每名玩家本地掉落 1 个）+ `NotExpert` 条件规则（普通模式掉落 1 个共享礼盒），`OnKill` 仅保留进度标记/首杀广播/清小怪逻辑；
 - 试炼回响与 `SuppressLoot` 仍受原逻辑保护：试炼期间不掉礼盒；
@@ -321,6 +321,25 @@ TileID.Sets.Ore[Type] = true;
 - 将 Boss 全部战利品合并为**单个礼盒**，地面上只会掉 1 件可拾取物，大幅减少多件掉落 + 满背包造成的拾取问题；
 - 礼物盒右键打开必得材料，奖杯/面具按概率在打开时生成；
 - 打开礼盒时若背包已满，溢出物品仍按原版 `QuickSpawnItem` 规则生成/掉落，建议打开前保留空位。
+
+---
+
+## 13. 追加核查（9X：礼盒只开出主材料+奖杯的反馈）
+
+### 13.1 核查结论
+- 16 个 Boss 礼盒的 `ModifyItemLoot` 只注册 4 条规则：
+  - 主材料：`NotExpert` / `IsExpert` 条件二选一，必得（普通 4 / 专家 6；PM7 为 6/8）；
+  - 奖杯：`ItemDropRule.Common(trophy, 10)`，10% 概率；
+  - 面具：`ItemDropRule.Common(mask, 7)`，1/7（约 14.3%）概率；
+- 奖杯与面具是**互相独立**的概率判定，且不保证同时出现；单个礼盒实测出现“主材料 + 奖杯、无面具”的概率约为 `10% × (6/7) ≈ 8.6%`，属于正常结果；
+- 礼盒内**没有**武器、护甲、饰品等其他掉落（这些装备用主材料合成）。未判定出的物品不会生成，更不会掉在脚边；只有判定成功且主背包已满时才会溢出到脚边；
+- 冒烟的服务器/加载无法、也没有任何代码删除背包物品或屏蔽礼盒规则（规则与 tModLoader ExampleMod 的标准 BossBag 写法一致）。
+
+### 13.2 同步修正
+- 将全部 16 个礼盒的中英文 Tooltip 明确为“必得主材料（普通 4/专家 6，PM7 6/8）+ 10% 奖杯 + 1/7（约 14.3%）面具 + 预留背包空位”；
+- 修正 `docs/24_PLAYER_GUIDE_zh-CN.md`、`docs/20_ROADMAP_RELEASE.md`、`docs/22_DEV_STATUS.md` 等误写的“7% 面具”为“1/7（约 14.3%）”，并说明礼盒不含装备、不出面具属正常；
+- 核对 `docs/bosses/BOSS_*.md` 已正确写明“约 14.29% / 1/7”，与代码一致；
+- `docs/25_TEST_PLAN_zh-CN.md` 仅追加 1.9 未勾选复测说明，不改既有已勾选行。
 
 ---
 

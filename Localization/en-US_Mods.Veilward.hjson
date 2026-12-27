@@ -1546,82 +1546,82 @@ Items: {
 
 	MothlightMatronBag: {
 		DisplayName: Mothlight Matron Bag
-		Tooltip: Right-click to open. Contains Mothlight Dust plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Mothlight Dust (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	TheNeedlefangBag: {
 		DisplayName: The Needlefang Bag
-		Tooltip: Right-click to open. Contains Needle Fangs plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Needle Fangs (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	LoomwardenBag: {
 		DisplayName: Loomwarden Bag
-		Tooltip: Right-click to open. Contains Warden's Weft plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Warden's Weft (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	TheUnravelingHandBag: {
 		DisplayName: The Unraveling Hand Bag
-		Tooltip: Right-click to open. Contains an Unraveled Knot plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Unraveled Knot (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	SpindleWraithBag: {
 		DisplayName: Spindle Wraith Bag
-		Tooltip: Right-click to open. Contains a Spindle Wraith Core plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Spindle Wraith Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	TheSpoolwyrmBag: {
 		DisplayName: The Spoolwyrm Bag
-		Tooltip: Right-click to open. Contains Spoolwyrm Scales plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Spoolwyrm Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	TheFrayedChoirBag: {
 		DisplayName: The Frayed Choir Bag
-		Tooltip: Right-click to open. Contains Choir Shards plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Choir Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	StitchworkColossusBag: {
 		DisplayName: Stitchwork Colossus Bag
-		Tooltip: Right-click to open. Contains Colossus Stitches plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Colossus Stitches (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	TheUnravelingHeraldBag: {
 		DisplayName: The Unraveling Herald Bag
-		Tooltip: Right-click to open. Contains Herald's Fray plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Herald's Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	LoomguardAscendantBag: {
 		DisplayName: Loomguard Ascendant Bag
-		Tooltip: Right-click to open. Contains an Ascendant Loomcore plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Ascendant Loomcore (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	MothqueenAscendantBag: {
 		DisplayName: Mothqueen Ascendant Bag
-		Tooltip: Right-click to open. Contains Mothqueen Scales plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Mothqueen Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	TheSpindleOfStarsBag: {
 		DisplayName: The Spindle of Stars Bag
-		Tooltip: Right-click to open. Contains a Star Spindle Core plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Star Spindle Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	TheFrayedOracleBag: {
 		DisplayName: The Frayed Oracle Bag
-		Tooltip: Right-click to open. Contains Oracle's Eyes plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Oracle's Eyes (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	EchoOfTheUnravelerBag: {
 		DisplayName: Echo of the Unraveler Bag
-		Tooltip: Right-click to open. Contains Echoing Fray plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Echoing Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	TheUnwovenKingBag: {
 		DisplayName: The Unwoven King Bag
-		Tooltip: Right-click to open. Contains Unwoven Crown Shards plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed Unwoven Crown Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 
 	TheUnravelerBag: {
 		DisplayName: The Unraveler Bag
-		Tooltip: Right-click to open. Contains The Final Fray plus trophy and mask rolls.
+		Tooltip: Right-click to open: guaranteed The Final Fray (Classic 6 / Expert 8), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
 	}
 }
 

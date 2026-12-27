@@ -686,7 +686,7 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<EchoOfTheUnravelerBag>(), 1);
 					GiveItem(player, ModContent.ItemType<TheUnwovenKingBag>(), 1);
 					GiveItem(player, ModContent.ItemType<TheUnravelerBag>(), 1);
-					caller.Reply("All 16 boss treasure bags granted (right-click to open).", Color.LightGreen);
+					caller.Reply("All 16 boss treasure bags granted (right-click to open). Each bag guarantees its main material (4 Classic / 6 Expert, PM7 6/8); trophy 10%, mask 1/7 (~14.3%) per bag.", Color.LightGreen);
 					WarnIfInventoryFull(player, caller);
 					break;
 
