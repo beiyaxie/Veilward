@@ -2084,7 +2084,7 @@ Events: {
 
 	Silkstorm: {
 		Start: Silkstorm begins over Gossamer Reach!
-		WaveStart: The silkstorm surges with another wave!
+		WaveStart: Silkstorm wave {0}/{1} surges in!
 		End: The silkstorm has settled.
 		AlreadyActive: A Silkstorm is already active.
 	}
@@ -2093,7 +2093,7 @@ Events: {
 
 	UnravelingTide: {
 		Start: The Unraveling Tide surges through the Unwoven Depths!
-		WaveStart: Another wave of the Unraveling Tide crashes in!
+		WaveStart: Unraveling Tide wave {0}/{1} crashes in!
 		End: The Unraveling Tide recedes...
 		AlreadyActive: The Unraveling Tide is already active.
 	}
@@ -2127,7 +2127,7 @@ Events: {
 
 	Loomquake: {
 		Start: The Loomquake shakes The Tapestry!
-		WaveStart: Another tremor rolls across The Tapestry!
+		WaveStart: Loomquake wave {0}/{1} begins!
 		End: The Loomquake subsides...
 		AlreadyActive: The Loomquake is already active.
 	}
@@ -2147,6 +2147,17 @@ Events: {
 		FirstClear: First clear rewards granted.
 		FailLeft: You left the trial arena. The Weft Trial has ended.
 		Record: Weft Trials — highest cleared tier: {0}/5, best time: {1}.
+	}
+
+	EventHud: {
+		Mothfall: Mothfall
+		Silkstorm: Silkstorm
+		UnravelingTide: Unraveling Tide
+		Loomquake: Loomquake
+		WeftTrials: Weft Trials
+		Wave: Wave {0}/{1}
+		Remaining: "{0} left"
+		TrialStep: Tier {0} · Echo {1}/{2}
 	}
 }
 

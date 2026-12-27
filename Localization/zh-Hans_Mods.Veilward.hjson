@@ -2084,7 +2084,7 @@ Events: {
 
 	Silkstorm: {
 		Start: 丝暴正在游丝原上空聚集！
-		WaveStart: 丝暴掀起了新一波攻势！
+		WaveStart: 丝暴第 {0}/{1} 波来袭！
 		End: 丝暴平息了。
 		AlreadyActive: 丝暴已经正在进行。
 	}
@@ -2093,7 +2093,7 @@ Events: {
 
 	UnravelingTide: {
 		Start: 散线潮汐正在席卷散织深境！
-		WaveStart: 散线潮汐的下一波浪潮涌来了！
+		WaveStart: 散线潮汐第 {0}/{1} 波涌来了！
 		End: 散线潮汐退去了……
 		AlreadyActive: 散线潮汐已经处于激活状态。
 	}
@@ -2127,7 +2127,7 @@ Events: {
 
 	Loomquake: {
 		Start: 织机震荡撼动了命织天幕！
-		WaveStart: 又一阵震荡席卷命织天幕！
+		WaveStart: 织机震荡第 {0}/{1} 波开始了！
 		End: 织机震荡平息了……
 		AlreadyActive: 织机震荡已经处于激活状态。
 	}
@@ -2147,6 +2147,17 @@ Events: {
 		FirstClear: 已发放首次通关奖励。
 		FailLeft: 你离开了试炼场地。纬线试炼已结束。
 		Record: 纬线试炼——最高通关阶数：{0}/5，最佳用时：{1}。
+	}
+
+	EventHud: {
+		Mothfall: 蛾落之夜
+		Silkstorm: 丝暴
+		UnravelingTide: 散线潮汐
+		Loomquake: 织机震荡
+		WeftTrials: 纬线试炼
+		Wave: 第 {0}/{1} 波
+		Remaining: 剩余 {0}
+		TrialStep: 第 {0} 阶 · 回响 {1}/{2}
 	}
 }
 

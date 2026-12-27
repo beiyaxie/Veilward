@@ -127,7 +127,7 @@ namespace Veilward.Systems.Events
 					Wave++;
 					WaveTimeLeft = WaveDurationTicks;
 					_spawnTimer = 45;
-					Notify("Mods.Veilward.Events.UnravelingTide.WaveStart", new Color(214, 170, 236));
+					Notify("Mods.Veilward.Events.UnravelingTide.WaveStart", new Color(214, 170, 236), Wave, WaveCount);
 					SyncState();
 				}
 				else
@@ -284,15 +284,17 @@ namespace Veilward.Systems.Events
 			}
 		}
 
-		private static void Notify(string key, Color color)
+		private static void Notify(string key, Color color, params object[] args)
 		{
 			if (Main.netMode == NetmodeID.Server)
 			{
-				Terraria.Chat.ChatHelper.BroadcastChatMessage(NetworkText.FromKey(key), color, -1);
+				NetworkText text = args.Length == 0 ? NetworkText.FromKey(key) : NetworkText.FromKey(key, args);
+				Terraria.Chat.ChatHelper.BroadcastChatMessage(text, color, -1);
 			}
 			else
 			{
-				Main.NewText(Language.GetTextValue(key), color);
+				string message = args.Length == 0 ? Language.GetTextValue(key) : Language.GetTextValue(key, args);
+				Main.NewText(message, color);
 			}
 		}
 	}

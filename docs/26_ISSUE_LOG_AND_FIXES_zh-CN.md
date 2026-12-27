@@ -343,6 +343,31 @@ TileID.Sets.Ore[Type] = true;
 
 ---
 
+## 14. 追加改造（9Y：事件进度 HUD 与波次提示）
+
+### 14.1 新增右下角事件进度面板
+- 新增 `Systems/Events/EventProgressHudSystem.cs`（`ModSystem.ModifyInterfaceLayers` + `LegacyGameInterfaceLayer`，`InterfaceScaleType.UI`），插入在 `Vanilla: Invasion Progress Bars` 之后；
+- 使用原版风格 `Utils.DrawInvBG` 背景 + `MagicPixel` 进度条，右下角固定宽度 330、每个事件高 58；多事件同时激活时按 `slot` 向上堆叠 8px 间距；
+- 支持事件：
+  - **Mothfall**：`蛾落之夜 · 剩余 m:ss`，进度为已持续时间 / `MothfallSystem.DurationTicks`（3 分钟）；
+  - **Silkstorm**：`丝暴 · 第 X/3 波 · 剩余 m:ss`，整场进度 = `((Wave-1) + 当前波已过比例) / 3`；新增 `SilkstormSystem.WaveCount = 3` 并替换硬编码 `3`；
+  - **Unraveling Tide**：`散线潮汐 · 第 X/5 波 · 剩余 m:ss`，整场进度按 5 波计算；
+  - **Loomquake**：`织机震荡 · 第 X/4 波 · 剩余 m:ss`，整场进度按 4 波计算；
+  - **Weft Trials**：`纬线试炼 · 第 N 阶 · 回响 X/3`，进度 = 已击败回响数 / 3（使用 `GetTierBosses(Tier).Length`，实际为 3）。
+
+### 14.2 波次提示与状态命令
+- Silkstorm / Unraveling Tide / Loomquake 的 `Notify` 改为支持 `params object[] args`，服务器 `NetworkText.FromKey(key, args)`、客户端 `Language.GetTextValue(key, args)`；
+- `WaveStart` 中英文文案加入 `{0}/{1}` 波次编号；
+- `/vtest status`：
+  - `Weft Trials: active=... tier=... step=x/y highestCleared=.../5`；
+  - `Events: Mothfall=... Silkstorm=... Tide=... Loomquake=...`，激活时显示 `True(wave=x/Y timeLeft=m:ss)`，Mothfall 为 `True(timeLeft=m:ss)`，未激活为 `False`。
+
+### 14.3 本地化与文档
+- 中英文新增 `Events.EventHud` 8 个键（Mothfall / Silkstorm / UnravelingTide / Loomquake / WeftTrials / Wave / Remaining / TrialStep），键数 1111 → 1119；
+- 同步 `README.md`、`docs/19_QA_ACCEPTANCE.md`、`docs/20_ROADMAP_RELEASE.md`、`docs/22_DEV_STATUS.md`、`docs/24_PLAYER_GUIDE_zh-CN.md`、`docs/25_TEST_PLAN_zh-CN.md`（仅追加 1.10 未勾选复测项，不改既有已勾选行）。
+
+---
+
 ## 12. 追加改造（9W：合成材料箱 + Boss 召唤地点传送）
 
 ### 12.1 `/vtest craft`

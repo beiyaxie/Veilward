@@ -1,0 +1,140 @@
+using System;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.GameContent;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.UI;
+
+namespace Veilward.Systems.Events
+{
+	public class EventProgressHudSystem : ModSystem
+	{
+		public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
+		{
+			GameInterfaceLayer layer = new LegacyGameInterfaceLayer(
+				"Veilward: Event Progress Bars",
+				() =>
+				{
+					DrawEventProgress(Main.spriteBatch);
+					return true;
+				},
+				InterfaceScaleType.UI);
+
+			int index = layers.FindIndex(existing => existing.Name == "Vanilla: Invasion Progress Bars");
+			if (index >= 0)
+			{
+				layers.Insert(index + 1, layer);
+				return;
+			}
+
+			int mapIndex = layers.FindIndex(existing => existing.Name == "Vanilla: Map / Minimap");
+			layers.Insert(mapIndex >= 0 ? mapIndex : layers.Count, layer);
+		}
+
+		private static void DrawEventProgress(SpriteBatch spriteBatch)
+		{
+			if (Main.gameMenu || Main.dedServ)
+			{
+				return;
+			}
+
+			int slot = 0;
+
+			MothfallSystem mothfall = ModContent.GetInstance<MothfallSystem>();
+			if (mothfall.Active)
+			{
+				float progress = 1f - (float)mothfall.TimeLeft / MothfallSystem.DurationTicks;
+				string title = Language.GetTextValue("Mods.Veilward.Events.EventHud.Mothfall");
+				string detail = Language.GetTextValue("Mods.Veilward.Events.EventHud.Remaining", FormatTime(mothfall.TimeLeft));
+				DrawProgressBar(spriteBatch, slot++, title, detail, progress, new Color(237, 205, 108));
+			}
+
+			SilkstormSystem silkstorm = ModContent.GetInstance<SilkstormSystem>();
+			if (silkstorm.Active)
+			{
+				int wave = Math.Clamp(silkstorm.Wave, 1, SilkstormSystem.WaveCount);
+				float waveFraction = 1f - (float)silkstorm.WaveTimeLeft / SilkstormSystem.WaveDurationTicks;
+				float progress = ((wave - 1) + Math.Clamp(waveFraction, 0f, 1f)) / SilkstormSystem.WaveCount;
+				string title = Language.GetTextValue("Mods.Veilward.Events.EventHud.Silkstorm");
+				string detail = Language.GetTextValue("Mods.Veilward.Events.EventHud.Wave", wave, SilkstormSystem.WaveCount)
+					+ " · " + Language.GetTextValue("Mods.Veilward.Events.EventHud.Remaining", FormatTime(silkstorm.WaveTimeLeft));
+				DrawProgressBar(spriteBatch, slot++, title, detail, progress, new Color(214, 176, 236));
+			}
+
+			UnravelingTideSystem tide = ModContent.GetInstance<UnravelingTideSystem>();
+			if (tide.Active)
+			{
+				int wave = Math.Clamp(tide.Wave, 1, UnravelingTideSystem.WaveCount);
+				float waveFraction = 1f - (float)tide.WaveTimeLeft / UnravelingTideSystem.WaveDurationTicks;
+				float progress = ((wave - 1) + Math.Clamp(waveFraction, 0f, 1f)) / UnravelingTideSystem.WaveCount;
+				string title = Language.GetTextValue("Mods.Veilward.Events.EventHud.UnravelingTide");
+				string detail = Language.GetTextValue("Mods.Veilward.Events.EventHud.Wave", wave, UnravelingTideSystem.WaveCount)
+					+ " · " + Language.GetTextValue("Mods.Veilward.Events.EventHud.Remaining", FormatTime(tide.WaveTimeLeft));
+				DrawProgressBar(spriteBatch, slot++, title, detail, progress, new Color(214, 170, 236));
+			}
+
+			LoomquakeSystem loomquake = ModContent.GetInstance<LoomquakeSystem>();
+			if (loomquake.Active)
+			{
+				int wave = Math.Clamp(loomquake.Wave, 1, LoomquakeSystem.WaveCount);
+				float waveFraction = 1f - (float)loomquake.WaveTimeLeft / LoomquakeSystem.WaveDurationTicks;
+				float progress = ((wave - 1) + Math.Clamp(waveFraction, 0f, 1f)) / LoomquakeSystem.WaveCount;
+				string title = Language.GetTextValue("Mods.Veilward.Events.EventHud.Loomquake");
+				string detail = Language.GetTextValue("Mods.Veilward.Events.EventHud.Wave", wave, LoomquakeSystem.WaveCount)
+					+ " · " + Language.GetTextValue("Mods.Veilward.Events.EventHud.Remaining", FormatTime(loomquake.WaveTimeLeft));
+				DrawProgressBar(spriteBatch, slot++, title, detail, progress, new Color(180, 230, 230));
+			}
+
+			WeftTrialSystem trial = ModContent.GetInstance<WeftTrialSystem>();
+			if (trial.Active && trial.Tier >= 1)
+			{
+				int total = Math.Max(1, WeftTrialSystem.GetTierBosses(trial.Tier).Length);
+				int echoNumber = Math.Clamp(trial.Step + 1, 1, total);
+				float progress = (float)trial.Step / total;
+				string title = Language.GetTextValue("Mods.Veilward.Events.EventHud.WeftTrials");
+				string detail = Language.GetTextValue("Mods.Veilward.Events.EventHud.TrialStep", trial.Tier, echoNumber, total);
+				DrawProgressBar(spriteBatch, slot++, title, detail, progress, new Color(255, 232, 160));
+			}
+		}
+
+		private static void DrawProgressBar(SpriteBatch spriteBatch, int slot, string title, string detail, float progress, Color accent)
+		{
+			const float width = 330f;
+			const float height = 58f;
+			float x = Main.screenWidth - width - 26f;
+			float y = Main.screenHeight - height - 26f - slot * (height + 8f);
+			Rectangle bounds = new Rectangle((int)x, (int)y, (int)width, (int)height);
+			Utils.DrawInvBG(spriteBatch, bounds, new Color(50, 54, 110, 255) * 0.88f);
+
+			string text = title + " · " + detail;
+			float textScale = 0.9f;
+			Vector2 textSize = FontAssets.MouseText.Value.MeasureString(text) * textScale;
+			float maxTextWidth = width - 28f;
+			if (textSize.X > maxTextWidth)
+			{
+				textScale *= maxTextWidth / textSize.X;
+			}
+			Utils.DrawBorderString(spriteBatch, text, new Vector2(bounds.X + 14f, bounds.Y + 8f), Color.White, textScale, 0f, 0f);
+
+			Rectangle bar = new Rectangle(bounds.X + 14, bounds.Y + 36, bounds.Width - 28, 12);
+			spriteBatch.Draw(TextureAssets.MagicPixel.Value, bar, new Color(0, 0, 0, 170));
+			int fillWidth = (int)Math.Round(bar.Width * Math.Clamp(progress, 0f, 1f));
+			if (fillWidth > 0)
+			{
+				Rectangle fill = new Rectangle(bar.X, bar.Y, fillWidth, bar.Height);
+				spriteBatch.Draw(TextureAssets.MagicPixel.Value, fill, accent);
+				spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(fill.X, fill.Y, fill.Width, 2), Color.White * 0.3f);
+				spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(fill.X, fill.Bottom - 2, fill.Width, 2), Color.Black * 0.2f);
+			}
+		}
+
+		private static string FormatTime(int ticks)
+		{
+			int totalSeconds = Math.Max(0, (int)Math.Ceiling(ticks / 60f));
+			return $"{totalSeconds / 60}:{totalSeconds % 60:00}";
+		}
+	}
+}

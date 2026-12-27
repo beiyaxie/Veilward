@@ -815,13 +815,23 @@ namespace Veilward.Commands
 					caller.Reply($"Progress: {(flags.Length == 0 ? "(none)" : flags.Trim())}", Color.LightYellow);
 					bool cheatOn = player.GetModPlayer<TestCheatPlayer>().TestCheats;
 					caller.Reply($"World flags: hardMode={Main.hardMode} downedMoonlord={NPC.downedMoonlord} cheat={cheatOn}", Color.LightYellow);
-					caller.Reply($"Weft Trials: active={trialSystem.Active} tier={trialSystem.Tier} highestCleared={trialSystem.HighestClearedTier}/5", Color.LightYellow);
+					int trialTotal = trialSystem.Active && trialSystem.Tier >= 1 ? WeftTrialSystem.GetTierBosses(trialSystem.Tier).Length : 0;
+					string trialStep = trialSystem.Active ? $"{trialSystem.Step + 1}/{Math.Max(1, trialTotal)}" : "0/0";
+					caller.Reply($"Weft Trials: active={trialSystem.Active} tier={trialSystem.Tier} step={trialStep} highestCleared={trialSystem.HighestClearedTier}/5", Color.LightYellow);
 					for (int tier = 1; tier <= WeftTrialSystem.TierCount; tier++)
 					{
 						int best = trialSystem.GetBestTicks(tier);
 						caller.Reply($"  Tier {tier} best: {(best > 0 ? WeftTrialSystem.FormatTime(best) : "--:--")}", Color.LightYellow);
 					}
-					caller.Reply($"Events: Mothfall={ModContent.GetInstance<MothfallSystem>().Active} Silkstorm={ModContent.GetInstance<SilkstormSystem>().Active} Tide={ModContent.GetInstance<UnravelingTideSystem>().Active} Loomquake={ModContent.GetInstance<LoomquakeSystem>().Active}", Color.LightYellow);
+					MothfallSystem statusMothfall = ModContent.GetInstance<MothfallSystem>();
+					SilkstormSystem statusSilkstorm = ModContent.GetInstance<SilkstormSystem>();
+					UnravelingTideSystem statusTide = ModContent.GetInstance<UnravelingTideSystem>();
+					LoomquakeSystem statusLoomquake = ModContent.GetInstance<LoomquakeSystem>();
+					string mothfallText = statusMothfall.Active ? $"True(timeLeft={FormatEventTime(statusMothfall.TimeLeft)})" : "False";
+					string silkstormText = statusSilkstorm.Active ? $"True(wave={statusSilkstorm.Wave}/{SilkstormSystem.WaveCount} timeLeft={FormatEventTime(statusSilkstorm.WaveTimeLeft)})" : "False";
+					string tideText = statusTide.Active ? $"True(wave={statusTide.Wave}/{UnravelingTideSystem.WaveCount} timeLeft={FormatEventTime(statusTide.WaveTimeLeft)})" : "False";
+					string loomquakeText = statusLoomquake.Active ? $"True(wave={statusLoomquake.Wave}/{LoomquakeSystem.WaveCount} timeLeft={FormatEventTime(statusLoomquake.WaveTimeLeft)})" : "False";
+					caller.Reply($"Events: Mothfall={mothfallText} Silkstorm={silkstormText} Tide={tideText} Loomquake={loomquakeText}", Color.LightYellow);
 					break;
 
 				case "progress":
@@ -1569,6 +1579,12 @@ namespace Veilward.Commands
 		private static void GiveItem(Player player, int type, int stack)
 		{
 			player.QuickSpawnItem(player.GetSource_FromThis(), type, stack);
+		}
+
+		private static string FormatEventTime(int ticks)
+		{
+			int totalSeconds = Math.Max(0, (int)Math.Ceiling(ticks / 60f));
+			return $"{totalSeconds / 60}:{totalSeconds % 60:00}";
 		}
 
 		private static void WarnIfInventoryFull(Player player, CommandCaller caller)

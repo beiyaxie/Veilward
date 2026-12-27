@@ -16,6 +16,7 @@ namespace Veilward.Systems.Events
 {
 	public class SilkstormSystem : ModSystem
 	{
+		public const int WaveCount = 3;
 		public const int WaveDurationTicks = 60 * 60;
 		public const int CooldownDayCount = 1;
 
@@ -122,12 +123,12 @@ namespace Veilward.Systems.Events
 
 			if (WaveTimeLeft <= 0)
 			{
-				if (Wave < 3)
+				if (Wave < WaveCount)
 				{
 					Wave++;
 					WaveTimeLeft = WaveDurationTicks;
 					_spawnTimer = 50;
-					Notify("Mods.Veilward.Events.Silkstorm.WaveStart", new Color(214, 176, 236));
+					Notify("Mods.Veilward.Events.Silkstorm.WaveStart", new Color(214, 176, 236), Wave, WaveCount);
 					SyncState();
 				}
 				else
@@ -235,15 +236,17 @@ namespace Veilward.Systems.Events
 			}
 		}
 
-		private static void Notify(string key, Color color)
+		private static void Notify(string key, Color color, params object[] args)
 		{
 			if (Main.netMode == NetmodeID.Server)
 			{
-				Terraria.Chat.ChatHelper.BroadcastChatMessage(NetworkText.FromKey(key), color, -1);
+				NetworkText text = args.Length == 0 ? NetworkText.FromKey(key) : NetworkText.FromKey(key, args);
+				Terraria.Chat.ChatHelper.BroadcastChatMessage(text, color, -1);
 			}
 			else
 			{
-				Main.NewText(Language.GetTextValue(key), color);
+				string message = args.Length == 0 ? Language.GetTextValue(key) : Language.GetTextValue(key, args);
+				Main.NewText(message, color);
 			}
 		}
 	}

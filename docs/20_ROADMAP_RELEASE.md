@@ -573,6 +573,19 @@
 - [x] 修复升格印记（PM1）只接受织机祭坛的问题：现在与 PM2–PM7 及玩家指南一致，同时接受大织机核心附近使用；中英文提示同步；
 - [x] 文档同步：README、`docs/22_DEV_STATUS.md`、`docs/24_PLAYER_GUIDE_zh-CN.md`、`docs/25_TEST_PLAN_zh-CN.md`（仅追加 1.8 未勾选复测项）、`docs/26_ISSUE_LOG_AND_FIXES_zh-CN.md`。
 
+### 9.24 M7 改造（9Y，事件进度 HUD 与波次提示）
+
+- [x] 新增客户端 `EventProgressHudSystem`（`Systems/Events/EventProgressHudSystem.cs`），在右下角（原版入侵进度条层之后）绘制事件进度面板，支持多事件纵向堆叠；
+- [x] 覆盖全部事件/挑战：
+  - Mothfall（蛾落之夜）：显示剩余时间与总时长进度条；
+  - Silkstorm（丝暴）：3 波，显示 `第 X/3 波 · 剩余 m:ss` 与整场进度条（新增 `SilkstormSystem.WaveCount = 3`）；
+  - Unraveling Tide（散线潮汐）：5 波，显示 `第 X/5 波 · 剩余 m:ss` 与整场进度条；
+  - Loomquake（织机震荡）：4 波，显示 `第 X/4 波 · 剩余 m:ss` 与整场进度条；
+  - Weft Trials（纬线试炼）：显示 `第 N 阶 · 回响 X/3` 与进度条；
+- [x] 波次聊天提示带编号：`丝暴第 {0}/{1} 波来袭！`、`散线潮汐第 {0}/{1} 波涌来了！`、`织机震荡第 {0}/{1} 波开始了！`（中英文同步，服务器广播支持格式化参数）；
+- [x] `/vtest status` 增强：`Weft Trials` 显示当前 `step=x/y`；`Events` 在事件激活时附加 `wave=x/Y timeLeft=m:ss`（Mothfall 为 `timeLeft`）；未激活仍显示 `False`；
+- [x] 中英文本地化新增 `Events.EventHud` 8 个键；文档/QA 同步。
+
 ---
 
 ## 10. M8：1.0.0 发布
