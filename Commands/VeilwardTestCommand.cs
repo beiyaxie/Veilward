@@ -26,7 +26,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -659,6 +659,27 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<TrialboundBreastplate>(), 1);
 					GiveItem(player, ModContent.ItemType<TrialboundGreaves>(), 1);
 					caller.Reply("Veilward 9C extra item kit granted.", Color.LightGreen);
+					WarnIfInventoryFull(player, caller);
+					break;
+
+				case "bags":
+					GiveItem(player, ModContent.ItemType<MothlightMatronBag>(), 1);
+					GiveItem(player, ModContent.ItemType<TheNeedlefangBag>(), 1);
+					GiveItem(player, ModContent.ItemType<LoomwardenBag>(), 1);
+					GiveItem(player, ModContent.ItemType<TheUnravelingHandBag>(), 1);
+					GiveItem(player, ModContent.ItemType<SpindleWraithBag>(), 1);
+					GiveItem(player, ModContent.ItemType<TheSpoolwyrmBag>(), 1);
+					GiveItem(player, ModContent.ItemType<TheFrayedChoirBag>(), 1);
+					GiveItem(player, ModContent.ItemType<StitchworkColossusBag>(), 1);
+					GiveItem(player, ModContent.ItemType<TheUnravelingHeraldBag>(), 1);
+					GiveItem(player, ModContent.ItemType<LoomguardAscendantBag>(), 1);
+					GiveItem(player, ModContent.ItemType<MothqueenAscendantBag>(), 1);
+					GiveItem(player, ModContent.ItemType<TheSpindleOfStarsBag>(), 1);
+					GiveItem(player, ModContent.ItemType<TheFrayedOracleBag>(), 1);
+					GiveItem(player, ModContent.ItemType<EchoOfTheUnravelerBag>(), 1);
+					GiveItem(player, ModContent.ItemType<TheUnwovenKingBag>(), 1);
+					GiveItem(player, ModContent.ItemType<TheUnravelerBag>(), 1);
+					caller.Reply("All 16 boss treasure bags granted (right-click to open).", Color.LightGreen);
 					WarnIfInventoryFull(player, caller);
 					break;
 

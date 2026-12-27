@@ -1543,6 +1543,86 @@ Items: {
 		DisplayName: 试炼束缚护胫
 		Tooltip: 时装物品。
 	}
+
+	MothlightMatronBag: {
+		DisplayName: 蛾光之母礼盒
+		Tooltip: 右键打开，内含蛾光粉、奖杯与面具判定。
+	}
+
+	TheNeedlefangBag: {
+		DisplayName: 针牙礼盒
+		Tooltip: 右键打开，内含针牙、奖杯与面具判定。
+	}
+
+	LoomwardenBag: {
+		DisplayName: 织机守望者礼盒
+		Tooltip: 右键打开，内含守望纬线、奖杯与面具判定。
+	}
+
+	TheUnravelingHandBag: {
+		DisplayName: 散线之手礼盒
+		Tooltip: 右键打开，内含散线结、奖杯与面具判定。
+	}
+
+	SpindleWraithBag: {
+		DisplayName: 纺锤幽影礼盒
+		Tooltip: 右键打开，内含纺锤幽核、奖杯与面具判定。
+	}
+
+	TheSpoolwyrmBag: {
+		DisplayName: 线轴蠕蛇礼盒
+		Tooltip: 右键打开，内含线轴蠕鳞、奖杯与面具判定。
+	}
+
+	TheFrayedChoirBag: {
+		DisplayName: 散线唱诗班礼盒
+		Tooltip: 右键打开，内含唱诗碎片、奖杯与面具判定。
+	}
+
+	StitchworkColossusBag: {
+		DisplayName: 缝线巨像礼盒
+		Tooltip: 右键打开，内含巨像缝线、奖杯与面具判定。
+	}
+
+	TheUnravelingHeraldBag: {
+		DisplayName: 散线先驱礼盒
+		Tooltip: 右键打开，内含先驱散线、奖杯与面具判定。
+	}
+
+	LoomguardAscendantBag: {
+		DisplayName: 升格织机守卫礼盒
+		Tooltip: 右键打开，内含升格织核、奖杯与面具判定。
+	}
+
+	MothqueenAscendantBag: {
+		DisplayName: 升格蛾后礼盒
+		Tooltip: 右键打开，内含蛾后鳞粉、奖杯与面具判定。
+	}
+
+	TheSpindleOfStarsBag: {
+		DisplayName: 星纺锤礼盒
+		Tooltip: 右键打开，内含星纺核、奖杯与面具判定。
+	}
+
+	TheFrayedOracleBag: {
+		DisplayName: 散线先知礼盒
+		Tooltip: 右键打开，内含先知之眼、奖杯与面具判定。
+	}
+
+	EchoOfTheUnravelerBag: {
+		DisplayName: 散线者回声礼盒
+		Tooltip: 右键打开，内含回响散线、奖杯与面具判定。
+	}
+
+	TheUnwovenKingBag: {
+		DisplayName: 未织之王礼盒
+		Tooltip: 右键打开，内含未织王冠碎片、奖杯与面具判定。
+	}
+
+	TheUnravelerBag: {
+		DisplayName: 散线者·织末礼盒
+		Tooltip: 右键打开，内含终末散线、奖杯与面具判定。
+	}
 }
 
 Projectiles: {

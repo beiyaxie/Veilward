@@ -559,6 +559,13 @@
 - [x] 确认“捡起不在背包”最可能为测试命令塞满 50 格主背包导致无法拾取（或合并进已有堆叠）；
 - [x] `/vtest kit`、`/vtest extra`、`/vtest armor` 结束后增加满背包提示，提醒腾空槽位后再拾取 Boss 掉落。
 
+### 9.22 M7 改造（9V，Boss 掉落改为礼盒右键打开）
+- [x] 新增 16 个主线 Boss 礼盒 ModItem、24×24 图标与中英文本地化（`BossBags.cs`）；设置 `ItemID.Sets.BossBag`、`Item.expert`、`CanRightClick`、`ModifyItemLoot`；
+- [x] 16 个主线 Boss 的 `ModifyNPCLoot` 改为掉落对应礼盒（专家/大师 `ItemDropRule.BossBag` 每人 1 个，普通模式 `NotExpert` 规则共享 1 个）；移除 `OnKill` 中主材料直接 `Item.NewItem`；奖杯/面具移入礼盒打开时判定；
+- [x] 礼盒打开内容：主材料普通 4/专家 6（PM7 6/8）、奖杯 10%、面具 7%；
+- [x] 新增 `/vtest bags` 一键发放 16 个 Boss 礼盒；
+- [x] 文档/QA 同步。
+
 ---
 
 ## 10. M8：1.0.0 发布

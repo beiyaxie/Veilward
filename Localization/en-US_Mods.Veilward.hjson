@@ -1543,6 +1543,86 @@ Items: {
 		DisplayName: Trialbound Greaves
 		Tooltip: Vanity item.
 	}
+
+	MothlightMatronBag: {
+		DisplayName: Mothlight Matron Bag
+		Tooltip: Right-click to open. Contains Mothlight Dust plus trophy and mask rolls.
+	}
+
+	TheNeedlefangBag: {
+		DisplayName: The Needlefang Bag
+		Tooltip: Right-click to open. Contains Needle Fangs plus trophy and mask rolls.
+	}
+
+	LoomwardenBag: {
+		DisplayName: Loomwarden Bag
+		Tooltip: Right-click to open. Contains Warden's Weft plus trophy and mask rolls.
+	}
+
+	TheUnravelingHandBag: {
+		DisplayName: The Unraveling Hand Bag
+		Tooltip: Right-click to open. Contains an Unraveled Knot plus trophy and mask rolls.
+	}
+
+	SpindleWraithBag: {
+		DisplayName: Spindle Wraith Bag
+		Tooltip: Right-click to open. Contains a Spindle Wraith Core plus trophy and mask rolls.
+	}
+
+	TheSpoolwyrmBag: {
+		DisplayName: The Spoolwyrm Bag
+		Tooltip: Right-click to open. Contains Spoolwyrm Scales plus trophy and mask rolls.
+	}
+
+	TheFrayedChoirBag: {
+		DisplayName: The Frayed Choir Bag
+		Tooltip: Right-click to open. Contains Choir Shards plus trophy and mask rolls.
+	}
+
+	StitchworkColossusBag: {
+		DisplayName: Stitchwork Colossus Bag
+		Tooltip: Right-click to open. Contains Colossus Stitches plus trophy and mask rolls.
+	}
+
+	TheUnravelingHeraldBag: {
+		DisplayName: The Unraveling Herald Bag
+		Tooltip: Right-click to open. Contains Herald's Fray plus trophy and mask rolls.
+	}
+
+	LoomguardAscendantBag: {
+		DisplayName: Loomguard Ascendant Bag
+		Tooltip: Right-click to open. Contains an Ascendant Loomcore plus trophy and mask rolls.
+	}
+
+	MothqueenAscendantBag: {
+		DisplayName: Mothqueen Ascendant Bag
+		Tooltip: Right-click to open. Contains Mothqueen Scales plus trophy and mask rolls.
+	}
+
+	TheSpindleOfStarsBag: {
+		DisplayName: The Spindle of Stars Bag
+		Tooltip: Right-click to open. Contains a Star Spindle Core plus trophy and mask rolls.
+	}
+
+	TheFrayedOracleBag: {
+		DisplayName: The Frayed Oracle Bag
+		Tooltip: Right-click to open. Contains Oracle's Eyes plus trophy and mask rolls.
+	}
+
+	EchoOfTheUnravelerBag: {
+		DisplayName: Echo of the Unraveler Bag
+		Tooltip: Right-click to open. Contains Echoing Fray plus trophy and mask rolls.
+	}
+
+	TheUnwovenKingBag: {
+		DisplayName: The Unwoven King Bag
+		Tooltip: Right-click to open. Contains Unwoven Crown Shards plus trophy and mask rolls.
+	}
+
+	TheUnravelerBag: {
+		DisplayName: The Unraveler Bag
+		Tooltip: Right-click to open. Contains The Final Fray plus trophy and mask rolls.
+	}
 }
 
 Projectiles: {

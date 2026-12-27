@@ -5,6 +5,7 @@ using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Veilward.Content.Items.Consumables;
 using Veilward.Content.Items.Materials;
 using Veilward.Content.Items.Placeables;
 using Veilward.Content.Items.Vanity;
@@ -408,8 +409,9 @@ namespace Veilward.Content.NPCs.Bosses
 				return;
 			}
 
-			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<MothlightMatronTrophy>(), 10));
-			npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<MothlightMatronMask>(), 7));
+			int bagType = ModContent.ItemType<MothlightMatronBag>();
+			npcLoot.Add(ItemDropRule.BossBag(bagType));
+			npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), bagType, 1, 1, 1));
 		}
 
 		public override void OnKill()
@@ -423,17 +425,6 @@ namespace Veilward.Content.NPCs.Bosses
 			bool firstKill = !world.DownedMothlightMatron;
 			world.MarkMothlightMatronDefeated();
 
-			int activePlayers = 0;
-			for (int i = 0; i < Main.maxPlayers; i++)
-			{
-				if (Main.player[i] != null && Main.player[i].active && !Main.player[i].dead)
-				{
-					activePlayers++;
-				}
-			}
-
-			int amount = (Main.expertMode ? 6 : 4) + Math.Min(4, Math.Max(0, activePlayers - 1));
-			Item.NewItem(NPC.GetSource_Death(), NPC.getRect(), ModContent.ItemType<MothlightDust>(), amount);
 
 			for (int i = 0; i < Main.maxNPCs; i++)
 			{

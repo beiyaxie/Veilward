@@ -68,6 +68,7 @@ Use `/vtest` in chat (singleplayer host or server console with a player) for fas
 /vtest mothfall | silkstorm | tide | loomquake
 /vtest weft | weft2 | weft3 | weft4 | weft5
 /vtest extra
+/vtest bags
 /vtest armor
 /vtest cheat                   5x move speed, fast mining, +5000 max life, fast respawn, bright glow + Night Owl + Spelunker + Mining
 /vtest testblade               Supercharged Unraveler's End for fast boss testing (8000 dmg, fast swing, 50% crit, 100 armor pen)

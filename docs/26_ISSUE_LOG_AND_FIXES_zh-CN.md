@@ -297,3 +297,27 @@ TileID.Sets.Ore[Type] = true;
 - 9U 已在 `/vtest kit`、`/vtest extra`、`/vtest armor` 执行后检测主背包并提示：
   `Main inventory (50 slots) appears full: excess items were dropped at your feet and cannot be picked up until you free a slot...`
 - 测试建议：拾取 Boss 掉落前先丢弃/分解/腾出至少 1～2 个空槽，或把测试物品放到箱子/空地；若空槽充足仍出现“拾取后不在背包”，请记录物品名、命令与截图继续排查。
+
+---
+
+## 11. 追加改造（9V：16 个主线 Boss 改为掉落礼盒，右键打开）
+
+### 11.1 改动内容
+- 新增 16 个 Boss 礼盒 ModItem（`Content/Items/Consumables/BossBags.cs` + 每件 24×24 贴图 + 中英文本地化）：
+  - `MothlightMatronBag`、`TheNeedlefangBag`、`LoomwardenBag`、`TheUnravelingHandBag`；
+  - `SpindleWraithBag`、`TheSpoolwyrmBag`、`TheFrayedChoirBag`、`StitchworkColossusBag`、`TheUnravelingHeraldBag`；
+  - `LoomguardAscendantBag`、`MothqueenAscendantBag`、`TheSpindleOfStarsBag`、`TheFrayedOracleBag`、`EchoOfTheUnravelerBag`、`TheUnwovenKingBag`、`TheUnravelerBag`。
+- 每个礼盒设置 `ItemID.Sets.BossBag[Type] = true`（前四个额外设置 `PreHardmodeLikeBossBag`）、`Item.expert = true`、`CanRightClick() => true`、`ModifyItemLoot`：
+  - 右键打开后必得 Boss 主材料：普通模式 4 个 / 专家 6 个（PM7 为 6 / 8）；
+  - 10% 概率奖杯、7% 概率面具（均移入礼盒内）；
+  - 奖杯/面具不再作为独立掉落散落；主材料也不再由 `OnKill` 直接 `Item.NewItem`。
+- 16 个主线 Boss 的 `ModifyNPCLoot` 改为掉落对应礼盒：`ItemDropRule.BossBag(bag)`（专家/大师模式原版每名玩家本地掉落 1 个）+ `NotExpert` 条件规则（普通模式掉落 1 个共享礼盒），`OnKill` 仅保留进度标记/首杀广播/清小怪逻辑；
+- 试炼回响与 `SuppressLoot` 仍受原逻辑保护：试炼期间不掉礼盒；
+- 因打开礼盒时战利品通过 `QuickSpawnItem` 进入玩家/生成，避免了地面多件掉落拾取困难的问题；
+- 新增测试命令 `/vtest bags`：一次发放全部 16 个 Boss 礼盒，右键即可逐个打开验证。
+- 说明：6 个 Mini-boss 仍按原方式直接掉落对应材料；如需要也可后续再做 Mini 礼盒。
+
+### 11.2 与之前“掉落无法拾取”的关系
+- 将 Boss 全部战利品合并为**单个礼盒**，地面上只会掉 1 件可拾取物，大幅减少多件掉落 + 满背包造成的拾取问题；
+- 礼物盒右键打开必得材料，奖杯/面具按概率在打开时生成；
+- 打开礼盒时若背包已满，溢出物品仍按原版 `QuickSpawnItem` 规则生成/掉落，建议打开前保留空位。

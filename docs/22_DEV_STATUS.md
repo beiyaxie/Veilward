@@ -94,6 +94,7 @@
 - M7 9S：修复核心/守卫柱因脚下命织石地板被挖/炸而触发 `CheckModTile checkStay` 自毁丢失的问题（移除 AnchorBottom 要求 + TapestryStone 支撑保护）；新增 `/vtest fixarena` 修复现有世界缺失的竞技场核心/守卫柱/地板；新增 `/vtest house` 自动建造 64 间标准 NPC 豪宅。
 - M7 9T：修复召唤师召唤物无伤害——16 把召唤法杖改用 `VeilwardSummonWeapon` 基类正确设置 `originalDamage`；新增 `MinionCombatHelper` / `MinionBoltProjectile`，16 个召唤物均会发射追踪召唤弹并保留本体伤害。
 - M7 9U：核查 Boss 掉落与拾取逻辑（无模组拾取拦截/删除逻辑；P1 掉落为标准 MothlightDust + 奖杯/面具规则）；为 `/vtest kit/extra/armor` 增加主背包已满提示，避免测试物品塞满后误以为 Boss 掉落消失。
+- M7 9V：16 个主线 Boss 全部改为掉落对应的 Boss 礼盒（右键打开）；礼盒内含主材料（普通 4/专家 6，PM7 6/8）+ 10% 奖杯 + 7% 面具；专家/大师模式使用原版 `ItemDropRule.BossBag` 每名玩家各掉 1 个，普通模式掉落 1 个共享礼盒；移除 OnKill 直接材料掉落与散落奖杯/面具；新增 `/vtest bags`。
 
 ## 4. 当前已知限制 / 待办
 
@@ -101,7 +102,7 @@
 - 所有美术/音效仍为原型占位，平衡数值尚未经过完整实机验证；
 - PM2–PM7 召唤物已同时支持织机圣所祭坛与命织浮岛 `GreatLoomCore` 附近使用；
 - Weft Trials 试炼期间生成的敌对 NPC（含 Boss 小怪）已通过 `SuppressLoot` 屏蔽普通掉落；
-- 内容预算：当前 **305 件 ModItem**，已达成 300～400 件目标下限（后续可在 M7/M8 继续扩充）；
+- 内容预算：当前 **321 件 ModItem**（305 件基础内容 + 9V 16 个主线 Boss 礼盒），已达成 300～400 件目标下限（后续可在 M7/M8 继续扩充）；
 - 多人/专用服务器完整实机验收与 Workshop 上传尚未执行。
 
 ## 5. 下一步（按顺序）

@@ -36,21 +36,21 @@
 
 ---
 
-## 3. 当前自动化检查结果（2026-12-25，v0.8.0 Beta）
+## 3. 当前自动化检查结果（2026-12-27，v0.8.0 Beta）
 
 ```text
 dotnet build Veilward.csproj -c Debug -v:minimal -nologo
 -> 0 warnings, 0 errors
 
 hjsoncheck (en-US / zh-Hans)
--> OK en-US_Mods.Veilward.hjson keys=1079
--> OK zh-Hans_Mods.Veilward.hjson keys=1079
+-> OK en-US_Mods.Veilward.hjson keys=1111
+-> OK zh-Hans_Mods.Veilward.hjson keys=1111
 
 tools/qa_check.ps1
--> QA_RESULT=PASS (content classes=527, PNG files=611)
+-> QA_RESULT=PASS (content classes=543, PNG files=628)
 
 Dedicated server + BossChecklist 2.2.4 smoke
--> Veilward v0.8.0 + Boss Checklist v2.2.4 constructed/finalized, no integration failure
+-> Veilward v0.8.0 + Boss Checklist v2.2.4 constructed/finalized, no integration failure (9V re-verified)
 
 Dedicated server compatibility smoke (2026-12-25, M7 9D)
 -> Veilward 0.8.0 + BossChecklist 2.2.4 + RecipeBrowser 0.12.0.3
@@ -65,7 +65,7 @@ Dedicated server compatibility smoke (2026-12-25, M7 9D)
 - [x] `build.txt` 版本号合法（当前 `0.8.0`）；
 - [x] `description.txt` / `description_workshop.txt` 非模板占位；
 - [x] `icon.png` / `icon_small.png` 存在且非空；
-- [x] `en-US` 与 `zh-Hans` HJSON 键集合完全一致（1079 键，差异 0）；
+- [x] `en-US` 与 `zh-Hans` HJSON 键集合完全一致（1111 键，差异 0）；
 - [x] 所有 `ModItem` / `ModNPC` / `ModTile` 均有中英文条目；
 - [x] 所有内容类贴图存在，所有 `[AutoloadBossHead]` Boss 均有 `_Head_Boss.png`；
 - [x] 所有 `[AutoloadEquip]` 护甲/时装有对应 `_Head/_Body/_Legs.png`，且 Armor 目录下所有 `Item.defense` 装备均已标记 AutoloadEquip；
@@ -81,7 +81,7 @@ Dedicated server compatibility smoke (2026-12-25, M7 9D)
 - [ ] Classic 单人从开局到 PM7、Weft Trials Tier 5 完整通关；
 - [ ] Expert / Master 各抽测关键 Boss 与最终 Boss；
 - [ ] 四职业（近战/远程/魔法/召唤）每阶段均有可通关构筑；
-- [ ] 16 主线 Boss 召唤条件、阶段转换、破绽窗口、掉落与奖杯/面具；
+- [ ] 16 主线 Boss 召唤条件、阶段转换、破绽窗口、礼盒掉落与右键打开、奖杯/面具判定；
 - [ ] 6 Mini-boss 召唤、掉落与重复挑战；
 - [ ] 5 城镇 NPC 入住条件与商店；
 - [ ] 3 区域/结构世界生成与冲突重试；
