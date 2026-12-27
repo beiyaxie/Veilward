@@ -554,6 +554,11 @@
 - [x] 新增 `MinionCombatHelper` 与 `MinionBoltProjectile`，16 个召唤物 AI 在有目标时周期性发射追踪召唤弹（65% 当前召唤物伤害），并保留本体接触伤害；
 - [x] 同步 `docs/26_ISSUE_LOG_AND_FIXES_zh-CN.md` 第 10 节并说明 `/vtest extra` 为测试发放 64 件 9C 物品用途。
 
+### 9.21 M7 核查（9U，Boss 凋落物拾取逻辑审计 + 满背包提示）
+- [x] 审计 P1 与全部 Boss 掉落/拾取逻辑：模组无自定义拾取拦截或删除背包逻辑，掉落均走标准 `Item.NewItem` / `ItemDropRule`；
+- [x] 确认“捡起不在背包”最可能为测试命令塞满 50 格主背包导致无法拾取（或合并进已有堆叠）；
+- [x] `/vtest kit`、`/vtest extra`、`/vtest armor` 结束后增加满背包提示，提醒腾空槽位后再拾取 Boss 掉落。
+
 ---
 
 ## 10. M8：1.0.0 发布

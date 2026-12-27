@@ -106,6 +106,7 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<LoomPrimer>(), 1);
 					GiveItem(player, ItemID.TargetDummy, 1);
 					caller.Reply("Veilward test kit granted.", Color.LightGreen);
+					WarnIfInventoryFull(player, caller);
 					break;
 
 				case "gear":
@@ -658,6 +659,7 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<TrialboundBreastplate>(), 1);
 					GiveItem(player, ModContent.ItemType<TrialboundGreaves>(), 1);
 					caller.Reply("Veilward 9C extra item kit granted.", Color.LightGreen);
+					WarnIfInventoryFull(player, caller);
 					break;
 
 				case "armor":
@@ -697,6 +699,7 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<UnravelerRobe>(), 1);
 					GiveItem(player, ModContent.ItemType<UnravelerLeggings>(), 1);
 					caller.Reply("All 35 armor pieces granted.", Color.LightGreen);
+					WarnIfInventoryFull(player, caller);
 					break;
 
 				case "cheat":
@@ -1351,6 +1354,23 @@ namespace Veilward.Commands
 		private static void GiveItem(Player player, int type, int stack)
 		{
 			player.QuickSpawnItem(player.GetSource_FromThis(), type, stack);
+		}
+
+		private static void WarnIfInventoryFull(Player player, CommandCaller caller)
+		{
+			for (int i = 0; i < 50; i++)
+			{
+				Item item = player.inventory[i];
+				if (item == null || item.IsAir)
+				{
+					return;
+				}
+				if (item.maxStack > 1 && item.stack < item.maxStack)
+				{
+					return;
+				}
+			}
+			caller.Reply("Main inventory (50 slots) appears full: excess items were dropped at your feet and cannot be picked up until you free a slot (or drop/trash test junk).", Color.Orange);
 		}
 	}
 }

@@ -287,3 +287,13 @@ TileID.Sets.Ore[Type] = true;
 - 它通过 `QuickSpawnItem` 在玩家位置快速生成一批物品；如果背包空间不足会掉落在脚边、需要分批拾取，这是预期行为，不是正常游戏获取方式；
 - 正常游玩这些物品通过配方、Boss 掉落、商店获得；不会自动发放；
 - 如后续希望测试时更整齐，可再改成按分类分批发或直接塞入背包（目前未改动命令行为）。
+
+### 10.3 凋落物“捡起来背包没有”的逻辑核查
+- 审计 `MothlightMatron`（P1）与全部 Boss 的掉落逻辑：
+  - 主材料由 `OnKill` 使用 `Item.NewItem(NPC.GetSource_Death(), NPC.getRect(), itemType, amount)` 生成（P1：`MothlightDust` 4/6+人数加成）；
+  - 奖杯/面具由 `ModifyNPCLoot` 使用标准 `ItemDropRule.Common` 生成（P1：奖杯 10%、面具 7%）；
+  - 物品类（`MothlightDust` 等）没有自定义拾取钩子、没有 `Item.ammo/questItem` 特殊设置；模组内没有 `GlobalItem`/`ModPlayer` 修改拾取或删除背包物品的代码。
+- 最可能原因：**主背包 50 格被测试物品占满**（`/vtest kit`、`/vtest extra`、`/vtest armor`、`/vtest gear*` 等会快速塞满背包；`/vtest extra` 的 64 件物品放不下会掉在脚边）；原版背包满时新拾取物无法进入背包，只能留在地上或合并到已有同物品堆叠；如果物品消失，通常是合并进了现有堆叠（数量增加）而非新格子。
+- 9U 已在 `/vtest kit`、`/vtest extra`、`/vtest armor` 执行后检测主背包并提示：
+  `Main inventory (50 slots) appears full: excess items were dropped at your feet and cannot be picked up until you free a slot...`
+- 测试建议：拾取 Boss 掉落前先丢弃/分解/腾出至少 1～2 个空槽，或把测试物品放到箱子/空地；若空槽充足仍出现“拾取后不在背包”，请记录物品名、命令与截图继续排查。

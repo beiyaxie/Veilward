@@ -93,6 +93,7 @@
 - M7 9R：核心/守卫柱挖掘崩溃修复——移除会触发 `TileLoader.CheckModTile ↔ TileFrame` 递归的 KillTile 覆写，改用 `CanKillTile=false + MinPick=9999 + CanExplode=false` 安全保护；新增 `/vtest testblade` 超充能终焉断刃（8000 伤害、8 ticks、50% 暴击、100 护甲穿透）便于 Boss 快速验收。
 - M7 9S：修复核心/守卫柱因脚下命织石地板被挖/炸而触发 `CheckModTile checkStay` 自毁丢失的问题（移除 AnchorBottom 要求 + TapestryStone 支撑保护）；新增 `/vtest fixarena` 修复现有世界缺失的竞技场核心/守卫柱/地板；新增 `/vtest house` 自动建造 64 间标准 NPC 豪宅。
 - M7 9T：修复召唤师召唤物无伤害——16 把召唤法杖改用 `VeilwardSummonWeapon` 基类正确设置 `originalDamage`；新增 `MinionCombatHelper` / `MinionBoltProjectile`，16 个召唤物均会发射追踪召唤弹并保留本体伤害。
+- M7 9U：核查 Boss 掉落与拾取逻辑（无模组拾取拦截/删除逻辑；P1 掉落为标准 MothlightDust + 奖杯/面具规则）；为 `/vtest kit/extra/armor` 增加主背包已满提示，避免测试物品塞满后误以为 Boss 掉落消失。
 
 ## 4. 当前已知限制 / 待办
 
