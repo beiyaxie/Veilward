@@ -2109,7 +2109,7 @@ Events: {
 	MiniBossAlreadyActive: A mini-boss is already active.
 	StitchboundSigilNeedsBiome: The Stitchbound Sigil must be used in the Unwoven Depths.
 	AscendantSigilNeedsMoonLord: The Ascendant Sigil can only be used after defeating the Moon Lord.
-	AscendantSigilNeedsAltar: The Ascendant Sigil must be used near a Loom Altar in the Loom Sanctum.
+	AscendantSigilNeedsAltar: The Ascendant Sigil must be used near a Loom Altar or the Great Loom Core.
 	MothqueenCrownNeedsAscendant: The Mothqueen Crown can only be used after defeating the Loomguard Ascendant.
 	MothqueenCrownNeedsAltar: The Mothqueen Crown must be used near a Loom Altar or the Great Loom Core.
 	StarSpindleKeyNeedsMothqueen: The Star Spindle Key can only be used after defeating the Mothqueen Ascendant.

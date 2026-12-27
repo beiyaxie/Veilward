@@ -44,7 +44,7 @@ namespace Veilward.Content.Items.Consumables
 				return false;
 			}
 
-			if (!IsNearLoomAltar(player))
+			if (!IsNearLoomAltar(player) && !GreatLoomCore.IsNear(player))
 			{
 				Main.NewText(Language.GetTextValue("Mods.Veilward.Events.AscendantSigilNeedsAltar"), new Color(255, 180, 150));
 				return false;

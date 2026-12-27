@@ -552,6 +552,8 @@ Boss 主材料掉落数量：普通模式约 4～6 个，专家/大师约 6～8 
 /vtest kit                     发放全阶段测试物品
 /vtest extra                   发放 9C 全部 64 件新物品
 /vtest bags                    发放全部 16 个主线 Boss 礼盒（右键打开）
+/vtest craft                   在脚下生成 2 个宝箱（全部 43 种配方材料 999 个）并发放全部 8 种合成站物品
+/vtest site <1-16>             传送到对应编号 Boss 的召唤地点（编号同 boss/bossN；也支持 site5 写法）
 /vtest armor                   发放全部 35 件护甲
 /vtest cheat                   测试加速开关：5 倍移速/快速挖矿/生命上限 +5000/快速复活/无摔落伤害/强光 + 夜视 + 洞穴探险 + 挖矿加速
 /vtest testblade               发放超充能终焉断刃（8000 伤害/极快攻速/50% 暴击/100 护甲穿透），便于快速击杀 Boss 测试
@@ -571,6 +573,8 @@ Boss 主材料掉落数量：普通模式约 4～6 个，专家/大师约 6～8 
 /vtest weft | weft2 | weft3 | weft4 | weft5                    开启对应 Weft Trial Tier
 /vtest reach | sanctum | depths | tapestry                     传送到对应区域
 ```
+
+> `/vtest site <1-16>` 与 `/vtest boss` / `bossN` 编号一致：**1/4** 游丝原；**2/5** 散织深境（地下/洞穴层）；**3/9** 织机圣所祭坛；**6–8** 散织深境；**10–16** 命织天幕大织机核心。也支持 `/vtest site5` 写法。`/vtest craft` 会在脚下搭建小平台与 2 个材料宝箱，并发放工作台、铁砧、秘银砧、熔炉、织机、工匠作坊、炼药桌、远古操纵器，摆放后即可直接合成全部模组配方。
 
 ---
 

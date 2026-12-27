@@ -95,6 +95,7 @@
 - M7 9T：修复召唤师召唤物无伤害——16 把召唤法杖改用 `VeilwardSummonWeapon` 基类正确设置 `originalDamage`；新增 `MinionCombatHelper` / `MinionBoltProjectile`，16 个召唤物均会发射追踪召唤弹并保留本体伤害。
 - M7 9U：核查 Boss 掉落与拾取逻辑（无模组拾取拦截/删除逻辑；P1 掉落为标准 MothlightDust + 奖杯/面具规则）；为 `/vtest kit/extra/armor` 增加主背包已满提示，避免测试物品塞满后误以为 Boss 掉落消失。
 - M7 9V：16 个主线 Boss 全部改为掉落对应的 Boss 礼盒（右键打开）；礼盒内含主材料（普通 4/专家 6，PM7 6/8）+ 10% 奖杯 + 7% 面具；专家/大师模式使用原版 `ItemDropRule.BossBag` 每名玩家各掉 1 个，普通模式掉落 1 个共享礼盒；移除 OnKill 直接材料掉落与散落奖杯/面具；新增 `/vtest bags`。
+- M7 9W：新增 `/vtest craft`（脚下木平台 + 2 个金宝箱，含全部 43 种配方材料 999 堆叠，并发放 8 种合成站物品）与 `/vtest site <1-16>`（按 Boss 编号传送到对应召唤地点，支持 `site5` 写法）；修复升格印记 PM1 只认织机祭坛的问题，现支持大织机核心附近使用。
 
 ## 4. 当前已知限制 / 待办
 

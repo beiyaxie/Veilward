@@ -2109,7 +2109,7 @@ Events: {
 	MiniBossAlreadyActive: 已有一个 mini-boss 处于激活状态。
 	StitchboundSigilNeedsBiome: 必须在散织深境使用缚线徽记。
 	AscendantSigilNeedsMoonLord: 必须在击败月之主后才能使用升格印记。
-	AscendantSigilNeedsAltar: 必须在织机圣所的织机祭坛附近使用升格印记。
+	AscendantSigilNeedsAltar: 必须在织机祭坛或大织机核心附近使用升格印记。
 	MothqueenCrownNeedsAscendant: 必须先击败升格织机守卫才能使用蛾后王冠。
 	MothqueenCrownNeedsAltar: 必须在织机祭坛或大织机核心附近使用蛾后王冠。
 	StarSpindleKeyNeedsMothqueen: 必须先击败升格蛾后才能使用星纺钥匙。

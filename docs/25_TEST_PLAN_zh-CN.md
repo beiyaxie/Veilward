@@ -31,6 +31,8 @@
 /vtest kit           发放全阶段 Boss 召唤物、材料、装备、药水
 /vtest extra         发放 9C 全部 64 件新物品
 /vtest bags          发放全部 16 个主线 Boss 礼盒（右键打开）
+/vtest craft         在脚下生成 2 箱全部 43 种配方材料并发放全部合成站物品
+/vtest site <1-16>   传送到对应编号 Boss 的召唤地点（也可写 site5）
 /vtest armor         发放全部 35 件护甲
 /vtest gear / gear2 ... gear16     发放 P1..PM7 对应装备（gear16 = PM7）
 /vtest boss / boss2 ... boss16     直接生成 P1..PM7 Boss（boss10 = PM1，boss16 = PM7）
@@ -126,6 +128,14 @@
 - [ ] 专家/大师世界多人测试（可选）：每名存活玩家各获得 1 个礼盒；普通模式共享 1 个礼盒；
 - [ ] 进入 Weft Trials 后击杀 Boss 回响：不掉落礼盒/材料；退出试炼后击杀正常主线 Boss 仍正常掉落礼盒；
 - [ ] 6 个 Mini-boss 仍直接掉落对应材料（没有礼盒），BossChecklist 进度与 `/vtest status` 正常。
+
+### 1.8 9W 追加复测（合成材料箱 + Boss 召唤点传送）
+
+- [ ] `/vtest craft`：脚下生成木质平台与 2 个宝箱，打开确认包含全部 **43 种**配方材料（均 999 个；水瓶按自身堆叠上限）；同时获得工作台、铁砧、秘银砧、熔炉、织机、工匠作坊、炼药桌、远古操纵器；
+- [ ] 把上述合成站摆在一起，确认工作台 / 铁砧 / 秘银砧 / 熔炉 / 织机 / 炼药桌（水瓶配方）/ 远古操纵器配方均可直接合成；
+- [ ] `/vtest site 1` 与 `/vtest site 4` → 游丝原；`/vtest site 2`、`/vtest site 5` → 散织深境（地下/洞穴层）；`/vtest site 3`、`/vtest site 9` → 织机圣所祭坛附近；`/vtest site 6`～`site 8` → 散织深境；`/vtest site 10`～`site 16` → 命织天幕大织机核心旁；
+- [ ] 省略空格的写法也可用（如 `/vtest site5`、`/vtest site16`）；输入 `/vtest site` 或不存在的编号会显示用法与地点对照；
+- [ ] 在 `/vtest site 10` 传送后，升格印记（PM1）可直接在大织机核心附近使用；PM2～PM7 传送到位后使用对应召唤物也能正常召唤（前置未满足时可先 `/vtest allprogress`）。
 
 ---
 

@@ -7,6 +7,7 @@ using Veilward.Content.Items.Accessories;
 using Veilward.Content.Items.Armor;
 using Veilward.Content.Items.Consumables;
 using Veilward.Content.Items.Materials;
+using Veilward.Content.Items.Placeables;
 using Veilward.Content.Items.Tools;
 using Veilward.Content.Items.Vanity;
 using Veilward.Content.Items.Weapons;
@@ -26,7 +27,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|craft|site|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -34,6 +35,12 @@ namespace Veilward.Commands
 		{
 			Player player = caller.Player;
 			string sub = args.Length == 0 ? "help" : args[0].ToLowerInvariant();
+
+			if (sub.StartsWith("site", StringComparison.Ordinal) && sub.Length > 4 && int.TryParse(sub.Substring(4), out int siteFromSuffix))
+			{
+				TeleportToBossSite(player, caller, siteFromSuffix);
+				return;
+			}
 
 			switch (sub)
 			{
@@ -683,6 +690,19 @@ namespace Veilward.Commands
 					WarnIfInventoryFull(player, caller);
 					break;
 
+				case "craft":
+					BuildCraftingStash(player, caller);
+					break;
+
+				case "site":
+					if (args.Length < 2 || !int.TryParse(args[1], out int siteBoss))
+					{
+						TeleportToBossSite(player, caller, 0);
+						break;
+					}
+					TeleportToBossSite(player, caller, siteBoss);
+					break;
+
 				case "armor":
 					GiveItem(player, ModContent.ItemType<FrayedMask>(), 1);
 					GiveItem(player, ModContent.ItemType<FrayedCirclet>(), 1);
@@ -920,6 +940,180 @@ namespace Veilward.Commands
 				case "help":
 				default:
 					caller.Reply(Usage, Color.Yellow);
+					break;
+			}
+		}
+
+		private static void BuildCraftingStash(Player player, CommandCaller caller)
+		{
+			int centerX = Math.Clamp((int)(player.Center.X / 16f), 30, Main.maxTilesX - 31);
+			int floorY = Math.Clamp((int)((player.Bottom.Y + 4f) / 16f), 60, Main.maxTilesY - 30);
+
+			// Small clearing + flat wooden platform so chests always have valid support.
+			const int width = 11;
+			int left = centerX - 2;
+			ClearRect(left, floorY - 5, width, 5);
+			for (int x = left; x < left + width; x++)
+			{
+				SetBlock(x, floorY, TileID.WoodBlock);
+			}
+
+			(int type, int stack)[] chestOneItems =
+			{
+				(ModContent.ItemType<GossamerSilk>(), 999),
+				(ModContent.ItemType<MothAmber>(), 999),
+				(ModContent.ItemType<Veilbloom>(), 999),
+				(ModContent.ItemType<MothlightDust>(), 999),
+				(ModContent.ItemType<NeedleFang>(), 999),
+				(ModContent.ItemType<WardensWeft>(), 999),
+				(ModContent.ItemType<UnraveledKnot>(), 999),
+				(ModContent.ItemType<StalkersThread>(), 999),
+				(ModContent.ItemType<MimicSpool>(), 999),
+				(ModContent.ItemType<Spoolstone>(), 999),
+				(ModContent.ItemType<FrayedCrystal>(), 999),
+				(ModContent.ItemType<FrayedSilk>(), 999),
+				(ModContent.ItemType<GossamerCloth>(), 999),
+				(ModContent.ItemType<SpoolsteelBar>(), 999),
+				(ModContent.ItemType<PrismThread>(), 999),
+				(ModContent.ItemType<LoomCore>(), 999),
+				(ModContent.ItemType<ArchivistLens>(), 999),
+				(ModContent.ItemType<TapestryStoneItem>(), 999),
+				(ModContent.ItemType<MothfallWing>(), 999),
+				(ModContent.ItemType<SilkstormSpool>(), 999),
+				(ItemID.Cobweb, 999),
+				(ItemID.Bone, 999),
+				(ItemID.BottledWater, 999)
+			};
+
+			(int type, int stack)[] chestTwoItems =
+			{
+				(ModContent.ItemType<SpindleWraithCore>(), 999),
+				(ModContent.ItemType<SpoolwyrmScale>(), 999),
+				(ModContent.ItemType<ChoirShard>(), 999),
+				(ModContent.ItemType<ColossusStitch>(), 999),
+				(ModContent.ItemType<HeraldsFray>(), 999),
+				(ModContent.ItemType<TideboundWeft>(), 999),
+				(ModContent.ItemType<StitchboundPlate>(), 999),
+				(ModContent.ItemType<FrayedEchoCore>(), 999),
+				(ModContent.ItemType<QuakeThread>(), 999),
+				(ModContent.ItemType<TrialThread>(), 999),
+				(ModContent.ItemType<AscendantLoomcore>(), 999),
+				(ModContent.ItemType<MothqueenScale>(), 999),
+				(ModContent.ItemType<StarSpindleCore>(), 999),
+				(ModContent.ItemType<OraclesEye>(), 999),
+				(ModContent.ItemType<EchoingFray>(), 999),
+				(ModContent.ItemType<UnwovenCrownShard>(), 999),
+				(ModContent.ItemType<TheFinalFray>(), 999),
+				(ModContent.ItemType<StarWeft>(), 999),
+				(ModContent.ItemType<TapestryThread>(), 999),
+				(ModContent.ItemType<StarwovenCloth>(), 999)
+			};
+
+			bool firstChestPlaced = PlaceCraftChest(centerX + 1, floorY, chestOneItems);
+			bool secondChestPlaced = PlaceCraftChest(centerX + 4, floorY, chestTwoItems);
+
+			if (firstChestPlaced && secondChestPlaced)
+			{
+				caller.Reply($"Placed 2 crafting chests with all {chestOneItems.Length + chestTwoItems.Length} recipe ingredients next to you (999 stacks; Bottled Water uses its max stack).", Color.LightGreen);
+			}
+			else
+			{
+				caller.Reply("Could not place both crafting chests here; materials for the missing chest(s) were granted directly instead.", Color.Orange);
+				if (!firstChestPlaced)
+				{
+					foreach ((int type, int stack) entry in chestOneItems)
+					{
+						GiveItem(player, entry.type, entry.stack);
+					}
+				}
+				if (!secondChestPlaced)
+				{
+					foreach ((int type, int stack) entry in chestTwoItems)
+					{
+						GiveItem(player, entry.type, entry.stack);
+					}
+				}
+			}
+
+			int[] stationItems =
+			{
+				ItemID.WorkBench,
+				ItemID.IronAnvil,
+				ItemID.MythrilAnvil,
+				ItemID.Furnace,
+				ItemID.Loom,
+				ItemID.TinkerersWorkshop,
+				ItemID.AlchemyTable,
+				ItemID.LunarCraftingStation
+			};
+			foreach (int stationType in stationItems)
+			{
+				GiveItem(player, stationType, 1);
+			}
+			caller.Reply("Crafting stations granted: Work Bench, Iron Anvil, Mythril Anvil, Furnace, Loom, Tinkerer's Workshop, Alchemy Table, Ancient Manipulator (place them near the chests to craft).", Color.LightGreen);
+			WarnIfInventoryFull(player, caller);
+		}
+
+		private static bool PlaceCraftChest(int x, int floorY, (int type, int stack)[] items)
+		{
+			int chestIndex = WorldGen.PlaceChest(x, floorY - 1, TileID.Containers, false, 1);
+			if (chestIndex < 0 || chestIndex >= Main.maxChests || Main.chest[chestIndex] == null)
+			{
+				return false;
+			}
+
+			Chest chest = Main.chest[chestIndex];
+			for (int i = 0; i < items.Length && i < chest.item.Length; i++)
+			{
+				chest.item[i].SetDefaults(items[i].type);
+				chest.item[i].stack = Math.Min(items[i].stack, chest.item[i].maxStack);
+			}
+			return true;
+		}
+
+		private static void TeleportToBossSite(Player player, CommandCaller caller, int bossNumber)
+		{
+			if (bossNumber < 1 || bossNumber > 16)
+			{
+				caller.Reply("Usage: /vtest site <1-16> (same numbering as /vtest boss / bossN; /vtest site5 also works).", Color.Yellow);
+				caller.Reply("1/4 Gossamer Reach | 2/5 Unwoven Depths (cavern) | 3/9 Loom Sanctum altar | 6-8 Unwoven Depths | 10-16 Tapestry Great Loom Core", Color.Yellow);
+				return;
+			}
+
+			switch (bossNumber)
+			{
+				case 1:
+				case 4:
+					caller.Reply($"Boss {bossNumber} test site: Gossamer Reach.", Color.LightYellow);
+					TryTeleportToGossamerReach(player, caller);
+					break;
+
+				case 2:
+				case 5:
+					caller.Reply($"Boss {bossNumber} test site: Unwoven Depths (underground/cavern layer).", Color.LightYellow);
+					TryTeleportToUnwovenDepths(player, caller);
+					break;
+
+				case 3:
+				case 9:
+					caller.Reply($"Boss {bossNumber} test site: Loom Sanctum altar.", Color.LightYellow);
+					TryTeleportToLoomSanctum(player, caller);
+					break;
+
+				case 6:
+				case 7:
+				case 8:
+					caller.Reply($"Boss {bossNumber} test site: Unwoven Depths.", Color.LightYellow);
+					TryTeleportToUnwovenDepths(player, caller);
+					break;
+
+				default:
+					caller.Reply($"Boss {bossNumber} test site: The Tapestry Great Loom Core.", Color.LightYellow);
+					if (!NPC.downedMoonlord)
+					{
+						caller.Reply("Tip: /vtest allprogress marks all boss flags/prerequisites for summon testing.", Color.Yellow);
+					}
+					TryTeleportToTapestry(player, caller);
 					break;
 			}
 		}

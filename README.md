@@ -69,6 +69,8 @@ Use `/vtest` in chat (singleplayer host or server console with a player) for fas
 /vtest weft | weft2 | weft3 | weft4 | weft5
 /vtest extra
 /vtest bags
+/vtest craft                    Place 2 chests with all 43 recipe ingredients (999 stacks) and grant every crafting station
+/vtest site <1-16>              Teleport to the summoning site for boss 1..16 (same numbering as bossN; site5 also works)
 /vtest armor
 /vtest cheat                   5x move speed, fast mining, +5000 max life, fast respawn, bright glow + Night Owl + Spelunker + Mining
 /vtest testblade               Supercharged Unraveler's End for fast boss testing (8000 dmg, fast swing, 50% crit, 100 armor pen)
