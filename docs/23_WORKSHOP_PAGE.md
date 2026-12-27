@@ -58,13 +58,14 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - [x] `description_workshop.txt`：Steam 页面 BBCode，已移除模板占位
 - [x] `icon.png`：80×80 正式模组图标
 - [x] `icon_small.png`：30×30 小图标
-- [x] `tools/qa_check.ps1`：静态 QA 通过（本地化 1073/1073、格式参数一致、607 PNG 校验、装备图集尺寸、资源覆盖）
-- [x] 本地中英文本地化：1073 键对齐
+- [x] `tools/qa_check.ps1`：静态 QA 通过（本地化 1119/1119、格式参数一致、628 PNG 校验、装备图集尺寸、资源覆盖）
+- [x] 本地中英文本地化：1119 键对齐
 - [x] 多模组专用服务器兼容冒烟：BossChecklist / RecipeBrowser / MagicStorage / ImproveGame(QoT) / OreExcavator / SilkyUI / SerousCommonLib（9D 通过）
 - [x] 玩家完整指南：`docs/24_PLAYER_GUIDE_zh-CN.md`
 - [x] 代表美术精修（9H）：P1 蛾光之母、P3 织机守望者、PM1 升格织机守卫、PM7 散线者·织末 Boss 与头部图标，以及 `Unraveler's End`、`Tapestry Breaker` 图标
 - [x] 9H 发布前预检：构建 0/0、QA PASS、HJSON 1073/1073、服务器 + BossChecklist 冒烟通过
-- [ ] 0.8.0 Beta 实机通测（单人/多人/服务器）通过后上传
+- [x] 0.8.0 Beta 单机实机验收：玩家按 `docs/25_TEST_PLAN_zh-CN.md` 完成全部 **185/185** 项（2026-12-27）
+- [ ] 多人/专用服务器完整实机通测后上传 Workshop
 - [ ] Workshop 页面上传后核对标题、简介、图标、标签与版本号
 - [ ] 1.0.0 正式发布前继续精修剩余占位美术/音效并再次运行全部 QA
 
@@ -86,6 +87,14 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - 9H M7 收尾：精修 4 个代表 Boss 与 2 把代表武器贴图；旧设计文档统一添加状态横幅并修正世界观文档中的过期系统描述；完成 Workshop 测试版发布前预检；
 - 9I 完整实机测试支持：新增 `/vtest hardmode`、`/vtest moonlord`、`/vtest allprogress`，并加入 `docs/25_TEST_PLAN_zh-CN.md` 完整实机测试清单；
 - 9J 测试加速：新增 `/vtest cheat`（5 倍移速、快速挖矿/放置、+5000 生命上限、约 0.5 秒复活、无摔落伤害）。
+
+### 0.8.0 Beta 后续更新（9K–9Z）
+- 9K–9S：修复游丝原/散织深境/命织天幕生成与传送落点、矿石高亮与名称、核心/守卫柱保护（移除导致栈溢出的 KillTile 覆写并保护脚下命织石）；新增 `/vtest testblade`、`/vtest fixarena`、`/vtest house`；
+- 9T：修复 16 把召唤法杖的召唤物伤害为 0 与无攻击逻辑问题（追踪召唤弹 + 本体伤害）；
+- 9U–9X：Boss 掉落改为 16 个可右键打开的 Boss 礼盒（必得主材料，10% 奖杯、1/7 约 14.3% 面具），补充满背包提示并修正 Tooltip/文档概率说明；
+- 9W：新增 `/vtest craft`（2 个宝箱含全部 43 种配方材料 + 8 种合成站）与 `/vtest site <1-16>` Boss 召唤地点传送，PM1 升格印记同步支持大织机核心；
+- 9Y：全部事件新增右下角进度 HUD（波数/剩余时间/整场进度/试炼回响进度）与带编号波次提示，`/vtest status` 显示事件波数与剩余时间；
+- 9Z：玩家完成 `docs/25_TEST_PLAN_zh-CN.md` 全部 **185/185** 项实机验收，归档最新 QA 数据（321 物品、1119 本地化键、628 PNG、543 内容类）；单机实机验收通过，多人/兼容/正式美术音效与 Workshop 上传仍待完成。
 
 ### M0–M6 摘要
 - M1–M2：模组框架、配置、世界进度、测试命令、BossChecklist 接入，移除实验性 Weave/Oath/Sigil 机制；

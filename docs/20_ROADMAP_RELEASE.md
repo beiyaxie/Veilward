@@ -586,6 +586,12 @@
 - [x] `/vtest status` 增强：`Weft Trials` 显示当前 `step=x/y`；`Events` 在事件激活时附加 `wave=x/Y timeLeft=m:ss`（Mothfall 为 `timeLeft`）；未激活仍显示 `False`；
 - [x] 中英文本地化新增 `Events.EventHud` 8 个键；文档/QA 同步。
 
+### 9.25 M7 归档（9Z，玩家实机验收通过 + 发布文档同步）
+- [x] 玩家按 `docs/25_TEST_PLAN_zh-CN.md` 完成全部 **185/185** 项实机验收（2026-12-27，单机为主）：P1–PM7 主线、6 Mini-boss、5 城镇 NPC、3 区域/结构、5 事件/试炼、Boss 礼盒、事件进度 HUD、`/vtest craft`/`site`/`bags` 等全部通过；
+- [x] 更新 `docs/19_QA_ACCEPTANCE.md` 实机记录与最新自动化数据（543 内容类、1119 本地化键、628 PNG）；
+- [x] 更新 `docs/22_DEV_STATUS.md`、`docs/23_WORKSHOP_PAGE.md`（移除 1073/607/305 等旧数据，补齐 9K–9Z 更新日志）、`docs/26_ISSUE_LOG_AND_FIXES_zh-CN.md` 与 `README.md`；
+- [ ] 剩余 v1.0 发布前项：多人/专用服务器完整实机、常用模组客户端交互验证、正式美术/音效打磨、Workshop 上传。
+
 ---
 
 ## 10. M8：1.0.0 发布

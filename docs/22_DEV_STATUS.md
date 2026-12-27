@@ -1,6 +1,6 @@
 # Veilward 开发总览与开发思路（持续更新）
 
-> 更新时间：2026-12-25。本文用于在长线开发中快速回顾已完成内容、架构约定与下一步计划。
+> 更新时间：2026-12-27。本文用于在长线开发中快速回顾已完成内容、架构约定与下一步计划。
 
 ## 1. 当前里程碑
 
@@ -13,7 +13,7 @@
 | M5 Hardmode 主线 H1–H5 | 完成 | Spindle Wraith、The Spoolwyrm、The Frayed Choir、Stitchwork Colossus、The Unraveling Herald；Unwoven Depths；Spindlewright；H1–H5 全部装备、收藏品、BossChecklist |
 | M5 Hardmode 收尾 | 基本完成 | M3 Stitchbound Knight、M4 Needlewing Matriarch、Archivist 城镇 NPC、Unraveling Tide 5 波事件、Tidecaller、Tide Herald |
 | M6 Post-Moon Lord | 完成（原型闭环） | PM1–PM7、5 城镇 NPC、6 Mini、命织浮岛/GreatLoomCore、Loomquake、Weft Trials、正式竞技场与浮岛敌人/植被全部完成 |
-| M7 Beta 收尾 | 进行中（v0.8.0 Beta） | 发布元数据/图标/描述/README/Workshop 页面草案与自动化 QA 已落地；余实机验收、正式美术/音频、平衡微调与上传 |
+| M7 Beta 收尾 | 单机实机已通过 | 发布元数据/图标/描述/README/Workshop 页面与自动化 QA 已落地；玩家完成 `docs/25_TEST_PLAN_zh-CN.md` 全部 **185/185** 项单机实机验收（2026-12-27）；余多人/专用服务器实机、常用模组客户端兼容、正式美术/音频与 Workshop 上传 |
 
 ## 2. 内容清单
 
@@ -37,12 +37,14 @@
 
 ### 调试命令
 ```text
-/vtest kit|gear..gear11|boss..boss11|progress..progress11
+/vtest kit|gear..gear16|boss..boss16|progress..progress16
 /vtest stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned
-/vtest mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|cheat|hardmode|moonlord|allprogress|status|reach|sanctum|depths|tapestry
+/vtest mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5
+/vtest extra|armor|bags|craft|site <1-16>|cheat|testblade|house|fixarena
+/vtest hardmode|moonlord|allprogress|status|reach|sanctum|depths|tapestry|worldcheck|spawn
 ```
 
-> 注：`gear11..16`、`boss11..16`、`progress11..16` 分别对应 PM2 / PM3 / PM4 / PM5 / PM6 / PM7。
+> 注：`gear11..16`、`boss11..16`、`progress11..16` 分别对应 PM2 / PM3 / PM4 / PM5 / PM6 / PM7；`site <1-16>` 编号与 `boss`/`bossN` 一致（也可写 `site5`）。
 
 ## 3. 开发思路与架构约定
 
@@ -98,18 +100,19 @@
 - M7 9W：新增 `/vtest craft`（脚下木平台 + 2 个金宝箱，含全部 43 种配方材料 999 堆叠，并发放 8 种合成站物品）与 `/vtest site <1-16>`（按 Boss 编号传送到对应召唤地点，支持 `site5` 写法）；修复升格印记 PM1 只认织机祭坛的问题，现支持大织机核心附近使用。
 - M7 9X：核查礼盒开启反馈（P1 开出蛾光粉+奖杯但未见面具）：确认礼盒仅含主材料+奖杯/面具判定，无装备掉落；主材料必得，奖杯 10%、面具 1/7，单个礼盒未出面具属正常概率；同步修正所有礼盒 Tooltip 与文档中误写的“7%”为“1/7（约 14.3%）”，明确礼盒不含装备及未出物品不会落地。
 - M7 9Y：新增客户端事件进度 HUD（右下角面板，支持多事件堆叠）：Mothfall 剩余时间；Silkstorm 3 波 / 散线潮汐 5 波 / 织机震荡 4 波显示当前波数、剩余时间与整场进度条；Weft Trials 显示阶数与回响进度；波次聊天提示带 `X/Y` 编号；`/vtest status` 输出事件波数/剩余时间与试炼 step。
+- M7 9Z：验收归档与文档同步——玩家按 `docs/25_TEST_PLAN_zh-CN.md` 完成全部 **185/185** 项实机验收（单机为主）；同步 QA 最新数据（543 内容类、1119 本地化键、628 PNG、321 物品）、Workshop 清单与发布状态；新增“自然通关（不用测试命令）”、多人/服务器与客户端模组交互待办。
 
 ## 4. 当前已知限制 / 待办
 
 - 部分旧设计文档仍含历史 Weave 描述，但对应已实现的 Boss 文档均已重写为常规化版本；
-- 所有美术/音效仍为原型占位，平衡数值尚未经过完整实机验证；
+- 所有美术/音效仍为原型占位；单机实机流程已通过（185/185），但数值平衡与 Expert/Master 体验仍需抽测微调；
 - PM2–PM7 召唤物已同时支持织机圣所祭坛与命织浮岛 `GreatLoomCore` 附近使用；
 - Weft Trials 试炼期间生成的敌对 NPC（含 Boss 小怪）已通过 `SuppressLoot` 屏蔽普通掉落；
 - 内容预算：当前 **321 件 ModItem**（305 件基础内容 + 9V 16 个主线 Boss 礼盒），已达成 300～400 件目标下限（后续可在 M7/M8 继续扩充）；
-- 多人/专用服务器完整实机验收与 Workshop 上传尚未执行。
+- 多人/专用服务器完整实机验收、常用模组客户端交互兼容与 Workshop 上传尚未执行。
 
 ## 5. 下一步（按顺序）
 
-1. M7 平衡与实机抽测：Boss TTK/四职业 DPS/掉落与配方核对，按结果微调；
-2. 正式美术/音效替换与本地化细节检查；
-3. 完整验收记录（单人/多人/专用服务器 + 常用模组兼容）与 Workshop 测试版上传。
+1. M7 单机实机验收已完成（`docs/25` 185/185）；下一步补多人/专用服务器完整实机与常用模组（BossChecklist / Recipe Browser / Magic Storage / Ore Excavator 等）客户端交互抽测；
+2. 正式美术/音效替换与本地化细节检查（当前仍为原型占位）；
+3. 按实机反馈做 Boss TTK/四职业 DPS/掉落与配方微调，并完成 Workshop 测试版上传与 1.0.0 发布准备。

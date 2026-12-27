@@ -8,6 +8,7 @@ A conventional Terraria content expansion for tModLoader built around the thread
 - Content: 16 main bosses, 6 minibosses, 5 town NPCs, 3 biomes/structures, 5 events/challenges, 300+ items
 - Localization: `en-US` and `zh-Hans`
 - Event HUD: bottom-right progress bars for Mothfall, Silkstorm, Unraveling Tide, Loomquake and Weft Trials (wave and remaining time)
+- Acceptance: player completed the full test plan (`docs/25_TEST_PLAN_zh-CN.md`, 185/185 items, 2026-12-27, singleplayer-focused); multiplayer, mod-client compatibility, final art/audio polish and Workshop upload remain
 - Automated QA: `tools/qa_check.ps1`
 - Full status and next steps: `docs/22_DEV_STATUS.md`
 

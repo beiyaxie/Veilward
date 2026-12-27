@@ -1,6 +1,6 @@
 # Veilward QA 验收标准
 
-> 状态：v0.8.0 Beta。自动化静态检查与构建/服务器加载冒烟已通过；完整单人/多人/专用服务器实机验收待 M7/M8 集中执行（当前采用“开发期跳过手动试玩、完成后再集中验收”的标准）。
+> 状态：v0.8.0 Beta。自动化静态检查、构建/服务器加载冒烟与玩家单机实机测试（`docs/25_TEST_PLAN_zh-CN.md` 全部 185/185 项）已通过；多人/专用服务器完整实机、常用模组客户端交互、性能与正式美术/音效仍待补齐。
 
 ---
 
@@ -50,7 +50,7 @@ tools/qa_check.ps1
 -> QA_RESULT=PASS (content classes=543, PNG files=628)
 
 Dedicated server + BossChecklist 2.2.4 smoke
--> Veilward v0.8.0 + Boss Checklist v2.2.4 constructed/finalized, no integration failure (9V re-verified)
+-> Veilward v0.8.0 + Boss Checklist v2.2.4 constructed/finalized, no integration failure (9Y HUD version re-verified)
 
 Dedicated server compatibility smoke (2026-12-25, M7 9D)
 -> Veilward 0.8.0 + BossChecklist 2.2.4 + RecipeBrowser 0.12.0.3
@@ -73,12 +73,19 @@ Dedicated server compatibility smoke (2026-12-25, M7 9D)
 - [x] 中英文本地化格式参数 `{0}` / `{1}` 数量与差异完全一致（9F 新增校验）；
 - [x] 代码与发布文本中无 `TODO` / `FIXME` / `TBD-Test` / 模板占位。
 
+### 实机验收记录（2026-12-27）
+
+- [x] 玩家按 `docs/25_TEST_PLAN_zh-CN.md` 完成全部 **185/185** 项实机验收（以单人/主机测试为主）：覆盖 P1–PM7 主线、6 Mini-boss、5 城镇 NPC、3 区域/结构、5 事件/试炼、Boss 礼盒、事件进度 HUD、`/vtest craft`/`site`/`bags` 等测试命令与合成流程；
+- [ ] 多人 2–4 人、专用服务器完整实机流程待集中验收；
+- [ ] 常用模组客户端交互兼容、性能目标与正式美术/音效待完成。
+
 ---
 
-## 4. 手动验收清单（待集中执行）
+## 4. 手动验收清单（进行中：单机实机已通过，多人/兼容/性能待补）
 
 ### 4.1 全流程
-- [ ] Classic 单人从开局到 PM7、Weft Trials Tier 5 完整通关；
+- [x] 玩家实机验收清单 `docs/25_TEST_PLAN_zh-CN.md` 全部 185 项通过（2026-12-27）；
+- [ ] Classic 单人从开局到 PM7、Weft Trials Tier 5 完整自然通关（不使用测试命令）；
 - [ ] Expert / Master 各抽测关键 Boss 与最终 Boss；
 - [ ] 四职业（近战/远程/魔法/召唤）每阶段均有可通关构筑；
 - [ ] 16 主线 Boss 召唤条件、阶段转换、破绽窗口、礼盒掉落与右键打开、奖杯/面具判定；
