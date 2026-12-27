@@ -124,7 +124,7 @@ namespace Veilward.Content.Items.Weapons
 		}
 	}
 
-	public class UnwovenKingsCourt : ModItem
+	public class UnwovenKingsCourt : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

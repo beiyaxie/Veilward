@@ -126,7 +126,7 @@ namespace Veilward.Content.Items.Weapons
 		}
 	}
 
-	public class OraclesEchoStaff : ModItem
+	public class OraclesEchoStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

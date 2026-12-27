@@ -113,7 +113,7 @@ namespace Veilward.Content.Items.Weapons
 		}
 	}
 
-	public class LoomguardSentinelStaff : ModItem
+	public class LoomguardSentinelStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

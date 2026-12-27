@@ -1672,6 +1672,7 @@ Projectiles: {
 	UnravelerStaffBoltProjectile.DisplayName: 散线者法球
 	EndOfTapestryProjectile.DisplayName: 织末之线
 	FinalTapestryMinionProjectile.DisplayName: 终织守卫
+	MinionBoltProjectile.DisplayName: 召唤弹
 }
 
 NPCs: {

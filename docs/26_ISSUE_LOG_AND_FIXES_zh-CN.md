@@ -263,3 +263,27 @@ TileID.Sets.Ore[Type] = true;
 
 ### 9.3 测试清单保护
 - 编辑 `docs/25_TEST_PLAN_zh-CN.md` 时只**追加新的未勾选复测项**，不修改任何已有行（包括所有已打勾 `[x]` 内容）。
+
+---
+
+## 10. 追加修复（9T：召唤师召唤物无伤害修复；`/vtest extra` 说明）
+
+### 10.1 召唤物攻击没有伤害的两个根因
+1. **召唤武器没有重写 `Shoot`，导致 `originalDamage = 0`**
+   - 16 把召唤法杖（P1 小蛾法杖、P2 钻牙法杖、P3 织机哨卫杖、P4 手骸召唤杖、H1 纺锤灵杖、H2 线虫法杖、H3 唱诗灵杖、H4 缝卫法杖、H5 先驱使徒杖、PM1 织卫法杖、PM2 蛾后虫群杖、PM3 星灵法杖、PM4 先知回声杖、PM5 回响召唤杖、PM6 未织王庭杖、PM7 终织法杖）只设置了 `Item.buffType` 与 `Item.shoot`，没有设置 `Projectile.originalDamage`；
+   - 原版 `Projectile.Update` 对 minion 会执行 `damage = (int)(originalDamage * player.minionDamage)`；`originalDamage` 默认 0，因此召唤物生成后 `Projectile.damage` 被直接算成 **0**；
+   - 修复：新增公共基类 `VeilwardSummonWeapon`（`Content/Items/Weapons/SummonWeaponBase.cs`），统一重写 `Shoot`：施加 `Item.buffType`、生成召唤物并设置 `minion.originalDamage = Item.damage`；全部 16 把召唤法杖改为继承该基类。
+
+2. **16 个召唤物 AI 只有环绕/追击，没有任何攻击逻辑**
+   - 所有 `*MinionProjectile` 都没有 `NewProjectile`、没有接触伤害设置、没有特殊攻击，只是跟随目标移动；即使伤害不为 0 也不会主动造成有效输出；
+   - 修复：新增：
+     - `MinionCombatHelper`（`Content/Projectiles/MinionCombatHelper.cs`）：召唤物有目标时按间隔（约 16～35 ticks，随体型/阶级变化）发射追踪弹，伤害为召唤物当前 `damage` 的 65%；
+     - `MinionBoltProjectile`（`Content/Projectiles/MinionBoltProjectile.cs` + 16×16 `MinionBoltProjectile.png`）：友方召唤伤害弹，`ProjectileID.Sets.MinionShot[Type] = true`，伤害类型 `DamageClass.Summon`，带追踪与命中/消失粒子；
+   - 全部 16 个召唤物 AI 在 `if (target != null)` 分支调用 `MinionCombatHelper.Attack(Projectile, target);`；
+   - 召唤物本体伤害也随 `originalDamage` 正常生效（接触/本体伤害不再为 0），召唤伤害加成会正确缩放本体与弹幕伤害。
+
+### 10.2 `/vtest extra` 的用途说明
+- `/vtest extra` 是**开发者测试命令**，设计目的就是一次发放 **9C 的 64 件新物品**（新材料、新武器、新饰品、新药水、新工具等）；
+- 它通过 `QuickSpawnItem` 在玩家位置快速生成一批物品；如果背包空间不足会掉落在脚边、需要分批拾取，这是预期行为，不是正常游戏获取方式；
+- 正常游玩这些物品通过配方、Boss 掉落、商店获得；不会自动发放；
+- 如后续希望测试时更整齐，可再改成按分类分批发或直接塞入背包（目前未改动命令行为）。

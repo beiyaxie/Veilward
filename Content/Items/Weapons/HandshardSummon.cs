@@ -7,7 +7,7 @@ using Veilward.Content.Projectiles;
 
 namespace Veilward.Content.Items.Weapons
 {
-	public class HandshardSummon : ModItem
+	public class HandshardSummon : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

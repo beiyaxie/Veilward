@@ -119,7 +119,7 @@ namespace Veilward.Content.Items.Weapons
 		}
 	}
 
-	public class SpindleWispStaff : ModItem
+	public class SpindleWispStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

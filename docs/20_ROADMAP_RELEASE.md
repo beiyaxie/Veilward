@@ -549,6 +549,11 @@
 - [x] 新增 `/vtest house`：在出生点天空自动建造 8×8=64 间标准 NPC 房屋（桌椅/火把/门/背景墙齐全），并传送玩家到第一间房内；
 - [x] 文档同步并保留测试清单所有已勾选内容。
 
+### 9.20 M7 修正（9T，召唤师召唤物伤害修复）
+- [x] 新增 `VeilwardSummonWeapon` 基类，16 把召唤法杖统一在 `Shoot` 中设置 `minion.originalDamage = Item.damage`（此前为 0 导致原版按 minionDamage 重算后召唤物伤害为 0）；
+- [x] 新增 `MinionCombatHelper` 与 `MinionBoltProjectile`，16 个召唤物 AI 在有目标时周期性发射追踪召唤弹（65% 当前召唤物伤害），并保留本体接触伤害；
+- [x] 同步 `docs/26_ISSUE_LOG_AND_FIXES_zh-CN.md` 第 10 节并说明 `/vtest extra` 为测试发放 64 件 9C 物品用途。
+
 ---
 
 ## 10. M8：1.0.0 发布

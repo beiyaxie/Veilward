@@ -113,7 +113,7 @@ namespace Veilward.Content.Items.Weapons
 		}
 	}
 
-	public class StarlingStaff : ModItem
+	public class StarlingStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

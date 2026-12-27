@@ -124,7 +124,7 @@ namespace Veilward.Content.Items.Weapons
 		}
 	}
 
-	public class MothqueenBroodStaff : ModItem
+	public class MothqueenBroodStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

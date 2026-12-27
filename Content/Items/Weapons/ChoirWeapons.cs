@@ -125,7 +125,7 @@ namespace Veilward.Content.Items.Weapons
 		}
 	}
 
-	public class ChoirlingStaff : ModItem
+	public class ChoirlingStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

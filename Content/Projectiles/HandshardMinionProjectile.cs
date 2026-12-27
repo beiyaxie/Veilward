@@ -50,6 +50,7 @@ namespace Veilward.Content.Projectiles
 			NPC target = FindTarget(player);
 			if (target != null)
 			{
+				MinionCombatHelper.Attack(Projectile, target);
 				Vector2 desiredVelocity = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * 7.2f;
 				Projectile.velocity = Vector2.Lerp(Projectile.velocity, desiredVelocity, 0.075f);
 				Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;

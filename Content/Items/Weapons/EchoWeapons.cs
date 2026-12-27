@@ -124,7 +124,7 @@ namespace Veilward.Content.Items.Weapons
 		}
 	}
 
-	public class EchoingSummons : ModItem
+	public class EchoingSummons : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

@@ -7,7 +7,7 @@ using Veilward.Content.Projectiles;
 
 namespace Veilward.Content.Items.Weapons
 {
-	public class LoomSentinelStaff : ModItem
+	public class LoomSentinelStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

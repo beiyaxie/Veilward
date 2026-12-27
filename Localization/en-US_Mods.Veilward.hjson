@@ -1672,6 +1672,7 @@ Projectiles: {
 	UnravelerStaffBoltProjectile.DisplayName: Unraveler Bolt
 	EndOfTapestryProjectile.DisplayName: End of the Tapestry
 	FinalTapestryMinionProjectile.DisplayName: Final Tapestry Guardian
+	MinionBoltProjectile.DisplayName: Minion Bolt
 }
 
 NPCs: {

@@ -130,7 +130,7 @@ namespace Veilward.Content.Items.Weapons
 		}
 	}
 
-	public class SpoolwormStaff : ModItem
+	public class SpoolwormStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

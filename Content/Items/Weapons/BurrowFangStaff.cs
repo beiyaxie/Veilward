@@ -7,7 +7,7 @@ using Veilward.Content.Projectiles;
 
 namespace Veilward.Content.Items.Weapons
 {
-	public class BurrowFangStaff : ModItem
+	public class BurrowFangStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

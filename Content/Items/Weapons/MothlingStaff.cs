@@ -7,7 +7,7 @@ using Veilward.Content.Projectiles;
 
 namespace Veilward.Content.Items.Weapons
 {
-	public class MothlingStaff : ModItem
+	public class MothlingStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

@@ -114,7 +114,7 @@ namespace Veilward.Content.Items.Weapons
 		}
 	}
 
-	public class FinalTapestryStaff : ModItem
+	public class FinalTapestryStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

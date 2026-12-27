@@ -113,7 +113,7 @@ namespace Veilward.Content.Items.Weapons
 		}
 	}
 
-	public class HeraldsEnvoyStaff : ModItem
+	public class HeraldsEnvoyStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{

@@ -68,14 +68,17 @@ function Parse-HjsonKeys([string]$path) {
 
 $contentRoot = Join-Path $RepoRoot 'Content'
 $csFiles = Get-ChildItem $contentRoot -Recurse -Filter '*.cs'
-$classRegex = [regex]'public\s+(?:abstract\s+|sealed\s+)?class\s+(\w+)\s*:\s*(ModItem|ModNPC|ModProjectile|ModTile|ModBuff)'
+$classRegex = [regex]'public\s+(?:(abstract)\s+|sealed\s+)?class\s+(\w+)\s*:\s*(ModItem|ModNPC|ModProjectile|ModTile|ModBuff|VeilwardSummonWeapon)'
 $classes = New-Object System.Collections.Generic.List[object]
 foreach ($file in $csFiles) {
     $text = [IO.File]::ReadAllText($file.FullName)
     foreach ($m in $classRegex.Matches($text)) {
+        if ($m.Groups[1].Success) { continue }
+        $kind = $m.Groups[3].Value
+        if ($kind -eq 'VeilwardSummonWeapon') { $kind = 'ModItem' }
         $classes.Add([pscustomobject]@{
-            Name = $m.Groups[1].Value
-            Kind = $m.Groups[2].Value
+            Name = $m.Groups[2].Value
+            Kind = $kind
             Path = $file.FullName
             Dir  = $file.DirectoryName
             Text = $text

@@ -125,7 +125,7 @@ namespace Veilward.Content.Items.Weapons
 		}
 	}
 
-	public class StitchedGuardianStaff : ModItem
+	public class StitchedGuardianStaff : VeilwardSummonWeapon
 	{
 		public override void SetDefaults()
 		{
