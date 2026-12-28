@@ -32,6 +32,29 @@ namespace Veilward.Content.NPCs.Bosses
 		public const float PhaseVisualScaleBonus = 0.06f;
 		public const float SignatureMaxLifeDamageFraction = 0.40f;
 
+		// Learnable fixed cycles (9AE/9AF): each boss has its own deterministic pattern rotation,
+		// inspired by vanilla fixed attack loops (Empress of Light) so players can memorise what comes next.
+		// Pattern ids: 0 = spiral ring, 1 = homing fan, 2 = snake wave, 3 = thread mines.
+		private static readonly byte[][] BossPatternCycles =
+		{
+			new byte[] { 0, 1, 0, 2 }, // 1 P1 Mothlight Matron
+			new byte[] { 1, 0, 3, 0 }, // 2 P2 Needlefang
+			new byte[] { 0, 2, 0, 1 }, // 3 P3 Loomwarden
+			new byte[] { 1, 3, 0, 1 }, // 4 P4 Unraveling Hand
+			new byte[] { 2, 1, 0, 3 }, // 5 H1 Spindle Wraith
+			new byte[] { 0, 1, 3, 2 }, // 6 H2 Spoolwyrm
+			new byte[] { 1, 2, 0, 3 }, // 7 H3 Frayed Choir
+			new byte[] { 3, 0, 1, 2 }, // 8 H4 Stitchwork Colossus
+			new byte[] { 2, 0, 1, 3 }, // 9 H5 Unraveling Herald
+			new byte[] { 0, 1, 2, 3 }, // 10 PM1 Loomguard Ascendant
+			new byte[] { 1, 0, 2, 3 }, // 11 PM2 Mothqueen Ascendant
+			new byte[] { 2, 3, 0, 1 }, // 12 PM3 Spindle of Stars
+			new byte[] { 3, 1, 0, 2 }, // 13 PM4 Frayed Oracle
+			new byte[] { 0, 2, 3, 1 }, // 14 PM5 Echo of the Unraveler
+			new byte[] { 1, 3, 2, 0 }, // 15 PM6 Unwoven King
+			new byte[] { 3, 2, 1, 0 }  // 16 PM7 The Unraveler (space pressure, not faster attacks)
+		};
+
 		public int BossSlot;
 		public float BaseScale = 1f;
 		public int LastPhase;
@@ -214,7 +237,7 @@ namespace Veilward.Content.NPCs.Bosses
 					npc.netUpdate = true;
 					// Phase 1 and phase 2 start with a short breather then immediately open
 					// with the new attack pool; the final phase shortens that opening delay too.
-					PatternTimer = LastPhase >= 2 ? (int)Math.Round(95f * FinaleAttackIntervalMultiplier) : 95;
+					PatternTimer = LastPhase >= 2 ? (int)Math.Round(95f * GetFinaleAttackIntervalMultiplier(BossSlot)) : 95;
 					if (Main.netMode != NetmodeID.MultiplayerClient)
 					{
 						FirePhaseOpening(npc, LastPhase);
@@ -300,7 +323,7 @@ namespace Veilward.Content.NPCs.Bosses
 					{
 						// Long cooldown after each recovery, so the same boss never chains a signature twice.
 						SignatureState = 0;
-						SignatureTimer = SignatureCooldown(phase);
+						SignatureTimer = SignatureCooldown(BossSlot, phase);
 						if (Main.netMode != NetmodeID.MultiplayerClient)
 						{
 							npc.netUpdate = true;
@@ -319,8 +342,9 @@ namespace Veilward.Content.NPCs.Bosses
 			{
 				FirePattern(npc, phase);
 				PatternIndex++;
-				// Normal attack cadence: 205 / 162 / 162*0.80 (=129) ticks -> final phase is 20% tighter.
-				int baseDelay = phase == 0 ? 205 : phase == 1 ? 162 : (int)Math.Round(162f * FinaleAttackIntervalMultiplier);
+				// Normal attack cadence: 205 / 162 / 162*0.80 (=129) ticks -> final phase is 20% tighter,
+				// except PM7 whose final pressure comes from the shrinking Tapestry field instead.
+				int baseDelay = phase == 0 ? 205 : phase == 1 ? 162 : (int)Math.Round(162f * GetFinaleAttackIntervalMultiplier(BossSlot));
 				PatternTimer = Math.Max(90, baseDelay - BossSlot * 2);
 			}
 		}
@@ -466,20 +490,7 @@ namespace Veilward.Content.NPCs.Bosses
 				return;
 			}
 
-			int pattern;
-			if (phase == 0)
-			{
-				pattern = (PatternIndex % 2 == 0) ? 0 : 1;
-			}
-			else if (phase == 1)
-			{
-				pattern = (PatternIndex % 2 == 0) ? 2 : 1;
-			}
-			else
-			{
-				pattern = PatternIndex % 4;
-			}
-
+			int pattern = GetPatternForPhase(BossSlot, phase, PatternIndex);
 			switch (pattern)
 			{
 				case 0:
@@ -531,7 +542,8 @@ namespace Veilward.Content.NPCs.Bosses
 		{
 			int count = 8 + phase * 3 + (BossSlotFromArg(slotArg) % 2);
 			int type = ModContent.ProjectileType<VeilSpiralBolt>();
-			float offset = Main.rand.NextFloat(MathHelper.TwoPi);
+			// Deterministic orientation from the pattern step so repeated cycles feel learnable.
+			float offset = PatternStep(npc) * 0.47f + phase * 0.61f + BossSlotFromArg(slotArg) * 0.19f;
 			float speed = 3.1f + phase * 0.45f;
 			float spin = 0.028f + phase * 0.005f;
 			for (int i = 0; i < count; i++)
@@ -576,7 +588,7 @@ namespace Veilward.Content.NPCs.Bosses
 			int mineCount = 1 + phase;
 			int mineType = ModContent.ProjectileType<VeilThreadMine>();
 			int ringType = ModContent.ProjectileType<VeilSpiralBolt>();
-			float baseAngle = Main.rand.NextFloat(MathHelper.TwoPi);
+			float baseAngle = PatternStep(npc) * 0.61f + phase * 0.37f + BossSlotFromArg(slotArg) * 0.23f;
 			for (int i = 0; i < mineCount; i++)
 			{
 				float angle = baseAngle + MathHelper.TwoPi * i / mineCount;
@@ -830,13 +842,43 @@ namespace Veilward.Content.NPCs.Bosses
 			return slot == 1 || slot == 3 || slot == 9 || slot == 10 || slot == 13 || slot == 16;
 		}
 
-		private static int SignatureCooldown(int phase)
+		private static int SignatureCooldown(int slot, int phase)
 		{
 			if (phase == 2)
 			{
-				return (int)Math.Round(350f * FinaleSignatureCooldownMultiplier);
+				return (int)Math.Round(350f * GetFinaleSignatureCooldownMultiplier(slot));
 			}
 			return phase == 1 ? 350 : 410;
+		}
+
+		public static float GetFinaleAttackIntervalMultiplier(int slot)
+		{
+			// PM7's final phase keeps the phase-1 attack cadence: its pressure is the shrinking arena, not faster bullets.
+			return slot == 16 ? 1f : FinaleAttackIntervalMultiplier;
+		}
+
+		public static float GetFinaleSignatureCooldownMultiplier(int slot)
+		{
+			return slot == 16 ? 1f : FinaleSignatureCooldownMultiplier;
+		}
+
+		public static int GetPatternForPhase(int slot, int phase, int index)
+		{
+			byte[] cycle = BossPatternCycles[Math.Clamp(slot, 1, 16) - 1];
+			if (phase == 0)
+			{
+				return cycle[index % 2] % 2;
+			}
+			if (phase == 1)
+			{
+				return cycle[(index + 1) % cycle.Length];
+			}
+			return cycle[index % cycle.Length];
+		}
+
+		private static int PatternStep(NPC npc)
+		{
+			return npc.GetGlobalNPC<BossSpectacleGlobalNPC>().PatternIndex;
 		}
 
 		public static int GetBossSlot(int npcType)

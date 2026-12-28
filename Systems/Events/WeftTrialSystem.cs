@@ -29,6 +29,7 @@ namespace Veilward.Systems.Events
 		public int Step { get; private set; }
 		public int HighestClearedTier { get; private set; }
 		public int NextTier => Math.Min(TierCount, HighestClearedTier + 1);
+		public Vector2 ArenaCenter => _arenaCenter;
 
 		private readonly int[] _bestTicks = new int[TierCount + 1];
 		private Vector2 _arenaCenter;

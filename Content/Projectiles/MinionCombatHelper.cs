@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Veilward.Content.Buffs;
 
 namespace Veilward.Content.Projectiles
 {
@@ -61,6 +62,12 @@ namespace Veilward.Content.Projectiles
 			else if (isMothling)
 			{
 				interval = Math.Max(20, interval - 4);
+			}
+			Player owner = minion.owner >= 0 && minion.owner < Main.maxPlayers ? Main.player[minion.owner] : null;
+			if (owner != null && owner.active && owner.HasBuff(ModContent.BuffType<CommandersOrdersBuff>()))
+			{
+				// Command feedback: Weavers Command Whistle focus order grants 20% minion attack speed for 3 seconds.
+				interval = Math.Max(10, (int)Math.Round(interval * 0.80f));
 			}
 			if (minion.localAI[0] < interval)
 			{

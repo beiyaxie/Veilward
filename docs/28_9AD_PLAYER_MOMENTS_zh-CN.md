@@ -1,4 +1,4 @@
-# 9AD 玩家时刻地图（每项改动“玩家在哪个时刻能感受到”）
+# 9AD–9AF 玩家时刻地图（每项改动“玩家在哪个时刻能感受到”）
 
 > 用途：9AC 已解决“有哪些内容”，9AD 解决“这些内容什么时候能被玩家清楚感受到”。  
 > 本轮不做实机测试；本表用于指导 1.14 复测与后续评审。
@@ -21,3 +21,9 @@
 | 礼盒 Tooltip 写明“其余装备需合成” | 打开任意 Boss 礼盒查看 Tooltip 时：1/3 武器概率后紧跟“其余武器、护甲与饰品需用主材料在制作站合成” | `Localization/*.hjson` 礼盒 Tooltip |
 | 准备清单升级为“为什么” | 每次使用 `织机入门/抄本`：第三行不再只有装备清单，而是直接点名推荐流派、9AC 新药水、功能型饰品，并附该 Boss 专属招/安全区提醒 | `VeilwardGuide.GetPreparationHintKey`、`Guide.Prep.*` |
 | 试炼阶梯与核心记录光环 | 通关试炼后回到大织机核心：光环比原来更密更快更亮；未通关任何阶但击败 PM3 时也能看到淡色基础环，明确提示“这里记录你的进度” | `WeftTrialSystem`、`WorldShiftSystem` |
+| 固定可学习循环（9AE/9AF） | 同一个 Boss 死几次后：你会发现补弹顺序每次都一样（如 PM1 螺旋→追踪→蛇波→地雷），螺旋/地雷的方向也按循环步数固定，能提前走位 | `BossSpectacleGlobalNPC.BossPatternCycles` / `GetPatternForPhase` / `PatternStep` |
+| H2 分裂体（9AE/9AF） | 线轴蠕蛇到 50% 时：聊天提示分裂、第二条蛇身从另一侧出现并独立攻击；击杀分裂体时本体血条瞬间掉 20% 并弹出金色伤害数字 | `SpoolwyrmTwin`、`BossRuleGlobalNPC.SpawnSpoolwyrmTwin` |
+| PM5 回声分身（9AE/9AF） | 55% / 30% 时：紫色分身出现并以尘线连向本体；分身活着时打本体伤害只有一半，先打掉分身立刻恢复完整伤害 | `EchoMirage`、`BossRuleGlobalNPC.ApplyEchoMirageReduction` |
+| PM7 收拢织幕（9AE/9AF） | 30% 后：场地出现紫色尘环并慢慢向你收拢；走出环外会被拉回并持续受伤，Boss 出招速度不变，紧张感来自“站位空间越来越小” | `TapestryClosingField`、`BossRuleGlobalNPC.SpawnClosingField` |
+| 流派主动反馈（9AE/9AF） | 守卫格挡后看到 `织幕破绽` 图标、下一刀必暴；游猎击杀标记敌人刷新 `游猎势能`；共鸣满盾受击时目标处炸出回响；织令集火后召唤物攻速明显变快 3 秒 | `GuardOpeningBuff` / `HuntMomentumBuff` / `CommandersOrdersBuff`、`AccessoryPolishPlayer`、`MinionCombatHelper` |
+| 事件首通可见世界标记（9AE/9AF） | 首通丝暴/潮汐/织机震荡后回到通关位置：能看到一根持续发光的尘柱与地面光环；首次靠近弹出发现提示；读档/联机后仍在 | `VeilwardWorld` 标记坐标、`WorldShiftSystem.UpdateEventMarker` |

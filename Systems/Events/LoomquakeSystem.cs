@@ -188,7 +188,18 @@ namespace Veilward.Systems.Events
 					VeilwardWorld world = ModContent.GetInstance<VeilwardWorld>();
 					if (!world.LoomquakeCleared)
 					{
-						world.MarkLoomquakeCleared();
+						int markerX = -1;
+						int markerY = -1;
+						for (int i = 0; i < Main.maxPlayers; i++)
+						{
+							Player player = Main.player[i];
+							if (player != null && player.active && !player.dead && markerX < 0)
+							{
+								markerX = (int)(player.Center.X / 16f);
+								markerY = (int)(player.Center.Y / 16f);
+							}
+						}
+						world.MarkLoomquakeCleared(markerX, markerY);
 						for (int i = 0; i < Main.maxPlayers; i++)
 						{
 							Player player = Main.player[i];

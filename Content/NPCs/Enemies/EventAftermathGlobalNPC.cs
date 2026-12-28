@@ -3,6 +3,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Veilward.Configs;
+using Veilward.Content.Buffs;
+using Veilward.Content.Items.Accessories;
 using Veilward.Content.Items.Materials;
 using Veilward.Systems.Biomes;
 using Veilward.Systems.Progression;
@@ -27,6 +29,38 @@ namespace Veilward.Content.NPCs.Enemies
 			{
 				return;
 			}
+			if (npc.HasBuff(ModContent.BuffType<HuntMarkBuff>()))
+			{
+				// Hunt school feedback: killing a marked enemy refreshes 5s of Hunt Momentum movement/crit boost.
+				for (int i = 0; i < Main.maxPlayers; i++)
+				{
+					Player player = Main.player[i];
+					if (player == null || !player.active || player.dead)
+					{
+						continue;
+					}
+					if (!player.GetModPlayer<AccessoryPolishPlayer>().HuntersSigil)
+					{
+						continue;
+					}
+					if (Vector2.DistanceSquared(player.Center, npc.Center) > 4000f * 4000f)
+					{
+						continue;
+					}
+					player.AddBuff(ModContent.BuffType<HuntMomentumBuff>(), 5 * 60);
+					if (Main.netMode != NetmodeID.Server)
+					{
+						for (int d = 0; d < 14; d++)
+						{
+							float angle = MathHelper.TwoPi * d / 14f;
+							Vector2 offset = angle.ToRotationVector2() * 30f;
+							Dust dust = Dust.NewDustPerfect(player.Center + offset, DustID.PinkTorch, offset.SafeNormalize(Vector2.Zero) * -1.6f, 100, default, 1.1f);
+							dust.noGravity = true;
+						}
+					}
+				}
+			}
+
 			VeilwardServerConfig config = ModContent.GetInstance<VeilwardServerConfig>();
 			if (!config.EnableEventAftermath)
 			{

@@ -121,6 +121,13 @@ namespace Veilward.Content.Items.Accessories
 				Player.moveSpeed += 0.08f;
 			}
 
+			if (Player.HasBuff(ModContent.BuffType<HuntMomentumBuff>()))
+			{
+				// Hunt school feedback: killing a marked enemy refreshes 5s of momentum (+10% move, +8% ranged crit).
+				Player.moveSpeed += 0.10f;
+				Player.GetCritChance(DamageClass.Ranged) += 8f;
+			}
+
 			if (ArchivistLens)
 			{
 				Player.maxMinions += 1;
@@ -203,6 +210,16 @@ namespace Veilward.Content.Items.Accessories
 			}
 		}
 
+		public override void ModifyHitNPCWithItem(Item item, NPC target, ref NPC.HitModifiers modifiers)
+		{
+			if (Player.HasBuff(ModContent.BuffType<GuardOpeningBuff>()) && !item.IsAir && item.DamageType == DamageClass.Melee)
+			{
+				// Guard feedback: a successful block empowers the next melee strike to crit automatically.
+				modifiers.SetCrit();
+				Player.ClearBuff(ModContent.BuffType<GuardOpeningBuff>());
+			}
+		}
+
 		public override void ModifyHitByNPC(NPC npc, ref Player.HurtModifiers modifiers)
 		{
 			PrepareIncomingHit(npc.Center, ref modifiers);
@@ -225,6 +242,12 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
 		{
+			if (Player.HasBuff(ModContent.BuffType<GuardOpeningBuff>()) && !proj.minion && !IsPolishProjectile(proj.type)
+				&& (proj.DamageType == DamageClass.Melee || proj.CountsAsClass(DamageClass.Melee)))
+			{
+				modifiers.SetCrit();
+				Player.ClearBuff(ModContent.BuffType<GuardOpeningBuff>());
+			}
 			if (!HuntersSigil || IsPolishProjectile(proj.type) || proj.minion)
 			{
 				return;
@@ -333,7 +356,15 @@ namespace Veilward.Content.Items.Accessories
 				_counterCooldown = LoomguardCounterCooldownTicks;
 				Vector2 direction = (sourcePosition - Player.Center).SafeNormalize(Vector2.UnitX * Player.direction);
 				int counterDamage = BestClassDamage(26f);
-				SpawnProjectile(ModContent.ProjectileType<VeilPolishBolt>(), Player.Center + direction * 14f, direction * 9.5f, counterDamage, 2f, DamageClass.Melee);
+				int counterIndex = SpawnProjectile(ModContent.ProjectileType<VeilPolishBolt>(), Player.Center + direction * 14f, direction * 9.5f, counterDamage, 2f, DamageClass.Melee);
+				if (counterIndex >= 0 && counterIndex < Main.maxProjectiles)
+				{
+					// Guard feedback: the counter bolt penetrates one extra target.
+					Main.projectile[counterIndex].penetrate = Math.Max(2, Main.projectile[counterIndex].penetrate + 1);
+					Main.projectile[counterIndex].originalDamage = counterDamage;
+				}
+				// Guard feedback: the successful block guarantees a crit on the next melee hit (4s window).
+				Player.AddBuff(ModContent.BuffType<GuardOpeningBuff>(), 4 * 60);
 				if (Player.whoAmI == Main.myPlayer)
 				{
 					SoundEngine.PlaySound(SoundID.Item20, Player.Center);
@@ -348,6 +379,7 @@ namespace Veilward.Content.Items.Accessories
 			}
 			if (_shieldArmed && ManaOverflowMantle && _manaShield > 0)
 			{
+				bool fullShield = _manaShield >= ManaShieldCap;
 				_manaShield = Math.Max(0, _manaShield - ManaShieldHitCost);
 				_manaShieldTimer = 45;
 				if (Player.whoAmI == Main.myPlayer)
@@ -359,6 +391,29 @@ namespace Veilward.Content.Items.Accessories
 						Vector2 offset = angle.ToRotationVector2() * 34f;
 						Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemSapphire, offset.SafeNormalize(Vector2.Zero) * -2f, 100, default, 1.15f);
 						dust.noGravity = true;
+					}
+				}
+				if (fullShield)
+				{
+					// Resonance feedback: a full overflow shield detonates a free echo burst when hit.
+					NPC target = FindNearestEnemy(Player.Center, 560f);
+					Vector2 burstPosition = target != null ? target.Center : Player.Center;
+					int burstDamage = BestClassDamage(30f);
+					int index = SpawnProjectile(ModContent.ProjectileType<VeilPolishEchoBurst>(), burstPosition, Vector2.Zero, burstDamage, 2f, DamageClass.Magic);
+					if (index >= 0 && index < Main.maxProjectiles)
+					{
+						Main.projectile[index].originalDamage = burstDamage;
+					}
+					if (Player.whoAmI == Main.myPlayer)
+					{
+						SoundEngine.PlaySound(SoundID.Item14, burstPosition);
+						for (int i = 0; i < 18; i++)
+						{
+							float angle = MathHelper.TwoPi * i / 18f;
+							Vector2 offset = angle.ToRotationVector2() * 44f;
+							Dust dust = Dust.NewDustPerfect(burstPosition + offset, DustID.GemSapphire, offset.SafeNormalize(Vector2.Zero) * -1.8f, 100, default, 1.2f);
+							dust.noGravity = true;
+						}
 					}
 				}
 			}
@@ -452,6 +507,8 @@ namespace Veilward.Content.Items.Accessories
 				return;
 			}
 			_focusCooldown = WeaversFocusCooldownTicks;
+			// Command feedback: after a focus order all minions attack 20% faster for 3 seconds.
+			Player.AddBuff(ModContent.BuffType<CommandersOrdersBuff>(), 3 * 60);
 			if (Player.whoAmI == Main.myPlayer)
 			{
 				SoundEngine.PlaySound(SoundID.Item4, target.Center);

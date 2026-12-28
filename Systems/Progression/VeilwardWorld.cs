@@ -28,6 +28,13 @@ namespace Veilward.Systems.Progression
 		public bool SilkstormCleared { get; set; }
 		public bool UnravelingTideCleared { get; set; }
 		public bool LoomquakeCleared { get; set; }
+		// Visible world marker positions (tile coordinates) recorded on first event clears (9AE/9AF).
+		public int SilkstormMarkerX { get; set; } = -1;
+		public int SilkstormMarkerY { get; set; } = -1;
+		public int TideMarkerX { get; set; } = -1;
+		public int TideMarkerY { get; set; } = -1;
+		public int LoomquakeMarkerX { get; set; } = -1;
+		public int LoomquakeMarkerY { get; set; } = -1;
 
 		public override void OnWorldUnload()
 		{
@@ -51,6 +58,12 @@ namespace Veilward.Systems.Progression
 			SilkstormCleared = false;
 			UnravelingTideCleared = false;
 			LoomquakeCleared = false;
+			SilkstormMarkerX = -1;
+			SilkstormMarkerY = -1;
+			TideMarkerX = -1;
+			TideMarkerY = -1;
+			LoomquakeMarkerX = -1;
+			LoomquakeMarkerY = -1;
 		}
 
 		public override void SaveWorldData(TagCompound tag)
@@ -135,6 +148,21 @@ namespace Veilward.Systems.Progression
 			{
 				tag["loomquakeCleared"] = true;
 			}
+			if (SilkstormMarkerX > 0 && SilkstormMarkerY > 0)
+			{
+				tag["silkstormMarkerX"] = SilkstormMarkerX;
+				tag["silkstormMarkerY"] = SilkstormMarkerY;
+			}
+			if (TideMarkerX > 0 && TideMarkerY > 0)
+			{
+				tag["tideMarkerX"] = TideMarkerX;
+				tag["tideMarkerY"] = TideMarkerY;
+			}
+			if (LoomquakeMarkerX > 0 && LoomquakeMarkerY > 0)
+			{
+				tag["loomquakeMarkerX"] = LoomquakeMarkerX;
+				tag["loomquakeMarkerY"] = LoomquakeMarkerY;
+			}
 		}
 
 		public override void LoadWorldData(TagCompound tag)
@@ -159,6 +187,12 @@ namespace Veilward.Systems.Progression
 			SilkstormCleared = tag.GetBool("silkstormCleared");
 			UnravelingTideCleared = tag.GetBool("unravelingTideCleared");
 			LoomquakeCleared = tag.GetBool("loomquakeCleared");
+			SilkstormMarkerX = tag.ContainsKey("silkstormMarkerX") ? tag.GetInt("silkstormMarkerX") : -1;
+			SilkstormMarkerY = tag.ContainsKey("silkstormMarkerY") ? tag.GetInt("silkstormMarkerY") : -1;
+			TideMarkerX = tag.ContainsKey("tideMarkerX") ? tag.GetInt("tideMarkerX") : -1;
+			TideMarkerY = tag.ContainsKey("tideMarkerY") ? tag.GetInt("tideMarkerY") : -1;
+			LoomquakeMarkerX = tag.ContainsKey("loomquakeMarkerX") ? tag.GetInt("loomquakeMarkerX") : -1;
+			LoomquakeMarkerY = tag.ContainsKey("loomquakeMarkerY") ? tag.GetInt("loomquakeMarkerY") : -1;
 		}
 
 		public override void NetSend(BinaryWriter writer)
@@ -245,6 +279,12 @@ namespace Veilward.Systems.Progression
 				flags |= 524288;
 			}
 			writer.Write(flags);
+			writer.Write(SilkstormMarkerX);
+			writer.Write(SilkstormMarkerY);
+			writer.Write(TideMarkerX);
+			writer.Write(TideMarkerY);
+			writer.Write(LoomquakeMarkerX);
+			writer.Write(LoomquakeMarkerY);
 		}
 
 		public override void NetReceive(BinaryReader reader)
@@ -270,6 +310,12 @@ namespace Veilward.Systems.Progression
 			SilkstormCleared = (flags & 131072) != 0;
 			UnravelingTideCleared = (flags & 262144) != 0;
 			LoomquakeCleared = (flags & 524288) != 0;
+			SilkstormMarkerX = reader.ReadInt32();
+			SilkstormMarkerY = reader.ReadInt32();
+			TideMarkerX = reader.ReadInt32();
+			TideMarkerY = reader.ReadInt32();
+			LoomquakeMarkerX = reader.ReadInt32();
+			LoomquakeMarkerY = reader.ReadInt32();
 		}
 
 		public void MarkMothlightMatronDefeated()
@@ -374,21 +420,36 @@ namespace Veilward.Systems.Progression
 			SyncWorldData();
 		}
 
-		public void MarkSilkstormCleared()
+		public void MarkSilkstormCleared(int markerTileX = -1, int markerTileY = -1)
 		{
 			SilkstormCleared = true;
+			if (markerTileX > 0 && markerTileY > 0)
+			{
+				SilkstormMarkerX = markerTileX;
+				SilkstormMarkerY = markerTileY;
+			}
 			SyncWorldData();
 		}
 
-		public void MarkUnravelingTideCleared()
+		public void MarkUnravelingTideCleared(int markerTileX = -1, int markerTileY = -1)
 		{
 			UnravelingTideCleared = true;
+			if (markerTileX > 0 && markerTileY > 0)
+			{
+				TideMarkerX = markerTileX;
+				TideMarkerY = markerTileY;
+			}
 			SyncWorldData();
 		}
 
-		public void MarkLoomquakeCleared()
+		public void MarkLoomquakeCleared(int markerTileX = -1, int markerTileY = -1)
 		{
 			LoomquakeCleared = true;
+			if (markerTileX > 0 && markerTileY > 0)
+			{
+				LoomquakeMarkerX = markerTileX;
+				LoomquakeMarkerY = markerTileY;
+			}
 			SyncWorldData();
 		}
 

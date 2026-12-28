@@ -31,6 +31,9 @@ namespace Veilward.Systems.Events
 		private bool _hintGossamerShown;
 		private bool _hintDepthsShown;
 		private bool _hintTapestryShown;
+		private bool _markerHintSilkstorm;
+		private bool _markerHintTide;
+		private bool _markerHintLoomquake;
 
 		public override void OnWorldUnload()
 		{
@@ -42,6 +45,9 @@ namespace Veilward.Systems.Events
 			_hintGossamerShown = false;
 			_hintDepthsShown = false;
 			_hintTapestryShown = false;
+			_markerHintSilkstorm = false;
+			_markerHintTide = false;
+			_markerHintLoomquake = false;
 		}
 
 		public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
@@ -102,6 +108,7 @@ namespace Veilward.Systems.Events
 				return;
 			}
 			VeilwardWorld world = ModContent.GetInstance<VeilwardWorld>();
+			UpdateEventMarkers(player, world);
 
 			if (!_hintGossamerShown && world.DownedUnravelingHand && player.InModBiome<GossamerReachBiome>())
 			{
@@ -214,6 +221,66 @@ namespace Veilward.Systems.Events
 					: DustID.GemTopaz;
 				Dust dust = Dust.NewDustPerfect(position, dustType, spokeAngle.ToRotationVector2().RotatedBy(MathHelper.PiOver2) * 0.9f, 110, default, tier <= 0 ? 0.9f : 1.05f);
 				dust.noGravity = true;
+			}
+		}
+
+		private void UpdateEventMarkers(Player player, VeilwardWorld world)
+		{
+			if (world.SilkstormCleared)
+			{
+				UpdateEventMarker(player, world.SilkstormMarkerX, world.SilkstormMarkerY,
+					DustID.PinkTorch, DustID.GemAmethyst, new Color(255, 196, 242), new Vector3(0.65f, 0.28f, 0.58f),
+					"Mods.Veilward.WorldShift.SilkstormMarker", ref _markerHintSilkstorm);
+			}
+			if (world.UnravelingTideCleared)
+			{
+				UpdateEventMarker(player, world.TideMarkerX, world.TideMarkerY,
+					DustID.BlueTorch, DustID.GemSapphire, new Color(170, 220, 255), new Vector3(0.3f, 0.5f, 0.78f),
+					"Mods.Veilward.WorldShift.TideMarker", ref _markerHintTide);
+			}
+			if (world.LoomquakeCleared)
+			{
+				UpdateEventMarker(player, world.LoomquakeMarkerX, world.LoomquakeMarkerY,
+					DustID.GemTopaz, DustID.GemAmethyst, new Color(255, 232, 160), new Vector3(0.65f, 0.5f, 0.25f),
+					"Mods.Veilward.WorldShift.LoomquakeMarker", ref _markerHintLoomquake);
+			}
+		}
+
+		private void UpdateEventMarker(Player player, int tileX, int tileY, int dustBase, int dustAccent, Color hintColor, Vector3 lightColor, string hintKey, ref bool hintShown)
+		{
+			if (tileX <= 0 || tileY <= 0)
+			{
+				return;
+			}
+			Vector2 marker = new Vector2(tileX * 16f + 8f, tileY * 16f + 8f);
+			float distanceSquared = Vector2.DistanceSquared(player.Center, marker);
+			if (distanceSquared > 2600f * 2600f)
+			{
+				return;
+			}
+			Lighting.AddLight(marker + new Vector2(0f, -60f), lightColor.X, lightColor.Y, lightColor.Z);
+			if (!hintShown && distanceSquared < 300f * 300f)
+			{
+				hintShown = true;
+				ShowHint(hintKey, hintColor);
+			}
+			if (_ambientTimer % 4 != 0)
+			{
+				return;
+			}
+			for (int i = 0; i < 4; i++)
+			{
+				float angle = Main.rand.NextFloat(MathHelper.TwoPi);
+				Vector2 offset = angle.ToRotationVector2() * Main.rand.NextFloat(22f, 46f);
+				Dust ringDust = Dust.NewDustPerfect(marker + new Vector2(0f, -4f) + offset, dustBase, offset.SafeNormalize(Vector2.Zero) * -0.9f, 110, default, 1.15f);
+				ringDust.noGravity = true;
+			}
+			for (int i = 0; i < 3; i++)
+			{
+				Vector2 pillarPosition = marker + new Vector2(Main.rand.NextFloat(-16f, 16f), -Main.rand.NextFloat(8f, 280f));
+				Dust pillarDust = Dust.NewDustPerfect(pillarPosition, i == 0 ? dustBase : dustAccent,
+					new Vector2(Main.rand.NextFloat(-0.35f, 0.35f), -Main.rand.NextFloat(0.4f, 0.9f)), 110, default, 1.15f);
+				pillarDust.noGravity = true;
 			}
 		}
 

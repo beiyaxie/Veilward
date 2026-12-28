@@ -520,3 +520,33 @@ TileID.Sets.Ore[Type] = true;
 - 16 个 Boss 礼盒 Tooltip 在 1/3 概率说明后追加“其余武器、护甲与饰品需用 Boss 主材料在对应制作站合成（获得主材料后配方自动可用）”；
 - `WeftTrialSystem` 标记 `GetHealthMultiplier` 为阶梯压力说明并保持 55/56/58/62/68%；`SpawnStepBoss` 明确使用真实 Boss 类以继承阶段/终盘/专属招；
 - QA：566 内容类 / 1231 本地化键 / 651 PNG / 330 物品；新增 `docs/28_9AD_PLAYER_MOMENTS_zh-CN.md`；`docs/25` 仅追加 1.14 未勾选复测项（既有 185 项已勾选与 1.13 未勾选未修改）。
+
+---
+
+## 20. 追加优化（9AE/9AF：可学习循环、阶段规则质变、流派反馈与可见世界标记）
+
+### 20.1 Wiki 学习与设计判断
+- 新增 `docs/29_WIKI_DESIGN_STUDY_zh-CN.md`：归纳原版光之女皇固定循环、月之主分部位独立循环与白天狂暴规则，以及灾厄利维坦/阿纳希塔双目标与盾、至尊灾厄跟随物减伤、痴愚金龙光束/空间压缩、武器操作分化、击败后世界永久改变等设计；记录本轮采纳与刻意不做的部分（不新增职业/资源条/盗贼体系，不为全部 16 个 Boss 堆新招）。
+
+### 20.2 固定可学习循环
+- `BossSpectacleGlobalNPC.BossPatternCycles` 为 16 个 Boss 各定义 4 段固定循环（0 螺旋 / 1 追踪 / 2 蛇波 / 3 地雷）；`GetPatternForPhase` 决定一阶段取前两位、二阶段按偏移混合、30% 后完整循环；
+- `FireSpiralRing` / `FireThreadMines` 的初始旋转角改为由 `PatternStep`、阶段与 Boss 槽位确定性生成，去掉随机起始角，便于玩家背板。
+
+### 20.3 Boss 阶段规则质变（`BossRuleGlobalNPC`）
+- **H2 线轴蠕蛇 50% 分裂**：新增 `SpoolwyrmTwin`（独立血条/攻击：线轴弹 + 扇面鳞片），`BossRuleGlobalNPC` 在 50% 时生成；分裂体死亡时让本体失去 20% 最大生命（下限 1）并显示战斗数字；本体死亡分裂体消失；试炼中无掉落；
+- **PM5 散线者回声 55%/30% 回音分身**：新增 `EchoMirage`，55% 召唤；30% 若场上无分身再召唤；分身存活时 `ModifyHitByItem/Projectile` 使本体受伤 ×0.5；分身带连线尘粒、独立飞弹并随本体死亡消失；
+- **PM7 散线者·织末 30% 收拢织幕**：新增 `TapestryClosingField` 投射物，45 秒内半径 900→420；紫色尘环 + 光照；环外玩家被拉回并每 30 tick 受 25/45/70（经典/专家/大师）伤害；`BossSpectacleGlobalNPC.GetFinaleAttackIntervalMultiplier(16)` 与 `GetFinaleSignatureCooldownMultiplier(16)` 返回 1，确保 PM7 终盘不加速，压力完全来自空间；试炼中以 `WeftTrialSystem.ArenaCenter` 为圆心；Boss 死亡场地消失。
+
+### 20.4 四流派主动反馈
+- 织幕守卫：格挡成功给予 4 秒 `GuardOpeningBuff`；`ModifyHitNPCWithItem/Proj` 为下一刀近战调用 `SetCrit()`，反击弹穿透 +1；
+- 针翼游猎：`EventAftermathGlobalNPC.OnKill` 检测带 `HuntMarkBuff` 的敌人死亡，为附近持有游猎印记的玩家刷新 5 秒 `HuntMomentumBuff`（移速 +10%、远程暴击 +8%）；
+- 星织共鸣：满盾（40）受击额外在最近敌人处触发一次免费 `VeilPolishEchoBurst`（基础 30 魔法伤害）；
+- 蛾群织令：集火成功给予 3 秒 `CommandersOrdersBuff`，`MinionCombatHelper` 对持有该 Buff 的召唤主将攻击间隔 ×0.80。
+
+### 20.5 事件首通可见世界标记
+- `VeilwardWorld` 增加三组标记坐标（保存 + NetSend/NetReceive + 默认 -1）；三事件首通在 Mark 时记录最后战斗玩家所在瓦片；
+- `WorldShiftSystem.UpdateEventMarker` 在 2600px 内绘制 280px 尘柱、地面光环与 `Lighting.AddLight` 光源；靠近 300px 首次弹出发现提示；受 `EnableWorldStateChanges` 总开关控制。
+
+### 20.6 工具提示、引导与数据
+- 四件 9AD 配饰 Tooltip、H2/PM5/PM7 准备行与新增 `BossMechanics` / `DeathMessages` / `WorldShift.*Marker` / 3 个 Buff / 2 个 NPC 名称均同步中英文；新增 `SpoolwyrmTwin.png`、`EchoMirage.png`、`TapestryClosingField.png` 与 3 张 Buff 图标；
+- QA：572 内容类 / 1247 本地化键 / 657 PNG / 330 物品；`docs/25` 仅追加 1.15 的 10 条未勾选复测项（既有 185 勾选与 1.11–1.14 未勾选全部保留）。

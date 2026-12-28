@@ -30,4 +30,16 @@ namespace Veilward.Content.Buffs
 			Main.debuff[Type] = true;
 		}
 	}
+
+	public class GuardOpeningBuff : ModBuff
+	{
+	}
+
+	public class HuntMomentumBuff : ModBuff
+	{
+	}
+
+	public class CommandersOrdersBuff : ModBuff
+	{
+	}
 }

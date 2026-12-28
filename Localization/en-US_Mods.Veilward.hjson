@@ -1651,22 +1651,22 @@ Items: {
 
 	LoomguardCounter: {
 		DisplayName: Loomguard Counterplate
-		Tooltip: +6 defense, +3% melee damage. While holding a melee weapon, every 6 seconds blocks 30% of the next hit and immediately fires a counter bolt at the attacker.
+		Tooltip: +6 defense, +3% melee damage. While holding a melee weapon, every 6 seconds blocks 30% of the next hit and fires a counter bolt (extra pierce) at the attacker; a successful block makes your next melee hit a guaranteed crit within 4s.
 	}
 
 	HuntersSigil: {
 		DisplayName: Hunters Sigil
-		Tooltip: +4% ranged damage, +4% ranged crit, +4% move speed. Ranged hits mark enemies for 6 seconds, increasing ranged damage they take from you by 12%; your crits on marked enemies fire an extra homing bolt (0.5s internal cooldown).
+		Tooltip: +4% ranged damage, +4% ranged crit, +4% move speed. Ranged hits mark enemies for 6 seconds, increasing ranged damage they take from you by 12%; your crits on marked enemies fire an extra homing bolt (0.5s cooldown). Killing a marked enemy refreshes 5s of Hunt Momentum (+10% move speed, +8% ranged crit).
 	}
 
 	ManaOverflowMantle: {
 		DisplayName: Mana Overflow Mantle
-		Tooltip: +20 max mana, +6% magic damage. At full mana builds 5 overflow shield every 0.5s (cap 40); each point reduces damage by 1% (cap 30%) and each hit spends 8 shield.
+		Tooltip: +20 max mana, +6% magic damage. At full mana builds 5 overflow shield every 0.5s (cap 40); each point reduces damage by 1% (cap 30%) and each hit spends 8 shield; taking a hit at full shield releases a free echo burst.
 	}
 
 	WeaversCommandWhistle: {
 		DisplayName: Weavers Command Whistle
-		Tooltip: +6% summon damage. Equip and press Focus Command (default G) to order all minions to fire a homing volley at the enemy near the cursor (4s cooldown).
+		Tooltip: +6% summon damage. Equip and press Focus Command (default G) to order all minions to fire a homing volley at the enemy near the cursor (4s cooldown); after the order all minions gain +20% attack speed for 3s.
 	}
 }
 
@@ -1806,6 +1806,7 @@ Projectiles: {
 	VeilPolishNeedle.DisplayName: Needle Shard
 	VeilPolishEchoBurst.DisplayName: Echo Burst
 	VeilPolishCrescent.DisplayName: Crescent Slash
+	TapestryClosingField.DisplayName: Tapestry Closing Field
 }
 
 NPCs: {
@@ -1973,6 +1974,9 @@ NPCs: {
 			Princess_LovesNPC: I like {NPCName}.
 		}
 	}
+
+	EchoMirage.DisplayName: Echo Mirage
+	SpoolwyrmTwin.DisplayName: Spoolwyrm Split
 }
 
 Buffs: {
@@ -2084,6 +2088,21 @@ Buffs: {
 	HuntMarkBuff: {
 		DisplayName: Hunter's Mark
 		Description: Marked by Hunters Sigil: takes 12% more ranged damage.
+	}
+
+	GuardOpeningBuff: {
+		DisplayName: Guard Opening
+		Description: Your next melee hit is a guaranteed critical hit.
+	}
+
+	HuntMomentumBuff: {
+		DisplayName: Hunt Momentum
+		Description: +10% move speed and +8% ranged crit chance.
+	}
+
+	CommandersOrdersBuff: {
+		DisplayName: Commander's Orders
+		Description: All minions gain +20% attack speed.
 	}
 }
 
@@ -2347,7 +2366,7 @@ Guide: {
 		P4: Prep | School: Starweave Resonance or Needlewing Hunt | Gear: upgraded Loomwarden/Needlefang armor + Unraveling Ray / Hand of Severance | Potions: Mothlight Brew, Silkstep Draught, Loomrage Potion | Accessory: Unraveling Band | Note: homing and bullets get denser below 30%; after the kill Gossamer Reach changes - watch for the entry hint.
 		Hardmode: Prep | School: transition into your main school (Frayed armor first recommended) | Gear: prepare Loomwarden/Frayed bridging armor after Wall of Flesh | Potions: healing, mining and light potions plus Event Focus Tonic if available | Accessory: Colossus Carapace | Note: gather new ores in the Unwoven Depths; after H5 its enemies become slightly stronger.
 		H1: Prep | School: Needlewing Hunt or Loomguard | Gear: Spindle Wraith or Loomwarden armor + Wraith Spindleblade / Spindle Wraith Bow | Potions: Stitchwork Tonic, Loomrage Potion | Accessory: Wraiths Tension, Matriarch Plume | Note: keep moving; the pause ends straight into denser patterns below 30%, do not stand still.
-		H2: Prep | School: Starweave Resonance or Needlewing Hunt | Gear: Frayed or Spindle Wraith armor + crowd-clear and single-target weapons | Potions: Starfinder Draught, Prism Mana Tonic | Accessory: Spoolwyrm Sash | Note: weave through the snake waves; projectile speed rises below 30%.
+		H2: Prep | School: Starweave Resonance or Needlewing Hunt | Gear: Frayed or Spindle Wraith armor + crowd-clear and single-target weapons | Potions: Starfinder Draught, Prism Mana Tonic | Accessory: Spoolwyrm Sash | Note: at 50% a second body splits off and attacks independently; destroying it fractures 20% of the boss's max life; below 30% snake waves speed up.
 		H3: Prep | School: Starweave Resonance or Mothswarm Command | Gear: completed Frayed armor + homing/crowd-clear weapons | Potions: Loomrage Potion, Event Focus Tonic (bonus during events/trials) | Accessory: Frayed Choir Bell, Archivist Lens | Note: use the phase pause to recover mana/life; attacks speed up below 30%.
 		H4: Prep | School: Loomguard | Gear: Frayed or better armor + high-pierce/crowd-clear weapons | Potions: Stitchwork Tonic, Last Stand Tonic (sold/crafted after H3) | Accessory: Colossus Carapace, Stitchbound Buckler | Note: charge wind-up is obvious, but below 30% charges come rapidly - keep a safety effect ready.
 		H5: Prep | School: Needlewing Hunt or Starweave Resonance | Gear: Herald or Frayed armor + both crowd-clear and single-target weapons | Potions: Stitchwork Tonic, Last Stand Tonic, Event Focus Tonic | Accessory: Heralds Seal, Stitchbound Buckler | Note: Tidal Sunder (H5 signature) closes from four sides with ~112px gaps between tide walls - find a gap or dash out early; below 30% it is faster.
@@ -2356,9 +2375,9 @@ Guide: {
 		PM2: Prep | School: Needlewing Hunt or Mothswarm Command | Gear: Ascendant Mothqueen or Loomguard armor + Mothqueen Needlebow / Wing Staff | Potions: endgame buffs, Last Stand Tonic, Resonant Call Tonic | Accessory: Mothqueen Veil, Hunters Sigil | Note: ranged and homing excel; below 30% patterns thicken, never stand still.
 		PM3: Prep | School: Starweave Resonance or Needlewing Hunt | Gear: Starweave or Ascendant Mothqueen armor + pierce/crowd-clear weapons | Potions: Prism Mana Tonic, Loom Resonance Tonic, Starweave Elixir | Accessory: Starspindle Charm, Mana Overflow Mantle | Note: after the kill The Tapestry shows loom cracks and a core halo; below 30% watch fast star shots.
 		PM4: Prep | School: Needlewing Hunt or Starweave Resonance | Gear: Starweave armor + homing/splitting + crowd-clear weapons | Potions: endgame buffs, Last Stand Tonic, Loom Resonance Tonic | Accessory: Oracles Third Eye, Hunters Sigil | Note: Mirror Corridor (PM4 signature) has three beam rows 115px apart - walk the safe corridors and avoid being pinched by inward orbs; faster below 30%.
-		PM5: Prep | School: Mothswarm Command or Starweave Resonance | Gear: Starweave or better armor + crowd-clear/single-target weapons | Potions: Last Stand Tonic, Resonant Call Tonic, Event Focus Tonic | Accessory: Echoing Heart, Archivist Lens, Weavers Command Whistle | Note: spread out to avoid echo chains; bullets are dense below 30%, keep a safety effect.
+		PM5: Prep | School: Mothswarm Command or Starweave Resonance | Gear: Starweave or better armor + crowd-clear/single-target weapons | Potions: Last Stand Tonic, Resonant Call Tonic, Event Focus Tonic | Accessory: Echoing Heart, Archivist Lens, Weavers Command Whistle | Note: at 55% and 30% an Echo Mirage is summoned; while it lives the boss takes 50% less damage, so break it first; bullets thicken below 30%.
 		PM6: Prep | School: Loomguard or Needlewing Hunt | Gear: strongest pre-Unraveler armor + crowd-clear/homing weapons ready | Potions: Stitchwork Tonic, Last Stand Tonic | Accessory: Unwoven Kings Mantle, Colossus Carapace / Loomguard Counterplate | Note: attack cadence rises below 30%, use the phase pause window to reposition and deal damage.
-		PM7: Prep | School: Loomguard or Mothswarm Command (others also viable) | Gear: Unraveler armor + endgame weapons | Potions: Last Stand Tonic, Event Focus Tonic, Resonant Call Tonic (by school) | Accessory: Unravelers Tear + Loomguard Counterplate / Mana Overflow Mantle / Weavers Command Whistle (by school) | Note: Tapestry Closing (PM7 signature) closes from both sides with ~52px vertical gaps - slip through or go around top/bottom; below 30% a sound and screen-edge pulse warn of the rush, do not get greedy.
+		PM7: Prep | School: Loomguard or Mothswarm Command (others also viable) | Gear: Unraveler armor + endgame weapons | Potions: Last Stand Tonic, Event Focus Tonic, Resonant Call Tonic (by school) | Accessory: Unravelers Tear + Loomguard Counterplate / Mana Overflow Mantle / Weavers Command Whistle (by school) | Note: below 30% the arena edge keeps closing as a purple dust ring while the boss attack cadence stays the same - pressure comes from space. Tapestry Closing still closes from both sides with ~52px gaps or around top/bottom.
 		Endgame: Prep | School: all four schools viable, swap per boss | Gear: endgame armor + crowd-clear/homing mix | Potions: Last Stand Tonic, Event Focus Tonic, Loom Resonance Tonic / Resonant Call Tonic (by school) | Accessory: school functional accessory + safety accessory | Note: 5-tier trials are three-echo boss runs with health multipliers 55/56/58/62/68% rising per tier; Tier 5 keeps full phases and signatures; the core halo records your highest cleared tier.
 	}
 }
@@ -2412,7 +2431,19 @@ WorldShift: {
 	GossamerHint: Gossamer Reach's sky has taken on a loom-indigo tint - silk drifts in the wind and more moths gather at night.
 	DepthsHint: Cracks in the Unwoven Depths glow with woven light - Frayed enemies are slightly stronger and tidal traces linger.
 	TapestryHint: The Tapestry's loom cracks now shimmer - the Great Loom Core records the highest Weft Trial tier you cleared.
+	SilkstormMarker: You find the wreckage left by the Silkstorm - it still glows with silk and moth light.
+	TideMarker: A tidal rift still glows blue here; the sound of the tide has not faded.
+	LoomquakeMarker: A pillar of loom embers glows in the wind, recording that quake.
 }
+
+BossMechanics: {
+	SpoolwyrmSplit: The Spoolwyrm splits! The second body attacks independently; destroying the split fractures 20% of the boss's max life.
+	SpoolwyrmTwinBreak: The split collapses - the Spoolwyrm loses 20% of its max life!
+	EchoMirageSpawn: An Echo Mirage appears! The boss takes 50% less damage while the mirage lives - destroy it first!
+	UnravelerClosing: The Tapestry begins to close! Stay away from the purple dust edge; your arena keeps shrinking.
+}
+
+DeathMessages.TapestryClosing: Consumed by the closing Tapestry
 
 Configs: {
 	VeilwardServerConfig: {

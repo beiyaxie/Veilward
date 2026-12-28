@@ -650,6 +650,18 @@
 - [x] **试炼结构核对**：T1–T5 生命倍率保持 55/56/58/62/68% 递增，Tier 5 使用真实 Boss 类保留完整阶段/终盘/专属招；记录与最佳用时经 SaveWorldData/NetSend 一致同步；核心光环作为永久标记；
 - [x] 文档/QA 同步（QA：566 内容类 / 1231 本地化键 / 651 PNG / 330 物品）；新增 `docs/28_9AD_PLAYER_MOMENTS_zh-CN.md`；`docs/25_TEST_PLAN_zh-CN.md` 仅追加 1.14 未勾选复测项，既有已勾选记录未修改。
 
+### 9.30 M7 优化（9AE/9AF，可学习循环、阶段规则质变、流派反馈与可见世界标记）
+
+- [x] **固定可学习循环**：`BossSpectacleGlobalNPC.BossPatternCycles` 为 16 个 Boss 定义固定四段循环；一阶段取循环前两位、二阶段按偏移混合、30% 后完整循环；螺旋环与丝线地雷的旋转角由循环步数/阶段/槽位确定性计算（不再 `Main.rand`）；每个 Boss 都能被背板；
+- [x] **H2 线轴蠕蛇 50% 规则质变**：新增 `BossRuleGlobalNPC` 与 `SpoolwyrmTwin`，50% 时分裂出独立攻击的第二蛇身；击杀分裂体使本体失去 20% 最大生命（至少 1 点）并显示伤害数字；本体死亡分裂体消失；试炼中有效且无掉落；
+- [x] **PM5 散线者回声 55%/30% 规则质变**：新增 `EchoMirage`，55% 召唤，30% 无分身时再召唤；分身存活时本体受到伤害 ×0.5（`BossRuleGlobalNPC.ModifyHitByItem/Projectile`），击杀即解除；分身带紫色连线与扇形飞弹；
+- [x] **PM7 散线者·织末 30% 规则质变**：新增 `TapestryClosingField` 投射物，45 秒内半径 900→420 收缩；紫色尘环 + 光照可视；环外玩家被向内拉并每 30 tick 受伤（25/45/70），不秒杀；Boss 攻击频率保持二阶段（`GetFinaleAttackIntervalMultiplier(16)=1`，专属招冷却也不缩短）；试炼中中心对齐大织机核心；Boss 死亡场地消失；
+- [x] **四流派主动反馈**：守卫格挡成功获得 4 秒 `GuardOpeningBuff`（下一刀近战 `SetCrit` + 反击弹穿透 +1）；游猎击杀标记敌人刷新 5 秒 `HuntMomentumBuff`（移速 +10%、远程暴击 +8%）；共鸣满盾受击触发一次免费回响爆裂（基础 30 魔法伤害）；织令集火后获得 3 秒 `CommandersOrdersBuff`（`MinionCombatHelper` 攻击间隔 ×0.8）；
+- [x] **事件首通可见世界标记**：`VeilwardWorld` 新增三组标记坐标（存档 + 网络同步）；事件首通记录通关点；`WorldShiftSystem.UpdateEventMarker` 持续绘制三色尘柱/地面光环/光照，靠近首次发现弹出一次提示；受 `EnableWorldStateChanges` 控制；
+- [x] **引导与提示同步**：H2/PM5/PM7 准备行追加新规则与应对；四件 9AD 功能配饰 Tooltip 写明新增反馈；新增 `BossMechanics`、`DeathMessages`、`WorldShift.*Marker` 等中英条目；
+- [x] **Boss 检查项整理**：新增 `docs/29_WIKI_DESIGN_STUDY_zh-CN.md`（原版/灾厄 Wiki 学习与落地对照），`docs/28` 追加玩家时刻；`docs/25_TEST_PLAN_zh-CN.md` 仅追加 1.15 未勾选复测项（10 项），既有 185 项与 1.11–1.14 未勾选均未修改；
+- [x] 文档/QA 同步（QA：572 内容类 / 1247 本地化键 / 657 PNG / 330 物品）；`docs/19/22/23/24/26/27` 同步 9AE/9AF。
+
 ---
 
 ## 10. M8：1.0.0 发布
