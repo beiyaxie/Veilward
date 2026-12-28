@@ -6,7 +6,7 @@
 | 改动 | 玩家能感受到的时刻 | 实现位置 |
 |---|---|---|
 | 受击框 = 视觉 × 0.70–0.80（P1 0.80 / P3 0.79 / PM1 0.75 / PM7 0.72） | 第一次贴近 Boss 挥砍或躲弹时：Boss 看起来很大，但实际命中/被命中范围清楚小一圈；Boss 变大阶段时命中范围不再跟着膨胀 | `BossSpectacleGlobalNPC.GetHitboxRatio` / `OnSpawn` / `PostAI` |
-| 30% 终盘高潮（攻击间隔 -20%、专属招冷却 -18%、必放一次专属招、音效/震屏/屏幕边缘尘粒、弹幕颜色加深） | Boss 血量第一次跌破 30% 时：先停顿转场，随后立刻进入专属招；之后明显感觉“它开始加速了”，屏幕边缘有脉冲、通用弹幕颜色变深 | `BossSpectacleGlobalNPC.OnPhaseChanged` / `PostAI` / `FirePhaseOpening` / `VeilBossPalette` |
+| 30% 终盘高潮（攻击间隔 -20%、专属招冷却 -18%、必放一次专属招、音效/震屏/屏幕边缘尘粒、弹幕颜色加深） | Boss 血量第一次跌破 30% 时：先停顿转场，随后进入专属招的 1.1 秒收缩尘环预警并释放；之后明显感觉“它开始加速了”，屏幕边缘有脉冲、通用弹幕颜色变深 | `BossSpectacleGlobalNPC.OnPhaseChanged` / `PostAI` / `FirePhaseOpening` / `VeilBossPalette` |
 | 6 专属招式反制性（≥1.1 秒前摇 + 音效/收缩尘环；安全缝隙；伤害封顶 40% 最大生命；不连续释放） | 第一次遇到专属招时：先看到收缩尘环与听到预警音，再看到可穿过的缺口/走廊；被打中知道疼但不会被满血秒杀；两次专属招之间有明显间隔 | `BossSpectacleGlobalNPC.DrawSignatureTelegraph` / `ExecuteSignature` / `SignatureCooldown` |
 | 同屏弹幕上限显式参数（≥60 枚、1500px 范围 → 1 枚 1.5 倍伤害、3.0 速度、1.65 倍体型压缩追踪弹） | 长时间打高弹幕阶段或试炼连战时：画面没有越来越乱，而是突然变成一枚又大又慢的高伤害追踪弹，节奏从“刷屏”转为“单点压力” | `BossSpectacleGlobalNPC.HostileProjectileSoftCap` 等常量 / `FireCompressedBolt` |
 | 四流派核心定义 + Tooltip/引导（织幕守卫 / 针翼游猎 / 星织共鸣 / 蛾群织令） | 第一次捡到防具/饰品/武器或打开 `织机入门` 时：Tooltip 直接写出“你玩的是什么流派、核心装备是什么、该带哪瓶药”，准备行按阶段推荐不同流派 | `VeilwardSchools` / `WeaponRoleGlobalItem` / `SchoolIdentityGlobalItem` / `Guide.Prep.*` |

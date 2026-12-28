@@ -428,9 +428,10 @@ namespace Veilward.Content.NPCs.Bosses
 			if (HasSignature(BossSlot))
 			{
 				// Guaranteed signature opener on every phase change, including the final 30% phase.
-				ExecuteSignature(npc, phase);
-				SignatureState = 2;
-				SignatureTimer = SignatureRecoveryTicks;
+				// Enter the same 1.1s wind-up state as normal casts so every signature is telegraphed
+				// with a shrinking dust ring and sound before it fires.
+				SignatureState = 1;
+				SignatureTimer = SignatureWindupTicks;
 				npc.netUpdate = true;
 				return;
 			}

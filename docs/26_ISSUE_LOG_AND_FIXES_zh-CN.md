@@ -501,7 +501,7 @@ TileID.Sets.Ore[Type] = true;
 
 ### 19.2 Boss 终盘高潮（30% 以下，全部主线 Boss）
 - 普通攻击间隔基数由 128 改为 `162 × 0.80 = 129`（整体约 -20%），专属招冷却 `350 × 0.82 ≈ 287`（约 -18%）；无锁血、无额外无敌；
-- 30% 转场结束后 `FirePhaseOpening` 对专属 Boss 必定先放一次专属招；非专属 Boss 释放压缩环形开场；
+- 30% 转场结束后 `FirePhaseOpening` 对专属 Boss 必定先进入 1.1 秒预警并释放一次专属招；非专属 Boss 释放压缩环形开场；
 - 进入 30% 时追加 `SoundID.Item14`、60 粒尘环、12 力度震屏与 90 tick 屏幕边缘尘粒脉冲；`VeilBossPalette.EncodeSlot(slot, true)` 将通用补弹染成更深颜色；`VeilBossPalette` 支持 `slot + 100` 编码并在解码时还原 Boss 色板。
 
 ### 19.3 四职业流派与四件操作型配饰
