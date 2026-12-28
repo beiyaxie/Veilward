@@ -116,6 +116,10 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(gold: 1, silver: 20)
 			});
+			shop.Add(new Item(ModContent.ItemType<ResonantCallTonic>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1, silver: 50)
+			}, VeilwardShopConditions.P2);
 			shop.Add(new Item(ItemID.Bottle)
 			{
 				shopCustomPrice = Item.buyPrice(silver: 10)

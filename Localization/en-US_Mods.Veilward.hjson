@@ -672,7 +672,7 @@ Items: {
 
 	ArchivistLens: {
 		DisplayName: Archivist's Lens
-		Tooltip: Increases maximum mana by 20, magic critical strike chance by 4% and defense by 2.
+		Tooltip: Increases maximum mana by 20, magic critical strike chance by 4% and defense by 2. Also grants +1 minion slot.
 	}
 
 	StitchboundSigil: {
@@ -692,7 +692,7 @@ Items: {
 
 	MatriarchPlume: {
 		DisplayName: Needlewing Matriarch's Plume
-		Tooltip: Increases ranged damage by 10%, ranged critical strike chance by 6% and movement speed by 8%.
+		Tooltip: Increases ranged damage by 10%, ranged critical strike chance by 6% and movement speed by 8%. Grants featherfall and double jump.
 	}
 
 	Tidecaller: {
@@ -1136,7 +1136,7 @@ Items: {
 
 	ReturnedsCharm: {
 		DisplayName: Returned's Charm
-		Tooltip: Increases all class damage by 6%, defense by 6, maximum life by 20 and life regeneration by 2.
+		Tooltip: Increases all class damage by 6%, defense by 6, maximum life by 20 and life regeneration by 2. Every 45 seconds, automatically heals 80 life when below 30% life.
 	}
 
 	LastThreadTonic: {
@@ -1546,82 +1546,82 @@ Items: {
 
 	MothlightMatronBag: {
 		DisplayName: Mothlight Matron Bag
-		Tooltip: Right-click to open: guaranteed Mothlight Dust (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Mothlight Dust (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	TheNeedlefangBag: {
 		DisplayName: The Needlefang Bag
-		Tooltip: Right-click to open: guaranteed Needle Fangs (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Needle Fangs (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	LoomwardenBag: {
 		DisplayName: Loomwarden Bag
-		Tooltip: Right-click to open: guaranteed Warden's Weft (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Warden's Weft (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	TheUnravelingHandBag: {
 		DisplayName: The Unraveling Hand Bag
-		Tooltip: Right-click to open: guaranteed Unraveled Knot (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Unraveled Knot (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	SpindleWraithBag: {
 		DisplayName: Spindle Wraith Bag
-		Tooltip: Right-click to open: guaranteed Spindle Wraith Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Spindle Wraith Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	TheSpoolwyrmBag: {
 		DisplayName: The Spoolwyrm Bag
-		Tooltip: Right-click to open: guaranteed Spoolwyrm Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Spoolwyrm Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	TheFrayedChoirBag: {
 		DisplayName: The Frayed Choir Bag
-		Tooltip: Right-click to open: guaranteed Choir Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Choir Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	StitchworkColossusBag: {
 		DisplayName: Stitchwork Colossus Bag
-		Tooltip: Right-click to open: guaranteed Colossus Stitches (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Colossus Stitches (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	TheUnravelingHeraldBag: {
 		DisplayName: The Unraveling Herald Bag
-		Tooltip: Right-click to open: guaranteed Herald's Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Herald's Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	LoomguardAscendantBag: {
 		DisplayName: Loomguard Ascendant Bag
-		Tooltip: Right-click to open: guaranteed Ascendant Loomcore (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Ascendant Loomcore (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	MothqueenAscendantBag: {
 		DisplayName: Mothqueen Ascendant Bag
-		Tooltip: Right-click to open: guaranteed Mothqueen Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Mothqueen Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	TheSpindleOfStarsBag: {
 		DisplayName: The Spindle of Stars Bag
-		Tooltip: Right-click to open: guaranteed Star Spindle Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Star Spindle Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	TheFrayedOracleBag: {
 		DisplayName: The Frayed Oracle Bag
-		Tooltip: Right-click to open: guaranteed Oracle's Eyes (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Oracle's Eyes (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	EchoOfTheUnravelerBag: {
 		DisplayName: Echo of the Unraveler Bag
-		Tooltip: Right-click to open: guaranteed Echoing Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Echoing Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	TheUnwovenKingBag: {
 		DisplayName: The Unwoven King Bag
-		Tooltip: Right-click to open: guaranteed Unwoven Crown Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Unwoven Crown Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	TheUnravelerBag: {
 		DisplayName: The Unraveler Bag
-		Tooltip: Right-click to open: guaranteed The Final Fray (Classic 6 / Expert 8), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed The Final Fray (Classic 6 / Expert 8), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
 	}
 
 	MothswarmElixir: {
@@ -1632,6 +1632,21 @@ Items: {
 	LoomResonanceTonic: {
 		DisplayName: Loom Resonance Tonic
 		Tooltip: For 4 minutes: +20 max mana, +1 mana regen; every 4th weapon hit triggers an echo burst at the target.
+	}
+
+	LastStandTonic: {
+		DisplayName: Last Stand Tonic
+		Tooltip: For 4 minutes: lethal damage consumes this effect, keeps you at 1 life and releases 8 homing bolts.
+	}
+
+	ResonantCallTonic: {
+		DisplayName: Resonant Call Tonic
+		Tooltip: For 4 minutes: summon or minion projectiles have a 25% chance to fire an extra homing bolt on hit.
+	}
+
+	EventFocusTonic: {
+		DisplayName: Event Focus Tonic
+		Tooltip: For 4 minutes, during any Veilward event or Weft Trial: +8% all-class damage, +4 defense, +8% move speed.
 	}
 }
 
@@ -2030,6 +2045,21 @@ Buffs: {
 		DisplayName: Loom Resonance
 		Description: +20 max mana, +1 mana regen; every 4th weapon hit triggers an echo burst.
 	}
+
+	LastStandBuff: {
+		DisplayName: Last Stand Echo
+		Description: Survive lethal damage at 1 life and release homing bolts (consumed).
+	}
+
+	ResonantCallBuff: {
+		DisplayName: Resonant Call
+		Description: Summon or minion projectiles have a 25% chance to fire an extra homing bolt on hit.
+	}
+
+	EventFocusBuff: {
+		DisplayName: Event Focus
+		Description: During Veilward events or Weft Trials: +8% all-class damage, +4 defense, +8% move speed.
+	}
 }
 
 Tiles: {
@@ -2114,6 +2144,7 @@ Events: {
 		Start: Silkstorm begins over Gossamer Reach!
 		WaveStart: Silkstorm wave {0}/{1} surges in!
 		End: The silkstorm has settled.
+		FirstClearReward: First Silkstorm clear! Granted accessory Matriarch Plume and unlocked related recipes.
 		AlreadyActive: A Silkstorm is already active.
 	}
 
@@ -2123,6 +2154,7 @@ Events: {
 		Start: The Unraveling Tide surges through the Unwoven Depths!
 		WaveStart: Unraveling Tide wave {0}/{1} crashes in!
 		End: The Unraveling Tide recedes...
+		FirstClearReward: First Unraveling Tide clear! Granted accessory Stitchbound Buckler and unlocked related recipes.
 		AlreadyActive: The Unraveling Tide is already active.
 	}
 
@@ -2157,6 +2189,7 @@ Events: {
 		Start: The Loomquake shakes The Tapestry!
 		WaveStart: Loomquake wave {0}/{1} begins!
 		End: The Loomquake subsides...
+		FirstClearReward: First Loomquake clear! Granted accessory Echo Core Band and unlocked related recipes.
 		AlreadyActive: The Loomquake is already active.
 	}
 
@@ -2234,6 +2267,14 @@ BossChecklist: {
 	TheUnraveler.SpawnInfo: After defeating The Unwoven King, use the Last Spindle near a Loom Altar in the Loom Sanctum.
 }
 
+WeaponRoles: {
+	Single: "[Role: Single-target]"
+	Clear: "[Role: Crowd Clear]"
+	Homing: "[Role: Homing]"
+	Control: "[Role: Control]"
+	Summon: "[Role: Summon Support]"
+}
+
 ShopConditions: {
 	P1: Unlocks after defeating the Mothlight Matron
 	P2: Unlocks after defeating The Needlefang
@@ -2268,6 +2309,28 @@ Guide: {
 		PM6: Craft an Unwoven Crown (1 Echoing Fray + 5 Frayed Crystal + 5 Frayed Silk at a Lunar Crafting Station) and use it near a Loom Altar or Great Loom Core to summon The Unwoven King.
 		PM7: Craft the Last Spindle (1 Unwoven Crown Shard + 5 Frayed Crystal + 5 Frayed Silk at a Lunar Crafting Station) and use it near a Loom Altar or Great Loom Core to summon The Unraveler.
 		Endgame: All main bosses are defeated. Challenge the 5-tier Weft Trials at the Great Loom Core, trigger Loomquake in The Tapestry, and complete the endgame recipes and collectibles.
+	}
+
+	Prep: {
+		P1: Prep - Gossamer or iron/silver armor; any P1 weapon (one single-target and one crowd-clear is safest); potions Mothlight Brew and Silkstep Draught; accessory Mothlight Charm.
+		P2: Prep - Needlefang or Gossamer armor; one single-target and one crowd-clear weapon; potions Mothlight Brew, Silkstep Draught, Starfinder Draught; accessory Needlefang Pendant.
+		P3: Prep - Loomwarden or Needlefang armor; crowd-clear for adds and single-target for the boss; potions Stitchwork Tonic and Silkstep Draught; accessory Oath Anchor.
+		P4: Prep - Loomwarden or upgraded Needlefang armor; mix crowd-clear with homing/single-target; potions Mothlight Brew, Silkstep Draught, Loomrage Potion; accessory Unraveling Band.
+		Hardmode: Prep - Defeat the Wall of Flesh first; bring healing, mining and light potions, then gather new ores in the Unwoven Depths.
+		H1: Prep - Spindle Wraith or Loomwarden armor; one homing/single-target and one crowd-clear weapon; potions Stitchwork Tonic and Loomrage Potion; accessory Wraiths Tension.
+		H2: Prep - Frayed or Spindle Wraith armor; crowd-clear and single-target weapons; potions Starfinder Draught and Prism Mana Tonic; accessory Spoolwyrm Sash.
+		H3: Prep - Complete Frayed armor; crowd-clear adds and use homing pressure on the boss; potions Loomrage Potion and Prism Mana Tonic; accessory Frayed Choir Bell.
+		H4: Prep - Frayed or better armor; high-pierce or crowd-clear weapons; potions Stitchwork Tonic and Starfinder Draught; accessory Colossus Carapace (auto-fortifies at low life).
+		H5: Prep - Herald or Frayed armor; both crowd-clear and single-target weapons; all phase buffs; accessory Heralds Seal.
+		MoonLord: Prep - Finish H5 before Moon Lord and bring healing plus ranged/homing damage; after Moon Lord use the Loom Altar to enter The Tapestry.
+		PM1: Prep - Ascendant Loomguard or Herald armor; boomerang/homing weapons plus crowd-clear; endgame buffs; accessory Loomguard Crest.
+		PM2: Prep - Ascendant Mothqueen or Loomguard armor; homing and ranged weapons excel; endgame buffs; accessory Ascendant Mothwing.
+		PM3: Prep - Starweave or Ascendant Mothqueen armor; piercing or crowd-clear weapons; Prism Mana Tonic; accessory Starspindle Charm.
+		PM4: Prep - Starweave armor; homing/splitting weapons plus crowd-clear; endgame buffs; accessory Oracles Third Eye.
+		PM5: Prep - Starweave or better armor; crowd-clear plus single-target weapons; endgame buffs; accessory Echoing Heart.
+		PM6: Prep - Strongest pre-Unraveler armor; crowd-clear and homing weapons ready; endgame buffs; accessory Unwoven Kings Mantle.
+		PM7: Prep - Unraveler armor with endgame weapons and full buffs; carry a safety accessory (Unravelers Tear or Colossus Carapace); bring Last Stand Tonic; mix crowd-clear and single-target.
+		Endgame: Prep - For 5-tier Weft Trials bring crowd-clear/homing weapons, endgame armor, safety accessories and special potions; check the trial record halo around the Great Loom Core.
 	}
 }
 

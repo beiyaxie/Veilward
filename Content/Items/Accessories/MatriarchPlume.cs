@@ -17,6 +17,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().MatriarchPlume = true;
 			player.GetDamage(DamageClass.Ranged) += 0.10f;
 			player.GetCritChance(DamageClass.Ranged) += 6;
 			player.moveSpeed += 0.08f;

@@ -133,6 +133,14 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(gold: 2)
 			});
+			shop.Add(new Item(ModContent.ItemType<LastStandTonic>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			}, VeilwardShopConditions.H3);
+			shop.Add(new Item(ModContent.ItemType<EventFocusTonic>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1, silver: 50)
+			}, VeilwardShopConditions.H3);
 			shop.Add(new Item(ItemID.RecallPotion)
 			{
 				shopCustomPrice = Item.buyPrice(silver: 60)

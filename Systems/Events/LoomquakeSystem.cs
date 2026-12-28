@@ -8,8 +8,10 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Veilward.Configs;
+using Veilward.Content.Items.Accessories;
 using Veilward.Content.NPCs.Enemies;
 using Veilward.Systems.Biomes;
+using Veilward.Systems.Progression;
 
 namespace Veilward.Systems.Events
 {
@@ -181,6 +183,23 @@ namespace Veilward.Systems.Events
 			if (!silent)
 			{
 				Notify("Mods.Veilward.Events.Loomquake.End", new Color(180, 230, 230));
+				if (Main.netMode != NetmodeID.MultiplayerClient)
+				{
+					VeilwardWorld world = ModContent.GetInstance<VeilwardWorld>();
+					if (!world.LoomquakeCleared)
+					{
+						world.MarkLoomquakeCleared();
+						for (int i = 0; i < Main.maxPlayers; i++)
+						{
+							Player player = Main.player[i];
+							if (player != null && player.active && !player.dead)
+							{
+								Item.NewItem(new EntitySource_WorldEvent(), player.getRect(), ModContent.ItemType<EchoCoreBand>(), 1);
+							}
+						}
+						Notify("Mods.Veilward.Events.Loomquake.FirstClearReward", new Color(255, 232, 160));
+					}
+				}
 			}
 			SyncState();
 		}

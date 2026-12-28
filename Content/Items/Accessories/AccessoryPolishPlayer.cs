@@ -20,6 +20,9 @@ namespace Veilward.Content.Items.Accessories
 		public bool ColossusCarapace;
 		public bool UnravelersTear;
 		public bool WeftboundEmblem;
+		public bool ArchivistLens;
+		public bool MatriarchPlume;
+		public bool ReturnedsCharm;
 
 		private int _mothBoltCooldown;
 		private int _tearCooldown;
@@ -28,6 +31,7 @@ namespace Veilward.Content.Items.Accessories
 		private int _echoCounter;
 		private int _potionMothCounter;
 		private int _potionEchoCounter;
+		private int _returnedHealCooldown;
 
 		public override void ResetEffects()
 		{
@@ -38,6 +42,9 @@ namespace Veilward.Content.Items.Accessories
 			ColossusCarapace = false;
 			UnravelersTear = false;
 			WeftboundEmblem = false;
+			ArchivistLens = false;
+			MatriarchPlume = false;
+			ReturnedsCharm = false;
 		}
 
 		public override void PostUpdateEquips()
@@ -50,11 +57,59 @@ namespace Veilward.Content.Items.Accessories
 			{
 				_tearCooldown--;
 			}
+			if (_returnedHealCooldown > 0)
+			{
+				_returnedHealCooldown--;
+			}
 
 			if (Player.HasBuff(ModContent.BuffType<LoomResonanceBuff>()))
 			{
 				Player.statManaMax2 += 20;
 				Player.manaRegenBonus += 1;
+			}
+
+			if (Player.HasBuff(ModContent.BuffType<EventFocusBuff>()) && AnyVeilwardEventActive())
+			{
+				Player.GetDamage(DamageClass.Melee) += 0.08f;
+				Player.GetDamage(DamageClass.Ranged) += 0.08f;
+				Player.GetDamage(DamageClass.Magic) += 0.08f;
+				Player.GetDamage(DamageClass.Summon) += 0.08f;
+				Player.statDefense += 4;
+				Player.moveSpeed += 0.08f;
+			}
+
+			if (ArchivistLens)
+			{
+				Player.maxMinions += 1;
+			}
+
+			if (MatriarchPlume)
+			{
+				Player.jumpBoost = true;
+				Player.noFallDmg = true;
+				Player.slowFall = true;
+			}
+
+			if (ReturnedsCharm && _returnedHealCooldown <= 0 && Player.statLife > 0 && Player.statLife <= Player.statLifeMax2 * 0.3f)
+			{
+				_returnedHealCooldown = 45 * 60;
+				int healAmount = Math.Min(80, Player.statLifeMax2 - Player.statLife);
+				if (healAmount > 0)
+				{
+					Player.statLife += healAmount;
+					Player.HealEffect(healAmount);
+				}
+				if (Player.whoAmI == Main.myPlayer)
+				{
+					SoundEngine.PlaySound(SoundID.Item29, Player.Center);
+					for (int i = 0; i < 18; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 18f;
+						Vector2 offset = angle.ToRotationVector2() * 34f;
+						Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemDiamond, offset.SafeNormalize(Vector2.Zero) * -1.5f, 100, default, 1.1f);
+						dust.noGravity = true;
+					}
+				}
 			}
 
 			if (MothlightCharm)
@@ -107,8 +162,19 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
 		{
-			if (Player.whoAmI != Main.myPlayer || IsPolishProjectile(proj.type) || proj.type == ModContent.ProjectileType<MinionBoltProjectile>())
+			if (Player.whoAmI != Main.myPlayer || IsPolishProjectile(proj.type))
 			{
+				return;
+			}
+			bool summonProjectile = proj.minion || proj.DamageType == DamageClass.Summon || ProjectileID.Sets.MinionShot[proj.type];
+			if (summonProjectile)
+			{
+				if (Player.HasBuff(ModContent.BuffType<ResonantCallBuff>()) && Main.rand.NextBool(4))
+				{
+					int boltDamage = BestClassDamage(18f);
+					Vector2 direction = (target.Center - Player.Center).SafeNormalize(Vector2.UnitX);
+					SpawnProjectile(ModContent.ProjectileType<VeilPolishBolt>(), Player.Center, direction * 7.5f, boltDamage, 1f, DamageClass.Generic);
+				}
 				return;
 			}
 			HandleHit(target, proj.DamageType, damageDone);
@@ -192,15 +258,72 @@ namespace Veilward.Content.Items.Accessories
 
 		public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genDust, ref PlayerDeathReason damageSource)
 		{
-			if (!UnravelersTear || _tearCooldown > 0)
+			if (UnravelersTear && _tearCooldown <= 0)
 			{
-				return true;
+				_tearCooldown = 60 * 90;
+				Player.statLife = 1;
+				Player.immune = true;
+				Player.immuneTime = Math.Max(Player.immuneTime, 120);
+				SuppressDeathEffects(ref playSound, ref genDust);
+
+				if (Player.whoAmI == Main.myPlayer)
+				{
+					SoundEngine.PlaySound(SoundID.Item29, Player.Center);
+					for (int i = 0; i < 32; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 32f;
+						Vector2 offset = angle.ToRotationVector2() * 46f;
+						Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemAmethyst, offset.SafeNormalize(Vector2.Zero) * -2f, 100, default, 1.3f);
+						dust.noGravity = true;
+					}
+
+					int boltDamage = BestClassDamage(32f);
+					int boltType = ModContent.ProjectileType<VeilPolishBolt>();
+					for (int i = 0; i < 4; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 4f + Main.rand.NextFloat(0.3f);
+						SpawnProjectile(boltType, Player.Center, angle.ToRotationVector2() * 6.5f, boltDamage, 1.5f, DamageClass.Generic);
+					}
+				}
+
+				return false;
 			}
 
-			_tearCooldown = 60 * 90;
-			Player.statLife = 1;
-			Player.immune = true;
-			Player.immuneTime = Math.Max(Player.immuneTime, 120);
+			if (Player.HasBuff(ModContent.BuffType<LastStandBuff>()))
+			{
+				Player.ClearBuff(ModContent.BuffType<LastStandBuff>());
+				Player.statLife = 1;
+				Player.immune = true;
+				Player.immuneTime = Math.Max(Player.immuneTime, 100);
+				SuppressDeathEffects(ref playSound, ref genDust);
+
+				if (Player.whoAmI == Main.myPlayer)
+				{
+					SoundEngine.PlaySound(SoundID.Item14, Player.Center);
+					int boltDamage = BestClassDamage(26f);
+					int boltType = ModContent.ProjectileType<VeilPolishBolt>();
+					for (int i = 0; i < 8; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 8f + Main.rand.NextFloat(0.2f);
+						SpawnProjectile(boltType, Player.Center, angle.ToRotationVector2() * 6.8f, boltDamage, 1.5f, DamageClass.Generic);
+					}
+					for (int i = 0; i < 28; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 28f;
+						Vector2 offset = angle.ToRotationVector2() * 42f;
+						Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemTopaz, offset.SafeNormalize(Vector2.Zero) * -2f, 100, default, 1.25f);
+						dust.noGravity = true;
+					}
+				}
+
+				return false;
+			}
+
+			return true;
+		}
+
+		private static void SuppressDeathEffects(ref bool playSound, ref bool genDust)
+		{
 			if (playSound)
 			{
 				playSound = false;
@@ -209,28 +332,6 @@ namespace Veilward.Content.Items.Accessories
 			{
 				genDust = false;
 			}
-
-			if (Player.whoAmI == Main.myPlayer)
-			{
-				SoundEngine.PlaySound(SoundID.Item29, Player.Center);
-				for (int i = 0; i < 32; i++)
-				{
-					float angle = MathHelper.TwoPi * i / 32f;
-					Vector2 offset = angle.ToRotationVector2() * 46f;
-					Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemAmethyst, offset.SafeNormalize(Vector2.Zero) * -2f, 100, default, 1.3f);
-					dust.noGravity = true;
-				}
-
-				int boltDamage = BestClassDamage(32f);
-				int boltType = ModContent.ProjectileType<VeilPolishBolt>();
-				for (int i = 0; i < 4; i++)
-				{
-					float angle = MathHelper.TwoPi * i / 4f + Main.rand.NextFloat(0.3f);
-					SpawnProjectile(boltType, Player.Center, angle.ToRotationVector2() * 6.5f, boltDamage, 1.5f, DamageClass.Generic);
-				}
-			}
-
-			return false;
 		}
 
 		private bool IsPolishProjectile(int type)

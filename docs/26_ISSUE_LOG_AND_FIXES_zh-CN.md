@@ -459,3 +459,32 @@ TileID.Sets.Ore[Type] = true;
 - 内容类 543 → 555；本地化键 1119 → 1145（新增 8 投射物名、2 药水、2 Buff、10 商店条件描述等）；PNG 628 → 640；ModItem 321 → 323；
 - 同步 `docs/19_QA_ACCEPTANCE.md`、`docs/20_ROADMAP_RELEASE.md`、`docs/21_CREDITS_LICENSES.md`（若需）、`docs/22_DEV_STATUS.md`、`docs/23_WORKSHOP_PAGE.md`、`docs/24_PLAYER_GUIDE_zh-CN.md`、`docs/25_TEST_PLAN_zh-CN.md`（仅追加 1.12 未勾选复测项，不改既有已勾选记录）；
 - 已知限制：Boss 追加弹幕为通用 4 类模式（各 Boss 原专属招式仍保留），美术/音效仍为程序化/占位素材；多人实机与客户端模组交互仍待验证。
+---
+
+## 18. 追加优化（9AC：战斗手感、内容节奏与构筑深度）
+
+### 18.1 Boss 体积、受击框与转场
+- `BossSpectacleGlobalNPC` 将视觉体积与受击框彻底分离：视觉仍为 1.2～1.47 倍随阶段增大；受击框使用独立系数（P1 0.96、P3 0.98、PM1 1.02、PM7 1.06 手工调整，其余 0.88～1.03），比视觉小约 20%–30%，阶段不再扩大受击框；
+- 60% / 30% 血量转场：`PreAI` 返回 false 暂停 Boss AI 1.3–1.5 秒并收束速度，`dontTakeDamage` 无敌；服务端清理 1700 像素内敌方弹幕；客户端尘环 + `Roar` 音效 + `PunchCameraModifier` 震屏；结束后立即由 `FirePhaseOpening` 释放专属开场或环形弹，并将通用补弹池切换为阶段组，避免旧招与新招叠加。
+
+### 18.2 专属记忆点招式与通用弹幕配色
+- 6 个 Boss 专属招（1 秒预警尘环 + 音效）：P1 蛾落风暴、P3 经线封锁、H5 潮汐裂隙、PM1 升格裁决、PM4 镜面回廊、PM7 织幕收缩；
+- 4 个通用弹（`VeilSpiralBolt` / `VeilHomingMote` / `VeilSnakeBolt` / `VeilThreadMine`）改用中性贴图 + `VeilBossPalette` 按 Boss 色板着色与尘粒染色；
+- `CountHostileProjectiles` 检测目标周围 1500 像素内敌方弹幕 ≥60 时，不再追加普通补弹，改为 1 枚高伤害压缩追踪弹。
+
+### 18.3 武器、召唤物
+- 新增 `WeaponRoleGlobalItem`：为 Veilward 武器在名称下添加定位标签（单体/清群/追踪/控制/召唤辅助），4 把月牙近战剑气缩放为 68% 伤害；
+- `MinionCombatHelper` 为 P1 小蛾（近战冲撞）、H1 纺锤灵（扇形 3 连发）、PM2 蛾后幼虫（环形 4 弹追踪）、PM7 终织守卫（蓄力重炮）加入独立攻击形态与可见蓄力气势。
+
+### 18.4 礼盒、世界状态、事件、配饰、药水、引导、试炼
+- 礼盒随机武器从 `OneFromOptions(1, ...)` 改为 `OneFromOptions(3, ...)`（33% 概率），Tooltip 同步；
+- 新增 `WorldShiftSystem`：P4/H5/PM3 后对应群落光照偏色与漂浮微粒；大织机核心根据最高通关阶数显示记录光环；
+- `VeilwardWorld` 新增 `SilkstormCleared` / `UnravelingTideCleared` / `LoomquakeCleared`（存档 + Net 位）；三事件首次自然结束分别发放 `MatriarchPlume` / `StitchboundBuckler` / `EchoCoreBand` 并广播解锁信息；
+- `AccessoryPolishPlayer` 新增：`ArchivistLens` +1 召唤栏、`MatriarchPlume` 羽落+二段跳、`ReturnedsCharm` ≤30% 生命自动治疗 80（45 秒冷却）；
+- 新增 3 种特色药水/Buff：`LastStandTonic`、`ResonantCallTonic`、`EventFocusTonic`（含配方、商店条件、`/vtest kit`）；
+- `VeilwardGuide.GetPreparationHintKey` 与 `Guide.Prep.*`：织机入门/抄本界面追加第三行准备清单（与 `/vtest gearN` 阶段对应）；
+- `WeftTrialSystem.GetHealthMultiplier` 调整为 0.55 / 0.56 / 0.58 / 0.62 / 0.68，Tier 5 保留完整阶段与专属招式，核心记录光环作为永久标记。
+
+### 18.5 数据与限制
+- QA：561 内容类 / 1184 本地化键 / 646 PNG / 326 物品；
+- 仍为程序化贴图、无原创 BGM/音效；新增专属招式为 6 个代表 Boss 的弹幕组合，其余 Boss 仍以原有专属招式 + 4 类通用补弹为主；多人实机与客户端兼容仍待验证。

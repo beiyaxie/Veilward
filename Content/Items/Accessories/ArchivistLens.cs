@@ -17,6 +17,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().ArchivistLens = true;
 			player.statManaMax2 += 20;
 			player.GetCritChance(DamageClass.Magic) += 4;
 			player.statDefense += 2;

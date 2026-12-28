@@ -23,6 +23,13 @@ namespace Veilward.Content.Projectiles
 			Projectile.extraUpdates = 1;
 		}
 
+		public override Color? GetAlpha(Color lightColor)
+		{
+			Color tint = VeilBossPalette.GetProjectileColor(Projectile);
+			float alpha = (255 - Projectile.alpha) / 255f;
+			return new Color(tint.R, tint.G, tint.B, (byte)(255 * alpha));
+		}
+
 		public override void AI()
 		{
 			if (Projectile.ai[0] == 0f)
@@ -33,7 +40,7 @@ namespace Veilward.Content.Projectiles
 			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 			if (Main.rand.NextBool(3))
 			{
-				Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.GemAmethyst, -Projectile.velocity * 0.12f, 100, default, 0.95f);
+				Dust dust = Dust.NewDustPerfect(Projectile.Center, VeilBossPalette.GetProjectileDust(Projectile), -Projectile.velocity * 0.12f, 100, default, 0.95f);
 				dust.noGravity = true;
 			}
 		}
@@ -54,6 +61,13 @@ namespace Veilward.Content.Projectiles
 			Projectile.ignoreWater = true;
 			Projectile.tileCollide = false;
 			Projectile.extraUpdates = 1;
+		}
+
+		public override Color? GetAlpha(Color lightColor)
+		{
+			Color tint = VeilBossPalette.GetProjectileColor(Projectile);
+			float alpha = (255 - Projectile.alpha) / 255f;
+			return new Color(tint.R, tint.G, tint.B, (byte)(255 * alpha));
 		}
 
 		public override void AI()
@@ -86,7 +100,7 @@ namespace Veilward.Content.Projectiles
 			Projectile.rotation += 0.12f;
 			if (Main.rand.NextBool(2))
 			{
-				Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.GemTopaz, -Projectile.velocity * 0.1f, 100, default, 1f);
+				Dust dust = Dust.NewDustPerfect(Projectile.Center, VeilBossPalette.GetProjectileDust(Projectile), -Projectile.velocity * 0.1f, 100, default, 1f);
 				dust.noGravity = true;
 			}
 		}
@@ -109,6 +123,13 @@ namespace Veilward.Content.Projectiles
 			Projectile.extraUpdates = 1;
 		}
 
+		public override Color? GetAlpha(Color lightColor)
+		{
+			Color tint = VeilBossPalette.GetProjectileColor(Projectile);
+			float alpha = (255 - Projectile.alpha) / 255f;
+			return new Color(tint.R, tint.G, tint.B, (byte)(255 * alpha));
+		}
+
 		public override void AI()
 		{
 			Projectile.localAI[0] += 0.16f;
@@ -117,7 +138,7 @@ namespace Veilward.Content.Projectiles
 			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 			if (Main.rand.NextBool(4))
 			{
-				Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.GemDiamond, -Projectile.velocity * 0.12f, 100, default, 0.9f);
+				Dust dust = Dust.NewDustPerfect(Projectile.Center, VeilBossPalette.GetProjectileDust(Projectile), -Projectile.velocity * 0.12f, 100, default, 0.9f);
 				dust.noGravity = true;
 			}
 		}
@@ -139,6 +160,13 @@ namespace Veilward.Content.Projectiles
 			Projectile.tileCollide = false;
 		}
 
+		public override Color? GetAlpha(Color lightColor)
+		{
+			Color tint = VeilBossPalette.GetProjectileColor(Projectile);
+			float alpha = (255 - Projectile.alpha) / 255f;
+			return new Color(tint.R, tint.G, tint.B, (byte)(255 * alpha));
+		}
+
 		public override void AI()
 		{
 			Projectile.velocity = Vector2.Zero;
@@ -148,7 +176,7 @@ namespace Veilward.Content.Projectiles
 			if (Main.rand.NextBool(2))
 			{
 				Vector2 offset = Main.rand.NextVector2Circular(ringRadius, ringRadius);
-				Dust dust = Dust.NewDustPerfect(Projectile.Center + offset, DustID.PurpleTorch, offset.SafeNormalize(Vector2.Zero) * -1.2f, 100, default, 0.95f);
+				Dust dust = Dust.NewDustPerfect(Projectile.Center + offset, VeilBossPalette.GetProjectileDust(Projectile), offset.SafeNormalize(Vector2.Zero) * -1.2f, 100, default, 0.95f);
 				dust.noGravity = true;
 			}
 
@@ -167,11 +195,8 @@ namespace Veilward.Content.Projectiles
 					for (int i = 0; i < count; i++)
 					{
 						float angle = baseAngle + MathHelper.TwoPi * i / count;
-						int index = Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, angle.ToRotationVector2() * 3.8f, type, Projectile.damage, 0f);
-						if (index >= 0 && index < Main.maxProjectiles)
-						{
-							Main.projectile[index].ai[0] = (i % 2 == 0 ? 1f : -1f) * 0.032f;
-						}
+						Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, angle.ToRotationVector2() * 3.8f, type, Projectile.damage, 0f, -1,
+							(i % 2 == 0 ? 1f : -1f) * 0.032f, 0f, Projectile.ai[2]);
 					}
 				}
 				Projectile.Kill();

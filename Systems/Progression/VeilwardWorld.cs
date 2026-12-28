@@ -25,6 +25,9 @@ namespace Veilward.Systems.Progression
 		public bool DownedEchoOfTheUnraveler { get; set; }
 		public bool DownedUnwovenKing { get; set; }
 		public bool DownedUnraveler { get; set; }
+		public bool SilkstormCleared { get; set; }
+		public bool UnravelingTideCleared { get; set; }
+		public bool LoomquakeCleared { get; set; }
 
 		public override void OnWorldUnload()
 		{
@@ -45,6 +48,9 @@ namespace Veilward.Systems.Progression
 			DownedEchoOfTheUnraveler = false;
 			DownedUnwovenKing = false;
 			DownedUnraveler = false;
+			SilkstormCleared = false;
+			UnravelingTideCleared = false;
+			LoomquakeCleared = false;
 		}
 
 		public override void SaveWorldData(TagCompound tag)
@@ -117,6 +123,18 @@ namespace Veilward.Systems.Progression
 			{
 				tag["downedUnraveler"] = true;
 			}
+			if (SilkstormCleared)
+			{
+				tag["silkstormCleared"] = true;
+			}
+			if (UnravelingTideCleared)
+			{
+				tag["unravelingTideCleared"] = true;
+			}
+			if (LoomquakeCleared)
+			{
+				tag["loomquakeCleared"] = true;
+			}
 		}
 
 		public override void LoadWorldData(TagCompound tag)
@@ -138,6 +156,9 @@ namespace Veilward.Systems.Progression
 			DownedEchoOfTheUnraveler = tag.GetBool("downedEchoOfTheUnraveler");
 			DownedUnwovenKing = tag.GetBool("downedUnwovenKing");
 			DownedUnraveler = tag.GetBool("downedUnraveler");
+			SilkstormCleared = tag.GetBool("silkstormCleared");
+			UnravelingTideCleared = tag.GetBool("unravelingTideCleared");
+			LoomquakeCleared = tag.GetBool("loomquakeCleared");
 		}
 
 		public override void NetSend(BinaryWriter writer)
@@ -211,6 +232,18 @@ namespace Veilward.Systems.Progression
 			{
 				flags |= 65536;
 			}
+			if (SilkstormCleared)
+			{
+				flags |= 131072;
+			}
+			if (UnravelingTideCleared)
+			{
+				flags |= 262144;
+			}
+			if (LoomquakeCleared)
+			{
+				flags |= 524288;
+			}
 			writer.Write(flags);
 		}
 
@@ -234,6 +267,9 @@ namespace Veilward.Systems.Progression
 			DownedEchoOfTheUnraveler = (flags & 16384) != 0;
 			DownedUnwovenKing = (flags & 32768) != 0;
 			DownedUnraveler = (flags & 65536) != 0;
+			SilkstormCleared = (flags & 131072) != 0;
+			UnravelingTideCleared = (flags & 262144) != 0;
+			LoomquakeCleared = (flags & 524288) != 0;
 		}
 
 		public void MarkMothlightMatronDefeated()
@@ -335,6 +371,24 @@ namespace Veilward.Systems.Progression
 		public void MarkUnravelerDefeated()
 		{
 			DownedUnraveler = true;
+			SyncWorldData();
+		}
+
+		public void MarkSilkstormCleared()
+		{
+			SilkstormCleared = true;
+			SyncWorldData();
+		}
+
+		public void MarkUnravelingTideCleared()
+		{
+			UnravelingTideCleared = true;
+			SyncWorldData();
+		}
+
+		public void MarkLoomquakeCleared()
+		{
+			LoomquakeCleared = true;
 			SyncWorldData();
 		}
 

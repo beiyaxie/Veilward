@@ -17,6 +17,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().ReturnedsCharm = true;
 			player.GetDamage(DamageClass.Melee) += 0.06f;
 			player.GetDamage(DamageClass.Ranged) += 0.06f;
 			player.GetDamage(DamageClass.Magic) += 0.06f;

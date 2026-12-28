@@ -58,8 +58,8 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - [x] `description_workshop.txt`：Steam 页面 BBCode，已移除模板占位
 - [x] `icon.png`：80×80 正式模组图标
 - [x] `icon_small.png`：30×30 小图标
-- [x] `tools/qa_check.ps1`：静态 QA 通过（本地化 1145/1145、格式参数一致、640 PNG 校验、装备图集尺寸、资源覆盖）
-- [x] 本地中英文本地化：1145 键对齐
+- [x] `tools/qa_check.ps1`：静态 QA 通过（本地化 1184/1184、格式参数一致、646 PNG 校验、装备图集尺寸、资源覆盖）
+- [x] 本地中英文本地化：1184 键对齐
 - [x] 多模组专用服务器兼容冒烟：BossChecklist / RecipeBrowser / MagicStorage / ImproveGame(QoT) / OreExcavator / SilkyUI / SerousCommonLib（9D 通过）
 - [x] 玩家完整指南：`docs/24_PLAYER_GUIDE_zh-CN.md`
 - [x] 代表美术精修（9H）：P1 蛾光之母、P3 织机守望者、PM1 升格织机守卫、PM7 散线者·织末 Boss 与头部图标，以及 `Unraveler's End`、`Tapestry Breaker` 图标
@@ -79,7 +79,7 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - 新增 `tools/qa_check.ps1` 自动化静态 QA：版本号、发布文件、本地化键对齐、内容本地化覆盖、贴图/Boss 头部图标与占位标记检查；
 - 同步更新 `docs/17_BALANCE_NUMBERS.md`、`docs/19_QA_ACCEPTANCE.md`、`docs/20_ROADMAP_RELEASE.md`、`docs/22_DEV_STATUS.md`；
 - M0–M6 全部内容原型已完成：16 主线 Boss、6 Mini、5 城镇 NPC、3 区域/结构、5 事件/挑战；
-- 9C 内容补全：ModItem 总量 305（9V 后 321，9AB 后 323，含 16 个主线 Boss 礼盒与 2 种特色药水），新增 4 材料、15 饰品、16 额外武器、14 药水、12 时装、3 工具/鱼饵；修复 35 件护甲的 AutoloadEquip 与装备贴图、16 个 Boss 面具标准头图尺寸；
+- 9C 内容补全：ModItem 总量 305（9V 后 321，9AB 后 323，9AC 后 326，含 16 个主线 Boss 礼盒与 2 种特色药水），新增 4 材料、15 饰品、16 额外武器、14 药水、12 时装、3 工具/鱼饵；修复 35 件护甲的 AutoloadEquip 与装备贴图、16 个 Boss 面具标准头图尺寸；
 - 9D 验收命令与兼容：新增 `/vtest extra`、`/vtest armor`；完成 BossChecklist / RecipeBrowser / MagicStorage / Quality of Terraria / Ore Excavator 联合加载冒烟；
 - 9E 平衡与资源登记：微调 5 件 9C 新物品，QA 增加 PNG 签名与装备图集尺寸校验，资源来源/许可登记完整；
 - 9F 商店与氛围：5 个城镇 NPC 接入 18 个新商品，三个群落绑定原版氛围音乐，QA 增加本地化格式参数一致性校验；
@@ -97,6 +97,7 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - 9Z：玩家完成 `docs/25_TEST_PLAN_zh-CN.md` 全部 **185/185** 项实机验收，归档最新 QA 数据（321 物品、1119 本地化键、628 PNG、543 内容类）；单机实机验收通过，多人/兼容/正式美术音效与 Workshop 上传仍待完成。
 - 9AA：打磨 Mothfall 强制测试与事件 HUD——白天 `/vtest mothfall` 也能完整持续 3 分钟并标注 `forced`；HUD 增加事件图标、侧边条、进度条高光/边框，并在原版入侵进度条出现时自动上移避让。
 - 9AB 内容差异化优化：全部 16 个主线 Boss 体积放大（1.2～1.47 倍，按 60%/30% 血量进入三阶段）、阶段光环/爆发与 4 类新增弹幕模式（螺旋环、追踪光蛾扇、蛇形弹波、丝线地雷）；早期/代表武器加入月牙剑气、回旋、分裂、弹射、连锁、延迟回响、追踪等差异化机制；5 个城镇 NPC 商店新增工具/时装/装饰/信息类与阶段解锁商品；Boss 礼盒改为必得主材料 + 随机 1 把当期武器（二选一）+ 奖杯/面具判定；7 件代表饰品增加连击触发/低血强化/致命保护/事件联动等机制；新增 2 种自定义效果药水（蛾群药剂、织机共鸣药剂）。
+- 9AC 战斗手感与深度：Boss 视觉放大但核心受击框缩小 20%–30%（P1/P3/PM1/PM7 手工判定）；阶段转场 1.3–1.5 秒无敌停顿+清弹+震屏+新招式组；6 个 Boss 专属记忆点招式；通用弹幕按 Boss 配色；弹幕≥60 时压缩为高伤害弹；武器 Tooltip 定位标签；4 个代表召唤物独立攻击形态；礼盒武器改为 1/3 概率；P4/H5/PM3 世界光照与粒子变化；3 个事件首通发放饰品；额外 3 件功能配饰与 3 种特色药水；织机指南增加准备清单；试炼生命倍率重调与核心记录光环。
 
 ### M0–M6 摘要
 - M1–M2：模组框架、配置、世界进度、测试命令、BossChecklist 接入，移除实验性 Weave/Oath/Sigil 机制；

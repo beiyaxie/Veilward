@@ -428,10 +428,10 @@ namespace Veilward.Systems.Events
 			return tier switch
 			{
 				1 => 0.55f,
-				2 => 0.50f,
-				3 => 0.45f,
-				4 => 0.40f,
-				_ => 0.30f
+				2 => 0.56f,
+				3 => 0.58f,
+				4 => 0.62f,
+				_ => 0.68f
 			};
 		}
 

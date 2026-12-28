@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -142,6 +143,14 @@ namespace Veilward.Content.Projectiles
 
 		public override void AI()
 		{
+			if (Projectile.localAI[0] == 0f)
+			{
+				// Crescent slashes are the crowd-clear add-on for these four melee weapons,
+				// so their damage is kept at 68% to preserve single-target weapon niches.
+				Projectile.damage = Math.Max(1, (int)(Projectile.damage * 0.68f));
+				Projectile.originalDamage = Math.Max(1, (int)(Projectile.originalDamage * 0.68f));
+			}
+			Projectile.localAI[0]++;
 			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 			Projectile.velocity *= 0.965f;
 			if (Projectile.velocity.LengthSquared() < 1.2f)

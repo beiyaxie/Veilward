@@ -10,4 +10,16 @@ namespace Veilward.Content.Buffs
 	public class LoomResonanceBuff : ModBuff
 	{
 	}
+
+	public class LastStandBuff : ModBuff
+	{
+	}
+
+	public class ResonantCallBuff : ModBuff
+	{
+	}
+
+	public class EventFocusBuff : ModBuff
+	{
+	}
 }
