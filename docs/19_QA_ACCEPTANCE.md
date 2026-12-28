@@ -43,11 +43,11 @@ dotnet build Veilward.csproj -c Debug -v:minimal -nologo
 -> 0 warnings, 0 errors
 
 hjsoncheck (en-US / zh-Hans)
--> OK en-US_Mods.Veilward.hjson keys=1315
--> OK zh-Hans_Mods.Veilward.hjson keys=1315
+-> OK en-US_Mods.Veilward.hjson keys=1316
+-> OK zh-Hans_Mods.Veilward.hjson keys=1316
 
 tools/qa_check.ps1
--> QA_RESULT=PASS (content classes=593, PNG files=673, localization 1315/1315, items 337)
+-> QA_RESULT=PASS (content classes=593, PNG files=673, localization 1316/1316, items 337)
 
 Dedicated server + BossChecklist 2.2.4 smoke
 -> Veilward v0.8.0 + Boss Checklist v2.2.4 constructed/finalized, no integration failure (9Y HUD version re-verified)
@@ -65,7 +65,7 @@ Dedicated server compatibility smoke (2026-12-25, M7 9D)
 - [x] `build.txt` 版本号合法（当前 `0.8.0`）；
 - [x] `description.txt` / `description_workshop.txt` 非模板占位；
 - [x] `icon.png` / `icon_small.png` 存在且非空；
-- [x] `en-US` 与 `zh-Hans` HJSON 键集合完全一致（1315 键，差异 0；9AM 净增 5 键：BossMechanics PM1/PM4/H5 3、Guide.BossLoop PM1/PM4/H5 3，并删除死键 SpoolwyrmTwinBreak 1）；
+- [x] `en-US` 与 `zh-Hans` HJSON 键集合完全一致（1316 键，差异 0；9AM 新增 7 键：BossMechanics PM1/PM4/H5 3、Guide.BossLoop PM1/PM4/H5 3、Projectiles.RuleStrikeProjectile.DisplayName 1，并删除死键 SpoolwyrmTwinBreak 1，净增 6 键）；
 - [x] 所有 `ModItem` / `ModNPC` / `ModTile` 均有中英文条目；
 - [x] 所有内容类贴图存在，所有 `[AutoloadBossHead]` Boss 均有 `_Head_Boss.png`；
 - [x] 所有 `[AutoloadEquip]` 护甲/时装有对应 `_Head/_Body/_Legs.png`，且 Armor 目录下所有 `Item.defense` 装备均已标记 AutoloadEquip；

@@ -371,7 +371,7 @@
 - [ ] 武器右键（H3/H4）：`碎唱刃` 右键和声震爆（1.4 倍伤害、穿透 7、scale 1.5、1.2 秒冷却）；`缝线炮` 右键缝合重炮（1.65 倍伤害、穿透 4、scale 1.45、速度 ×0.9、1.3 秒冷却）；左键原行为保留，Tooltip 同步；
 - [ ] 武器右键（PM4/PM5）：`先知断刃` 右键预知斩（1.55 倍伤害、穿透 10、scale 1.6、1.4 秒冷却）；`回响齐射` 右键回声扇射（5 枚 46% 伤害、穿透 4、scale 1.25、±0.28 rad 宽扇面、1.2 秒冷却）；左键原行为保留，Tooltip 同步；
 - [ ] 测试命令：`/vtest bossphase [30]` 把所有活跃 Veilward Boss 压到 59%（或传 `30` 时 29%）以验证 60%/30% 阶段；`/vtest eventwave [wave]` 将当前激活的 Silkstorm/Unraveling Tide/Loomquake 跳到指定波次并重置该波计时（无波次事件时提示）；`/vtest rules` 覆盖 H4/P4/H3/H2/PM1/PM4/H5/PM5/PM7；`/vtest help` 用法包含 `bossphase` 与 `eventwave`；
-- [ ] QA 与数据：`qa_check.ps1` 将 `TrialSigilBase` 派生的 5 个试炼印记计入 ModItem，内容类 **593**、实际 ModItem **337** 并与 `docs/24`/`docs/00` 精确比对；本地化 **1315**、PNG **673**；Guide.BossLoop 18 键（新增 PM1/PM4/H5）；删除死键 `SpoolwyrmTwinBreak`；测试清单完整性含 1.22；原有 185 项已勾选与 1.11–1.21 未勾选未改；
+- [ ] QA 与数据：`qa_check.ps1` 将 `TrialSigilBase` 派生的 5 个试炼印记计入 ModItem，内容类 **593**、实际 ModItem **337** 并与 `docs/24`/`docs/00` 精确比对；本地化 **1316**、PNG **673**；Guide.BossLoop 18 键（新增 PM1/PM4/H5）；删除死键 `SpoolwyrmTwinBreak`；测试清单完整性含 1.22；原有 185 项已勾选与 1.11–1.21 未勾选未改；
 - [ ] 回归：9AL 三选一/H4/P4/H3、9AK、礼盒保底、Boss 循环/小抄、Mothfall、商店、事件与 185 项已勾选无回退；整包构建 0 错 0 警并通过服务器+BossChecklist 冒烟。
 
 ---

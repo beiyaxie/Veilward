@@ -112,7 +112,7 @@
 - M7 9AJ：礼盒保底（1/3 随机武器、连续 2 次未中后必出，按玩家存档）、剩余 6 件 9C 配饰机制化（巨像腰带/先驱徽章/升格壁垒/先知视界/未织王冠指环/终末散线护符）、4 类武器第二操作（守幕织刃重斩/针牙连射长矛/星纺法杖连珠/全部召唤法杖集火指令）、Mothfall 首通奖励与第 7 个地标 `MothfallRelicTile`、HUD 结算与通关后夜间稀有 `GossamerMoth`；新增 `/vtest pity [0-2]` 与 `/vtest cycle`，`/vtest markers` 扩为 7 地标。QA 583 内容类 / 1277 键 / 668 PNG / 334 物品。
 - M7 9AK：归线者专属消耗品 `ReturnedsWaylight`（4 分钟耐力+生命之力）、补完最后 2 件 9C 配饰（`VeilbloomCharm` 低血绽放、`DowsingLens` 寻脉脉冲）、4 把后期武器右键（终末断刃/终末线弓/未织之王弩炮/未织王冠法杖）、织机入门/抄本 Boss 循环小抄与 BossChecklist 16 Boss 规则摘要、Mothfall 信标坐标/尘柱/发现提示、`/vtest resetevents`；QA 增加固定循环表/地标枚举/BossChecklist 规则/Guide 键/测试清单完整性校验。QA 584 内容类 / 1292 键 / 669 PNG / 335 物品。
 - M7 9AL：礼盒三选一（`BossWeaponToken` 保存槽位 + `BossChoiceUI` 三卡片选择面板 + 原二选一武器与召唤法杖三选一 + `/vtest token`）、H4 缝线核心/ P4 左右弱点/ H3 合唱音符三个新规则质变与 `StitchCore`/`ChoirNote` NPC、4 个召唤物新形态（H2 线叉双弹/PM1 贯穿光矛/PM3 五连星弹/PM6 双发重弹）、Guide/BossChecklist 规则同步；QA 587 内容类 / 1310 键 / 672 PNG / 336 物品。
-- M7 9AM：4 个召唤物新形态（P2 双咬/H3 穿透音波/H5 裂隙双弹/PM5 回声双弹，特殊总数 12/16）、PM1 裁决光柱/PM4 预知镜爆/H5 双侧潮汐三个规则质变（新增 `RuleStrikeProjectile`）、4 把武器右键（碎唱刃/缝线炮/先知断刃/回响齐射）、`/vtest bossphase`/`/vtest eventwave`、QA 纳入 `TrialSigilBase` 5 枚试炼印记并精确核对实际 ModItem 数（593 内容类 / 1315 键 / 673 PNG / 337 物品），删除死键 `SpoolwyrmTwinBreak`。
+- M7 9AM：4 个召唤物新形态（P2 双咬/H3 穿透音波/H5 裂隙双弹/PM5 回声双弹，特殊总数 12/16）、PM1 裁决光柱/PM4 预知镜爆/H5 双侧潮汐三个规则质变（新增 `RuleStrikeProjectile`）、4 把武器右键（碎唱刃/缝线炮/先知断刃/回响齐射）、`/vtest bossphase`/`/vtest eventwave`、QA 纳入 `TrialSigilBase` 5 枚试炼印记并精确核对实际 ModItem 数（593 内容类 / 1316 键 / 673 PNG / 337 物品），删除死键 `SpoolwyrmTwinBreak`。
 
 ## 4. 当前已知限制 / 待办
 

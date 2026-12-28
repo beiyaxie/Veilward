@@ -726,7 +726,7 @@
 - [x] **PM4 散线先知规则**：≤50% 每 10 秒在玩家预测位置标记粉色镜爆（1.2 秒预警、半径 96px、基础 50×难度倍率）；
 - [x] **H5 散线先驱规则**：≤50% 每 10 秒从左右 560px 各发射一道 `HeraldTideProjectile` 相向潮汐墙（基础 42×难度倍率）；
 - [x] **4 把武器右键（9AM）**：`ChoirbreakerBlade` 和声震爆（1.4×/穿透 7/72 tick）、`StitchworkCannon` 缝合重炮（1.65×/穿透 4/速度 ×0.9/78 tick）、`OraclesSeveringEdge` 预知斩（1.55×/穿透 10/84 tick）、`EchoingVolley` 回声扇射（5×0.46×/穿透 4/72 tick）；Tooltip 同步；
-- [x] **测试命令与 QA 收口**：新增 `/vtest bossphase [30]`、`/vtest eventwave [wave]`；`/vtest rules` 扩展到 PM1/PM4/H5；`qa_check.ps1` 将 `TrialSigilBase` 派生的 5 个试炼印记计入 ModItem（内容类 593 / 实际 ModItem 337）并精确校验 `docs/24`/`docs/00`；`Guide.BossLoop` 18 键；删除死键 `SpoolwyrmTwinBreak`；BossChecklist 的 PM1/PM4/H5 SpawnInfo 追加规则；`docs/25` 仅追加 1.22 的 9 条未勾选复测项（既有 185 勾选与 1.11–1.21 未勾选未改）；QA：593 内容类 / 1315 本地化键 / 673 PNG / 337 物品；同步 `docs/00/17/19/22/23/24/26/27/28`。
+- [x] **测试命令与 QA 收口**：新增 `/vtest bossphase [30]`、`/vtest eventwave [wave]`；`/vtest rules` 扩展到 PM1/PM4/H5；`qa_check.ps1` 将 `TrialSigilBase` 派生的 5 个试炼印记计入 ModItem（内容类 593 / 实际 ModItem 337）并精确校验 `docs/24`/`docs/00`；`Guide.BossLoop` 18 键；删除死键 `SpoolwyrmTwinBreak`；BossChecklist 的 PM1/PM4/H5 SpawnInfo 追加规则；`docs/25` 仅追加 1.22 的 9 条未勾选复测项（既有 185 勾选与 1.11–1.21 未勾选未改）；QA：593 内容类 / 1316 本地化键 / 673 PNG / 337 物品；同步 `docs/00/17/19/22/23/24/26/27/28`。
 
 ---
 

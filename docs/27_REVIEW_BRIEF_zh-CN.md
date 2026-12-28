@@ -25,7 +25,7 @@
 | 物品 | **337 ModItem** | 基础 305（含 5 枚 `TrialSigilBase` 试炼印记）+ 16 Boss 礼盒 + 5 特色药水 + 4 件 9AD 功能配饰 + 5 件 9AH/9AK 商店专属消耗品 + 1 件 9AL Boss 武器织样；目标区间 300–400 |
 | 内容类 | 593 | ModItem / NPC / Projectile / Tile / Buff（其中 7 个派生地标 ModTile 由 `EventMarkerTiles.cs` 提供；9AL 新增 StitchCore/ChoirNote 两个规则 NPC；9AM 新增 RuleStrikeProjectile） |
 | 贴图 PNG | 673 | 全部通过签名与尺寸校验，主要为程序化像素图 |
-| 本地化 | **1315 / 1315 键** | `en-US` 与 `zh-Hans` 对齐，差异 0 |
+| 本地化 | **1316 / 1316 键** | `en-US` 与 `zh-Hans` 对齐，差异 0 |
 
 ## 3. 最近多轮优化（9AB → … → 9AK → 9AL → 9AM）重点
 
@@ -36,7 +36,7 @@
 - **PM4 散线先知规则**：≤50% 每 10 秒在玩家预测位置标记粉色镜爆（1.2 秒预警、半径 96px、基础伤害 50×难度倍率）；复用 `RuleStrikeProjectile`（style 1 镜面环）；
 - **H5 散线先驱规则**：≤50% 每 10 秒从左右 560px 各发射一道 `HeraldTideProjectile` 相向潮汐墙（基础伤害 42×难度倍率）；上下移动穿过中间安全带；
 - **4 把武器右键**：`ChoirbreakerBlade` 和声震爆（1.4×/穿透 7/72 tick）、`StitchworkCannon` 缝合重炮（1.65×/穿透 4/速度 ×0.9/78 tick）、`OraclesSeveringEdge` 预知斩（1.55×/穿透 10/84 tick）、`EchoingVolley` 回声扇射（5×0.46×/穿透 4/72 tick）；Tooltip 同步；
-- **测试命令/QA**：新增 `/vtest bossphase [30]` 与 `/vtest eventwave [wave]`，`/vtest rules` 覆盖 PM1/PM4/H5；`qa_check.ps1` 纳入 `TrialSigilBase` 5 个试炼印记并把文档物品数与实际 ModItem 类精确比对；`Guide.BossLoop` 扩至 18 键；删除死键 `SpoolwyrmTwinBreak`；`docs/25` 仅追加 1.22 的 9 条未勾选复测项（累计未勾选 109 项）；QA **593 内容类 / 1315 本地化键 / 673 PNG / 337 物品**。
+- **测试命令/QA**：新增 `/vtest bossphase [30]` 与 `/vtest eventwave [wave]`，`/vtest rules` 覆盖 PM1/PM4/H5；`qa_check.ps1` 纳入 `TrialSigilBase` 5 个试炼印记并把文档物品数与实际 ModItem 类精确比对；`Guide.BossLoop` 扩至 18 键；删除死键 `SpoolwyrmTwinBreak`；`docs/25` 仅追加 1.22 的 9 条未勾选复测项（累计未勾选 109 项）；QA **593 内容类 / 1316 本地化键 / 673 PNG / 337 物品**。
 
 ### 3.0aaaaaaa 9AL 上一轮（礼盒三选一、H4/P4/H3 规则质变与 4 个召唤物新形态）
 
@@ -248,7 +248,7 @@
 ## 4. 测试与验证状态
 
 - 构建：`dotnet build Veilward.csproj -c Debug`，**0 错误 0 警告**。
-- `tools/qa_check.ps1`：**QA_RESULT=PASS**（593 内容类 / 1315 键对齐 / 673 PNG / 装备图集尺寸 / 占位扫描 / 文档物品数与实际 ModItem 类一致 337 / 固定循环 16 / 地标 7 / BossChecklist 16×2 规则 / Guide.BossLoop 18 键 / BossChoice 5 键 / 测试清单完整性含 1.22）。
+- `tools/qa_check.ps1`：**QA_RESULT=PASS**（593 内容类 / 1316 键对齐 / 673 PNG / 装备图集尺寸 / 占位扫描 / 文档物品数与实际 ModItem 类一致 337 / 固定循环 16 / 地标 7 / BossChecklist 16×2 规则 / Guide.BossLoop 18 键 / BossChoice 5 键 / 测试清单完整性含 1.22）。
 - 专用服务器 `-server -nosteam` + BossChecklist 2.2.4 加载冒烟：正常加载，0 报错（9AD/9AE/9AF/9AG/9AH/9AI/9AJ/9AK/9AL/9AM 均按要求不做实机测试）。
 - 玩家实机验收：`docs/25_TEST_PLAN_zh-CN.md` 之前已有 **185/185** 项勾选通过（单机为主），覆盖 P1–PM7、6 Mini、5 NPC、3 区域、5 事件/试炼、礼盒、事件 HUD、全部测试命令与合成流程。
 - 9AA–9AM 新内容新增未勾选复测项（1.11 4 项、1.12 6 项、1.13 14 项、1.14 13 项、1.15 10 项、1.16 10 项、1.17 5 项、1.18 6 项、1.19 12 项、1.20 11 项、1.21 9 项、1.22 9 项，共 109 项），等待后续验证：

@@ -1837,7 +1837,7 @@ Projectiles: {
 	VeilPolishEchoBurst.DisplayName: 回响爆裂
 	VeilPolishCrescent.DisplayName: 月牙剑气
 	TapestryClosingField.DisplayName: 收拢织幕
-	// RuleStrikeProjectile.DisplayName: Rule Strike Projectile
+	RuleStrikeProjectile.DisplayName: 裁决光柱
 }
 
 NPCs: {

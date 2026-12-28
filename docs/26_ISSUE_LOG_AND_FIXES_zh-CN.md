@@ -751,5 +751,5 @@ TileID.Sets.Ore[Type] = true;
 ### 27.4 测试命令、QA 精确统计与清理
 - 新增 `/vtest bossphase [30]`：把所有活跃 Veilward Boss 压到 59% 生命（传 `30` 时 29%）并同步 NPC；新增 `/vtest eventwave [wave]`：对当前激活的 Silkstorm / Unraveling Tide / Loomquake 调用新增 `SetWaveForTesting(wave)` 设置波次并重置波计时；Usage 与玩家指南同步；
 - `qa_check.ps1`：`$classRegex` 加入 `TrialSigilBase` 并映射为 `ModItem`（5 个试炼印记计入内容类，内容类 593 / 实际 ModItem 337）；文档物品数检查改为同时比对 `docs/24`、`docs/00` 与实际 `ModItem` 数量；`Guide.BossLoop` 必需键扩至 18（新增 RulePM1/RulePM4/RuleH5）；测试清单完整性改为必须含 1.22；
-- 清理死键 `BossMechanics.SpoolwyrmTwinBreak`（中英文各删除 1 行）；新增 6 个本地化键（BossMechanics 3 + Guide 3），净增 5 键至 1315；
-- QA 通过：**593 内容类 / 1315 本地化键 / 673 PNG / 337 物品**；`docs/25` 仅追加 1.22 的 9 条未勾选复测项（既有 185 条已勾选与 1.11–1.21 未勾选未改）；同步 `docs/00/17/19/20/22/23/24/27/28`。
+- 清理死键 `BossMechanics.SpoolwyrmTwinBreak`（中英文各删除 1 行）；新增 7 个本地化键（BossMechanics 3 + Guide 3 + `Projectiles.RuleStrikeProjectile.DisplayName` 1，后者由 ModProjectile 自动键补齐中文），净增 6 键至 1316；
+- QA 通过：**593 内容类 / 1316 本地化键 / 673 PNG / 337 物品**；`docs/25` 仅追加 1.22 的 9 条未勾选复测项（既有 185 条已勾选与 1.11–1.21 未勾选未改）；同步 `docs/00/17/19/20/22/23/24/27/28`。
