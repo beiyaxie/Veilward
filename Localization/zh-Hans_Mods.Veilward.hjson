@@ -1271,17 +1271,17 @@ Items: {
 
 	FrayedCrystalRing: {
 		DisplayName: 散线晶戒指
-		Tooltip: 全职业伤害 +5%，防御 +4。
+		Tooltip: 全职业伤害 +5%，防御 +4。受到伤害时向攻击方向放出 3 枚追踪晶弹（6 秒冷却）。
 	}
 
 	NeedlefangBand: {
 		DisplayName: 针牙指环
-		Tooltip: 远程伤害 +8%，远程暴击率 +3%，移动速度 +4%。
+		Tooltip: 远程伤害 +8%，远程暴击率 +3%，移动速度 +4%。每第 5 次远程命中在目标处引发针爆回响（基础 16 远程伤害）。
 	}
 
 	SpindleWraithCharm: {
 		DisplayName: 纺锤幽影护符
-		Tooltip: 魔法伤害 +8%，魔法暴击率 +4%，最大魔力 +20。
+		Tooltip: 魔法伤害 +8%，魔法暴击率 +4%，最大魔力 +20。每 4 秒向附近敌人放出 2 枚追踪幽影弹（基础 16 魔法伤害）。
 	}
 
 	ChoirHarmonic: {

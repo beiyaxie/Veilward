@@ -592,3 +592,23 @@ TileID.Sets.Ore[Type] = true;
 
 ### 22.3 数据
 - QA：576 内容类 / 1268 本地化键 / 667 PNG / 334 物品；`docs/25` 仅追加 1.17 的 5 条未勾选复测项；`docs/00/17/19/20/22/23/24/27/28/29` 同步 9AH。
+
+---
+
+## 23. 追加优化（9AI：9C 配饰继续机制化、测试命令与 QA 自检升级）
+
+### 23.1 3 件 9C 配饰继续机制化
+- `FrayedCrystalRing`：受击时（`ResolveIncomingHit`）若 6 秒冷却就绪，向攻击方向扇形放出 3 枚 `VeilPolishBolt`（基础 18 通用伤害），带尘粒反馈；
+- `NeedlefangBand`：`OnHitNPCWithProj` 记录远程命中次数，每第 5 次在目标处生成 `VeilPolishEchoBurst`（基础 16 远程伤害）；
+- `SpindleWraithCharm`：`PostUpdateEquips` 每 4 秒检测 620px 最近敌人并放出 2 枚锁定目标的追踪幽影弹（基础 16 魔法伤害），无敌人不进入冷却；
+- 三件物品 `UpdateAccessory` 设置对应 `AccessoryPolishPlayer` 标记，Tooltip 中英文同步；`NeedlefangBand` 归入 Hunt、`SpindleWraithCharm` 归入 Resonance。
+
+### 23.2 测试命令
+- `/vtest markers`：在玩家左右附近调用 `EventWorldMarkers.TryPlaceNear` 尝试放置 6 个地标（三事件 + 三世界状态），返回放置数量；
+- `/vtest rules`：遍历活跃 NPC，把 `TheSpoolwyrm`、`EchoOfTheUnraveler`、`TheUnraveler` 血量分别设为最大生命 49% / 54% / 29%，同步后由对应 `BossRuleGlobalNPC` 下一 tick 触发；无匹配 Boss 时给出提示；Usage 字符串已同步；
+- 两者都可与 `docs/25` 1.15–1.18 配合快速验证。
+
+### 23.3 QA 自检升级
+- `tools/qa_check.ps1` 的 `$classRegex` 加入 `VeilwardRelicTile` 并在 kind 中映射为 `ModTile`，使 6 个派生地标被纳入内容类（582）、本地化覆盖与贴图检查；
+- 新增“文档物品数一致性”检查：从 `docs/24_PLAYER_GUIDE_zh-CN.md` 与 `docs/00_INDEX.md` 用 Unicode 转义正则提取物品总数并比较（当前 334），防止再次出现 326/330 漂移；
+- 校验通过：QA 582 内容类 / 1268 本地化键 / 667 PNG / 334 物品；`docs/25` 仅追加 1.18 的 6 条未勾选复测项。

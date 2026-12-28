@@ -33,6 +33,9 @@ namespace Veilward.Content.Items.Accessories
 		public bool MothqueenVeilAccessory;
 		public bool StarspindleFocusAccessory;
 		public bool ChoirHarmonicAccessory;
+		public bool FrayedCrystalRingAccessory;
+		public bool NeedlefangBandAccessory;
+		public bool SpindleWraithCharmAccessory;
 
 		public bool ArmorSetGuard;
 		public bool ArmorSetHunt;
@@ -68,6 +71,9 @@ namespace Veilward.Content.Items.Accessories
 		private int _mothqueenVeilCounter;
 		private int _starFocusCounter;
 		private int _choirHarmonicCounter;
+		private int _crystalRingCooldown;
+		private int _needlefangBandCounter;
+		private int _spindleWraithCooldown;
 		private bool _counterArmed;
 		private bool _shieldArmed;
 
@@ -91,6 +97,9 @@ namespace Veilward.Content.Items.Accessories
 			MothqueenVeilAccessory = false;
 			StarspindleFocusAccessory = false;
 			ChoirHarmonicAccessory = false;
+			FrayedCrystalRingAccessory = false;
+			NeedlefangBandAccessory = false;
+			SpindleWraithCharmAccessory = false;
 			ArmorSetGuard = false;
 			ArmorSetHunt = false;
 			ArmorSetResonance = false;
@@ -134,6 +143,42 @@ namespace Veilward.Content.Items.Accessories
 			if (_armorHuntMarkCooldown > 0)
 			{
 				_armorHuntMarkCooldown--;
+			}
+			if (_crystalRingCooldown > 0)
+			{
+				_crystalRingCooldown--;
+			}
+			if (_spindleWraithCooldown > 0)
+			{
+				_spindleWraithCooldown--;
+			}
+
+			if (SpindleWraithCharmAccessory && _spindleWraithCooldown <= 0 && Player.whoAmI == Main.myPlayer)
+			{
+				NPC wraithTarget = FindNearestEnemy(Player.Center, 620f);
+				if (wraithTarget != null)
+				{
+					_spindleWraithCooldown = 4 * 60;
+					int wraithDamage = BestClassDamage(16f);
+					Vector2 direction = (wraithTarget.Center - Player.Center).SafeNormalize(Vector2.UnitX);
+					for (int i = -1; i <= 1; i += 2)
+					{
+						int index = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, direction.RotatedBy(i * 0.25f) * 7f,
+							ModContent.ProjectileType<VeilPolishBolt>(), wraithDamage, 1f, Player.whoAmI, wraithTarget.whoAmI + 1);
+						if (index >= 0 && index < Main.maxProjectiles)
+						{
+							Main.projectile[index].DamageType = DamageClass.Magic;
+							Main.projectile[index].originalDamage = wraithDamage;
+						}
+					}
+					for (int i = 0; i < 8; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 8f;
+						Vector2 offset = angle.ToRotationVector2() * 24f;
+						Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemAmethyst, offset.SafeNormalize(Vector2.Zero) * -1.2f, 110, default, 1f);
+						dust.noGravity = true;
+					}
+				}
 			}
 
 			ArmorSetGuard = VeilwardSchools.HasGuardSet(Player);
@@ -474,6 +519,20 @@ namespace Veilward.Content.Items.Accessories
 					}
 				}
 			}
+			if (NeedlefangBandAccessory && rangedProjectile)
+			{
+				_needlefangBandCounter++;
+				if (_needlefangBandCounter >= 5)
+				{
+					_needlefangBandCounter = 0;
+					int burstDamage = BestClassDamage(16f);
+					int index = SpawnProjectile(ModContent.ProjectileType<VeilPolishEchoBurst>(), target.Center, Vector2.Zero, burstDamage, 1.5f, DamageClass.Ranged);
+					if (index >= 0 && index < Main.maxProjectiles)
+					{
+						Main.projectile[index].originalDamage = burstDamage;
+					}
+				}
+			}
 			HandleHit(target, proj.DamageType, damageDone);
 		}
 
@@ -567,6 +626,30 @@ namespace Veilward.Content.Items.Accessories
 							Dust dust = Dust.NewDustPerfect(burstPosition + offset, DustID.GemSapphire, offset.SafeNormalize(Vector2.Zero) * -1.8f, 100, default, 1.2f);
 							dust.noGravity = true;
 						}
+					}
+				}
+			}
+			if (FrayedCrystalRingAccessory && _crystalRingCooldown <= 0)
+			{
+				_crystalRingCooldown = 6 * 60;
+				Vector2 direction = (sourcePosition - Player.Center).SafeNormalize(Vector2.UnitX * Player.direction);
+				int burstDamage = BestClassDamage(18f);
+				for (int i = -1; i <= 1; i++)
+				{
+					int index = SpawnProjectile(ModContent.ProjectileType<VeilPolishBolt>(), Player.Center + direction * 18f, direction.RotatedBy(i * 0.35f) * 8f, burstDamage, 1f, DamageClass.Generic);
+					if (index >= 0 && index < Main.maxProjectiles)
+					{
+						Main.projectile[index].originalDamage = burstDamage;
+					}
+				}
+				if (Player.whoAmI == Main.myPlayer)
+				{
+					for (int i = 0; i < 10; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 10f;
+						Vector2 offset = angle.ToRotationVector2() * 26f;
+						Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemRuby, offset.SafeNormalize(Vector2.Zero) * -1.5f, 110, default, 1.05f);
+						dust.noGravity = true;
 					}
 				}
 			}

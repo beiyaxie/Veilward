@@ -52,6 +52,7 @@ namespace Veilward.Systems.Progression
 			["SilkstepDraught"] = Hunt,
 			["HuntersSigil"] = Hunt,
 			["MothqueenVeil"] = Hunt,
+			["NeedlefangBand"] = Hunt,
 
 			// Magic · Starweave Resonance: mana loop and echo bursts.
 			["GossamerHood"] = Resonance,
@@ -66,6 +67,7 @@ namespace Veilward.Systems.Progression
 			["StarspindleFocus"] = Resonance,
 			["LoomResonanceTonic"] = Resonance,
 			["ManaOverflowMantle"] = Resonance,
+			["SpindleWraithCharm"] = Resonance,
 
 			// Summon · Mothswarm Command: many minions and extra shots.
 			["GossamerCowl"] = Command,

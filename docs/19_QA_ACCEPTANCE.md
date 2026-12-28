@@ -47,7 +47,7 @@ hjsoncheck (en-US / zh-Hans)
 -> OK zh-Hans_Mods.Veilward.hjson keys=1268
 
 tools/qa_check.ps1
--> QA_RESULT=PASS (content classes=576, PNG files=667)
+-> QA_RESULT=PASS (content classes=582, PNG files=667)
 
 Dedicated server + BossChecklist 2.2.4 smoke
 -> Veilward v0.8.0 + Boss Checklist v2.2.4 constructed/finalized, no integration failure (9Y HUD version re-verified)

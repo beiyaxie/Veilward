@@ -76,6 +76,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().FrayedCrystalRingAccessory = true;
 			player.GetDamage(DamageClass.Melee) += 0.05f;
 			player.GetDamage(DamageClass.Ranged) += 0.05f;
 			player.GetDamage(DamageClass.Magic) += 0.05f;
@@ -106,6 +107,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().NeedlefangBandAccessory = true;
 			player.GetDamage(DamageClass.Ranged) += 0.08f;
 			player.GetCritChance(DamageClass.Ranged) += 3;
 			player.moveSpeed += 0.04f;
@@ -136,6 +138,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().SpindleWraithCharmAccessory = true;
 			player.GetDamage(DamageClass.Magic) += 0.08f;
 			player.GetCritChance(DamageClass.Magic) += 4;
 			player.statManaMax2 += 20;

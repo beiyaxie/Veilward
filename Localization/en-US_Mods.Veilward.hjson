@@ -1271,17 +1271,17 @@ Items: {
 
 	FrayedCrystalRing: {
 		DisplayName: Frayed Crystal Ring
-		Tooltip: Increases all class damage by 5% and defense by 4.
+		Tooltip: Increases all-class damage by 5% and defense by 4. When hit, releases 3 homing crystal bolts toward the attacker (6s cooldown).
 	}
 
 	NeedlefangBand: {
 		DisplayName: Needlefang Band
-		Tooltip: Increases ranged damage by 8%, ranged critical strike chance by 3% and movement speed by 4%.
+		Tooltip: Increases ranged damage by 8%, ranged crit by 3% and move speed by 4%. Every 5th ranged hit releases a needle echo burst at the target (16 base ranged damage).
 	}
 
 	SpindleWraithCharm: {
 		DisplayName: Spindle Wraith Charm
-		Tooltip: Increases magic damage by 8%, magic critical strike chance by 4% and maximum mana by 20.
+		Tooltip: Increases magic damage by 8%, magic crit by 4% and max mana by 20. Every 4s releases 2 homing wraith bolts at a nearby enemy (16 base magic damage).
 	}
 
 	ChoirHarmonic: {

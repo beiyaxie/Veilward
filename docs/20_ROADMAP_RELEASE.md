@@ -684,6 +684,13 @@
 - [x] **四件商店专属消耗品**：新增 `WeaversTraceChalk`（织者；4 分钟洞穴探险+建筑工，90 银）、`MothkeepersLantern`（守蛾人；夜猫子+光芒，90 银）、`SpindlewrightsWhetstone`（纺锤匠；锋利+挖矿，1 金）、`ArchivistsFieldLens`（记线人；猎人+危险感，1 金 20 银）；各自独立图标、Tooltip、商店条目与 `/vtest extra` 发放；
 - [x] QA：576 内容类 / 1268 本地化键 / 667 PNG / 334 物品；`docs/25` 仅追加 1.17 的 5 条未勾选复测项（既有 185 条已勾选与 1.11–1.16 未勾选未改）；`docs/00/17/19/22/23/24/26/27/28/29` 同步 9AH。
 
+### 9.33 M7 优化（9AI，9C 配饰继续机制化、测试命令与 QA 自检升级）
+
+- [x] **3 件 9C 配饰继续机制化**：`FrayedCrystalRing` 受击放出 3 枚追踪晶弹（6 秒冷却）；`NeedlefangBand` 每第 5 次远程命中触发针爆回响（16 基础远程伤害）；`SpindleWraithCharm` 每 4 秒自动向 620px 最近敌人放出 2 枚追踪幽影弹（16 基础魔法伤害）；Tooltip/`AccessoryPolishPlayer`/`VeilwardSchools` 同步；
+- [x] **测试命令扩展**：`/vtest markers` 一次放置最多 6 种地标方块（三事件 + 三世界状态）并显示数量；`/vtest rules` 将活跃 H2/PM5/PM7 血量压至阈值略下方以即时触发规则；`/vtest help` 用法同步；
+- [x] **QA 自检升级**：`tools/qa_check.ps1` 类正则加入 `VeilwardRelicTile`（6 个派生地标计入内容类 582，并校验本地化与贴图）；新增 `docs/24` 与 `docs/00` 物品数一致性检查；QA 输出 `Documentation item count : ... 334 items`；
+- [x] 文档/测试同步：`docs/25` 仅追加 1.18 的 6 条未勾选复测项（既有 185 勾选与 1.11–1.17 未勾选未改）；QA：582 内容类 / 1268 本地化键 / 667 PNG / 334 物品。
+
 ---
 
 ## 10. M8：1.0.0 发布

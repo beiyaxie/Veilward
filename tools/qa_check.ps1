@@ -68,7 +68,7 @@ function Parse-HjsonKeys([string]$path) {
 
 $contentRoot = Join-Path $RepoRoot 'Content'
 $csFiles = Get-ChildItem $contentRoot -Recurse -Filter '*.cs'
-$classRegex = [regex]'public\s+(?:(abstract)\s+|sealed\s+)?class\s+(\w+)\s*:\s*(ModItem|ModNPC|ModProjectile|ModTile|ModBuff|VeilwardSummonWeapon)'
+$classRegex = [regex]'public\s+(?:(abstract)\s+|sealed\s+)?class\s+(\w+)\s*:\s*(ModItem|ModNPC|ModProjectile|ModTile|ModBuff|VeilwardSummonWeapon|VeilwardRelicTile)'
 $classes = New-Object System.Collections.Generic.List[object]
 foreach ($file in $csFiles) {
     $text = [IO.File]::ReadAllText($file.FullName)
@@ -76,6 +76,7 @@ foreach ($file in $csFiles) {
         if ($m.Groups[1].Success) { continue }
         $kind = $m.Groups[3].Value
         if ($kind -eq 'VeilwardSummonWeapon') { $kind = 'ModItem' }
+        if ($kind -eq 'VeilwardRelicTile') { $kind = 'ModTile' }
         $classes.Add([pscustomobject]@{
             Name = $m.Groups[2].Value
             Kind = $kind
@@ -302,6 +303,22 @@ if ($placeholders.Count -gt 0) {
 }
 else {
     Add-Check 'Placeholder scan' 'no TODO/FIXME/TBD-Test/template placeholders'
+}
+
+# 6. Documentation item count consistency (docs/24 player guide vs docs/00 index)
+$guideDocPath = Join-Path $RepoRoot 'docs\24_PLAYER_GUIDE_zh-CN.md'
+$indexDocPath = Join-Path $RepoRoot 'docs\00_INDEX.md'
+if ((Test-Path $guideDocPath) -and (Test-Path $indexDocPath)) {
+    $guideDoc = [IO.File]::ReadAllText($guideDocPath)
+    $indexDoc = [IO.File]::ReadAllText($indexDocPath)
+    $guideMatch = [regex]::Match($guideDoc, '(\d+)\s*\u4ef6\u7269\u54c1')
+    $indexMatch = [regex]::Match($indexDoc, '\u5f53\u524d\s*(\d+)\s*\u4ef6')
+    if (-not $guideMatch.Success -or -not $indexMatch.Success -or $guideMatch.Groups[1].Value -ne $indexMatch.Groups[1].Value) {
+        Add-Failure "Documentation item count mismatch between docs/24 and docs/00_INDEX"
+    }
+    else {
+        Add-Check 'Documentation item count' "docs/24 and docs/00 both list $($guideMatch.Groups[1].Value) items"
+    }
 }
 
 # Summary

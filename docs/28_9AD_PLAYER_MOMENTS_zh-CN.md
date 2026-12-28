@@ -35,3 +35,4 @@
 | 武器右键第二操作（9AG） | 张力丝/守望经线右键可引爆已布置/飞行中的弹幕；纺锤连射右键变为 3 发高伤穿透集束 | `TensionWire`、`WardensWarp`、`SpindleVolley`、`WeaponSecondaryPlayer` |
 | 真实地标方块与旧存档迁移（9AG） | 首通事件与 P4/H5/PM3 后地表出现真正可右键、地图可见、发光且不可破坏的方碑；旧存档进入群落自动补建；关闭世界状态开关则不生成 | `Content/Tiles/EventMarkerTiles.cs`、`EventWorldMarkers`、`WorldShiftSystem.EnsureWorldMarkersServerSide` |
 | 引导分页与商店专属（9AH） | 使用织机入门/抄本时准备清单变成多行标题+要点+⚠注意，不再挤成一行；四个城镇 NPC 商店出现各自专属的消耗品（粉笔/提灯/磨刀石/透镜），用完获得两种实用 Buff | `VeilwardGuide.SendPreparationHint`、`ShopExclusiveConsumables.cs`、各 NPC `AddShops` |
+| 更多 9C 配饰机制与测试命令（9AI） | 散线晶戒指受击自动放晶弹；针牙指环每 5 次远程命中引爆针爆；纺锤幽影护符每 4 秒自动放出追踪幽影弹；`/vtest markers` 一次摆出 6 种地标，`/vtest rules` 直接把 H2/PM5/PM7 压到规则阈值 | `AccessoryPolishPlayer`、`ExtendedAccessories`、`VeilwardTestCommand` |

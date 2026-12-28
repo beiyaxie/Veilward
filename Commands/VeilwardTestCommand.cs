@@ -27,7 +27,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|craft|site|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|markers|rules|craft|site|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -702,6 +702,73 @@ namespace Veilward.Commands
 					caller.Reply("All 16 boss treasure bags granted (right-click to open). Each bag guarantees its main material (4 Classic / 6 Expert, PM7 6/8); trophy 10%, mask 1/7 (~14.3%) per bag.", Color.LightGreen);
 					WarnIfInventoryFull(player, caller);
 					break;
+
+				case "markers":
+				{
+					EventMarkerKind[] kinds =
+					{
+						EventMarkerKind.Silkstorm,
+						EventMarkerKind.Tide,
+						EventMarkerKind.Loomquake,
+						EventMarkerKind.GossamerShift,
+						EventMarkerKind.DepthsShift,
+						EventMarkerKind.TapestryShift
+					};
+					int placed = 0;
+					int baseTileX = (int)(player.Center.X / 16f);
+					int baseTileY = (int)(player.Center.Y / 16f);
+					for (int i = 0; i < kinds.Length; i++)
+					{
+						int tx = baseTileX + (i - 2) * 4;
+						if (EventWorldMarkers.TryPlaceNear(kinds[i], tx, baseTileY, out _, out _, 12, 60))
+						{
+							placed++;
+						}
+					}
+					caller.Reply($"Placed {placed}/6 world marker tiles near you (right-click them to interact).", Color.LightGreen);
+					break;
+				}
+
+				case "rules":
+				{
+					int modified = 0;
+					for (int i = 0; i < Main.maxNPCs; i++)
+					{
+						NPC npc = Main.npc[i];
+						if (npc == null || !npc.active)
+						{
+							continue;
+						}
+						float ratio = 0f;
+						if (npc.type == ModContent.NPCType<TheSpoolwyrm>())
+						{
+							ratio = 0.49f;
+						}
+						else if (npc.type == ModContent.NPCType<EchoOfTheUnraveler>())
+						{
+							ratio = 0.54f;
+						}
+						else if (npc.type == ModContent.NPCType<TheUnraveler>())
+						{
+							ratio = 0.29f;
+						}
+						if (ratio <= 0f)
+						{
+							continue;
+						}
+						npc.life = System.Math.Max(1, (int)(npc.lifeMax * ratio));
+						npc.netUpdate = true;
+						if (Main.netMode == NetmodeID.Server)
+						{
+							NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, i);
+						}
+						modified++;
+					}
+					caller.Reply(modified > 0
+						? $"Pushed {modified} active rule boss(es) to just below their trigger threshold (H2 50% / PM5 55% / PM7 30%)."
+						: "No active rule boss found (summon H2/PM5/PM7 first).", modified > 0 ? Color.LightGreen : Color.Orange);
+					break;
+				}
 
 				case "craft":
 					BuildCraftingStash(player, caller);
