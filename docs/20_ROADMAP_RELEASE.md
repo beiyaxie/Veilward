@@ -662,6 +662,20 @@
 - [x] **Boss 检查项整理**：新增 `docs/29_WIKI_DESIGN_STUDY_zh-CN.md`（原版/灾厄 Wiki 学习与落地对照），`docs/28` 追加玩家时刻；`docs/25_TEST_PLAN_zh-CN.md` 仅追加 1.15 未勾选复测项（10 项），既有 185 项与 1.11–1.14 未勾选均未修改；
 - [x] 文档/QA 同步（QA：572 内容类 / 1247 本地化键 / 657 PNG / 330 物品）；`docs/19/22/23/24/26/27` 同步 9AE/9AF。
 
+### 9.31 M7 优化（9AG，Boss 完整分层、流派深度、真实世界地标与第二操作）
+
+- [x] **循环预告**：`BossSpectacleGlobalNPC.PatternTelegraphTicks=30`；下一轮补弹前 0.5 秒播放音效并按循环形状生成尘粒（环/锥形/蛇波/目标四周点），不改变攻击节奏；
+- [x] **10 个新增终盘专属招**（`ExecuteFinaleSignature`，P2 针雨十字、P4 断线牢笼、H1 幽影钳击、H2 双牙夹击、H3 不谐和环、H4 震击雷环、PM2 蛾翼风暴、PM3 星轨风车、PM5 回声三叠、PM6 未织裁决）：30% 转场后必定先进入 1.1 秒预警并释放，之后按冷却循环；全部使用 Boss 色板、保留安全缝隙与 40% 最大生命伤害上限；
+- [x] **H2 真正共享血量**：`SpoolwyrmTwin` 不再独立结算血量；`BossRuleGlobalNPC.OnHitByItem/Projectile` 将对分裂体的伤害通过 `SimpleStrikeNPC(ignoreArmor)` 传给本体，`PostAI` 每 tick 同步 `life`、死亡与消隐；移除 20% 重创折中；
+- [x] **PM7 提示明确化**：30% 触发时追加 `UnravelerClosingClarity` 聊天提示，明确“不加快出招、压力来自缩小场地”；攻击与专属招冷却保持不加速；
+- [x] **四流派护甲套装效果**：`VeilwardSchools.Has*Set` 检测 3 件套；守卫每 12 秒自动织幕破绽、游猎每 8 秒自动标记 4 秒、共鸣自动 20 上限溢魔护盾（与披肩叠加到 40 + 免费回响）、织令额外 +1 召唤栏；`SchoolIdentityGlobalItem` 为护甲基追加蓝色套装说明；
+- [x] **9C 代表配饰机制升级**：`SpoolstoneGuard`（静止 1 秒 +6 防 + 击退免疫）、`ChoirHarmonic`（每 5 次召唤命中释放和声回响）、`MothqueenVeil`（每 5 次远程/召唤命中追加追踪蛾弹）、`StarspindleFocus`（每 6 次魔法命中回蓝 10 并追加星弹），Tooltip 同步；
+- [x] **武器第二操作（右键）**：`TensionWire` 引爆已布置丝线（3 秒冷却，9 倍武器伤害->0.90 倍基准）、`WardensWarp` 引爆飞行折跃射线（4 秒冷却，0.85 倍）、`SpindleVolley` 右键 3 发集中穿透集束（伤害 ×1.25、穿透 3、0.75 秒冷却）；新增 `WeaponSecondaryPlayer` 冷却；
+- [x] **循环角色注册表**：新增 `VeilwardWeaponRoles` 数据驱动武器定位注册表，`WeaponRoleGlobalItem` 改为查表 + DamageClass 兜底，后续新武器只需加一行；
+- [x] **真实世界地标与旧存档迁移**：新增 6 个 `VeilwardRelicTile` 派生 1×1 地标方块（`SilkstormWreckTile`/`TideRiftTile`/`LoomEmberPillarTile`/`GossamerShiftRelic`/`DepthsShiftRelic`/`TapestryShiftRelic`），可地图显示、发光、右键文本、不可破坏；`EventWorldMarkers` 负责找地面放置；旧存档进群落自动补建；P4/H5/PM3 首次落地生成永久织物/晶碑/裂纹碑，并加强随机光照与粒子（`Lighting.AddLight`）；
+- [x] 文档漂移修复：`docs/24` 物品总数 326→330；`docs/25` 仅追加 1.16 未勾选复测项（10 项），既有 185 项勾选与 1.11–1.15 未勾选全部未改；
+- [x] 文档/QA 同步（QA：572 内容类 / 1260 本地化键 / 663 PNG / 330 物品）；`docs/17/19/22/23/24/26/27/28/29` 同步 9AG。
+
 ---
 
 ## 10. M8：1.0.0 发布

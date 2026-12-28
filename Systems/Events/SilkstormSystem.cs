@@ -199,7 +199,14 @@ namespace Veilward.Systems.Events
 								markerY = (int)(player.Center.Y / 16f);
 							}
 						}
-						world.MarkSilkstormCleared(markerX, markerY);
+						int placedX = markerX;
+						int placedY = markerY;
+						if (markerX > 0 && markerY > 0 && EventWorldMarkers.TryPlaceNear(EventMarkerKind.Silkstorm, markerX, markerY, out int px, out int py))
+						{
+							placedX = px;
+							placedY = py;
+						}
+						world.MarkSilkstormCleared(placedX, placedY);
 						for (int i = 0; i < Main.maxPlayers; i++)
 						{
 							Player player = Main.player[i];

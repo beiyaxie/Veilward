@@ -48,6 +48,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().SpoolstoneGuardAccessory = true;
 			player.statDefense += 4;
 			player.endurance += 0.03f;
 		}
@@ -164,6 +165,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().ChoirHarmonicAccessory = true;
 			player.GetDamage(DamageClass.Summon) += 0.08f;
 			player.maxMinions += 1;
 			player.statManaMax2 += 20;
@@ -284,6 +286,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().MothqueenVeilAccessory = true;
 			player.GetDamage(DamageClass.Ranged) += 0.10f;
 			player.GetDamage(DamageClass.Summon) += 0.10f;
 			player.moveSpeed += 0.06f;
@@ -313,6 +316,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().StarspindleFocusAccessory = true;
 			player.GetDamage(DamageClass.Magic) += 0.10f;
 			player.GetCritChance(DamageClass.Magic) += 6;
 			player.manaCost -= 0.08f;

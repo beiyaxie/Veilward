@@ -9,6 +9,7 @@ using Terraria.ModLoader;
 using Veilward.Content.Buffs;
 using Veilward.Content.Projectiles;
 using Veilward.Systems.Events;
+using Veilward.Systems.Progression;
 
 namespace Veilward.Content.Items.Accessories
 {
@@ -28,6 +29,16 @@ namespace Veilward.Content.Items.Accessories
 		public bool HuntersSigil;
 		public bool ManaOverflowMantle;
 		public bool WeaversCommandWhistle;
+		public bool SpoolstoneGuardAccessory;
+		public bool MothqueenVeilAccessory;
+		public bool StarspindleFocusAccessory;
+		public bool ChoirHarmonicAccessory;
+
+		public bool ArmorSetGuard;
+		public bool ArmorSetHunt;
+		public bool ArmorSetResonance;
+		public bool ArmorSetCommand;
+		public const int ResonanceArmorShieldCap = 20;
 
 		public const int ManaShieldCap = 40;
 		public const int ManaShieldPerPulse = 5;
@@ -51,6 +62,12 @@ namespace Veilward.Content.Items.Accessories
 		private int _focusCooldown;
 		private int _manaShield;
 		private int _manaShieldTimer;
+		private int _guardArmorCooldown;
+		private int _armorHuntMarkCooldown;
+		private int _spoolGuardStillTicks;
+		private int _mothqueenVeilCounter;
+		private int _starFocusCounter;
+		private int _choirHarmonicCounter;
 		private bool _counterArmed;
 		private bool _shieldArmed;
 
@@ -70,6 +87,14 @@ namespace Veilward.Content.Items.Accessories
 			HuntersSigil = false;
 			ManaOverflowMantle = false;
 			WeaversCommandWhistle = false;
+			SpoolstoneGuardAccessory = false;
+			MothqueenVeilAccessory = false;
+			StarspindleFocusAccessory = false;
+			ChoirHarmonicAccessory = false;
+			ArmorSetGuard = false;
+			ArmorSetHunt = false;
+			ArmorSetResonance = false;
+			ArmorSetCommand = false;
 		}
 
 		public override void PostUpdateEquips()
@@ -102,8 +127,71 @@ namespace Veilward.Content.Items.Accessories
 			{
 				_manaShieldTimer--;
 			}
+			if (_guardArmorCooldown > 0)
+			{
+				_guardArmorCooldown--;
+			}
+			if (_armorHuntMarkCooldown > 0)
+			{
+				_armorHuntMarkCooldown--;
+			}
+
+			ArmorSetGuard = VeilwardSchools.HasGuardSet(Player);
+			ArmorSetHunt = VeilwardSchools.HasHuntSet(Player);
+			ArmorSetResonance = VeilwardSchools.HasResonanceSet(Player);
+			ArmorSetCommand = VeilwardSchools.HasCommandSet(Player);
 
 			UpdateManaOverflowShield();
+
+			if (ArmorSetGuard && _guardArmorCooldown <= 0 && IsHoldingMeleeWeapon() && !Player.HasBuff(ModContent.BuffType<GuardOpeningBuff>()))
+			{
+				// Guard armor verb: auto-grant Guard Opening every 12s while holding a melee weapon.
+				_guardArmorCooldown = 12 * 60;
+				Player.AddBuff(ModContent.BuffType<GuardOpeningBuff>(), 4 * 60);
+				if (Player.whoAmI == Main.myPlayer)
+				{
+					for (int i = 0; i < 10; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 10f;
+						Vector2 offset = angle.ToRotationVector2() * 28f;
+						Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemDiamond, offset.SafeNormalize(Vector2.Zero) * -1.4f, 100, default, 1.05f);
+						dust.noGravity = true;
+					}
+				}
+			}
+
+			if (ArmorSetCommand)
+			{
+				// Command armor verb: an extra minion slot for full summon-school sets.
+				Player.maxMinions += 1;
+			}
+
+			if (SpoolstoneGuardAccessory)
+			{
+				bool still = Math.Abs(Player.velocity.X) < 0.15f && Math.Abs(Player.velocity.Y) < 0.2f;
+				if (still)
+				{
+					_spoolGuardStillTicks++;
+					if (_spoolGuardStillTicks >= 60)
+					{
+						Player.statDefense += 6;
+						Player.noKnockback = true;
+						if (Player.whoAmI == Main.myPlayer && Main.rand.NextBool(10))
+						{
+							Dust dust = Dust.NewDustPerfect(Player.Center + Main.rand.NextVector2Circular(24f, 30f), DustID.GemTopaz, Vector2.Zero, 120, default, 0.95f);
+							dust.noGravity = true;
+						}
+					}
+				}
+				else
+				{
+					_spoolGuardStillTicks = 0;
+				}
+			}
+			else
+			{
+				_spoolGuardStillTicks = 0;
+			}
 
 			if (Player.HasBuff(ModContent.BuffType<LoomResonanceBuff>()))
 			{
@@ -290,9 +378,57 @@ namespace Veilward.Content.Items.Accessories
 					Vector2 direction = (target.Center - Player.Center).SafeNormalize(Vector2.UnitX);
 					SpawnProjectile(ModContent.ProjectileType<VeilPolishBolt>(), Player.Center, direction * 7.5f, boltDamage, 1f, DamageClass.Generic);
 				}
+				if (ChoirHarmonicAccessory)
+				{
+					_choirHarmonicCounter++;
+					if (_choirHarmonicCounter >= 5)
+					{
+						_choirHarmonicCounter = 0;
+						int burstDamage = BestClassDamage(18f);
+						int index = SpawnProjectile(ModContent.ProjectileType<VeilPolishEchoBurst>(), target.Center, Vector2.Zero, burstDamage, 1.5f, DamageClass.Summon);
+						if (index >= 0 && index < Main.maxProjectiles)
+						{
+							Main.projectile[index].originalDamage = burstDamage;
+						}
+					}
+				}
+				if (MothqueenVeilAccessory)
+				{
+					_mothqueenVeilCounter++;
+					if (_mothqueenVeilCounter >= 5)
+					{
+						_mothqueenVeilCounter = 0;
+						int boltDamage = BestClassDamage(20f);
+						Vector2 direction = (target.Center - Player.Center).SafeNormalize(Vector2.UnitX);
+						int boltIndex = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, direction * 10f,
+							ModContent.ProjectileType<VeilPolishBolt>(), boltDamage, 1.5f, Player.whoAmI, target.whoAmI + 1);
+						if (boltIndex >= 0 && boltIndex < Main.maxProjectiles)
+						{
+							Main.projectile[boltIndex].DamageType = DamageClass.Summon;
+							Main.projectile[boltIndex].originalDamage = boltDamage;
+						}
+					}
+				}
 				return;
 			}
 			bool rangedProjectile = proj.DamageType == DamageClass.Ranged || proj.CountsAsClass(DamageClass.Ranged);
+			if (rangedProjectile && ArmorSetHunt && _armorHuntMarkCooldown <= 0)
+			{
+				// Hunt armor verb: every 8s a ranged hit automatically marks the target for 4s.
+				_armorHuntMarkCooldown = 8 * 60;
+				bool alreadyMarked = target.HasBuff(ModContent.BuffType<HuntMarkBuff>());
+				target.AddBuff(ModContent.BuffType<HuntMarkBuff>(), 4 * 60);
+				if (!alreadyMarked)
+				{
+					for (int i = 0; i < 6; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 6f;
+						Vector2 offset = angle.ToRotationVector2() * 14f;
+						Dust dust = Dust.NewDustPerfect(target.Center + offset, DustID.PinkTorch, offset.SafeNormalize(Vector2.Zero) * -1.1f, 110, default, 0.9f);
+						dust.noGravity = true;
+					}
+				}
+			}
 			if (HuntersSigil && rangedProjectile)
 			{
 				bool hadMark = target.HasBuff(ModContent.BuffType<HuntMarkBuff>());
@@ -321,6 +457,23 @@ namespace Veilward.Content.Items.Accessories
 					}
 				}
 			}
+			if (MothqueenVeilAccessory && rangedProjectile)
+			{
+				_mothqueenVeilCounter++;
+				if (_mothqueenVeilCounter >= 5)
+				{
+					_mothqueenVeilCounter = 0;
+					int boltDamage = BestClassDamage(20f);
+					Vector2 direction = (target.Center - Player.Center).SafeNormalize(Vector2.UnitX);
+					int boltIndex = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, direction * 10f,
+						ModContent.ProjectileType<VeilPolishBolt>(), boltDamage, 1.5f, Player.whoAmI, target.whoAmI + 1);
+					if (boltIndex >= 0 && boltIndex < Main.maxProjectiles)
+					{
+						Main.projectile[boltIndex].DamageType = DamageClass.Ranged;
+						Main.projectile[boltIndex].originalDamage = boltDamage;
+					}
+				}
+			}
 			HandleHit(target, proj.DamageType, damageDone);
 		}
 
@@ -334,7 +487,7 @@ namespace Veilward.Content.Items.Accessories
 				modifiers.FinalDamage *= 0.70f;
 				_counterArmed = true;
 			}
-			if (ManaOverflowMantle && _manaShield > 0)
+			if ((ManaOverflowMantle || ArmorSetResonance) && _manaShield > 0)
 			{
 				// Resonance school: overflow mana shield absorbs up to 30% of the hit and spends 8 shield on hit.
 				float reduction = Math.Min(ManaShieldMaxReduction, _manaShield * 0.01f);
@@ -377,9 +530,9 @@ namespace Veilward.Content.Items.Accessories
 					}
 				}
 			}
-			if (_shieldArmed && ManaOverflowMantle && _manaShield > 0)
+			if (_shieldArmed && (ManaOverflowMantle || ArmorSetResonance) && _manaShield > 0)
 			{
-				bool fullShield = _manaShield >= ManaShieldCap;
+				bool fullShield = ManaOverflowMantle && _manaShield >= ManaShieldCap;
 				_manaShield = Math.Max(0, _manaShield - ManaShieldHitCost);
 				_manaShieldTimer = 45;
 				if (Player.whoAmI == Main.myPlayer)
@@ -423,7 +576,8 @@ namespace Veilward.Content.Items.Accessories
 
 		private void UpdateManaOverflowShield()
 		{
-			if (!ManaOverflowMantle || Player.dead)
+			int maxShield = ManaOverflowMantle ? ManaShieldCap : (ArmorSetResonance ? ResonanceArmorShieldCap : 0);
+			if (maxShield <= 0 || Player.dead)
 			{
 				if (_manaShield > 0)
 				{
@@ -431,15 +585,15 @@ namespace Veilward.Content.Items.Accessories
 				}
 				return;
 			}
-			if (Player.statMana >= Player.statManaMax2 && _manaShield < ManaShieldCap)
+			if (Player.statMana >= Player.statManaMax2 && _manaShield < maxShield)
 			{
 				if (_manaShieldTimer <= 0)
 				{
-					_manaShield = Math.Min(ManaShieldCap, _manaShield + ManaShieldPerPulse);
+					_manaShield = Math.Min(maxShield, _manaShield + ManaShieldPerPulse);
 					_manaShieldTimer = ManaShieldPulseTicks;
 					if (Player.whoAmI == Main.myPlayer)
 					{
-						if (_manaShield >= ManaShieldCap)
+						if (_manaShield >= maxShield)
 						{
 							SoundEngine.PlaySound(SoundID.Item4, Player.Center);
 						}
@@ -526,6 +680,25 @@ namespace Veilward.Content.Items.Accessories
 		{
 			bool meleeOrRanged = damageClass == DamageClass.Melee || damageClass == DamageClass.Ranged;
 			int procDamage = BestClassDamage(18f);
+
+			if (StarspindleFocusAccessory && damageClass == DamageClass.Magic)
+			{
+				_starFocusCounter++;
+				if (_starFocusCounter >= 6)
+				{
+					_starFocusCounter = 0;
+					Player.statMana = Math.Min(Player.statManaMax2, Player.statMana + 10);
+					int boltDamage = BestClassDamage(18f);
+					Vector2 direction = (target.Center - Player.Center).SafeNormalize(Vector2.UnitX);
+					int boltIndex = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, direction * 9f,
+						ModContent.ProjectileType<VeilPolishBolt>(), boltDamage, 1f, Player.whoAmI, target.whoAmI + 1);
+					if (boltIndex >= 0 && boltIndex < Main.maxProjectiles)
+					{
+						Main.projectile[boltIndex].DamageType = DamageClass.Magic;
+						Main.projectile[boltIndex].originalDamage = boltDamage;
+					}
+				}
+			}
 
 			if (NeedlefangPendant && meleeOrRanged)
 			{

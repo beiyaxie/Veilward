@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Terraria;
 using Terraria.ModLoader;
 
 namespace Veilward.Systems.Progression
@@ -32,6 +33,7 @@ namespace Veilward.Systems.Progression
 			["ColossusCarapace"] = Guard,
 			["StitchboundBuckler"] = Guard,
 			["LoomguardCounter"] = Guard,
+			["SpoolstoneGuard"] = Guard,
 
 			// Ranged · Needlewing Hunt: mobile crit and marks.
 			["NeedlefangMask"] = Hunt,
@@ -49,6 +51,7 @@ namespace Veilward.Systems.Progression
 			["MatriarchPlume"] = Hunt,
 			["SilkstepDraught"] = Hunt,
 			["HuntersSigil"] = Hunt,
+			["MothqueenVeil"] = Hunt,
 
 			// Magic · Starweave Resonance: mana loop and echo bursts.
 			["GossamerHood"] = Resonance,
@@ -104,6 +107,67 @@ namespace Veilward.Systems.Progression
 				return Command;
 			}
 			return null;
+		}
+
+		// ---- 9AE/9AF armor set mechanical bonuses (armor pieces keep their existing stats; full sets grant a school verb) ----
+		private static readonly string[][] GuardSets =
+		{
+			new[] { "LoomwardenHelm", "LoomwardenBreastplate", "LoomwardenGreaves" },
+			new[] { "HeraldHelm", "HeraldBreastplate", "HeraldGreaves" },
+			new[] { "AscendantHelm", "AscendantBreastplate", "AscendantGreaves" }
+		};
+
+		private static readonly string[][] HuntSets =
+		{
+			new[] { "NeedlefangMask", "NeedlefangBreastplate", "NeedlefangGreaves" },
+			new[] { "SpindleWraithHood", "SpindleWraithBreastplate", "SpindleWraithGreaves" },
+			new[] { "MothqueenVisor", "MothqueenBreastplate", "MothqueenGreaves" }
+		};
+
+		private static readonly string[][] ResonanceSets =
+		{
+			new[] { "GossamerHood", "GossamerRobe", "GossamerLeggings" },
+			new[] { "FrayedMask", "FrayedRobe", "FrayedLeggings" },
+			new[] { "StarweaveHood", "StarweaveRobe", "StarweaveLeggings" }
+		};
+
+		private static readonly string[][] CommandSets =
+		{
+			new[] { "GossamerCowl", "GossamerRobe", "GossamerLeggings" },
+			new[] { "FrayedCirclet", "FrayedRobe", "FrayedLeggings" },
+			new[] { "MothqueenCowl", "MothqueenBreastplate", "MothqueenGreaves" },
+			new[] { "UnravelerHood", "UnravelerRobe", "UnravelerLeggings" }
+		};
+
+		public static bool HasGuardSet(Player player) => HasAnySet(player, GuardSets);
+		public static bool HasHuntSet(Player player) => HasAnySet(player, HuntSets);
+		public static bool HasResonanceSet(Player player) => HasAnySet(player, ResonanceSets);
+		public static bool HasCommandSet(Player player) => HasAnySet(player, CommandSets);
+
+		private static bool HasAnySet(Player player, string[][] sets)
+		{
+			if (player == null)
+			{
+				return false;
+			}
+			foreach (string[] set in sets)
+			{
+				bool all = true;
+				for (int i = 0; i < 3; i++)
+				{
+					Item piece = player.armor[i];
+					if (piece == null || piece.IsAir || piece.ModItem == null || piece.ModItem.Name != set[i])
+					{
+						all = false;
+						break;
+					}
+				}
+				if (all)
+				{
+					return true;
+				}
+			}
+			return false;
 		}
 	}
 }

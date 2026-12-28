@@ -151,7 +151,7 @@ Items: {
 
 	TensionWire: {
 		DisplayName: 张力丝
-		Tooltip: 可回旋的丝线武器，去程与回程都会伤害敌人。
+		Tooltip: 可回旋的丝线武器，去程与回程都会伤害敌人。右键引爆所有已布置的张力丝，造成范围回响伤害（3 秒冷却）。
 	}
 
 	NeedlefangPendant: {
@@ -237,12 +237,12 @@ Items: {
 
 	SpindleVolley: {
 		DisplayName: 纺锤连射
-		Tooltip: 扇形连发五枚纺锤。
+		Tooltip: 扇形连发五枚纺锤。右键改为发射 3 枚更集中的穿透纺锤，单发伤害 +25%（短冷却）。
 	}
 
 	WardensWarp: {
 		DisplayName: 守望经线
-		Tooltip: 折跃射线飞行途中分裂成 2 枚追踪折跃弹。
+		Tooltip: 折跃射线飞行途中分裂成 2 枚追踪折跃弹。右键引爆所有已发射的折跃射线，造成范围回响伤害（4 秒冷却）。
 	}
 
 	LoomSentinelStaff: {
@@ -1266,7 +1266,7 @@ Items: {
 
 	SpoolstoneGuard: {
 		DisplayName: 线轴石护符
-		Tooltip: 防御 +4，受到的伤害降低 3%。
+		Tooltip: 防御 +4，受到的伤害降低 3%。静止 1 秒后额外获得 6 防御与击退免疫，移动后失效。
 	}
 
 	FrayedCrystalRing: {
@@ -1286,7 +1286,7 @@ Items: {
 
 	ChoirHarmonic: {
 		DisplayName: 唱诗共鸣
-		Tooltip: 召唤伤害 +8%，召唤栏 +1，最大魔力 +20。
+		Tooltip: 召唤伤害 +8%，召唤栏 +1，最大魔力 +20。每第 5 次召唤物命中在目标处释放一次和声回响（基础 18 召唤伤害）。
 	}
 
 	ColossusBelt: {
@@ -1306,12 +1306,12 @@ Items: {
 
 	MothqueenVeil: {
 		DisplayName: 蛾后帷幕
-		Tooltip: 远程与召唤伤害 +10%，移动速度 +6%。
+		Tooltip: 远程与召唤伤害 +10%，移动速度 +6%。远程或召唤命中每 5 次追加 1 枚追踪蛾弹（基础 20 伤害）。
 	}
 
 	StarspindleFocus: {
 		DisplayName: 星纺聚焦
-		Tooltip: 魔法伤害 +10%，魔法暴击率 +6%，魔力消耗降低 8%。
+		Tooltip: 魔法伤害 +10%，魔法暴击率 +6%，魔力消耗降低 8%。每第 6 次魔法命中回复 10 魔力并追加 1 枚星弹（基础 18 魔法伤害）。
 	}
 
 	OracleSight: {
@@ -1806,7 +1806,7 @@ Projectiles: {
 	VeilPolishNeedle.DisplayName: 针晶弹
 	VeilPolishEchoBurst.DisplayName: 回响爆裂
 	VeilPolishCrescent.DisplayName: 月牙剑气
-	// TapestryClosingField.DisplayName: Tapestry Closing Field
+	TapestryClosingField.DisplayName: 收拢织幕
 }
 
 NPCs: {
@@ -2153,6 +2153,36 @@ Tiles: {
 
 	TapestryBloom.MapEntry: 命织花
 	GreatLoomPillar.MapEntry: 大织机守卫柱
+
+	SilkstormWreckTile: {
+		MapEntry: 丝暴残骸
+		Interact: 丝暴残骸仍缠绕着发光的丝线——这是那次丝暴留下的永久印记。
+	}
+
+	TideRiftTile: {
+		MapEntry: 潮汐裂痕
+		Interact: 潮汐裂痕仍在泛着蓝光，潮声回荡不止。
+	}
+
+	LoomEmberPillarTile: {
+		MapEntry: 织机余烬柱
+		Interact: 织机余烬在风中明灭，记录着那次震荡。
+	}
+
+	GossamerShiftRelic: {
+		MapEntry: 游丝织幕残碑
+		Interact: 游丝原的织幕残碑——靛色天光下的永久地标。
+	}
+
+	DepthsShiftRelic: {
+		MapEntry: 深境织纹晶碑
+		Interact: 散织深境裂缝旁的织纹晶碑——裂缝的光芒从未熄灭。
+	}
+
+	TapestryShiftRelic: {
+		MapEntry: 天幕织机裂纹碑
+		Interact: 命织天幕的织机裂纹碑——星辉与织机余烬在此交汇。
+	}
 }
 
 Biomes: {
@@ -2366,7 +2396,7 @@ Guide: {
 		P4: 准备｜流派：星织共鸣或针翼游猎｜装备：守幕/针牙套强化 + 散线射线/断线之手｜药水：蛾光药剂、丝步药剂、织机狂怒药剂｜饰品：散线指环｜注意：30% 后追踪与弹幕变密；击败后游丝原世界会改变，留意进入提示。
 		Hardmode: 准备｜流派：按主修流派转型（推荐先做散线套）｜装备：击败血肉墙后准备守幕/散线过渡套｜药水：治疗、挖掘、照明药水，若已获得可带事件专注药剂｜饰品：巨像甲壳｜注意：困难模式后前往散织深境收集新矿，H5 后深处敌人会略微强化。
 		H1: 准备｜流派：针翼游猎或织幕守卫｜装备：纺锤幽影套或守幕套 + 幽影纺锤刃/幽影弓｜药水：缝线补剂、织机狂怒药剂｜饰品：幽影之缚、针翼主母翎羽｜注意：保持移动；30% 停顿结束会立刻进入更密弹幕，别停在原地。
-		H2: 准备｜流派：星织共鸣或针翼游猎｜装备：散线套或纺锤幽影套 + 清群与单体各一把｜药水：星寻药剂、棱彩魔力补剂｜饰品：线轴腰带｜注意：50% 后分裂出第二条蛇身并分别攻击，击杀分裂体可重创本体 20% 生命；30% 后蛇形弹波提速。
+		H2: 准备｜流派：星织共鸣或针翼游猎｜装备：散线套或纺锤幽影套 + 清群与单体各一把｜药水：星寻药剂、棱镜魔力补剂｜饰品：线轴腰带｜注意：50% 后分裂出第二条蛇身，两条蛇共享同一血量池并分别攻击；30% 后会释放交叉蛇弹（中央横向安全道）。
 		H3: 准备｜流派：星织共鸣或蛾群织令｜装备：散线套成型 + 追踪/清群武器｜药水：织机狂怒药剂、事件专注药剂（事件/试炼增伤）｜饰品：散线唱诗班铃、档案员透镜｜注意：利用阶段停顿回蓝回血；30% 后攻击频率更高。
 		H4: 准备｜流派：织幕守卫｜装备：散线套或更高 + 高穿透/清群武器｜药水：缝线补剂、绝境回响药剂（H3 后记线人出售/合成）｜饰品：巨像甲壳、缚线圆盾｜注意：冲撞前摇明显，30% 后高频冲撞，保留保命效果。
 		H5: 准备｜流派：针翼游猎或星织共鸣｜装备：先驱套或散线套 + 清群与单体齐备｜药水：缝线补剂、绝境回响药剂、事件专注药剂｜饰品：先驱封印、缚线圆盾｜注意：潮汐裂隙（H5 专属招）从四面合围，潮墙间距约 112px，提前找缝或穿出；30% 后更快。

@@ -550,3 +550,30 @@ TileID.Sets.Ore[Type] = true;
 ### 20.6 工具提示、引导与数据
 - 四件 9AD 配饰 Tooltip、H2/PM5/PM7 准备行与新增 `BossMechanics` / `DeathMessages` / `WorldShift.*Marker` / 3 个 Buff / 2 个 NPC 名称均同步中英文；新增 `SpoolwyrmTwin.png`、`EchoMirage.png`、`TapestryClosingField.png` 与 3 张 Buff 图标；
 - QA：572 内容类 / 1247 本地化键 / 657 PNG / 330 物品；`docs/25` 仅追加 1.15 的 10 条未勾选复测项（既有 185 勾选与 1.11–1.14 未勾选全部保留）。
+
+---
+
+## 21. 追加优化（9AG：Boss 完整分层、流派深度、真实世界地标与第二操作）
+
+### 21.1 Boss 终盘分层与可学习性
+- **循环预告**：`BossSpectacleGlobalNPC.PatternTelegraphTicks = 30`；`DrawPatternTelegraph` 在补弹前 0.5 秒播放 `SoundID.Item8` 并按模式生成形状尘粒（螺旋环围绕 Boss、追踪扇朝目标成锥、蛇波波浪线、地雷在目标四周成点）；
+- **10 个新增终盘专属招**：`ExecuteFinaleSignature` 为剩余 10 个 Boss 提供独立几何（P2 针雨十字、P4 断线牢笼、H1 幽影钳击、H2 双牙夹击、H3 不谐和环、H4 震击雷环、PM2 蛾翼风暴、PM3 星轨风车、PM5 回声三叠、PM6 未织裁决）；`HasSignature` 与 `HasFinaleSignature` 分工：后者只在 30% 后激活，转场结束由 `FirePhaseOpening` 进入 1.1 秒预警并保证释放；
+- **H2 真正共享血量**：`BossRuleGlobalNPC.OnHitByItem/OnHitByProjectile` 通过 `TransferSplitDamage` 用 `SimpleStrikeNPC(..., ignoreArmor: true)` 把分裂体所受伤害转给本体，`PostAI` 每 tick 同步血量与消隐；`SpoolwyrmTwin` 移除 20% 击杀重创逻辑；
+- **PM7 清晰说明**：`BossRuleGlobalNPC` 追加 `UnravelerClosingClarity` 提示，明确 PM7 30% 后不加速；`GetFinaleAttackIntervalMultiplier(16)` / `GetFinaleSignatureCooldownMultiplier(16)` 保持 1.0。
+
+### 21.2 流派构筑深度
+- **武器定位注册表**：新增 `Systems/Progression/VeilwardWeaponRoles.cs`，明确映射 + DamageClass 兜底；`WeaponRoleGlobalItem` 只负责渲染；
+- **流派护甲 3 件套效果**：`VeilwardSchools` 新增 `HasGuardSet/HasHuntSet/HasResonanceSet/HasCommandSet`；`AccessoryPolishPlayer` 实现守卫自动破绽（12s）、游猎自动标记（8s/4s）、共鸣自动护盾（20 上限，披肩 40 + 免费回响）、织令 +1 召唤栏；`SchoolIdentityGlobalItem` 为护甲基追加 `SetBonus` 行；
+- **9C 代表配饰机制升级**：`SpoolstoneGuard`（静止 60 tick 获得 +6 防御/击退免疫）、`ChoirHarmonic`（每 5 次召唤命中回响）、`MothqueenVeil`（每 5 次远程/召唤命中追踪蛾弹）、`StarspindleFocus`（每 6 次魔法命中回 10 魔力 + 星弹）；对应 `AccessoryPolishPlayer` 字段与计数器，Tooltip 同步；
+- **武器右键第二操作**：`WeaponSecondaryPlayer` 管理冷却；`TensionWire` 右键引爆已布置丝线（3s，0.90 倍回响爆裂）、`WardensWarp` 右键引爆飞行折跃射线（4s，0.85 倍）、`SpindleVolley` 右键 3 发集中穿透集束（+25% 伤害、穿透 3、45 tick 冷却）；均通过 `AltFunctionUse`/`CanUseItem`/`UseItem`/`Shoot` 实现；无可引爆目标时不触发也不消耗冷却。
+
+### 21.3 真实世界地标与旧存档迁移
+- 新增 `Content/Tiles/EventMarkerTiles.cs`：抽象 `VeilwardRelicTile : ModTile`（1×1、锚定实心地面、发光、地图条目、不可破坏、不可爆炸、无掉落、右键显示本地化说明并播放音效/尘粒）与 6 个派生地块：三事件地标 `SilkstormWreckTile`/`TideRiftTile`/`LoomEmberPillarTile`，三世界状态地标 `GossamerShiftRelic`/`DepthsShiftRelic`/`TapestryShiftRelic`；
+- 新增 `Systems/Events/EventWorldMarkers.cs`：`TryPlaceNear` 按列向外/向下搜索可放置的实地并 `WorldGen.PlaceTile` + `NetMessage.SendTileSquare`；`MarkerExistsNear` 供迁移查重；
+- `VeilwardWorld` 增加 `GossamerRelicPlaced/DepthsRelicPlaced/TapestryRelicPlaced` 存档与网络位（1048576/2097152/4194304）；
+- 三事件首通先 `TryPlaceNear` 再 `MarkXCleared(placedX, placedY)`；`WorldShiftSystem.EnsureWorldMarkersServerSide` 在服务端/单机补建旧存档缺失地标（按坐标附近或玩家附近放置并更新坐标）与 P4/H5/PM3 首次进群落生成永久残碑/晶碑/裂纹碑；`PostUpdateEverything` 早期仅 `Main.gameMenu` 返回，使服务端也能执行迁移；
+- P4/H5/PM3 光效加强：增加随机 `Lighting.AddLight` 与更密尘粒/裂纹线条。
+
+### 21.4 文档与数据
+- 修复 `docs/24` 物品总数 326→330；新增 1.16 未勾选复测项 10 条；`docs/28` 追加 9AG 玩家时刻；`docs/29` 追加落地说明；
+- QA：572 内容类 / 1260 本地化键 / 663 PNG / 330 物品（新增 6 张地标 PNG、11 个地标/套装等本地化键）；构建 0 错 0 警。

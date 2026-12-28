@@ -34,6 +34,12 @@ namespace Veilward.Systems.Events
 		private bool _markerHintSilkstorm;
 		private bool _markerHintTide;
 		private bool _markerHintLoomquake;
+		private bool _checkedSilkMarker;
+		private bool _checkedTideMarker;
+		private bool _checkedLoomMarker;
+		private bool _checkedGossamerRelic;
+		private bool _checkedDepthsRelic;
+		private bool _checkedTapestryRelic;
 
 		public override void OnWorldUnload()
 		{
@@ -48,6 +54,12 @@ namespace Veilward.Systems.Events
 			_markerHintSilkstorm = false;
 			_markerHintTide = false;
 			_markerHintLoomquake = false;
+			_checkedSilkMarker = false;
+			_checkedTideMarker = false;
+			_checkedLoomMarker = false;
+			_checkedGossamerRelic = false;
+			_checkedDepthsRelic = false;
+			_checkedTapestryRelic = false;
 		}
 
 		public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
@@ -92,7 +104,21 @@ namespace Veilward.Systems.Events
 
 		public override void PostUpdateEverything()
 		{
-			if (Main.gameMenu || Main.dedServ || Main.netMode == NetmodeID.Server)
+			if (Main.gameMenu)
+			{
+				return;
+			}
+			VeilwardServerConfig config = ModContent.GetInstance<VeilwardServerConfig>();
+			if (!config.EnableWorldStateChanges)
+			{
+				return;
+			}
+			VeilwardWorld world = ModContent.GetInstance<VeilwardWorld>();
+			if (Main.netMode != NetmodeID.MultiplayerClient)
+			{
+				EnsureWorldMarkersServerSide(world, config);
+			}
+			if (Main.dedServ || Main.netMode == NetmodeID.Server)
 			{
 				return;
 			}
@@ -101,13 +127,6 @@ namespace Veilward.Systems.Events
 			{
 				return;
 			}
-
-			VeilwardServerConfig config = ModContent.GetInstance<VeilwardServerConfig>();
-			if (!config.EnableWorldStateChanges)
-			{
-				return;
-			}
-			VeilwardWorld world = ModContent.GetInstance<VeilwardWorld>();
 			UpdateEventMarkers(player, world);
 
 			if (!_hintGossamerShown && world.DownedUnravelingHand && player.InModBiome<GossamerReachBiome>())
@@ -127,25 +146,27 @@ namespace Veilward.Systems.Events
 			}
 
 			_ambientTimer++;
-			if (_ambientTimer % 7 == 0)
+			if (_ambientTimer % 5 == 0)
 			{
 				if (world.DownedUnravelingHand && player.InModBiome<GossamerReachBiome>())
 				{
 					Vector2 position = player.Center + Main.rand.NextVector2Circular(580f, 380f);
 					Vector2 drift = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(0.2f, 0.8f));
-					Dust dust = Dust.NewDustPerfect(position, Main.rand.NextBool(2) ? DustID.GemAmethyst : DustID.GemDiamond, drift, 120, default, 1.0f);
+					Dust dust = Dust.NewDustPerfect(position, Main.rand.NextBool(2) ? DustID.GemAmethyst : DustID.GemDiamond, drift, 120, default, 1.05f);
 					dust.noGravity = true;
+					Lighting.AddLight(position, 0.26f, 0.16f, 0.38f);
 				}
 				if (world.DownedUnravelingHerald && player.InModBiome<UnwovenDepthsBiome>())
 				{
 					// Crack glints: a short bright streak that fades in place visually suggests veins of light.
 					Vector2 glint = player.Center + Main.rand.NextVector2Circular(520f, 340f);
 					Vector2 streak = Main.rand.NextVector2Unit() * Main.rand.NextFloat(0.8f, 1.6f);
-					for (int i = 0; i < 3; i++)
+					for (int i = 0; i < 4; i++)
 					{
-						Dust dust = Dust.NewDustPerfect(glint + streak * (i * 7f), i == 0 ? DustID.PurpleTorch : DustID.GemAmethyst, streak * 0.4f, 110, default, 1.0f - i * 0.15f);
+						Dust dust = Dust.NewDustPerfect(glint + streak * (i * 7f), i == 0 ? DustID.PurpleTorch : DustID.GemAmethyst, streak * 0.45f, 110, default, 1.05f - i * 0.12f);
 						dust.noGravity = true;
 					}
+					Lighting.AddLight(glint, 0.42f, 0.12f, 0.30f);
 				}
 				if (config.EnableEventAftermath && world.UnravelingTideCleared && player.InModBiome<UnwovenDepthsBiome>())
 				{
@@ -160,12 +181,13 @@ namespace Veilward.Systems.Events
 					// Loom cracks: short radial streaks around the player's view.
 					Vector2 crack = player.Center + Main.rand.NextVector2Circular(640f, 400f);
 					float crackAngle = Main.rand.NextFloat(MathHelper.TwoPi);
-					for (int i = 0; i < 4; i++)
+					for (int i = 0; i < 5; i++)
 					{
 						Vector2 offset = (crackAngle + i * 0.35f).ToRotationVector2() * (i * 5f);
-						Dust dust = Dust.NewDustPerfect(crack + offset, Main.rand.NextBool(2) ? DustID.GemSapphire : DustID.GemDiamond, offset.SafeNormalize(Vector2.Zero) * 0.35f, 100, default, 0.95f);
+						Dust dust = Dust.NewDustPerfect(crack + offset, Main.rand.NextBool(2) ? DustID.GemSapphire : DustID.GemDiamond, offset.SafeNormalize(Vector2.Zero) * 0.4f, 100, default, 1.0f);
 						dust.noGravity = true;
 					}
+					Lighting.AddLight(crack, 0.18f, 0.28f, 0.42f);
 				}
 				if (config.EnableEventAftermath && world.LoomquakeCleared && player.InModBiome<TapestryBiome>())
 				{
@@ -222,6 +244,157 @@ namespace Veilward.Systems.Events
 				Dust dust = Dust.NewDustPerfect(position, dustType, spokeAngle.ToRotationVector2().RotatedBy(MathHelper.PiOver2) * 0.9f, 110, default, tier <= 0 ? 0.9f : 1.05f);
 				dust.noGravity = true;
 			}
+		}
+
+		private void EnsureWorldMarkersServerSide(VeilwardWorld world, VeilwardServerConfig config)
+		{
+			if (world.SilkstormCleared && !_checkedSilkMarker)
+			{
+				EnsureEventMarkerTile(world, EventMarkerKind.Silkstorm, ref _checkedSilkMarker);
+			}
+			if (world.UnravelingTideCleared && !_checkedTideMarker)
+			{
+				EnsureEventMarkerTile(world, EventMarkerKind.Tide, ref _checkedTideMarker);
+			}
+			if (world.LoomquakeCleared && !_checkedLoomMarker)
+			{
+				EnsureEventMarkerTile(world, EventMarkerKind.Loomquake, ref _checkedLoomMarker);
+			}
+			if (config.EnableWorldStateChanges)
+			{
+				if (world.DownedUnravelingHand && !world.GossamerRelicPlaced && !_checkedGossamerRelic)
+				{
+					EnsureShiftRelic(world, EventMarkerKind.GossamerShift, ref _checkedGossamerRelic);
+				}
+				if (world.DownedUnravelingHerald && !world.DepthsRelicPlaced && !_checkedDepthsRelic)
+				{
+					EnsureShiftRelic(world, EventMarkerKind.DepthsShift, ref _checkedDepthsRelic);
+				}
+				if (world.DownedSpindleOfStars && !world.TapestryRelicPlaced && !_checkedTapestryRelic)
+				{
+					EnsureShiftRelic(world, EventMarkerKind.TapestryShift, ref _checkedTapestryRelic);
+				}
+			}
+		}
+
+		private void EnsureEventMarkerTile(VeilwardWorld world, EventMarkerKind kind, ref bool checkedFlag)
+		{
+			int markerX;
+			int markerY;
+			if (kind == EventMarkerKind.Silkstorm)
+			{
+				markerX = world.SilkstormMarkerX;
+				markerY = world.SilkstormMarkerY;
+			}
+			else if (kind == EventMarkerKind.Tide)
+			{
+				markerX = world.TideMarkerX;
+				markerY = world.TideMarkerY;
+			}
+			else
+			{
+				markerX = world.LoomquakeMarkerX;
+				markerY = world.LoomquakeMarkerY;
+			}
+
+			if (markerX > 0 && markerY > 0)
+			{
+				if (EventWorldMarkers.MarkerExistsNear(kind, markerX, markerY, 16))
+				{
+					checkedFlag = true;
+					return;
+				}
+				if (EventWorldMarkers.TryPlaceNear(kind, markerX, markerY, out int placedX, out int placedY))
+				{
+					UpdateEventMarkerPosition(world, kind, placedX, placedY);
+					checkedFlag = true;
+					return;
+				}
+			}
+
+			Player anchor = FindAnchorPlayer(kind);
+			if (anchor != null)
+			{
+				int tx = (int)(anchor.Center.X / 16f);
+				int ty = (int)(anchor.Center.Y / 16f);
+				if (EventWorldMarkers.TryPlaceNear(kind, tx, ty, out int placedX, out int placedY, 18, 90))
+				{
+					UpdateEventMarkerPosition(world, kind, placedX, placedY);
+				}
+				checkedFlag = true;
+			}
+		}
+
+		private void EnsureShiftRelic(VeilwardWorld world, EventMarkerKind kind, ref bool checkedFlag)
+		{
+			Player anchor = FindAnchorPlayer(kind);
+			if (anchor == null)
+			{
+				return;
+			}
+			int tx = (int)(anchor.Center.X / 16f);
+			int ty = (int)(anchor.Center.Y / 16f);
+			if (EventWorldMarkers.TryPlaceNear(kind, tx, ty, out _, out _, 16, 80))
+			{
+				if (kind == EventMarkerKind.GossamerShift)
+				{
+					world.MarkGossamerRelicPlaced();
+				}
+				else if (kind == EventMarkerKind.DepthsShift)
+				{
+					world.MarkDepthsRelicPlaced();
+				}
+				else
+				{
+					world.MarkTapestryRelicPlaced();
+				}
+			}
+			checkedFlag = true;
+		}
+
+		private static void UpdateEventMarkerPosition(VeilwardWorld world, EventMarkerKind kind, int x, int y)
+		{
+			if (kind == EventMarkerKind.Silkstorm)
+			{
+				world.MarkSilkstormCleared(x, y);
+			}
+			else if (kind == EventMarkerKind.Tide)
+			{
+				world.MarkUnravelingTideCleared(x, y);
+			}
+			else
+			{
+				world.MarkLoomquakeCleared(x, y);
+			}
+		}
+
+		private static Player FindAnchorPlayer(EventMarkerKind kind)
+		{
+			Player fallback = null;
+			for (int i = 0; i < Main.maxPlayers; i++)
+			{
+				Player player = Main.player[i];
+				if (player == null || !player.active || player.dead)
+				{
+					continue;
+				}
+				if (fallback == null)
+				{
+					fallback = player;
+				}
+				bool inBiome = kind switch
+				{
+					EventMarkerKind.Silkstorm or EventMarkerKind.GossamerShift => player.InModBiome<GossamerReachBiome>(),
+					EventMarkerKind.Tide or EventMarkerKind.DepthsShift => player.InModBiome<UnwovenDepthsBiome>(),
+					EventMarkerKind.Loomquake or EventMarkerKind.TapestryShift => player.InModBiome<TapestryBiome>(),
+					_ => false
+				};
+				if (inBiome)
+				{
+					return player;
+				}
+			}
+			return fallback;
 		}
 
 		private void UpdateEventMarkers(Player player, VeilwardWorld world)

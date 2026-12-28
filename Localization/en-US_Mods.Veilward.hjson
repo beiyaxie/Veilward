@@ -151,7 +151,7 @@ Items: {
 
 	TensionWire: {
 		DisplayName: Tension Wire
-		Tooltip: A returning melee wire that strikes enemies on the way out and back.
+		Tooltip: A returning melee wire that strikes enemies on the way out and back. Right-click detonates all placed Tension Wires in an echoing burst (3s cooldown).
 	}
 
 	NeedlefangPendant: {
@@ -237,12 +237,12 @@ Items: {
 
 	SpindleVolley: {
 		DisplayName: Spindle Volley
-		Tooltip: Fires a fan of five spindles.
+		Tooltip: Fires a fan of five spindles. Right-click fires a tight 3-spindle piercing burst with +25% damage (short cooldown).
 	}
 
 	WardensWarp: {
 		DisplayName: Warden's Warp
-		Tooltip: Warp lances split into 2 homing bolts in flight.
+		Tooltip: Warp lances split into 2 homing bolts in flight. Right-click detonates all active warp lances in an echoing burst (4s cooldown).
 	}
 
 	LoomSentinelStaff: {
@@ -1266,7 +1266,7 @@ Items: {
 
 	SpoolstoneGuard: {
 		DisplayName: Spoolstone Guard
-		Tooltip: Increases defense by 4 and reduces damage taken by 3%.
+		Tooltip: Increases defense by 4 and reduces damage taken by 3%. Standing still for 1s grants +6 defense and knockback immunity until you move.
 	}
 
 	FrayedCrystalRing: {
@@ -1286,7 +1286,7 @@ Items: {
 
 	ChoirHarmonic: {
 		DisplayName: Choir Harmonic
-		Tooltip: Increases summon damage by 8%, grants 1 extra minion slot and increases maximum mana by 20.
+		Tooltip: Increases summon damage by 8%, grants 1 extra minion slot and increases maximum mana by 20. Every 5th minion hit releases a harmonic echo burst at the target (18 base summon damage).
 	}
 
 	ColossusBelt: {
@@ -1306,12 +1306,12 @@ Items: {
 
 	MothqueenVeil: {
 		DisplayName: Mothqueen Veil
-		Tooltip: Increases ranged and summon damage by 10% and movement speed by 6%.
+		Tooltip: Increases ranged and summon damage by 10% and movement speed by 6%. Every 5th ranged or summon hit fires an extra homing moth bolt (20 base damage).
 	}
 
 	StarspindleFocus: {
 		DisplayName: Starspindle Focus
-		Tooltip: Increases magic damage by 10%, magic critical strike chance by 6% and reduces mana cost by 8%.
+		Tooltip: Increases magic damage by 10%, magic critical strike chance by 6% and reduces mana cost by 8%. Every 6th magic hit restores 10 mana and fires an extra star bolt (18 base magic damage).
 	}
 
 	OracleSight: {
@@ -2153,6 +2153,36 @@ Tiles: {
 
 	TapestryBloom.MapEntry: Tapestry Bloom
 	GreatLoomPillar.MapEntry: Great Loom Pillar
+
+	SilkstormWreckTile: {
+		MapEntry: Silkstorm Wreck
+		Interact: The wreckage still clings to glowing silk - a permanent scar of the Silkstorm.
+	}
+
+	TideRiftTile: {
+		MapEntry: Tide Rift
+		Interact: The rift still glows blue; the sound of the tide never fades.
+	}
+
+	LoomEmberPillarTile: {
+		MapEntry: Loom Ember Pillar
+		Interact: Loom embers flicker in the wind, remembering that quake.
+	}
+
+	GossamerShiftRelic: {
+		MapEntry: Gossamer Loom Relic
+		Interact: A loom relic of Gossamer Reach - a permanent landmark under the indigo sky.
+	}
+
+	DepthsShiftRelic: {
+		MapEntry: Depths Weave Relic
+		Interact: A woven crystal stele beside the Depths cracks - their glow never went out.
+	}
+
+	TapestryShiftRelic: {
+		MapEntry: Tapestry Crack Stele
+		Interact: A loom-crack stele of The Tapestry - starlight and loom embers meet here.
+	}
 }
 
 Biomes: {
@@ -2366,7 +2396,7 @@ Guide: {
 		P4: Prep | School: Starweave Resonance or Needlewing Hunt | Gear: upgraded Loomwarden/Needlefang armor + Unraveling Ray / Hand of Severance | Potions: Mothlight Brew, Silkstep Draught, Loomrage Potion | Accessory: Unraveling Band | Note: homing and bullets get denser below 30%; after the kill Gossamer Reach changes - watch for the entry hint.
 		Hardmode: Prep | School: transition into your main school (Frayed armor first recommended) | Gear: prepare Loomwarden/Frayed bridging armor after Wall of Flesh | Potions: healing, mining and light potions plus Event Focus Tonic if available | Accessory: Colossus Carapace | Note: gather new ores in the Unwoven Depths; after H5 its enemies become slightly stronger.
 		H1: Prep | School: Needlewing Hunt or Loomguard | Gear: Spindle Wraith or Loomwarden armor + Wraith Spindleblade / Spindle Wraith Bow | Potions: Stitchwork Tonic, Loomrage Potion | Accessory: Wraiths Tension, Matriarch Plume | Note: keep moving; the pause ends straight into denser patterns below 30%, do not stand still.
-		H2: Prep | School: Starweave Resonance or Needlewing Hunt | Gear: Frayed or Spindle Wraith armor + crowd-clear and single-target weapons | Potions: Starfinder Draught, Prism Mana Tonic | Accessory: Spoolwyrm Sash | Note: at 50% a second body splits off and attacks independently; destroying it fractures 20% of the boss's max life; below 30% snake waves speed up.
+		H2: Prep | School: Starweave Resonance or Needlewing Hunt | Gear: Frayed or Spindle Wraith armor + crowd-clear and single-target weapons | Potions: Starfinder Draught, Prism Mana Tonic | Accessory: Spoolwyrm Sash | Note: at 50% a second body splits off and both bodies share one health pool while attacking independently; below 30% expect crossing snake fangs (safe central lane).
 		H3: Prep | School: Starweave Resonance or Mothswarm Command | Gear: completed Frayed armor + homing/crowd-clear weapons | Potions: Loomrage Potion, Event Focus Tonic (bonus during events/trials) | Accessory: Frayed Choir Bell, Archivist Lens | Note: use the phase pause to recover mana/life; attacks speed up below 30%.
 		H4: Prep | School: Loomguard | Gear: Frayed or better armor + high-pierce/crowd-clear weapons | Potions: Stitchwork Tonic, Last Stand Tonic (sold/crafted after H3) | Accessory: Colossus Carapace, Stitchbound Buckler | Note: charge wind-up is obvious, but below 30% charges come rapidly - keep a safety effect ready.
 		H5: Prep | School: Needlewing Hunt or Starweave Resonance | Gear: Herald or Frayed armor + both crowd-clear and single-target weapons | Potions: Stitchwork Tonic, Last Stand Tonic, Event Focus Tonic | Accessory: Heralds Seal, Stitchbound Buckler | Note: Tidal Sunder (H5 signature) closes from four sides with ~112px gaps between tide walls - find a gap or dash out early; below 30% it is faster.

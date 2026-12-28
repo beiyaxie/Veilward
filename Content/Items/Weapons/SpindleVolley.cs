@@ -29,11 +29,42 @@ namespace Veilward.Content.Items.Weapons
 			Item.value = Item.buyPrice(gold: 2);
 		}
 
+		public override bool AltFunctionUse(Player player)
+		{
+			return true;
+		}
+
+		public override bool CanUseItem(Player player)
+		{
+			if (player.altFunctionUse == 2)
+			{
+				return player.GetModPlayer<WeaponSecondaryPlayer>().SpindleVolleyBurstCooldown <= 0;
+			}
+			return true;
+		}
+
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
 			Vector2 direction = velocity.SafeNormalize(Vector2.UnitX * player.direction);
 			float baseAngle = direction.ToRotation();
 			float speed = velocity.Length();
+
+			if (player.altFunctionUse == 2)
+			{
+				// Right-click: tight 3-bolt piercing burst with +25% damage (short internal cooldown).
+				player.GetModPlayer<WeaponSecondaryPlayer>().SpindleVolleyBurstCooldown = 45;
+				int burstDamage = System.Math.Max(1, (int)(damage * 1.25f));
+				for (int i = -1; i <= 1; i++)
+				{
+					int index = Projectile.NewProjectile(source, position, (baseAngle + i * 0.05f).ToRotationVector2() * speed * 1.2f, type, burstDamage, knockback, player.whoAmI);
+					if (index >= 0 && index < Main.maxProjectiles)
+					{
+						Main.projectile[index].penetrate = 3;
+						Main.projectile[index].originalDamage = burstDamage;
+					}
+				}
+				return false;
+			}
 
 			for (int i = -2; i <= 2; i++)
 			{

@@ -30,6 +30,15 @@ namespace Veilward.Content.Items
 				OverrideColor = new Color(255, 224, 150)
 			};
 			tooltips.Add(line);
+			if (item.headSlot != -1 || item.bodySlot != -1 || item.legSlot != -1)
+			{
+				TooltipLine setLine = new TooltipLine(Mod, "VeilwardSchoolSetBonus",
+					Language.GetTextValue("Mods.Veilward.Schools." + school + ".SetBonus"))
+				{
+					OverrideColor = new Color(176, 232, 255)
+				};
+				tooltips.Add(setLine);
+			}
 		}
 	}
 }

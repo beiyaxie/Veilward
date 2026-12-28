@@ -29,6 +29,7 @@ namespace Veilward.Content.NPCs.Bosses
 		public const float FinaleAttackIntervalMultiplier = 0.80f;   // -20% attack interval below 30% HP
 		public const float FinaleSignatureCooldownMultiplier = 0.82f; // -18% signature cooldown below 30% HP
 		public const int FinaleEdgeSignalTicks = 90;
+		public const int PatternTelegraphTicks = 30;
 		public const float PhaseVisualScaleBonus = 0.06f;
 		public const float SignatureMaxLifeDamageFraction = 0.40f;
 
@@ -69,6 +70,7 @@ namespace Veilward.Content.NPCs.Bosses
 		private int _transitionAuraCounter;
 		private int _lastVisualSignatureState;
 		private int _finaleEdgeTimer;
+		private int _lastTelegraphIndex = -1;
 
 		public override GlobalNPC Clone(NPC from, NPC to)
 		{
@@ -288,10 +290,13 @@ namespace Veilward.Content.NPCs.Bosses
 					dust.noGravity = true;
 				}
 				DrawSignatureTelegraph(npc);
+				DrawPatternTelegraph(npc, phase);
 			}
 
 			bool hasSignature = HasSignature(BossSlot);
-			if (hasSignature)
+			bool hasFinaleSignature = !hasSignature && phase == 2 && HasFinaleSignature(BossSlot);
+			bool anySignature = hasSignature || hasFinaleSignature;
+			if (anySignature)
 			{
 				SignatureTimer--;
 				if (SignatureTimer <= 0)
@@ -332,7 +337,7 @@ namespace Veilward.Content.NPCs.Bosses
 				}
 			}
 
-			if (Main.netMode == NetmodeID.MultiplayerClient || (hasSignature && SignatureState != 0))
+			if (Main.netMode == NetmodeID.MultiplayerClient || (anySignature && SignatureState != 0))
 			{
 				return;
 			}
@@ -449,7 +454,7 @@ namespace Veilward.Content.NPCs.Bosses
 
 		private void FirePhaseOpening(NPC npc, int phase)
 		{
-			if (HasSignature(BossSlot))
+			if (HasSignature(BossSlot) || (phase >= 2 && HasFinaleSignature(BossSlot)))
 			{
 				// Guaranteed signature opener on every phase change, including the final 30% phase.
 				// Enter the same 1.1s wind-up state as normal casts so every signature is telegraphed
@@ -610,7 +615,7 @@ namespace Veilward.Content.NPCs.Bosses
 
 		private void DrawSignatureTelegraph(NPC npc)
 		{
-			if (!HasSignature(BossSlot))
+			if (!HasSignature(BossSlot) && !HasFinaleSignature(BossSlot))
 			{
 				_lastVisualSignatureState = 0;
 				return;
@@ -677,6 +682,263 @@ namespace Veilward.Content.NPCs.Bosses
 				case 16:
 					FireTapestryClosing(npc, target, damage, slot);
 					break;
+				default:
+					ExecuteFinaleSignature(npc, target, damage, slot);
+					break;
+			}
+		}
+
+		// 9AE/9AF finale signatures for the remaining 10 bosses: each has a unique geometry and safe lane,
+		// while reusing the shared supplemental projectile types and that boss's palette.
+		private static void ExecuteFinaleSignature(NPC npc, Player target, int damage, int slotArg)
+		{
+			int snapshot = npc.GetGlobalNPC<BossSpectacleGlobalNPC>().BossSlot;
+			int slot = snapshot;
+			switch (slot)
+			{
+				case 2: // Needlefang — Needle Cross: horizontal snake rows with a wide central lane + slow homing motes.
+				{
+					int snake = ModContent.ProjectileType<VeilSnakeBolt>();
+					int mote = ModContent.ProjectileType<VeilHomingMote>();
+					foreach (float yOffset in new float[] { -210f, -95f, 95f, 210f })
+					{
+						SpawnHostile(npc, snake, target.Center + new Vector2(-430f, yOffset), new Vector2(4.4f, 0f), damage, 0f, 0f, slotArg);
+						SpawnHostile(npc, snake, target.Center + new Vector2(430f, yOffset), new Vector2(-4.4f, 0f), damage, 0f, 0f, slotArg);
+					}
+					foreach (float angle in new float[] { -0.5f, 0.5f })
+					{
+						Vector2 direction = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX).RotatedBy(angle);
+						SpawnHostile(npc, mote, npc.Center, direction * 2.5f, damage, 0f, 0f, slotArg);
+					}
+					break;
+				}
+				case 4: // Unraveling Hand — Thread Mine Cage: cardinal mines around the player + diagonal pressure.
+				{
+					int mine = ModContent.ProjectileType<VeilThreadMine>();
+					int spiral = ModContent.ProjectileType<VeilSpiralBolt>();
+					for (int i = 0; i < 4; i++)
+					{
+						Vector2 offset = (MathHelper.PiOver4 + MathHelper.TwoPi * i / 4f).ToRotationVector2() * 185f;
+						SpawnHostile(npc, mine, target.Center + offset, Vector2.Zero, damage, 0f, 5f, slotArg);
+					}
+					Vector2 aim = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX);
+					foreach (float angle in new float[] { -0.85f, -0.3f, 0.3f, 0.85f })
+					{
+						SpawnHostile(npc, spiral, npc.Center, aim.RotatedBy(angle) * 3.3f, damage, (angle < 0 ? 1f : -1f) * 0.03f, 0f, slotArg);
+					}
+					break;
+				}
+				case 5: // Spindle Wraith — Phantom Pincer: vertical columns leave a central safe corridor.
+				{
+					int spiral = ModContent.ProjectileType<VeilSpiralBolt>();
+					int mote = ModContent.ProjectileType<VeilHomingMote>();
+					foreach (float xOffset in new float[] { -220f, -140f, 140f, 220f })
+					{
+						SpawnHostile(npc, spiral, target.Center + new Vector2(xOffset, -430f), new Vector2(0f, 4.2f), damage, (xOffset < 0 ? 1f : -1f) * 0.028f, 0f, slotArg);
+						SpawnHostile(npc, spiral, target.Center + new Vector2(xOffset, 430f), new Vector2(0f, -4.2f), damage, (xOffset < 0 ? 1f : -1f) * 0.028f, 0f, slotArg);
+					}
+					SpawnHostile(npc, mote, npc.Center, (target.Center - npc.Center).SafeNormalize(Vector2.UnitX) * 2.6f, damage, 0f, 0f, slotArg);
+					break;
+				}
+				case 6: // Spoolwyrm — Twin Fang Lanes: inward snake fangs with a narrow center corridor + spirals.
+				{
+					int snake = ModContent.ProjectileType<VeilSnakeBolt>();
+					int spiral = ModContent.ProjectileType<VeilSpiralBolt>();
+					foreach (float yOffset in new float[] { -72f, 72f })
+					{
+						SpawnHostile(npc, snake, target.Center + new Vector2(-430f, yOffset), new Vector2(4.6f, 0f), damage, 0f, 0f, slotArg);
+						SpawnHostile(npc, snake, target.Center + new Vector2(430f, yOffset), new Vector2(-4.6f, 0f), damage, 0f, 0f, slotArg);
+					}
+					for (int i = 0; i < 4; i++)
+					{
+						float angle = MathHelper.PiOver4 + MathHelper.TwoPi * i / 4f;
+						SpawnHostile(npc, spiral, npc.Center, angle.ToRotationVector2() * 3.0f, damage, (i % 2 == 0 ? 1f : -1f) * 0.03f, 0f, slotArg);
+					}
+					break;
+				}
+				case 7: // Frayed Choir — Dissonant Rings: two inward rings with rotated gaps.
+				{
+					int spiral = ModContent.ProjectileType<VeilSpiralBolt>();
+					SpawnGapRing(npc, spiral, target.Center, 330f, 12, new[] { 0, 6 }, 2.4f, damage, slotArg, 0.012f);
+					SpawnGapRing(npc, spiral, target.Center, 220f, 10, new[] { 2, 7 }, 2.0f, damage, slotArg, -0.012f);
+					break;
+				}
+				case 8: // Stitchwork Colossus — Quake Mine Ring: heavy delayed mine ring and diagonal spirals.
+				{
+					int mine = ModContent.ProjectileType<VeilThreadMine>();
+					int spiral = ModContent.ProjectileType<VeilSpiralBolt>();
+					for (int i = 0; i < 6; i++)
+					{
+						Vector2 offset = (MathHelper.TwoPi * i / 6f).ToRotationVector2() * 255f;
+						SpawnHostile(npc, mine, target.Center + offset, Vector2.Zero, damage, 0f, 4f, slotArg);
+					}
+					Vector2 aim = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX);
+					for (int i = -2; i <= 2; i++)
+					{
+						if (i == 0)
+						{
+							continue;
+						}
+						SpawnHostile(npc, spiral, npc.Center, aim.RotatedBy(i * 0.34f) * 3.1f, damage, (i % 2 == 0 ? 1f : -1f) * 0.03f, 0f, slotArg);
+					}
+					break;
+				}
+				case 11: // Mothqueen Ascendant — Mothwing Storm: three-layered wing fans with center lane + orbs.
+				{
+					int scale = ModContent.ProjectileType<MothScaleProjectile>();
+					int orb = ModContent.ProjectileType<HomingLightOrbProjectile>();
+					Vector2 aim = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX);
+					float baseAngle = aim.ToRotation();
+					foreach (float speed in new float[] { 4.3f, 5.4f, 6.6f })
+					{
+						foreach (float offset in new float[] { -0.95f, -0.72f, -0.5f, 0.5f, 0.72f, 0.95f })
+						{
+							SpawnHostile(npc, scale, npc.Center, (baseAngle + offset).ToRotationVector2() * speed, damage, 0f, 0f, slotArg);
+						}
+					}
+					foreach (float angle in new float[] { -0.45f, 0.45f })
+					{
+						SpawnHostile(npc, orb, npc.Center, (baseAngle + angle).ToRotationVector2() * 2.5f, damage, 0f, 0f, slotArg);
+					}
+					break;
+				}
+				case 12: // Spindle of Stars — Star Pinwheel: two counter-rotating six-arm spirals.
+				{
+					int spiral = ModContent.ProjectileType<VeilSpiralBolt>();
+					float baseAngle = (target.Center - npc.Center).ToRotation();
+					for (int i = 0; i < 6; i++)
+					{
+						float angle = baseAngle + MathHelper.TwoPi * i / 6f;
+						SpawnHostile(npc, spiral, npc.Center, angle.ToRotationVector2() * 3.0f, damage, 0.03f, 0f, slotArg);
+						SpawnHostile(npc, spiral, npc.Center, (angle + MathHelper.Pi / 6f).ToRotationVector2() * 3.8f, damage, -0.03f, 0f, slotArg);
+					}
+					break;
+				}
+				case 14: // Echo of the Unraveler — Echo Triad: three delayed echo mines + gapped fan.
+				{
+					int mine = ModContent.ProjectileType<VeilThreadMine>();
+					int spiral = ModContent.ProjectileType<VeilSpiralBolt>();
+					for (int i = 0; i < 3; i++)
+					{
+						Vector2 offset = (MathHelper.TwoPi * i / 3f).ToRotationVector2() * 200f;
+						SpawnHostile(npc, mine, target.Center + offset, Vector2.Zero, damage, 0f, 5f, slotArg);
+					}
+					Vector2 aim = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX);
+					foreach (float angle in new float[] { -0.9f, -0.55f, 0.55f, 0.9f })
+					{
+						SpawnHostile(npc, spiral, npc.Center, aim.RotatedBy(angle) * 3.2f, damage, (angle < 0 ? 1f : -1f) * 0.028f, 0f, slotArg);
+					}
+					break;
+				}
+				case 15: // Unwoven King — Unwoven Verdict: side beams with a central lane + gapped spiral ring.
+				{
+					int beam = ModContent.ProjectileType<HeraldBeamProjectile>();
+					int spiral = ModContent.ProjectileType<VeilSpiralBolt>();
+					foreach (float yOffset in new float[] { -150f, 150f })
+					{
+						SpawnHostile(npc, beam, target.Center + new Vector2(-480f, yOffset), new Vector2(9f, 0f), damage, 0f, 0f, slotArg);
+						SpawnHostile(npc, beam, target.Center + new Vector2(480f, yOffset), new Vector2(-9f, 0f), damage, 0f, 0f, slotArg);
+					}
+					SpawnGapRing(npc, spiral, target.Center, 290f, 12, new[] { 3, 9 }, 2.3f, damage, slotArg, 0.02f);
+					break;
+				}
+			}
+		}
+
+		private static void SpawnGapRing(NPC npc, int type, Vector2 center, float radius, int count, int[] skipIndices, float speed, int damage, int slotArg, float spin)
+		{
+			for (int i = 0; i < count; i++)
+			{
+				if (System.Array.IndexOf(skipIndices, i) >= 0)
+				{
+					continue;
+				}
+				float angle = MathHelper.TwoPi * i / count;
+				Vector2 direction = angle.ToRotationVector2();
+				SpawnHostile(npc, type, center + direction * radius, direction * -speed, damage, (i % 2 == 0 ? 1f : -1f) * spin, 0f, slotArg);
+			}
+		}
+
+		private void DrawPatternTelegraph(NPC npc, int phase)
+		{
+			if (TransitionTimer > 0 || SignatureState != 0 || PatternTimer > PatternTelegraphTicks || PatternTimer <= 0)
+			{
+				if (PatternTimer > PatternTelegraphTicks)
+				{
+					_lastTelegraphIndex = -1;
+				}
+				return;
+			}
+			int index = PatternIndex;
+			if (_lastTelegraphIndex != index)
+			{
+				_lastTelegraphIndex = index;
+				SoundEngine.PlaySound(SoundID.Item8, npc.Center);
+			}
+			if (AuraTimer % 3 != 0)
+			{
+				return;
+			}
+			int pattern = GetPatternForPhase(BossSlot, phase, index);
+			int dustType = VeilBossPalette.GetDust(BossSlot);
+			Player target = FindNearestPlayer(npc);
+			switch (pattern)
+			{
+				case 0:
+				{
+					float angle = Main.GlobalTimeWrappedHourly * 4f + AuraTimer * 0.05f;
+					for (int i = 0; i < 4; i++)
+					{
+						Vector2 offset = (angle + MathHelper.TwoPi * i / 4f).ToRotationVector2() * 86f;
+						Dust dust = Dust.NewDustPerfect(npc.Center + offset, dustType, offset.SafeNormalize(Vector2.Zero) * -1.4f, 110, default, 1.05f);
+						dust.noGravity = true;
+					}
+					break;
+				}
+				case 1:
+				{
+					if (target != null)
+					{
+						Vector2 direction = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX);
+						for (int i = -1; i <= 1; i++)
+						{
+							Vector2 position = npc.Center + direction.RotatedBy(i * 0.18f) * Main.rand.NextFloat(50f, 150f);
+							Dust dust = Dust.NewDustPerfect(position, dustType, direction * 1.5f, 110, default, 1.05f);
+							dust.noGravity = true;
+						}
+					}
+					break;
+				}
+				case 2:
+				{
+					if (target != null)
+					{
+						Vector2 direction = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX);
+						Vector2 normal = direction.RotatedBy(MathHelper.PiOver2);
+						float wave = (float)System.Math.Sin(AuraTimer * 0.5f) * 28f;
+						for (int i = 0; i < 3; i++)
+						{
+							Vector2 position = npc.Center + direction * Main.rand.NextFloat(50f, 160f) + normal * (wave + (i - 1) * 18f);
+							Dust dust = Dust.NewDustPerfect(position, dustType, direction * 1.2f, 110, default, 1.05f);
+							dust.noGravity = true;
+						}
+					}
+					break;
+				}
+				default:
+				{
+					if (target != null)
+					{
+						float baseAngle = Main.GlobalTimeWrappedHourly * 2f;
+						for (int i = 0; i < 5; i++)
+						{
+							Vector2 offset = (baseAngle + MathHelper.TwoPi * i / 5f).ToRotationVector2() * 110f;
+							Dust dust = Dust.NewDustPerfect(target.Center + offset, dustType, offset.SafeNormalize(Vector2.Zero) * -1.2f, 110, default, 1.0f);
+							dust.noGravity = true;
+						}
+					}
+					break;
+				}
 			}
 		}
 
@@ -840,6 +1102,11 @@ namespace Veilward.Content.NPCs.Bosses
 		private static bool HasSignature(int slot)
 		{
 			return slot == 1 || slot == 3 || slot == 9 || slot == 10 || slot == 13 || slot == 16;
+		}
+
+		private static bool HasFinaleSignature(int slot)
+		{
+			return slot == 2 || slot == 4 || slot == 5 || slot == 6 || slot == 7 || slot == 8 || slot == 11 || slot == 12 || slot == 14 || slot == 15;
 		}
 
 		private static int SignatureCooldown(int slot, int phase)

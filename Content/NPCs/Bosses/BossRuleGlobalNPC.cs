@@ -42,6 +42,31 @@ namespace Veilward.Content.NPCs.Bosses
 			{
 				return;
 			}
+			if (npc.type == ModContent.NPCType<SpoolwyrmTwin>())
+			{
+				// Keep the split body's health visually identical to the main pool every tick.
+				NPC main = null;
+				for (int i = 0; i < Main.maxNPCs; i++)
+				{
+					NPC candidate = Main.npc[i];
+					if (candidate != null && candidate.active && candidate.type == ModContent.NPCType<TheSpoolwyrm>() && candidate.life > 0)
+					{
+						main = candidate;
+						break;
+					}
+				}
+				if (main == null)
+				{
+					npc.active = false;
+					npc.netUpdate = true;
+				}
+				else if (npc.life != main.life)
+				{
+					npc.life = main.life;
+					npc.netUpdate = true;
+				}
+				return;
+			}
 			if (npc.type == ModContent.NPCType<TheSpoolwyrm>() && !SpoolwyrmSplitDone && npc.life <= npc.lifeMax * 0.5f)
 			{
 				SpoolwyrmSplitDone = true;
@@ -77,6 +102,53 @@ namespace Veilward.Content.NPCs.Bosses
 			ApplyEchoMirageReduction(npc, ref modifiers);
 		}
 
+		public override void OnHitByItem(NPC npc, Player player, Item item, NPC.HitInfo hit, int damageDone)
+		{
+			TransferSplitDamage(npc, hit, damageDone);
+		}
+
+		public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone)
+		{
+			TransferSplitDamage(npc, hit, damageDone);
+		}
+
+		private static void TransferSplitDamage(NPC twin, NPC.HitInfo hit, int damageDone)
+		{
+			if (Main.netMode == NetmodeID.MultiplayerClient || twin.type != ModContent.NPCType<SpoolwyrmTwin>() || damageDone <= 0)
+			{
+				return;
+			}
+			NPC main = null;
+			for (int i = 0; i < Main.maxNPCs; i++)
+			{
+				NPC candidate = Main.npc[i];
+				if (candidate != null && candidate.active && candidate.type == ModContent.NPCType<TheSpoolwyrm>() && candidate.life > 0)
+				{
+					main = candidate;
+					break;
+				}
+			}
+			if (main == null)
+			{
+				twin.active = false;
+				twin.netUpdate = true;
+				return;
+			}
+			// Shared health pool: transfer the post-defense damage to the main body, bypassing a second defense pass.
+			main.SimpleStrikeNPC(damageDone, hit.HitDirection, hit.Crit, 0f, hit.DamageType, false, 0f, true);
+			if (main.life <= 0)
+			{
+				twin.life = 0;
+				twin.active = false;
+				twin.netUpdate = true;
+			}
+			else
+			{
+				twin.life = main.life;
+				twin.netUpdate = true;
+			}
+		}
+
 		private static void ApplyEchoMirageReduction(NPC npc, ref NPC.HitModifiers modifiers)
 		{
 			if (npc.type == ModContent.NPCType<EchoOfTheUnraveler>() && AnyEchoMirageAlive())
@@ -107,8 +179,9 @@ namespace Veilward.Content.NPCs.Bosses
 			if (index >= 0 && index < Main.maxNPCs)
 			{
 				NPC twin = Main.npc[index];
-				twin.lifeMax = System.Math.Max(2000, (int)(boss.lifeMax * 0.30f));
-				twin.life = twin.lifeMax;
+				twin.lifeMax = boss.lifeMax;
+				twin.life = boss.life;
+				twin.defense = boss.defense;
 				twin.damage = System.Math.Max(1, (int)(boss.damage * 0.75f));
 				twin.netUpdate = true;
 				if (Main.netMode == NetmodeID.Server)
@@ -170,6 +243,8 @@ namespace Veilward.Content.NPCs.Bosses
 					TapestryClosingField.ShrinkDurationTicks, TapestryClosingField.StartRadius, TapestryClosingField.EndRadius);
 			}
 			Notify("Mods.Veilward.BossMechanics.UnravelerClosing", new Color(214, 170, 255));
+			// Explicit clarity: PM7 is the one boss whose final phase does NOT speed up attacks.
+			Notify("Mods.Veilward.BossMechanics.UnravelerClosingClarity", new Color(255, 224, 150));
 		}
 
 		private static Player FindPlayer(NPC npc)

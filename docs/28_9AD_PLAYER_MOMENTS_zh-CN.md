@@ -27,3 +27,10 @@
 | PM7 收拢织幕（9AE/9AF） | 30% 后：场地出现紫色尘环并慢慢向你收拢；走出环外会被拉回并持续受伤，Boss 出招速度不变，紧张感来自“站位空间越来越小” | `TapestryClosingField`、`BossRuleGlobalNPC.SpawnClosingField` |
 | 流派主动反馈（9AE/9AF） | 守卫格挡后看到 `织幕破绽` 图标、下一刀必暴；游猎击杀标记敌人刷新 `游猎势能`；共鸣满盾受击时目标处炸出回响；织令集火后召唤物攻速明显变快 3 秒 | `GuardOpeningBuff` / `HuntMomentumBuff` / `CommandersOrdersBuff`、`AccessoryPolishPlayer`、`MinionCombatHelper` |
 | 事件首通可见世界标记（9AE/9AF） | 首通丝暴/潮汐/织机震荡后回到通关位置：能看到一根持续发光的尘柱与地面光环；首次靠近弹出发现提示；读档/联机后仍在 | `VeilwardWorld` 标记坐标、`WorldShiftSystem.UpdateEventMarker` |
+| 固定循环预告（9AG） | 死几次后你会发现下一招前约 0.5 秒会出现对应尘粒形状与音效（环/锥形/蛇形/目标四周点），可以提前走位 | `BossSpectacleGlobalNPC.DrawPatternTelegraph` |
+| 10 个新增终盘专属招（9AG） | 每个主线 Boss 在 30% 转场后都会进入自己的终盘招式（如 P2 针雨十字、PM3 星轨风车、PM6 未织裁决），不再是同一套通用环形弹 | `BossSpectacleGlobalNPC.ExecuteFinaleSignature` |
+| H2 真正共享血量（9AG） | 50% 分裂后两条蛇血条完全同步：打任意一条另一条同步掉血；两条一起死且只结算一次击杀 | `BossRuleGlobalNPC.TransferSplitDamage`、`PostAI` |
+| 流派护甲套装效果（9AG） | 穿齐 3 件本流派护甲后：守卫每 12 秒自动获得必暴破绽；游猎每 8 秒自动标记；共鸣满蓝自动叠 20 护盾；织令多 1 个召唤位 | `VeilwardSchools.Has*Set`、`AccessoryPolishPlayer` |
+| 9C 配饰机制升级（9AG） | 线轴石护符静止 1 秒后防御提升并免疫击退；唱诗共鸣/蛾后帷幕/星纺聚焦每 5–6 次对应命中触发额外回响/追踪蛾弹/星弹并回蓝 | `AccessoryPolishPlayer`、`ExtendedAccessories` |
+| 武器右键第二操作（9AG） | 张力丝/守望经线右键可引爆已布置/飞行中的弹幕；纺锤连射右键变为 3 发高伤穿透集束 | `TensionWire`、`WardensWarp`、`SpindleVolley`、`WeaponSecondaryPlayer` |
+| 真实地标方块与旧存档迁移（9AG） | 首通事件与 P4/H5/PM3 后地表出现真正可右键、地图可见、发光且不可破坏的方碑；旧存档进入群落自动补建；关闭世界状态开关则不生成 | `Content/Tiles/EventMarkerTiles.cs`、`EventWorldMarkers`、`WorldShiftSystem.EnsureWorldMarkersServerSide` |
