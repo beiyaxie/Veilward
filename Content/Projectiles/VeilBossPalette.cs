@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -8,9 +9,34 @@ namespace Veilward.Content.Projectiles
 	/// <summary>
 	/// Shared boss colour palette used to tint the four generic supplemental projectile types
 	/// (spiral bolt, homing mote, serpent bolt, thread mine) per boss theme.
+	/// Slot values can carry an optional finale flag (slot + FinaleSlotOffset) so the final
+	/// 30% phase can visually deepen supplemental projectiles as a clear danger signal.
 	/// </summary>
 	public static class VeilBossPalette
 	{
+		public const int FinaleSlotOffset = 100;
+
+		public static int EncodeSlot(int slot, bool finale)
+		{
+			slot = Math.Clamp(slot, 1, 16);
+			return finale ? slot + FinaleSlotOffset : slot;
+		}
+
+		public static int DecodeSlot(int encoded)
+		{
+			if (encoded <= 0)
+			{
+				return 1;
+			}
+			int slot = encoded % FinaleSlotOffset;
+			return slot <= 0 ? 1 : Math.Clamp(slot, 1, 16);
+		}
+
+		public static bool IsFinaleEncoded(int encoded)
+		{
+			return encoded >= FinaleSlotOffset;
+		}
+
 		public static Color GetColor(int slot)
 		{
 			return slot switch
@@ -58,24 +84,25 @@ namespace Veilward.Content.Projectiles
 			};
 		}
 
+		public static Color GetColorFromEncoded(int encoded)
+		{
+			Color color = GetColor(DecodeSlot(encoded));
+			if (IsFinaleEncoded(encoded))
+			{
+				// Final-phase supplemental projectiles are visibly darker and more saturated.
+				color = new Color((int)(color.R * 0.78f), (int)(color.G * 0.78f), (int)(color.B * 0.84f));
+			}
+			return color;
+		}
+
 		public static Color GetProjectileColor(Projectile projectile)
 		{
-			int slot = (int)projectile.ai[2];
-			if (slot <= 0)
-			{
-				slot = 1;
-			}
-			return GetColor(slot);
+			return GetColorFromEncoded((int)projectile.ai[2]);
 		}
 
 		public static int GetProjectileDust(Projectile projectile)
 		{
-			int slot = (int)projectile.ai[2];
-			if (slot <= 0)
-			{
-				slot = 1;
-			}
-			return GetDust(slot);
+			return GetDust(DecodeSlot((int)projectile.ai[2]));
 		}
 	}
 }

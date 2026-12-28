@@ -1,4 +1,5 @@
 using System.IO;
+using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -35,6 +36,18 @@ namespace Veilward
 		public const byte PacketSpawnLoomguardPrime = 22;
 		public const byte PacketStartLoomquake = 23;
 		public const byte PacketStartWeftTrial = 24;
+
+		public static ModKeybind FocusCommandKeybind;
+
+		public override void Load()
+		{
+			FocusCommandKeybind = KeybindLoader.RegisterKeybind(this, "FocusCommand", Keys.G);
+		}
+
+		public override void Unload()
+		{
+			FocusCommandKeybind = null;
+		}
 
 		public override void PostSetupContent()
 		{

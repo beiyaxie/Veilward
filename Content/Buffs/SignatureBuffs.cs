@@ -22,4 +22,12 @@ namespace Veilward.Content.Buffs
 	public class EventFocusBuff : ModBuff
 	{
 	}
+
+	public class HuntMarkBuff : ModBuff
+	{
+		public override void SetStaticDefaults()
+		{
+			Main.debuff[Type] = true;
+		}
+	}
 }

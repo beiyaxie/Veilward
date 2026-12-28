@@ -1546,82 +1546,82 @@ Items: {
 
 	MothlightMatronBag: {
 		DisplayName: Mothlight Matron Bag
-		Tooltip: Right-click to open: guaranteed Mothlight Dust (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Mothlight Dust (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheNeedlefangBag: {
 		DisplayName: The Needlefang Bag
-		Tooltip: Right-click to open: guaranteed Needle Fangs (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Needle Fangs (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	LoomwardenBag: {
 		DisplayName: Loomwarden Bag
-		Tooltip: Right-click to open: guaranteed Warden's Weft (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Warden's Weft (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheUnravelingHandBag: {
 		DisplayName: The Unraveling Hand Bag
-		Tooltip: Right-click to open: guaranteed Unraveled Knot (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Unraveled Knot (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	SpindleWraithBag: {
 		DisplayName: Spindle Wraith Bag
-		Tooltip: Right-click to open: guaranteed Spindle Wraith Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Spindle Wraith Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheSpoolwyrmBag: {
 		DisplayName: The Spoolwyrm Bag
-		Tooltip: Right-click to open: guaranteed Spoolwyrm Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Spoolwyrm Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheFrayedChoirBag: {
 		DisplayName: The Frayed Choir Bag
-		Tooltip: Right-click to open: guaranteed Choir Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Choir Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	StitchworkColossusBag: {
 		DisplayName: Stitchwork Colossus Bag
-		Tooltip: Right-click to open: guaranteed Colossus Stitches (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Colossus Stitches (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheUnravelingHeraldBag: {
 		DisplayName: The Unraveling Herald Bag
-		Tooltip: Right-click to open: guaranteed Herald's Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Herald's Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	LoomguardAscendantBag: {
 		DisplayName: Loomguard Ascendant Bag
-		Tooltip: Right-click to open: guaranteed Ascendant Loomcore (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Ascendant Loomcore (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	MothqueenAscendantBag: {
 		DisplayName: Mothqueen Ascendant Bag
-		Tooltip: Right-click to open: guaranteed Mothqueen Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Mothqueen Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheSpindleOfStarsBag: {
 		DisplayName: The Spindle of Stars Bag
-		Tooltip: Right-click to open: guaranteed Star Spindle Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Star Spindle Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheFrayedOracleBag: {
 		DisplayName: The Frayed Oracle Bag
-		Tooltip: Right-click to open: guaranteed Oracle's Eyes (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Oracle's Eyes (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	EchoOfTheUnravelerBag: {
 		DisplayName: Echo of the Unraveler Bag
-		Tooltip: Right-click to open: guaranteed Echoing Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Echoing Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheUnwovenKingBag: {
 		DisplayName: The Unwoven King Bag
-		Tooltip: Right-click to open: guaranteed Unwoven Crown Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed Unwoven Crown Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheUnravelerBag: {
 		DisplayName: The Unraveler Bag
-		Tooltip: Right-click to open: guaranteed The Final Fray (Classic 6 / Expert 8), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2).
+		Tooltip: Right-click to open: guaranteed The Final Fray (Classic 6 / Expert 8), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	MothswarmElixir: {
@@ -1647,6 +1647,26 @@ Items: {
 	EventFocusTonic: {
 		DisplayName: Event Focus Tonic
 		Tooltip: For 4 minutes, during any Veilward event or Weft Trial: +8% all-class damage, +4 defense, +8% move speed.
+	}
+
+	LoomguardCounter: {
+		DisplayName: Loomguard Counterplate
+		Tooltip: +6 defense, +3% melee damage. While holding a melee weapon, every 6 seconds blocks 30% of the next hit and immediately fires a counter bolt at the attacker.
+	}
+
+	HuntersSigil: {
+		DisplayName: Hunters Sigil
+		Tooltip: +4% ranged damage, +4% ranged crit, +4% move speed. Ranged hits mark enemies for 6 seconds, increasing ranged damage they take from you by 12%; your crits on marked enemies fire an extra homing bolt (0.5s internal cooldown).
+	}
+
+	ManaOverflowMantle: {
+		DisplayName: Mana Overflow Mantle
+		Tooltip: +20 max mana, +6% magic damage. At full mana builds 5 overflow shield every 0.5s (cap 40); each point reduces damage by 1% (cap 30%) and each hit spends 8 shield.
+	}
+
+	WeaversCommandWhistle: {
+		DisplayName: Weavers Command Whistle
+		Tooltip: +6% summon damage. Equip and press Focus Command (default G) to order all minions to fire a homing volley at the enemy near the cursor (4s cooldown).
 	}
 }
 
@@ -2060,6 +2080,11 @@ Buffs: {
 		DisplayName: Event Focus
 		Description: During Veilward events or Weft Trials: +8% all-class damage, +4 defense, +8% move speed.
 	}
+
+	HuntMarkBuff: {
+		DisplayName: Hunter's Mark
+		Description: Marked by Hunters Sigil: takes 12% more ranged damage.
+	}
 }
 
 Tiles: {
@@ -2144,7 +2169,8 @@ Events: {
 		Start: Silkstorm begins over Gossamer Reach!
 		WaveStart: Silkstorm wave {0}/{1} surges in!
 		End: The silkstorm has settled.
-		FirstClearReward: First Silkstorm clear! Granted accessory Matriarch Plume and unlocked related recipes.
+		FirstClearReward: First Silkstorm clear! Granted Matriarch Plume; Silkstorm Spool drops are boosted and more night moths appear in Gossamer Reach. Next: craft Needlefang Band at an Anvil, then challenge P3 Loomwarden in the Loom Sanctum.
+		HudSummary: Unlocked: Matriarch Plume (featherfall + double jump) and boosted Silkstorm Spool drops | Next: craft Needlefang Band at an Anvil, then challenge P3 Loomwarden in the Loom Sanctum
 		AlreadyActive: A Silkstorm is already active.
 	}
 
@@ -2154,7 +2180,8 @@ Events: {
 		Start: The Unraveling Tide surges through the Unwoven Depths!
 		WaveStart: Unraveling Tide wave {0}/{1} crashes in!
 		End: The Unraveling Tide recedes...
-		FirstClearReward: First Unraveling Tide clear! Granted accessory Stitchbound Buckler and unlocked related recipes.
+		FirstClearReward: First Unraveling Tide clear! Granted Stitchbound Buckler; tidal traces and Tide-touched variants now appear in the Unwoven Depths. Next: craft Heralds Emblem at a Mythril/Orichalcum Anvil, then challenge H5 The Unraveling Herald.
+		HudSummary: Unlocked: Stitchbound Buckler, tidal traces and Tide-touched variants in the Unwoven Depths | Next: craft Heralds Emblem, then challenge H5 The Unraveling Herald in the Loom Sanctum
 		AlreadyActive: The Unraveling Tide is already active.
 	}
 
@@ -2189,7 +2216,8 @@ Events: {
 		Start: The Loomquake shakes The Tapestry!
 		WaveStart: Loomquake wave {0}/{1} begins!
 		End: The Loomquake subsides...
-		FirstClearReward: First Loomquake clear! Granted accessory Echo Core Band and unlocked related recipes.
+		FirstClearReward: First Loomquake clear! Granted Echo Core Band; The Tapestry lighting shifts and Loom Echo constructs appear more often. Next: use a Trial Sigil in The Tapestry or right-click the Great Loom Core to start Weft Trials.
+		HudSummary: Unlocked: Echo Core Band, boosted Loom Echo constructs and changed Tapestry lighting | Next: use a Trial Sigil or right-click the Great Loom Core to start Weft Trials
 		AlreadyActive: The Loomquake is already active.
 	}
 
@@ -2219,6 +2247,7 @@ Events: {
 		Wave: Wave {0}/{1}
 		Remaining: "{0} left"
 		TrialStep: Tier {0} · Echo {1}/{2}
+		CompletionTitle: Complete
 	}
 }
 
@@ -2312,26 +2341,77 @@ Guide: {
 	}
 
 	Prep: {
-		P1: Prep - Gossamer or iron/silver armor; any P1 weapon (one single-target and one crowd-clear is safest); potions Mothlight Brew and Silkstep Draught; accessory Mothlight Charm.
-		P2: Prep - Needlefang or Gossamer armor; one single-target and one crowd-clear weapon; potions Mothlight Brew, Silkstep Draught, Starfinder Draught; accessory Needlefang Pendant.
-		P3: Prep - Loomwarden or Needlefang armor; crowd-clear for adds and single-target for the boss; potions Stitchwork Tonic and Silkstep Draught; accessory Oath Anchor.
-		P4: Prep - Loomwarden or upgraded Needlefang armor; mix crowd-clear with homing/single-target; potions Mothlight Brew, Silkstep Draught, Loomrage Potion; accessory Unraveling Band.
-		Hardmode: Prep - Defeat the Wall of Flesh first; bring healing, mining and light potions, then gather new ores in the Unwoven Depths.
-		H1: Prep - Spindle Wraith or Loomwarden armor; one homing/single-target and one crowd-clear weapon; potions Stitchwork Tonic and Loomrage Potion; accessory Wraiths Tension.
-		H2: Prep - Frayed or Spindle Wraith armor; crowd-clear and single-target weapons; potions Starfinder Draught and Prism Mana Tonic; accessory Spoolwyrm Sash.
-		H3: Prep - Complete Frayed armor; crowd-clear adds and use homing pressure on the boss; potions Loomrage Potion and Prism Mana Tonic; accessory Frayed Choir Bell.
-		H4: Prep - Frayed or better armor; high-pierce or crowd-clear weapons; potions Stitchwork Tonic and Starfinder Draught; accessory Colossus Carapace (auto-fortifies at low life).
-		H5: Prep - Herald or Frayed armor; both crowd-clear and single-target weapons; all phase buffs; accessory Heralds Seal.
-		MoonLord: Prep - Finish H5 before Moon Lord and bring healing plus ranged/homing damage; after Moon Lord use the Loom Altar to enter The Tapestry.
-		PM1: Prep - Ascendant Loomguard or Herald armor; boomerang/homing weapons plus crowd-clear; endgame buffs; accessory Loomguard Crest.
-		PM2: Prep - Ascendant Mothqueen or Loomguard armor; homing and ranged weapons excel; endgame buffs; accessory Ascendant Mothwing.
-		PM3: Prep - Starweave or Ascendant Mothqueen armor; piercing or crowd-clear weapons; Prism Mana Tonic; accessory Starspindle Charm.
-		PM4: Prep - Starweave armor; homing/splitting weapons plus crowd-clear; endgame buffs; accessory Oracles Third Eye.
-		PM5: Prep - Starweave or better armor; crowd-clear plus single-target weapons; endgame buffs; accessory Echoing Heart.
-		PM6: Prep - Strongest pre-Unraveler armor; crowd-clear and homing weapons ready; endgame buffs; accessory Unwoven Kings Mantle.
-		PM7: Prep - Unraveler armor with endgame weapons and full buffs; carry a safety accessory (Unravelers Tear or Colossus Carapace); bring Last Stand Tonic; mix crowd-clear and single-target.
-		Endgame: Prep - For 5-tier Weft Trials bring crowd-clear/homing weapons, endgame armor, safety accessories and special potions; check the trial record halo around the Great Loom Core.
+		P1: Prep | School: Loomguard or Starweave Resonance starter | Gear: Gossamer / iron-silver armor + single-target weapon (Mothlight Blade or Luminous Cocoon) | Potions: Mothlight Brew, Silkstep Draught | Accessory: Mothlight Charm | Note: after the phase pause clears bullets, Mothfall Storm leaves a center gap aimed at you - avoid hugging the boss and dodge the homing orbs.
+		P2: Prep | School: Needlewing Hunt starter | Gear: Needlefang or Gossamer armor + Needlefang Repeater / Fangpiercer | Potions: Mothlight Brew, Silkstep Draught | Accessory: Needlefang Pendant | Note: the charge has a clear wind-up, strafe sideways; below 30% attacks come faster, keep moving.
+		P3: Prep | School: Loomguard or Starweave Resonance | Gear: Loomwarden or Needlefang armor + one crowd-clear and one single-target weapon | Potions: Silkstep Draught, Loomrage Potion | Accessory: Oath Anchor / Stitchbound Buckler | Note: below 30% Warp Lock closes from four sides with wide gaps between spindles - step through a gap instead of tanking.
+		P4: Prep | School: Starweave Resonance or Needlewing Hunt | Gear: upgraded Loomwarden/Needlefang armor + Unraveling Ray / Hand of Severance | Potions: Mothlight Brew, Silkstep Draught, Loomrage Potion | Accessory: Unraveling Band | Note: homing and bullets get denser below 30%; after the kill Gossamer Reach changes - watch for the entry hint.
+		Hardmode: Prep | School: transition into your main school (Frayed armor first recommended) | Gear: prepare Loomwarden/Frayed bridging armor after Wall of Flesh | Potions: healing, mining and light potions plus Event Focus Tonic if available | Accessory: Colossus Carapace | Note: gather new ores in the Unwoven Depths; after H5 its enemies become slightly stronger.
+		H1: Prep | School: Needlewing Hunt or Loomguard | Gear: Spindle Wraith or Loomwarden armor + Wraith Spindleblade / Spindle Wraith Bow | Potions: Stitchwork Tonic, Loomrage Potion | Accessory: Wraiths Tension, Matriarch Plume | Note: keep moving; the pause ends straight into denser patterns below 30%, do not stand still.
+		H2: Prep | School: Starweave Resonance or Needlewing Hunt | Gear: Frayed or Spindle Wraith armor + crowd-clear and single-target weapons | Potions: Starfinder Draught, Prism Mana Tonic | Accessory: Spoolwyrm Sash | Note: weave through the snake waves; projectile speed rises below 30%.
+		H3: Prep | School: Starweave Resonance or Mothswarm Command | Gear: completed Frayed armor + homing/crowd-clear weapons | Potions: Loomrage Potion, Event Focus Tonic (bonus during events/trials) | Accessory: Frayed Choir Bell, Archivist Lens | Note: use the phase pause to recover mana/life; attacks speed up below 30%.
+		H4: Prep | School: Loomguard | Gear: Frayed or better armor + high-pierce/crowd-clear weapons | Potions: Stitchwork Tonic, Last Stand Tonic (sold/crafted after H3) | Accessory: Colossus Carapace, Stitchbound Buckler | Note: charge wind-up is obvious, but below 30% charges come rapidly - keep a safety effect ready.
+		H5: Prep | School: Needlewing Hunt or Starweave Resonance | Gear: Herald or Frayed armor + both crowd-clear and single-target weapons | Potions: Stitchwork Tonic, Last Stand Tonic, Event Focus Tonic | Accessory: Heralds Seal, Stitchbound Buckler | Note: Tidal Sunder (H5 signature) closes from four sides with ~112px gaps between tide walls - find a gap or dash out early; below 30% it is faster.
+		MoonLord: Prep | School: any completed school (Starweave Resonance / Needlewing Hunt recommended) | Gear: post-H5 gear + ranged/homing weapons | Potions: healing, mana, Last Stand Tonic | Accessory: Colossus Carapace / Stitchbound Buckler | Note: after Moon Lord enter The Tapestry from the Loom Altar; world light changes after PM3.
+		PM1: Prep | School: Loomguard or Needlewing Hunt | Gear: Ascendant Loomguard or Herald armor + boomerang/homing + crowd-clear | Potions: endgame buffs, Last Stand Tonic, Event Focus Tonic | Accessory: Loomguard Crest, Loomguard Counterplate | Note: Ascendant Verdict (PM1 signature) spins two counter-rotating orb rings - hold center or move with the gaps; it returns faster below 30%.
+		PM2: Prep | School: Needlewing Hunt or Mothswarm Command | Gear: Ascendant Mothqueen or Loomguard armor + Mothqueen Needlebow / Wing Staff | Potions: endgame buffs, Last Stand Tonic, Resonant Call Tonic | Accessory: Mothqueen Veil, Hunters Sigil | Note: ranged and homing excel; below 30% patterns thicken, never stand still.
+		PM3: Prep | School: Starweave Resonance or Needlewing Hunt | Gear: Starweave or Ascendant Mothqueen armor + pierce/crowd-clear weapons | Potions: Prism Mana Tonic, Loom Resonance Tonic, Starweave Elixir | Accessory: Starspindle Charm, Mana Overflow Mantle | Note: after the kill The Tapestry shows loom cracks and a core halo; below 30% watch fast star shots.
+		PM4: Prep | School: Needlewing Hunt or Starweave Resonance | Gear: Starweave armor + homing/splitting + crowd-clear weapons | Potions: endgame buffs, Last Stand Tonic, Loom Resonance Tonic | Accessory: Oracles Third Eye, Hunters Sigil | Note: Mirror Corridor (PM4 signature) has three beam rows 115px apart - walk the safe corridors and avoid being pinched by inward orbs; faster below 30%.
+		PM5: Prep | School: Mothswarm Command or Starweave Resonance | Gear: Starweave or better armor + crowd-clear/single-target weapons | Potions: Last Stand Tonic, Resonant Call Tonic, Event Focus Tonic | Accessory: Echoing Heart, Archivist Lens, Weavers Command Whistle | Note: spread out to avoid echo chains; bullets are dense below 30%, keep a safety effect.
+		PM6: Prep | School: Loomguard or Needlewing Hunt | Gear: strongest pre-Unraveler armor + crowd-clear/homing weapons ready | Potions: Stitchwork Tonic, Last Stand Tonic | Accessory: Unwoven Kings Mantle, Colossus Carapace / Loomguard Counterplate | Note: attack cadence rises below 30%, use the phase pause window to reposition and deal damage.
+		PM7: Prep | School: Loomguard or Mothswarm Command (others also viable) | Gear: Unraveler armor + endgame weapons | Potions: Last Stand Tonic, Event Focus Tonic, Resonant Call Tonic (by school) | Accessory: Unravelers Tear + Loomguard Counterplate / Mana Overflow Mantle / Weavers Command Whistle (by school) | Note: Tapestry Closing (PM7 signature) closes from both sides with ~52px vertical gaps - slip through or go around top/bottom; below 30% a sound and screen-edge pulse warn of the rush, do not get greedy.
+		Endgame: Prep | School: all four schools viable, swap per boss | Gear: endgame armor + crowd-clear/homing mix | Potions: Last Stand Tonic, Event Focus Tonic, Loom Resonance Tonic / Resonant Call Tonic (by school) | Accessory: school functional accessory + safety accessory | Note: 5-tier trials are three-echo boss runs with health multipliers 55/56/58/62/68% rising per tier; Tier 5 keeps full phases and signatures; the core halo records your highest cleared tier.
 	}
+}
+
+Schools: {
+	Guard: {
+		Name: Loomguard
+		Role: High-defense counter
+		Core: Loomwarden / Herald / Ascendant Loomguard armor + Colossus Carapace + Stitchbound Buckler
+		Tooltip: School: Loomguard (high-defense counter) | Core: Loomwarden / Herald / Ascendant Loomguard + Colossus Carapace + Stitchbound Buckler
+		WeaponLine: Recommended school: Loomguard (high-defense counter)
+		Guide: Stack defense, Colossus Carapace low-life fortification and Loomguard Counterplate to block and counter instead of kiting.
+	}
+
+	Hunt: {
+		Name: Needlewing Hunt
+		Role: Mobile crit skirmisher
+		Core: Needlefang / Spindle Wraith / Mothqueen armor + Matriarch Plume + Silkstep Draught
+		Tooltip: School: Needlewing Hunt (mobile crit) | Core: Needlefang / Spindle Wraith / Mothqueen + Matriarch Plume + Silkstep Draught
+		WeaponLine: Recommended school: Needlewing Hunt (mobility and marks)
+		Guide: Use double jump, featherfall and marked crits to kite; low defense means never standing still.
+	}
+
+	Resonance: {
+		Name: Starweave Resonance
+		Role: Mana loop and echo bursts
+		Core: Gossamer / Frayed / Starweave armor + Starspindle Focus + Loom Resonance Tonic
+		Tooltip: School: Starweave Resonance (mana loop) | Core: Gossamer / Frayed / Starweave + Starspindle Focus + Loom Resonance Tonic
+		WeaponLine: Recommended school: Starweave Resonance (mana loop and echoes)
+		Guide: Stay at full mana to stack the overflow shield and chain Loom Resonance bursts; running dry breaks the loop.
+	}
+
+	Command: {
+		Name: Mothswarm Command
+		Role: Many minions and extra shots
+		Core: Mothling / Choir Harmonic / Final Tapestry summons + Archivist Lens + Resonant Call Tonic
+		Tooltip: School: Mothswarm Command (minions and extra shots) | Core: Mothling / Choir Harmonic / Final Tapestry + Archivist Lens + Resonant Call Tonic
+		WeaponLine: Recommended school: Mothswarm Command (minions and focus fire)
+		Guide: Maximize minion slots and extra homing bolts, then use the Whistle to focus fire; the player is fragile.
+	}
+}
+
+Keybinds: {
+	FocusCommand: {
+		DisplayName: Weavers Whistle: Focus Command
+		Tooltip: With Weavers Command Whistle equipped, order all minions to fire a homing volley at the enemy near the cursor.
+	}
+}
+
+WorldShift: {
+	GossamerHint: Gossamer Reach's sky has taken on a loom-indigo tint - silk drifts in the wind and more moths gather at night.
+	DepthsHint: Cracks in the Unwoven Depths glow with woven light - Frayed enemies are slightly stronger and tidal traces linger.
+	TapestryHint: The Tapestry's loom cracks now shimmer - the Great Loom Core records the highest Weft Trial tier you cleared.
 }
 
 Configs: {
@@ -2396,6 +2476,16 @@ Configs: {
 		EnableWeftTrials: {
 			Label: Enable Weft Trials
 			Tooltip: Allows the Weft Trials to be started at the Great Loom Core.
+		}
+
+		EnableWorldStateChanges: {
+			Label: Enable World State Changes
+			Tooltip: Enables biome lighting, particles, core halo and related spawn changes after P4/H5/PM3.
+		}
+
+		EnableEventAftermath: {
+			Label: Enable Event Aftermath
+			Tooltip: Enables extra drops, variants and Loom Echo spawn changes after first Silkstorm/Tide/Loomquake clears.
 		}
 	}
 }

@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Veilward.Content.Buffs;
@@ -23,6 +24,19 @@ namespace Veilward.Content.Items.Accessories
 		public bool ArchivistLens;
 		public bool MatriarchPlume;
 		public bool ReturnedsCharm;
+		public bool LoomguardCounter;
+		public bool HuntersSigil;
+		public bool ManaOverflowMantle;
+		public bool WeaversCommandWhistle;
+
+		public const int ManaShieldCap = 40;
+		public const int ManaShieldPerPulse = 5;
+		public const int ManaShieldPulseTicks = 30;
+		public const int ManaShieldHitCost = 8;
+		public const float ManaShieldMaxReduction = 0.30f;
+		public const int LoomguardCounterCooldownTicks = 6 * 60;
+		public const int HunterMarkCritCooldownTicks = 30;
+		public const int WeaversFocusCooldownTicks = 4 * 60;
 
 		private int _mothBoltCooldown;
 		private int _tearCooldown;
@@ -32,6 +46,13 @@ namespace Veilward.Content.Items.Accessories
 		private int _potionMothCounter;
 		private int _potionEchoCounter;
 		private int _returnedHealCooldown;
+		private int _counterCooldown;
+		private int _markCritCooldown;
+		private int _focusCooldown;
+		private int _manaShield;
+		private int _manaShieldTimer;
+		private bool _counterArmed;
+		private bool _shieldArmed;
 
 		public override void ResetEffects()
 		{
@@ -45,6 +66,10 @@ namespace Veilward.Content.Items.Accessories
 			ArchivistLens = false;
 			MatriarchPlume = false;
 			ReturnedsCharm = false;
+			LoomguardCounter = false;
+			HuntersSigil = false;
+			ManaOverflowMantle = false;
+			WeaversCommandWhistle = false;
 		}
 
 		public override void PostUpdateEquips()
@@ -61,6 +86,24 @@ namespace Veilward.Content.Items.Accessories
 			{
 				_returnedHealCooldown--;
 			}
+			if (_counterCooldown > 0)
+			{
+				_counterCooldown--;
+			}
+			if (_markCritCooldown > 0)
+			{
+				_markCritCooldown--;
+			}
+			if (_focusCooldown > 0)
+			{
+				_focusCooldown--;
+			}
+			if (_manaShieldTimer > 0)
+			{
+				_manaShieldTimer--;
+			}
+
+			UpdateManaOverflowShield();
 
 			if (Player.HasBuff(ModContent.BuffType<LoomResonanceBuff>()))
 			{
@@ -160,6 +203,55 @@ namespace Veilward.Content.Items.Accessories
 			}
 		}
 
+		public override void ModifyHitByNPC(NPC npc, ref Player.HurtModifiers modifiers)
+		{
+			PrepareIncomingHit(npc.Center, ref modifiers);
+		}
+
+		public override void ModifyHitByProjectile(Projectile proj, ref Player.HurtModifiers modifiers)
+		{
+			PrepareIncomingHit(proj.Center, ref modifiers);
+		}
+
+		public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo)
+		{
+			ResolveIncomingHit(hurtInfo, npc.Center);
+		}
+
+		public override void OnHitByProjectile(Projectile proj, Player.HurtInfo hurtInfo)
+		{
+			ResolveIncomingHit(hurtInfo, proj.Center);
+		}
+
+		public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
+		{
+			if (!HuntersSigil || IsPolishProjectile(proj.type) || proj.minion)
+			{
+				return;
+			}
+			if (proj.DamageType != DamageClass.Ranged && !proj.CountsAsClass(DamageClass.Ranged))
+			{
+				return;
+			}
+			if (target.HasBuff(ModContent.BuffType<HuntMarkBuff>()))
+			{
+				modifiers.FinalDamage *= 1.12f;
+			}
+		}
+
+		public override void ProcessTriggers(TriggersSet triggersSet)
+		{
+			if (!WeaversCommandWhistle || Player.whoAmI != Main.myPlayer)
+			{
+				return;
+			}
+			ModKeybind keybind = global::Veilward.Veilward.FocusCommandKeybind;
+			if (keybind != null && keybind.JustPressed)
+			{
+				TryWeaversFocusVolley();
+			}
+		}
+
 		public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
 		{
 			if (Player.whoAmI != Main.myPlayer || IsPolishProjectile(proj.type))
@@ -177,7 +269,200 @@ namespace Veilward.Content.Items.Accessories
 				}
 				return;
 			}
+			bool rangedProjectile = proj.DamageType == DamageClass.Ranged || proj.CountsAsClass(DamageClass.Ranged);
+			if (HuntersSigil && rangedProjectile)
+			{
+				bool hadMark = target.HasBuff(ModContent.BuffType<HuntMarkBuff>());
+				target.AddBuff(ModContent.BuffType<HuntMarkBuff>(), 6 * 60);
+				if (!hadMark)
+				{
+					for (int i = 0; i < 8; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 8f;
+						Vector2 offset = angle.ToRotationVector2() * 14f;
+						Dust dust = Dust.NewDustPerfect(target.Center + offset, DustID.PinkTorch, offset.SafeNormalize(Vector2.Zero) * -1.2f, 110, default, 1f);
+						dust.noGravity = true;
+					}
+				}
+				if (hit.Crit && hadMark && _markCritCooldown <= 0)
+				{
+					_markCritCooldown = HunterMarkCritCooldownTicks;
+					int boltDamage = BestClassDamage(16f);
+					Vector2 direction = (target.Center - Player.Center).SafeNormalize(Vector2.UnitX);
+					int boltIndex = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, direction * 10f,
+						ModContent.ProjectileType<VeilPolishBolt>(), boltDamage, 1.5f, Player.whoAmI, target.whoAmI + 1);
+					if (boltIndex >= 0 && boltIndex < Main.maxProjectiles)
+					{
+						Main.projectile[boltIndex].DamageType = DamageClass.Ranged;
+						Main.projectile[boltIndex].originalDamage = boltDamage;
+					}
+				}
+			}
 			HandleHit(target, proj.DamageType, damageDone);
+		}
+
+		private void PrepareIncomingHit(Vector2 sourcePosition, ref Player.HurtModifiers modifiers)
+		{
+			_counterArmed = false;
+			_shieldArmed = false;
+			if (LoomguardCounter && _counterCooldown <= 0 && IsHoldingMeleeWeapon())
+			{
+				// Guard school: face-agnostic 30% block + immediate counter slash on a 6s cooldown.
+				modifiers.FinalDamage *= 0.70f;
+				_counterArmed = true;
+			}
+			if (ManaOverflowMantle && _manaShield > 0)
+			{
+				// Resonance school: overflow mana shield absorbs up to 30% of the hit and spends 8 shield on hit.
+				float reduction = Math.Min(ManaShieldMaxReduction, _manaShield * 0.01f);
+				modifiers.FinalDamage *= 1f - reduction;
+				_shieldArmed = true;
+			}
+		}
+
+		private void ResolveIncomingHit(Player.HurtInfo hurtInfo, Vector2 sourcePosition)
+		{
+			if (hurtInfo.Cancelled)
+			{
+				_counterArmed = false;
+				_shieldArmed = false;
+				return;
+			}
+			if (_counterArmed && LoomguardCounter && _counterCooldown <= 0)
+			{
+				_counterCooldown = LoomguardCounterCooldownTicks;
+				Vector2 direction = (sourcePosition - Player.Center).SafeNormalize(Vector2.UnitX * Player.direction);
+				int counterDamage = BestClassDamage(26f);
+				SpawnProjectile(ModContent.ProjectileType<VeilPolishBolt>(), Player.Center + direction * 14f, direction * 9.5f, counterDamage, 2f, DamageClass.Melee);
+				if (Player.whoAmI == Main.myPlayer)
+				{
+					SoundEngine.PlaySound(SoundID.Item20, Player.Center);
+					for (int i = 0; i < 10; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 10f;
+						Vector2 offset = angle.ToRotationVector2() * 26f;
+						Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemDiamond, offset.SafeNormalize(Vector2.Zero) * -1.8f, 100, default, 1.15f);
+						dust.noGravity = true;
+					}
+				}
+			}
+			if (_shieldArmed && ManaOverflowMantle && _manaShield > 0)
+			{
+				_manaShield = Math.Max(0, _manaShield - ManaShieldHitCost);
+				_manaShieldTimer = 45;
+				if (Player.whoAmI == Main.myPlayer)
+				{
+					SoundEngine.PlaySound(SoundID.Item29, Player.Center);
+					for (int i = 0; i < 12; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 12f;
+						Vector2 offset = angle.ToRotationVector2() * 34f;
+						Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemSapphire, offset.SafeNormalize(Vector2.Zero) * -2f, 100, default, 1.15f);
+						dust.noGravity = true;
+					}
+				}
+			}
+			_counterArmed = false;
+			_shieldArmed = false;
+		}
+
+		private void UpdateManaOverflowShield()
+		{
+			if (!ManaOverflowMantle || Player.dead)
+			{
+				if (_manaShield > 0)
+				{
+					_manaShield = Math.Max(0, _manaShield - 2);
+				}
+				return;
+			}
+			if (Player.statMana >= Player.statManaMax2 && _manaShield < ManaShieldCap)
+			{
+				if (_manaShieldTimer <= 0)
+				{
+					_manaShield = Math.Min(ManaShieldCap, _manaShield + ManaShieldPerPulse);
+					_manaShieldTimer = ManaShieldPulseTicks;
+					if (Player.whoAmI == Main.myPlayer)
+					{
+						if (_manaShield >= ManaShieldCap)
+						{
+							SoundEngine.PlaySound(SoundID.Item4, Player.Center);
+						}
+						Dust dust = Dust.NewDustPerfect(Player.Center + Main.rand.NextVector2Circular(22f, 28f), DustID.GemSapphire, Vector2.UnitY * -0.8f, 120, default, 1f);
+						dust.noGravity = true;
+					}
+				}
+			}
+			else if (_manaShield > 0 && _manaShieldTimer <= 0)
+			{
+				_manaShield = Math.Max(0, _manaShield - 2);
+				_manaShieldTimer = 45;
+			}
+			if (_manaShield > 0 && Player.whoAmI == Main.myPlayer && Main.rand.NextBool(8))
+			{
+				float angle = Main.rand.NextFloat(MathHelper.TwoPi);
+				Vector2 offset = angle.ToRotationVector2() * 36f;
+				Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemSapphire, offset.SafeNormalize(Vector2.Zero) * -0.8f, 120, default, 0.95f);
+				dust.noGravity = true;
+			}
+		}
+
+		private bool IsHoldingMeleeWeapon()
+		{
+			return !Player.HeldItem.IsAir && Player.HeldItem.DamageType == DamageClass.Melee;
+		}
+
+		private void TryWeaversFocusVolley()
+		{
+			if (_focusCooldown > 0)
+			{
+				return;
+			}
+			NPC target = FindNearestEnemy(Main.MouseWorld, 1200f);
+			target ??= FindNearestEnemy(Player.Center, 1000f);
+			if (target == null)
+			{
+				return;
+			}
+			int fired = 0;
+			int boltType = ModContent.ProjectileType<VeilPolishBolt>();
+			int boltDamage = Math.Max(1, (int)Player.GetTotalDamage(DamageClass.Summon).ApplyTo(15f));
+			for (int i = 0; i < Main.maxProjectiles && fired < 8; i++)
+			{
+				Projectile minion = Main.projectile[i];
+				if (minion == null || !minion.active || minion.owner != Player.whoAmI)
+				{
+					continue;
+				}
+				if (!minion.minion && minion.DamageType != DamageClass.Summon)
+				{
+					continue;
+				}
+				Vector2 direction = (target.Center - minion.Center).SafeNormalize(Vector2.UnitX);
+				int index = Projectile.NewProjectile(Player.GetSource_FromThis(), minion.Center, direction * 9f, boltType, boltDamage, 1f, Player.whoAmI, target.whoAmI + 1);
+				if (index >= 0 && index < Main.maxProjectiles)
+				{
+					Main.projectile[index].DamageType = DamageClass.Summon;
+					Main.projectile[index].originalDamage = boltDamage;
+				}
+				fired++;
+			}
+			if (fired == 0)
+			{
+				return;
+			}
+			_focusCooldown = WeaversFocusCooldownTicks;
+			if (Player.whoAmI == Main.myPlayer)
+			{
+				SoundEngine.PlaySound(SoundID.Item4, target.Center);
+				for (int i = 0; i < 12; i++)
+				{
+					float angle = MathHelper.TwoPi * i / 12f;
+					Vector2 offset = angle.ToRotationVector2() * 30f;
+					Dust dust = Dust.NewDustPerfect(target.Center + offset, DustID.GemAmethyst, offset.SafeNormalize(Vector2.Zero) * -1.6f, 110, default, 1.1f);
+					dust.noGravity = true;
+				}
+			}
 		}
 
 		private void HandleHit(NPC target, DamageClass damageClass, int damageDone)

@@ -24,7 +24,17 @@ namespace Veilward.Content.Projectiles
 
 		public override void AI()
 		{
-			NPC target = FindTarget(Projectile.Center, 620f);
+			NPC target = null;
+			int forcedTarget = (int)Projectile.ai[0] - 1;
+			if (forcedTarget >= 0 && forcedTarget < Main.maxNPCs)
+			{
+				NPC forcedNpc = Main.npc[forcedTarget];
+				if (forcedNpc != null && forcedNpc.active && !forcedNpc.friendly && !forcedNpc.townNPC && !forcedNpc.dontTakeDamage)
+				{
+					target = forcedNpc;
+				}
+			}
+			target ??= FindTarget(Projectile.Center, 620f);
 			if (target != null)
 			{
 				Vector2 desired = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * 7.2f;

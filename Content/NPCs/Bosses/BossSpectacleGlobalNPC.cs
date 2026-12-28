@@ -16,6 +16,22 @@ namespace Veilward.Content.NPCs.Bosses
 	{
 		public override bool InstancePerEntity => true;
 
+		// --- Explicit tuning parameters (9AD: documented for future balancing) ---
+		public const int SignatureWindupTicks = 66;             // 1.1s readable telegraph before every signature move
+		public const int SignatureRecoveryTicks = 45;           // 0.75s recovery before the next normal pattern
+		public const float TransitionClearRadius = 1700f;       // hostile projectiles cleared on 60%/30% phase change
+		public const int HostileProjectileSoftCap = 60;         // max nearby hostile projectiles before replacing adds
+		public const float HostileProjectileCapRadius = 1500f;
+		public const float CompressedBoltSpeed = 3.0f;
+		public const float CompressedBoltDamageMultiplier = 1.5f;
+		public const float CompressedBoltScale = 1.65f;
+		public const int CompressedBoltHitbox = 26;
+		public const float FinaleAttackIntervalMultiplier = 0.80f;   // -20% attack interval below 30% HP
+		public const float FinaleSignatureCooldownMultiplier = 0.82f; // -18% signature cooldown below 30% HP
+		public const int FinaleEdgeSignalTicks = 90;
+		public const float PhaseVisualScaleBonus = 0.06f;
+		public const float SignatureMaxLifeDamageFraction = 0.40f;
+
 		public int BossSlot;
 		public float BaseScale = 1f;
 		public int LastPhase;
@@ -29,6 +45,7 @@ namespace Veilward.Content.NPCs.Bosses
 
 		private int _transitionAuraCounter;
 		private int _lastVisualSignatureState;
+		private int _finaleEdgeTimer;
 
 		public override GlobalNPC Clone(NPC from, NPC to)
 		{
@@ -43,7 +60,8 @@ namespace Veilward.Content.NPCs.Bosses
 				SignatureState = SignatureState,
 				SignatureTimer = SignatureTimer,
 				TransitionTimer = TransitionTimer,
-				TransitionInvulnerable = TransitionInvulnerable
+				TransitionInvulnerable = TransitionInvulnerable,
+				_finaleEdgeTimer = _finaleEdgeTimer
 			};
 		}
 
@@ -55,11 +73,15 @@ namespace Veilward.Content.NPCs.Bosses
 				return;
 			}
 
-			BaseScale = 1.2f + (BossSlot - 1) * 0.018f;
+			// Visual scale and hitbox are deliberately separated:
+			//   visual size = original NPC size * BaseScale * (1 + phase * 0.06)
+			//   hitbox      = original NPC size * BaseScale * GetHitboxRatio(slot)
+			// So the core hitbox is a hand-tuned 70%-80% of the visual body at spawn and
+			// never changes when later phases only grow npc.scale.
+			BaseScale = GetBaseVisualScale(BossSlot);
 			npc.scale = BaseScale;
 
-			// Visual scale grows with phases, but the hitbox uses a separate hand-tuned core size.
-			float hitboxScale = GetHitboxScale(BossSlot);
+			float hitboxScale = BaseScale * GetHitboxRatio(BossSlot);
 			int newWidth = (int)Math.Round(npc.width * hitboxScale);
 			int newHeight = (int)Math.Round(npc.height * hitboxScale);
 			npc.position.X -= (newWidth - npc.width) * 0.5f;
@@ -74,30 +96,46 @@ namespace Veilward.Content.NPCs.Bosses
 			SignatureTimer = HasSignature(BossSlot) ? 300 + (BossSlot * 17) % 120 : 0;
 			TransitionTimer = 0;
 			TransitionInvulnerable = false;
+			_finaleEdgeTimer = 0;
+		}
+
+		public static float GetBaseVisualScale(int slot)
+		{
+			return 1.2f + (slot - 1) * 0.018f;
+		}
+
+		/// <summary>
+		/// Core hitbox ratio relative to the visual body at spawn (all values 0.70-0.80).
+		/// P1 / P3 / PM1 / PM7 are hand-tuned anchors; the rest keep the visual 20%-30% larger than the hitbox.
+		/// </summary>
+		public static float GetHitboxRatio(int slot)
+		{
+			return slot switch
+			{
+				1 => 0.80f,  // P1 hand-tuned core hitbox (-20% vs visual)
+				2 => 0.74f,
+				3 => 0.79f,  // P3 hand-tuned core hitbox (-21% vs visual)
+				4 => 0.73f,
+				5 => 0.74f,
+				6 => 0.73f,
+				7 => 0.75f,
+				8 => 0.74f,
+				9 => 0.74f,
+				10 => 0.75f, // PM1 hand-tuned core hitbox (-25% vs visual)
+				11 => 0.70f,
+				12 => 0.72f,
+				13 => 0.73f,
+				14 => 0.70f,
+				15 => 0.70f,
+				16 => 0.72f, // PM7 hand-tuned core hitbox (-28% vs visual)
+				_ => 0.75f
+			};
 		}
 
 		public static float GetHitboxScale(int slot)
 		{
-			return slot switch
-			{
-				1 => 0.96f,  // P1 hand-tuned core hitbox
-				2 => 0.88f,
-				3 => 0.98f,  // P3 hand-tuned core hitbox
-				4 => 0.90f,
-				5 => 0.92f,
-				6 => 0.94f,
-				7 => 0.96f,
-				8 => 0.98f,
-				9 => 1.0f,
-				10 => 1.02f, // PM1 hand-tuned core hitbox
-				11 => 0.94f,
-				12 => 1.0f,
-				13 => 1.03f,
-				14 => 0.98f,
-				15 => 1.0f,
-				16 => 1.06f, // PM7 hand-tuned core hitbox
-				_ => 1f
-			};
+			// Legacy helper: absolute hitbox factor relative to the original unscaled NPC size.
+			return GetBaseVisualScale(slot) * GetHitboxRatio(slot);
 		}
 
 		public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
@@ -146,6 +184,8 @@ namespace Veilward.Content.NPCs.Bosses
 			{
 				TransitionTimer--;
 				npc.velocity *= 0.72f;
+				// Keep the invulnerability state visible on every side during the pause.
+				npc.dontTakeDamage = TransitionInvulnerable;
 
 				if (Main.netMode != NetmodeID.Server)
 				{
@@ -172,7 +212,9 @@ namespace Veilward.Content.NPCs.Bosses
 						npc.dontTakeDamage = false;
 					}
 					npc.netUpdate = true;
-					PatternTimer = 95;
+					// Phase 1 and phase 2 start with a short breather then immediately open
+					// with the new attack pool; the final phase shortens that opening delay too.
+					PatternTimer = LastPhase >= 2 ? (int)Math.Round(95f * FinaleAttackIntervalMultiplier) : 95;
 					if (Main.netMode != NetmodeID.MultiplayerClient)
 					{
 						FirePhaseOpening(npc, LastPhase);
@@ -193,7 +235,8 @@ namespace Veilward.Content.NPCs.Bosses
 			}
 
 			int phase = npc.life <= npc.lifeMax * 0.3f ? 2 : npc.life <= npc.lifeMax * 0.6f ? 1 : 0;
-			float phaseScale = BaseScale + phase * 0.06f;
+			// Only the visual scale grows with phases; npc.width/height (the core hitbox) stay fixed.
+			float phaseScale = BaseScale + phase * PhaseVisualScaleBonus;
 			npc.scale = phaseScale + (float)Math.Sin(Main.GlobalTimeWrappedHourly * 3.2f + BossSlot) * 0.015f;
 
 			if (phase != LastPhase)
@@ -210,6 +253,7 @@ namespace Veilward.Content.NPCs.Bosses
 
 			if (Main.netMode != NetmodeID.Server)
 			{
+				UpdateFinaleEdgeSignal(npc, phase);
 				AuraTimer++;
 				int interval = phase == 2 ? 4 : phase == 1 ? 6 : 9;
 				if (AuraTimer >= interval)
@@ -231,8 +275,9 @@ namespace Veilward.Content.NPCs.Bosses
 				{
 					if (SignatureState == 0)
 					{
+						// Readable wind-up first (>= 0.5s) with sound + shrinking ring telegraph.
 						SignatureState = 1;
-						SignatureTimer = 66;
+						SignatureTimer = SignatureWindupTicks;
 						if (Main.netMode != NetmodeID.MultiplayerClient)
 						{
 							npc.netUpdate = true;
@@ -245,7 +290,7 @@ namespace Veilward.Content.NPCs.Bosses
 							ExecuteSignature(npc, phase);
 						}
 						SignatureState = 2;
-						SignatureTimer = 45;
+						SignatureTimer = SignatureRecoveryTicks;
 						if (Main.netMode != NetmodeID.MultiplayerClient)
 						{
 							npc.netUpdate = true;
@@ -253,6 +298,7 @@ namespace Veilward.Content.NPCs.Bosses
 					}
 					else
 					{
+						// Long cooldown after each recovery, so the same boss never chains a signature twice.
 						SignatureState = 0;
 						SignatureTimer = SignatureCooldown(phase);
 						if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -273,18 +319,21 @@ namespace Veilward.Content.NPCs.Bosses
 			{
 				FirePattern(npc, phase);
 				PatternIndex++;
-				int baseDelay = phase == 0 ? 205 : phase == 1 ? 162 : 128;
+				// Normal attack cadence: 205 / 162 / 162*0.80 (=129) ticks -> final phase is 20% tighter.
+				int baseDelay = phase == 0 ? 205 : phase == 1 ? 162 : (int)Math.Round(162f * FinaleAttackIntervalMultiplier);
 				PatternTimer = Math.Max(90, baseDelay - BossSlot * 2);
 			}
 		}
 
 		private void OnPhaseChanged(NPC npc, int phase)
 		{
+			// All 16 main bosses use the same 60% / 30% transition pause; phase 2 (finale) is slightly longer.
 			TransitionTimer = phase >= 2 ? 92 : 78;
 			TransitionInvulnerable = true;
 			npc.dontTakeDamage = true;
 			npc.velocity *= 0.35f;
 			PatternTimer = 80;
+			// Switch the generic supplemental pattern pool when the transition ends.
 			PatternIndex = phase == 1 ? 1 : 0;
 			SignatureState = 0;
 			SignatureTimer = 0;
@@ -292,22 +341,68 @@ namespace Veilward.Content.NPCs.Bosses
 
 			if (Main.netMode != NetmodeID.Server)
 			{
-				float radius = Math.Max(npc.width, npc.height) * 0.65f;
+				float radius = Math.Max(npc.width, npc.height) * (phase >= 2 ? 0.78f : 0.65f);
 				int dustType = VeilBossPalette.GetDust(BossSlot);
-				for (int i = 0; i < 40; i++)
+				int dustCount = phase >= 2 ? 60 : 40;
+				for (int i = 0; i < dustCount; i++)
 				{
-					float angle = MathHelper.TwoPi * i / 40f;
+					float angle = MathHelper.TwoPi * i / dustCount;
 					Vector2 offset = angle.ToRotationVector2() * radius;
-					Dust dust = Dust.NewDustPerfect(npc.Center + offset, dustType, offset.SafeNormalize(Vector2.Zero) * -1.8f, 100, default, 1.45f);
+					Dust dust = Dust.NewDustPerfect(npc.Center + offset, dustType, offset.SafeNormalize(Vector2.Zero) * (phase >= 2 ? -2.2f : -1.8f), 100, default, 1.45f);
 					dust.noGravity = true;
 				}
 				SoundEngine.PlaySound(SoundID.Roar, npc.Center);
-				Main.instance.CameraModifiers.Add(new PunchCameraModifier(npc.Center, new Vector2(0f, 1f), phase >= 2 ? 10f : 7f, 5.5f, 48, 2400f, "VeilwardPhase"));
+				if (phase >= 2)
+				{
+					// Finale signal: extra row of warning sound + screen-edge pulse + camera punch.
+					SoundEngine.PlaySound(SoundID.Item14, npc.Center);
+					_finaleEdgeTimer = FinaleEdgeSignalTicks;
+				}
+				Main.instance.CameraModifiers.Add(new PunchCameraModifier(npc.Center, new Vector2(0f, 1f), phase >= 2 ? 12f : 7f, 5.5f, 48, 2400f, "VeilwardPhase"));
 			}
 
 			if (Main.netMode != NetmodeID.MultiplayerClient)
 			{
-				ClearHostileProjectiles(npc.Center, 1700f);
+				ClearHostileProjectiles(npc.Center, TransitionClearRadius);
+			}
+		}
+
+		private void UpdateFinaleEdgeSignal(NPC npc, int phase)
+		{
+			if (_finaleEdgeTimer <= 0)
+			{
+				return;
+			}
+			_finaleEdgeTimer--;
+			if (phase < 2 || _finaleEdgeTimer % 3 != 0)
+			{
+				return;
+			}
+			Vector2 screenTopLeft = Main.screenPosition;
+			float width = Main.screenWidth;
+			float height = Main.screenHeight;
+			int dustType = VeilBossPalette.GetDust(BossSlot);
+			for (int i = 0; i < 2; i++)
+			{
+				Vector2 position;
+				switch (Main.rand.Next(4))
+				{
+					case 0:
+						position = screenTopLeft + new Vector2(Main.rand.NextFloat(width), 18f);
+						break;
+					case 1:
+						position = screenTopLeft + new Vector2(Main.rand.NextFloat(width), height - 18f);
+						break;
+					case 2:
+						position = screenTopLeft + new Vector2(18f, Main.rand.NextFloat(height));
+						break;
+					default:
+						position = screenTopLeft + new Vector2(width - 18f, Main.rand.NextFloat(height));
+						break;
+				}
+				Vector2 inward = (npc.Center - position).SafeNormalize(Vector2.UnitX) * 1.4f;
+				Dust dust = Dust.NewDustPerfect(position, dustType, inward, 120, default, 1.25f);
+				dust.noGravity = true;
 			}
 		}
 
@@ -332,9 +427,10 @@ namespace Veilward.Content.NPCs.Bosses
 		{
 			if (HasSignature(BossSlot))
 			{
+				// Guaranteed signature opener on every phase change, including the final 30% phase.
 				ExecuteSignature(npc, phase);
 				SignatureState = 2;
-				SignatureTimer = 45;
+				SignatureTimer = SignatureRecoveryTicks;
 				npc.netUpdate = true;
 				return;
 			}
@@ -342,12 +438,13 @@ namespace Veilward.Content.NPCs.Bosses
 			int damage = GetBossDamage(BossSlot);
 			int count = 8 + phase * 2 + (BossSlot % 2);
 			int type = ModContent.ProjectileType<VeilSpiralBolt>();
+			int slotArg = VeilBossPalette.EncodeSlot(BossSlot, phase == 2);
 			float offset = Main.rand.NextFloat(MathHelper.TwoPi);
 			float speed = 2.8f + phase * 0.35f;
 			for (int i = 0; i < count; i++)
 			{
 				float angle = offset + MathHelper.TwoPi * i / count;
-				SpawnHostile(npc, type, npc.Center, angle.ToRotationVector2() * speed, damage, (i % 2 == 0 ? 1f : -1f) * 0.032f, 0f, BossSlot);
+				SpawnHostile(npc, type, npc.Center, angle.ToRotationVector2() * speed, damage, (i % 2 == 0 ? 1f : -1f) * 0.032f, 0f, slotArg);
 			}
 		}
 
@@ -360,9 +457,11 @@ namespace Veilward.Content.NPCs.Bosses
 			}
 
 			int damage = GetBossDamage(BossSlot);
-			if (CountHostileProjectiles(target.Center, 1500f) >= 60)
+			int slotArg = VeilBossPalette.EncodeSlot(BossSlot, phase == 2);
+			if (CountHostileProjectiles(target.Center, HostileProjectileCapRadius) >= HostileProjectileSoftCap)
 			{
-				FireCompressedBolt(npc, target, damage);
+				// Cap: stop adding a full pattern and release one readable high-contrast compressed bolt instead.
+				FireCompressedBolt(npc, target, damage, slotArg);
 				return;
 			}
 
@@ -383,16 +482,16 @@ namespace Veilward.Content.NPCs.Bosses
 			switch (pattern)
 			{
 				case 0:
-					FireSpiralRing(npc, phase, damage);
+					FireSpiralRing(npc, phase, damage, slotArg);
 					break;
 				case 1:
-					FireHomingFan(npc, target, phase, damage);
+					FireHomingFan(npc, target, phase, damage, slotArg);
 					break;
 				case 2:
-					FireSnakeWave(npc, target, phase, damage);
+					FireSnakeWave(npc, target, phase, damage, slotArg);
 					break;
 				default:
-					FireThreadMines(npc, target, phase, damage);
+					FireThreadMines(npc, target, phase, damage, slotArg);
 					break;
 			}
 		}
@@ -413,24 +512,23 @@ namespace Veilward.Content.NPCs.Bosses
 			return count;
 		}
 
-		private static void FireCompressedBolt(NPC npc, Player target, int damage)
+		private static void FireCompressedBolt(NPC npc, Player target, int damage, int slotArg)
 		{
-			int slot = npc.GetGlobalNPC<BossSpectacleGlobalNPC>().BossSlot;
 			int type = ModContent.ProjectileType<VeilHomingMote>();
 			Vector2 direction = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX);
-			int index = SpawnHostile(npc, type, npc.Center, direction * 2.4f, Math.Max(1, damage * 2), 0f, 0f, slot);
+			int boltDamage = Math.Max(1, (int)Math.Round(damage * CompressedBoltDamageMultiplier));
+			int index = SpawnHostile(npc, type, npc.Center, direction * CompressedBoltSpeed, boltDamage, 0f, 0f, slotArg);
 			if (index >= 0 && index < Main.maxProjectiles)
 			{
-				Main.projectile[index].scale = 1.65f;
-				Main.projectile[index].width = 26;
-				Main.projectile[index].height = 26;
+				Main.projectile[index].scale = CompressedBoltScale;
+				Main.projectile[index].width = CompressedBoltHitbox;
+				Main.projectile[index].height = CompressedBoltHitbox;
 			}
 		}
 
-		private static void FireSpiralRing(NPC npc, int phase, int damage)
+		private static void FireSpiralRing(NPC npc, int phase, int damage, int slotArg)
 		{
-			int slot = npc.GetGlobalNPC<BossSpectacleGlobalNPC>().BossSlot;
-			int count = 8 + phase * 3 + (slot % 2);
+			int count = 8 + phase * 3 + (BossSlotFromArg(slotArg) % 2);
 			int type = ModContent.ProjectileType<VeilSpiralBolt>();
 			float offset = Main.rand.NextFloat(MathHelper.TwoPi);
 			float speed = 3.1f + phase * 0.45f;
@@ -438,13 +536,12 @@ namespace Veilward.Content.NPCs.Bosses
 			for (int i = 0; i < count; i++)
 			{
 				float angle = offset + MathHelper.TwoPi * i / count;
-				SpawnHostile(npc, type, npc.Center, angle.ToRotationVector2() * speed, damage, (i % 2 == 0 ? 1f : -1f) * spin, 0f, slot);
+				SpawnHostile(npc, type, npc.Center, angle.ToRotationVector2() * speed, damage, (i % 2 == 0 ? 1f : -1f) * spin, 0f, slotArg);
 			}
 		}
 
-		private static void FireHomingFan(NPC npc, Player target, int phase, int damage)
+		private static void FireHomingFan(NPC npc, Player target, int phase, int damage, int slotArg)
 		{
-			int slot = npc.GetGlobalNPC<BossSpectacleGlobalNPC>().BossSlot;
 			int count = 2 + phase;
 			int type = ModContent.ProjectileType<VeilHomingMote>();
 			Vector2 baseDirection = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX * (target.Center.X >= npc.Center.X ? 1f : -1f));
@@ -453,14 +550,13 @@ namespace Veilward.Content.NPCs.Bosses
 			{
 				float offset = (i - (count - 1) * 0.5f) * 0.38f;
 				Vector2 velocity = (baseAngle + offset).ToRotationVector2() * (2.3f + phase * 0.15f);
-				SpawnHostile(npc, type, npc.Center, velocity, damage, 0f, 0f, slot);
+				SpawnHostile(npc, type, npc.Center, velocity, damage, 0f, 0f, slotArg);
 			}
 		}
 
-		private static void FireSnakeWave(NPC npc, Player target, int phase, int damage)
+		private static void FireSnakeWave(NPC npc, Player target, int phase, int damage, int slotArg)
 		{
-			int slot = npc.GetGlobalNPC<BossSpectacleGlobalNPC>().BossSlot;
-			int count = 5 + phase * 2 + (slot % 2);
+			int count = 5 + phase * 2 + (BossSlotFromArg(slotArg) % 2);
 			int type = ModContent.ProjectileType<VeilSnakeBolt>();
 			Vector2 baseDirection = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX * (target.Center.X >= npc.Center.X ? 1f : -1f));
 			float baseAngle = baseDirection.ToRotation();
@@ -470,13 +566,12 @@ namespace Veilward.Content.NPCs.Bosses
 				float t = count <= 1 ? 0.5f : (float)i / (count - 1);
 				float angle = baseAngle + MathHelper.Lerp(-spread * 0.5f, spread * 0.5f, t);
 				Vector2 velocity = angle.ToRotationVector2() * (3.8f + phase * 0.35f);
-				SpawnHostile(npc, type, npc.Center, velocity, damage, 0f, 0f, slot);
+				SpawnHostile(npc, type, npc.Center, velocity, damage, 0f, 0f, slotArg);
 			}
 		}
 
-		private static void FireThreadMines(NPC npc, Player target, int phase, int damage)
+		private static void FireThreadMines(NPC npc, Player target, int phase, int damage, int slotArg)
 		{
-			int slot = npc.GetGlobalNPC<BossSpectacleGlobalNPC>().BossSlot;
 			int mineCount = 1 + phase;
 			int mineType = ModContent.ProjectileType<VeilThreadMine>();
 			int ringType = ModContent.ProjectileType<VeilSpiralBolt>();
@@ -485,14 +580,19 @@ namespace Veilward.Content.NPCs.Bosses
 			{
 				float angle = baseAngle + MathHelper.TwoPi * i / mineCount;
 				Vector2 position = target.Center + angle.ToRotationVector2() * (170f + i * 30f);
-				SpawnHostile(npc, mineType, position, Vector2.Zero, damage, 0f, 6 + phase * 2, slot);
+				SpawnHostile(npc, mineType, position, Vector2.Zero, damage, 0f, 6 + phase * 2, slotArg);
 			}
 
 			for (int i = 0; i < 4; i++)
 			{
 				float angle = baseAngle + MathHelper.PiOver4 + MathHelper.TwoPi * i / 4f;
-				SpawnHostile(npc, ringType, npc.Center, angle.ToRotationVector2() * 3.4f, damage, (i % 2 == 0 ? 1f : -1f) * 0.032f, 0f, slot);
+				SpawnHostile(npc, ringType, npc.Center, angle.ToRotationVector2() * 3.4f, damage, (i % 2 == 0 ? 1f : -1f) * 0.032f, 0f, slotArg);
 			}
+		}
+
+		private static int BossSlotFromArg(int slotArg)
+		{
+			return VeilBossPalette.DecodeSlot(slotArg);
 		}
 
 		private void DrawSignatureTelegraph(NPC npc)
@@ -510,7 +610,7 @@ namespace Veilward.Content.NPCs.Bosses
 					SoundEngine.PlaySound(SoundID.Item8, npc.Center);
 				}
 				Player target = FindNearestPlayer(npc);
-				float progress = 1f - Math.Clamp(SignatureTimer / 66f, 0f, 1f);
+				float progress = 1f - Math.Clamp(SignatureTimer / (float)SignatureWindupTicks, 0f, 1f);
 				if (target != null && AuraTimer % 2 == 0)
 				{
 					int dustType = VeilBossPalette.GetDust(BossSlot);
@@ -538,9 +638,13 @@ namespace Veilward.Content.NPCs.Bosses
 			{
 				return;
 			}
+			// Signature moves are meant to wound and push, never one-shot: cap at 40% of the target's max life.
 			int damage = Math.Max(1, GetBossDamage(BossSlot) * 3 / 4);
-			int slot = BossSlot;
-			switch (slot)
+			int maxLifeDamage = Math.Max(1, (int)Math.Round(target.statLifeMax2 * SignatureMaxLifeDamageFraction));
+			damage = Math.Min(damage, maxLifeDamage);
+			// Encode finale phase so any supplemental generic projectile spawned inside a signature deepens its colour.
+			int slot = VeilBossPalette.EncodeSlot(BossSlot, phase == 2);
+			switch (BossSlot)
 			{
 				case 1:
 					FireMothfallStorm(npc, target, damage, slot);
@@ -563,13 +667,14 @@ namespace Veilward.Content.NPCs.Bosses
 			}
 		}
 
-		// P1: layered scale fans with a safe gap aimed at the player + two homing light orbs.
+		// P1: layered scale fans aimed around the player with a visible center gap (±0.22 rad safe lane) + two slow homing orbs.
 		private static void FireMothfallStorm(NPC npc, Player target, int damage, int slot)
 		{
 			int scaleType = ModContent.ProjectileType<MothScaleProjectile>();
 			int orbType = ModContent.ProjectileType<HomingLightOrbProjectile>();
 			Vector2 direction = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX * (target.Center.X >= npc.Center.X ? 1f : -1f));
 			float baseAngle = direction.ToRotation();
+			// Deliberate safe gap: no scale is fired within ±0.22 rad of the aim line.
 			float[] offsets = { -0.66f, -0.44f, -0.22f, 0.22f, 0.44f, 0.66f };
 			float[] speeds = { 4.2f, 5.4f, 6.6f };
 			foreach (float speed in speeds)
@@ -586,7 +691,8 @@ namespace Veilward.Content.NPCs.Bosses
 			}
 		}
 
-		// P3: four closing walls of warp spindles forming a shrinking box.
+		// P3: four closing walls of warp spindles forming a shrinking box. Spindles are 12px and spaced 72px,
+		// leaving wide safe lanes between them; the box closes slowly enough to walk through a gap.
 		private static void FireWarpLock(NPC npc, Player target, int damage, int slot)
 		{
 			int type = ModContent.ProjectileType<LoomSpindleProjectile>();
@@ -602,16 +708,18 @@ namespace Veilward.Content.NPCs.Bosses
 			}
 		}
 
-		// H5: four tidal walls closing in plus an angled bubble fan from the Herald.
+		// H5: four tidal walls closing in plus an angled beam fan from the Herald.
+		// Tidal projectiles are 48x56px; spacing them 112px apart leaves ~56px safe slots (player width is 20px)
+		// and the walls start at 380px, giving ~2.2 seconds to step through a gap or dash out.
 		private static void FireTidalSunder(NPC npc, Player target, int damage, int slot)
 		{
 			int tideType = ModContent.ProjectileType<HeraldTideProjectile>();
 			int beamType = ModContent.ProjectileType<HeraldBeamProjectile>();
-			float radius = 340f;
+			float radius = 380f;
 			float speed = 2.8f;
 			for (int i = -1; i <= 1; i++)
 			{
-				float offset = i * 70f;
+				float offset = i * 112f;
 				SpawnHostile(npc, tideType, target.Center + new Vector2(-radius, offset), new Vector2(speed, 0f), damage, 0f, 0f, slot);
 				SpawnHostile(npc, tideType, target.Center + new Vector2(radius, offset), new Vector2(-speed, 0f), damage, 0f, 0f, slot);
 				SpawnHostile(npc, tideType, target.Center + new Vector2(offset, -radius), new Vector2(0f, speed), damage, 0f, 0f, slot);
@@ -619,13 +727,15 @@ namespace Veilward.Content.NPCs.Bosses
 			}
 			Vector2 direction = (target.Center - npc.Center).SafeNormalize(Vector2.UnitX);
 			float baseAngle = direction.ToRotation();
+			// Beam fan leaves the gap around the aim line (±0.2 rad / ~0.2 rad wide lanes) readable.
 			foreach (float offset in new float[] { -0.42f, -0.2f, 0.2f, 0.42f })
 			{
 				SpawnHostile(npc, beamType, npc.Center, (baseAngle + offset).ToRotationVector2() * 9.5f, damage, 0f, 0f, slot);
 			}
 		}
 
-		// PM1: two counter-rotating pinwheels of ascent orbs around the player.
+		// PM1: two counter-rotating pinwheels of ascent orbs around a safe center pocket.
+		// 14 orbs at radius 245px are ~110px apart (16px hitbox), so the center and the lanes between orbs are safe.
 		private static void FireAscendantVerdict(NPC npc, Player target, int damage, int slot)
 		{
 			int orbType = ModContent.ProjectileType<AscendantOrbProjectile>();
@@ -646,6 +756,7 @@ namespace Veilward.Content.NPCs.Bosses
 		}
 
 		// PM4: horizontal mirror beams from both sides plus a ring of inward oracle orbs.
+		// The three beam rows are 115px apart, leaving two walkable safe corridors; the orb ring converges slowly.
 		private static void FireMirrorCorridor(NPC npc, Player target, int damage, int slot)
 		{
 			int beamType = ModContent.ProjectileType<OracleBeamProjectile>();
@@ -667,6 +778,7 @@ namespace Veilward.Content.NPCs.Bosses
 		}
 
 		// PM7: "Tapestry Closing" — two thread curtains closing in from the sides.
+		// Echo projectiles are 18px on a 70px vertical grid (~52px gaps), so the player can slip between rows or dash through.
 		private static void FireTapestryClosing(NPC npc, Player target, int damage, int slot)
 		{
 			int echoType = ModContent.ProjectileType<UnravelerEchoProjectile>();
@@ -719,7 +831,11 @@ namespace Veilward.Content.NPCs.Bosses
 
 		private static int SignatureCooldown(int phase)
 		{
-			return phase == 2 ? 290 : phase == 1 ? 350 : 410;
+			if (phase == 2)
+			{
+				return (int)Math.Round(350f * FinaleSignatureCooldownMultiplier);
+			}
+			return phase == 1 ? 350 : 410;
 		}
 
 		public static int GetBossSlot(int npcType)

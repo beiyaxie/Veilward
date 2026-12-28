@@ -619,6 +619,10 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<NeedlefangBand>(), 1);
 					GiveItem(player, ModContent.ItemType<SpindleWraithCharm>(), 1);
 					GiveItem(player, ModContent.ItemType<ChoirHarmonic>(), 1);
+					GiveItem(player, ModContent.ItemType<LoomguardCounter>(), 1);
+					GiveItem(player, ModContent.ItemType<HuntersSigil>(), 1);
+					GiveItem(player, ModContent.ItemType<ManaOverflowMantle>(), 1);
+					GiveItem(player, ModContent.ItemType<WeaversCommandWhistle>(), 1);
 					GiveItem(player, ModContent.ItemType<ColossusBelt>(), 1);
 					GiveItem(player, ModContent.ItemType<HeraldsEmblem>(), 1);
 					GiveItem(player, ModContent.ItemType<AscendantAegis>(), 1);

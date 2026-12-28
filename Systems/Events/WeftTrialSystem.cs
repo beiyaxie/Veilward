@@ -276,6 +276,8 @@ namespace Veilward.Systems.Events
 				return;
 			}
 
+			// Echoes use the real boss classes so phase transitions, finale phase and the six
+			// signature moves from BossSpectacleGlobalNPC all apply inside Weft Trials as well.
 			int npcType = _sequence[Step];
 			Vector2 spawnPosition = _arenaCenter + new Vector2(0f, -300f);
 			int index = NPC.NewNPC(new EntitySource_WorldEvent(), (int)spawnPosition.X, (int)spawnPosition.Y, npcType);
@@ -423,7 +425,11 @@ namespace Veilward.Systems.Events
 			return false;
 		}
 
-		private static float GetHealthMultiplier(int tier)
+		/// <summary>
+		/// Ladder pressure comes from the selected boss tier, their real phase/finale behavior and
+		/// this monotonic health multiplier (55% -> 56% -> 58% -> 62% -> 68%), not from adding more echo bosses.
+		/// </summary>
+		public static float GetHealthMultiplier(int tier)
 		{
 			return tier switch
 			{

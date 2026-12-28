@@ -4,7 +4,11 @@ using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Veilward.Configs;
 using Veilward.Content.Items.Materials;
+using Veilward.Systems.Biomes;
+using Veilward.Systems.Events;
+using Veilward.Systems.Progression;
 
 namespace Veilward.Content.NPCs.Enemies
 {
@@ -14,6 +18,25 @@ namespace Veilward.Content.NPCs.Enemies
 		{
 			Main.npcFrameCount[Type] = 1;
 			NPCID.Sets.MPAllowedEnemies[Type] = true;
+			SpawnModBiomes = new[] { ModContent.GetInstance<UnwovenDepthsBiome>().Type };
+		}
+
+		public override float SpawnChance(NPCSpawnInfo spawnInfo)
+		{
+			// Unraveling Tide first-clear aftermath: rare tide-touched variants appear naturally in the Depths.
+			if (!Main.hardMode || !spawnInfo.Player.InModBiome<UnwovenDepthsBiome>())
+			{
+				return 0f;
+			}
+			if (!ModContent.GetInstance<VeilwardServerConfig>().EnableEventAftermath || !ModContent.GetInstance<VeilwardWorld>().UnravelingTideCleared)
+			{
+				return 0f;
+			}
+			if (ModContent.GetInstance<UnravelingTideSystem>().Active)
+			{
+				return 0f;
+			}
+			return 0.08f;
 		}
 
 		public override void SetDefaults()
@@ -60,6 +83,24 @@ namespace Veilward.Content.NPCs.Enemies
 		{
 			Main.npcFrameCount[Type] = 1;
 			NPCID.Sets.MPAllowedEnemies[Type] = true;
+			SpawnModBiomes = new[] { ModContent.GetInstance<UnwovenDepthsBiome>().Type };
+		}
+
+		public override float SpawnChance(NPCSpawnInfo spawnInfo)
+		{
+			if (!Main.hardMode || !spawnInfo.Player.InModBiome<UnwovenDepthsBiome>())
+			{
+				return 0f;
+			}
+			if (!ModContent.GetInstance<VeilwardServerConfig>().EnableEventAftermath || !ModContent.GetInstance<VeilwardWorld>().UnravelingTideCleared)
+			{
+				return 0f;
+			}
+			if (ModContent.GetInstance<UnravelingTideSystem>().Active)
+			{
+				return 0f;
+			}
+			return 0.05f;
 		}
 
 		public override void SetDefaults()

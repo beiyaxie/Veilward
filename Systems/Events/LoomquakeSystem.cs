@@ -230,6 +230,11 @@ namespace Veilward.Systems.Events
 				return;
 			}
 
+			// First-clear aftermath: more Loom Echo constructs in waves 3-4 (visible sign of the changed Tapestry).
+			bool echoBoost = ModContent.GetInstance<VeilwardServerConfig>().EnableEventAftermath
+				&& ModContent.GetInstance<VeilwardWorld>().LoomquakeCleared;
+			int echoDivisor = echoBoost ? 2 : 3;
+
 			int spawned = 0;
 			for (int i = 0; i < Main.maxPlayers && spawned < toSpawn; i++)
 			{
@@ -254,13 +259,9 @@ namespace Veilward.Systems.Events
 					{
 						type = n % 2 == 0 ? ModContent.NPCType<QuakeShard>() : ModContent.NPCType<QuakeWraith>();
 					}
-					else if (Wave == 3)
-					{
-						type = n % 3 == 0 ? ModContent.NPCType<QuakeLoomEcho>() : ModContent.NPCType<QuakeWraith>();
-					}
 					else
 					{
-						type = n % 3 == 0 ? ModContent.NPCType<QuakeLoomEcho>() : ModContent.NPCType<QuakeWraith>();
+						type = n % echoDivisor == 0 ? ModContent.NPCType<QuakeLoomEcho>() : ModContent.NPCType<QuakeWraith>();
 					}
 
 					NPC.NewNPC(new EntitySource_WorldEvent(), (int)spawnPosition.X, (int)spawnPosition.Y, type);

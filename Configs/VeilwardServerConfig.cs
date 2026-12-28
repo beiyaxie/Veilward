@@ -42,5 +42,11 @@ namespace Veilward.Configs
 
 		[DefaultValue(true)]
 		public bool EnableWeftTrials { get; set; }
+
+		[DefaultValue(true)]
+		public bool EnableWorldStateChanges { get; set; }
+
+		[DefaultValue(true)]
+		public bool EnableEventAftermath { get; set; }
 	}
 }

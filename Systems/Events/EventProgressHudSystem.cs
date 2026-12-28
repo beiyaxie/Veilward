@@ -4,16 +4,113 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using Veilward.Content.Items.Consumables;
 using Veilward.Content.Items.Materials;
+using Veilward.Systems.Progression;
 
 namespace Veilward.Systems.Events
 {
 	public class EventProgressHudSystem : ModSystem
 	{
+		private const int SummaryDurationTicks = 12 * 60;
+
+		private bool _prevSilkstormActive;
+		private bool _prevTideActive;
+		private bool _prevLoomquakeActive;
+		private int _pendingSilkstormTicks;
+		private int _pendingTideTicks;
+		private int _pendingLoomquakeTicks;
+		private string _summaryTitleKey;
+		private string _summaryDetailKey;
+		private Color _summaryAccent;
+		private int _summaryTicks;
+
+		public override void OnWorldUnload()
+		{
+			_prevSilkstormActive = false;
+			_prevTideActive = false;
+			_prevLoomquakeActive = false;
+			_pendingSilkstormTicks = 0;
+			_pendingTideTicks = 0;
+			_pendingLoomquakeTicks = 0;
+			_summaryTitleKey = null;
+			_summaryDetailKey = null;
+			_summaryTicks = 0;
+		}
+
+		public override void PostUpdateEverything()
+		{
+			if (Main.gameMenu || Main.dedServ || Main.netMode == NetmodeID.Server)
+			{
+				return;
+			}
+			if (_summaryTicks > 0)
+			{
+				_summaryTicks--;
+			}
+
+			VeilwardWorld world = ModContent.GetInstance<VeilwardWorld>();
+			bool silkActive = ModContent.GetInstance<SilkstormSystem>().Active;
+			if (_prevSilkstormActive && !silkActive)
+			{
+				_pendingSilkstormTicks = 120;
+			}
+			if (_pendingSilkstormTicks > 0)
+			{
+				_pendingSilkstormTicks--;
+				if (world.SilkstormCleared)
+				{
+					ShowSummary("Mods.Veilward.Events.EventHud.Silkstorm", "Mods.Veilward.Events.Silkstorm.HudSummary", new Color(214, 176, 236));
+					_pendingSilkstormTicks = 0;
+				}
+			}
+			_prevSilkstormActive = silkActive;
+
+			bool tideActive = ModContent.GetInstance<UnravelingTideSystem>().Active;
+			if (_prevTideActive && !tideActive)
+			{
+				_pendingTideTicks = 120;
+			}
+			if (_pendingTideTicks > 0)
+			{
+				_pendingTideTicks--;
+				if (world.UnravelingTideCleared)
+				{
+					ShowSummary("Mods.Veilward.Events.EventHud.UnravelingTide", "Mods.Veilward.Events.UnravelingTide.HudSummary", new Color(214, 170, 236));
+					_pendingTideTicks = 0;
+				}
+			}
+			_prevTideActive = tideActive;
+
+			bool loomActive = ModContent.GetInstance<LoomquakeSystem>().Active;
+			if (_prevLoomquakeActive && !loomActive)
+			{
+				_pendingLoomquakeTicks = 120;
+			}
+			if (_pendingLoomquakeTicks > 0)
+			{
+				_pendingLoomquakeTicks--;
+				if (world.LoomquakeCleared)
+				{
+					ShowSummary("Mods.Veilward.Events.EventHud.Loomquake", "Mods.Veilward.Events.Loomquake.HudSummary", new Color(180, 230, 230));
+					_pendingLoomquakeTicks = 0;
+				}
+			}
+			_prevLoomquakeActive = loomActive;
+		}
+
+		private void ShowSummary(string titleKey, string detailKey, Color accent)
+		{
+			_summaryTitleKey = titleKey;
+			_summaryDetailKey = detailKey;
+			_summaryAccent = accent;
+			_summaryTicks = SummaryDurationTicks;
+		}
+
 		public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
 		{
 			GameInterfaceLayer layer = new LegacyGameInterfaceLayer(
@@ -36,7 +133,7 @@ namespace Veilward.Systems.Events
 			layers.Insert(mapIndex >= 0 ? mapIndex : layers.Count, layer);
 		}
 
-		private static void DrawEventProgress(SpriteBatch spriteBatch)
+		private void DrawEventProgress(SpriteBatch spriteBatch)
 		{
 			if (Main.gameMenu || Main.dedServ)
 			{
@@ -100,6 +197,48 @@ namespace Veilward.Systems.Events
 				string title = Language.GetTextValue("Mods.Veilward.Events.EventHud.WeftTrials");
 				string detail = Language.GetTextValue("Mods.Veilward.Events.EventHud.TrialStep", trial.Tier, echoNumber, total);
 				DrawProgressBar(spriteBatch, slot++, ModContent.ItemType<TrialThread>(), title, detail, progress, new Color(255, 232, 160), bottomOffset);
+			}
+
+			if (_summaryTicks > 0 && !string.IsNullOrEmpty(_summaryDetailKey))
+			{
+				float alpha = Math.Clamp(_summaryTicks / 45f, 0f, 1f);
+				DrawCompletionSummary(spriteBatch, slot, bottomOffset, alpha);
+			}
+		}
+
+		private void DrawCompletionSummary(SpriteBatch spriteBatch, int slot, float bottomOffset, float alpha)
+		{
+			const float width = 486f;
+			const float height = 104f;
+			float x = Main.screenWidth - width - 26f;
+			float y = Main.screenHeight - height - bottomOffset - slot * (62f + 8f);
+			Rectangle bounds = new Rectangle((int)x, (int)y, (int)width, (int)height);
+			Utils.DrawInvBG(spriteBatch, bounds, new Color(40, 44, 92, 255) * (0.92f * alpha));
+			spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(bounds.X + 3, bounds.Y + 8, 4, bounds.Height - 16), _summaryAccent * alpha);
+
+			string title = Language.GetTextValue(_summaryTitleKey);
+			string completion = Language.GetTextValue("Mods.Veilward.Events.EventHud.CompletionTitle");
+			Utils.DrawBorderString(spriteBatch, title + " · " + completion, new Vector2(bounds.X + 16f, bounds.Y + 7f), Color.White * alpha, 0.95f, 0f, 0f);
+
+			string[] lines = Language.GetTextValue(_summaryDetailKey).Split('|');
+			float lineY = bounds.Y + 34f;
+			for (int i = 0; i < lines.Length && i < 3; i++)
+			{
+				string line = lines[i].Trim();
+				if (line.Length == 0)
+				{
+					continue;
+				}
+				float scale = 0.82f;
+				Vector2 measured = FontAssets.MouseText.Value.MeasureString(line) * scale;
+				float maxWidth = bounds.Width - 28f;
+				if (measured.X > maxWidth)
+				{
+					scale *= maxWidth / measured.X;
+				}
+				Color lineColor = i == 0 ? new Color(255, 236, 176) : new Color(196, 228, 255);
+				Utils.DrawBorderString(spriteBatch, line, new Vector2(bounds.X + 16f, lineY), lineColor * alpha, scale, 0f, 0f);
+				lineY += 22f;
 			}
 		}
 

@@ -488,3 +488,35 @@ TileID.Sets.Ore[Type] = true;
 ### 18.5 数据与限制
 - QA：561 内容类 / 1184 本地化键 / 646 PNG / 326 物品；
 - 仍为程序化贴图、无原创 BGM/音效；新增专属招式为 6 个代表 Boss 的弹幕组合，其余 Boss 仍以原有专属招式 + 4 类通用补弹为主；多人实机与客户端兼容仍待验证。
+
+---
+
+## 19. 追加优化（9AD：Boss 终盘高潮、四职业流派感与可感知世界状态）
+
+### 19.1 结构自查与修正
+- **受击框语义显式化**：`BossSpectacleGlobalNPC` 改为 `hitbox = original * BaseScale * GetHitboxRatio(slot)`，`GetHitboxRatio` 全部落在 0.70–0.80（P1 0.80 / P3 0.79 / PM1 0.75 / PM7 0.72 手工锚点），阶段只调 `npc.scale` 不改 `width/height`；
+- **转场一致性**：16 个主线 Boss 均走 `GetBossSlot > 0` 的 `OnPhaseChanged` 路径；转场期间 `PreAI` 强制保持 `dontTakeDamage`、暂停 AI、收束速度，`TransitionClearRadius = 1700` 统一清弹，结束后 `PatternIndex/PatternTimer` 切换阶段池；
+- **专属招式反制性**：`SignatureWindupTicks = 66`（1.1 秒）、尘环收缩+音效预警；`SignatureState 0→1→2→0` 后进入冷却，不会连续释放；`ExecuteSignature` 伤害上限改为目标最大生命 40%；逐招补充安全区注释并修正 H5 潮墙至 112px 间距（约 56px 安全通道）、PM4 光束 115px 间距、PM7 回响 70px 网格（约 52px 缝隙）；
+- **弹幕上限显式参数**：`HostileProjectileSoftCap=60`、`HostileProjectileCapRadius=1500`、`CompressedBoltSpeed=3.0`、`CompressedBoltDamageMultiplier=1.5`、`CompressedBoltScale=1.65`、`CompressedBoltHitbox=26`，不再使用原硬编码速度 2.4 / 伤害 ×2。
+
+### 19.2 Boss 终盘高潮（30% 以下，全部主线 Boss）
+- 普通攻击间隔基数由 128 改为 `162 × 0.80 = 129`（整体约 -20%），专属招冷却 `350 × 0.82 ≈ 287`（约 -18%）；无锁血、无额外无敌；
+- 30% 转场结束后 `FirePhaseOpening` 对专属 Boss 必定先放一次专属招；非专属 Boss 释放压缩环形开场；
+- 进入 30% 时追加 `SoundID.Item14`、60 粒尘环、12 力度震屏与 90 tick 屏幕边缘尘粒脉冲；`VeilBossPalette.EncodeSlot(slot, true)` 将通用补弹染成更深颜色；`VeilBossPalette` 支持 `slot + 100` 编码并在解码时还原 Boss 色板。
+
+### 19.3 四职业流派与四件操作型配饰
+- 新增 `Systems/Progression/VeilwardSchools.cs` 定义织幕守卫（Guard）/ 针翼游猎（Hunt）/ 星织共鸣（Resonance）/ 蛾群织令（Command）与对应核心防具/饰品/药水集合；
+- `WeaponRoleGlobalItem` 在定位标签下追加推荐流派；新增 `SchoolIdentityGlobalItem` 为核心防具/饰品/药水上追加流派与核心装备说明；`Guide.Prep.*` 19 阶段改为“推荐流派｜装备｜药水（点名 9AC 新药水）｜功能饰品｜Boss 注意点/专属招安全缝隙”；
+- 新增 `LoomguardCounter`（织卫反击扣）、`HuntersSigil`（游猎印记）、`ManaOverflowMantle`（溢魔披肩）、`WeaversCommandWhistle`（织令哨）四件配饰与 `HuntMarkBuff`、配方、图标、`/vtest extra` 发放；`AccessoryPolishPlayer` 实现格挡反击、标记暴击追踪弹、魔力溢出护盾与集火齐射（`Veilward.FocusCommandKeybind` 默认 G）；
+- `VeilPolishBolt` 支持 `ai[0] = 目标 NPC 索引 + 1` 的强制锁定，用于游猎印记暴击派生弹与织令哨集火弹。
+
+### 19.4 事件后续影响、HUD 结算与世界状态
+- `EventAftermathGlobalNPC`：丝暴针翼额外 25% / 夜间蛾类额外 4% 掉 `SilkstormSpool`；H5 后散织深境 `FrayedCrawler/TideFrayed/TideSpool/TideWeaver` 对玩家伤害 ×1.10（仅伤害、不增数量）并带紫色微尘；
+- `GossamerMoth`：P4 后夜间生成率 +0.12；`TideFrayed/TideSpool`：潮汐首通后自然生成权重 0.08/0.05（事件进行中不生成）；`QuakeLoomEcho`：织机震荡首通后天幕自然生成权重 0.05，且 `LoomquakeSystem` 第 3–4 波回响构装比例 1/3 → 1/2；
+- `EventProgressHudSystem`：监听三事件激活→结束，显示 12 秒完成结算面板（标题 + 两行“解锁/下一步”），事件 `FirstClearReward` 聊天消息同步改为完整奖励 + 后续影响 + 下一步；
+- `WorldShiftSystem` 重写：P4 靛色光照/丝线尘粒/夜间蛾 + H5 裂缝光斑/敌人强化/紫色微尘 + PM3 织机裂纹/核心基础光环与阶数光环；进入群落首次显示一次性聊天提示；新增 `EnableWorldStateChanges` 与 `EnableEventAftermath` 开关。
+
+### 19.5 礼盒、引导、试炼与数据
+- 16 个 Boss 礼盒 Tooltip 在 1/3 概率说明后追加“其余武器、护甲与饰品需用 Boss 主材料在对应制作站合成（获得主材料后配方自动可用）”；
+- `WeftTrialSystem` 标记 `GetHealthMultiplier` 为阶梯压力说明并保持 55/56/58/62/68%；`SpawnStepBoss` 明确使用真实 Boss 类以继承阶段/终盘/专属招；
+- QA：566 内容类 / 1231 本地化键 / 651 PNG / 330 物品；新增 `docs/28_9AD_PLAYER_MOMENTS_zh-CN.md`；`docs/25` 仅追加 1.14 未勾选复测项（既有 185 项已勾选与 1.13 未勾选未修改）。

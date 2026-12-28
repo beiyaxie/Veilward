@@ -3,12 +3,14 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Veilward.Systems.Progression;
 
 namespace Veilward.Content.Items.Weapons
 {
 	/// <summary>
-	/// Adds a role tag line to Veilward weapons so players can immediately tell whether a weapon
-	/// is meant for single-target damage, crowd clear, homing, control or summon support.
+	/// Adds a role tag line and a recommended school line to Veilward weapons so players can
+	/// immediately tell whether a weapon is meant for single-target, crowd clear, homing,
+	/// control or summon support, and which class school it belongs to.
 	/// </summary>
 	public class WeaponRoleGlobalItem : GlobalItem
 	{
@@ -71,7 +73,20 @@ namespace Veilward.Content.Items.Weapons
 				OverrideColor = new Color(170, 225, 235)
 			};
 			int nameIndex = tooltips.FindIndex(t => t.Name == "ItemName");
-			tooltips.Insert(nameIndex >= 0 ? nameIndex + 1 : 0, line);
+			int insertIndex = nameIndex >= 0 ? nameIndex + 1 : 0;
+			tooltips.Insert(insertIndex, line);
+			insertIndex++;
+
+			string school = VeilwardSchools.GetSchoolForDamageClass(item.DamageType);
+			if (school != null)
+			{
+				TooltipLine schoolLine = new TooltipLine(Mod, "VeilwardWeaponSchool",
+					Language.GetTextValue("Mods.Veilward.Schools." + school + ".WeaponLine"))
+				{
+					OverrideColor = new Color(255, 224, 150)
+				};
+				tooltips.Insert(insertIndex, schoolLine);
+			}
 		}
 	}
 }

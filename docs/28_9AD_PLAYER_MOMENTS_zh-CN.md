@@ -1,0 +1,23 @@
+# 9AD 玩家时刻地图（每项改动“玩家在哪个时刻能感受到”）
+
+> 用途：9AC 已解决“有哪些内容”，9AD 解决“这些内容什么时候能被玩家清楚感受到”。  
+> 本轮不做实机测试；本表用于指导 1.14 复测与后续评审。
+
+| 改动 | 玩家能感受到的时刻 | 实现位置 |
+|---|---|---|
+| 受击框 = 视觉 × 0.70–0.80（P1 0.80 / P3 0.79 / PM1 0.75 / PM7 0.72） | 第一次贴近 Boss 挥砍或躲弹时：Boss 看起来很大，但实际命中/被命中范围清楚小一圈；Boss 变大阶段时命中范围不再跟着膨胀 | `BossSpectacleGlobalNPC.GetHitboxRatio` / `OnSpawn` / `PostAI` |
+| 30% 终盘高潮（攻击间隔 -20%、专属招冷却 -18%、必放一次专属招、音效/震屏/屏幕边缘尘粒、弹幕颜色加深） | Boss 血量第一次跌破 30% 时：先停顿转场，随后立刻进入专属招；之后明显感觉“它开始加速了”，屏幕边缘有脉冲、通用弹幕颜色变深 | `BossSpectacleGlobalNPC.OnPhaseChanged` / `PostAI` / `FirePhaseOpening` / `VeilBossPalette` |
+| 6 专属招式反制性（≥1.1 秒前摇 + 音效/收缩尘环；安全缝隙；伤害封顶 40% 最大生命；不连续释放） | 第一次遇到专属招时：先看到收缩尘环与听到预警音，再看到可穿过的缺口/走廊；被打中知道疼但不会被满血秒杀；两次专属招之间有明显间隔 | `BossSpectacleGlobalNPC.DrawSignatureTelegraph` / `ExecuteSignature` / `SignatureCooldown` |
+| 同屏弹幕上限显式参数（≥60 枚、1500px 范围 → 1 枚 1.5 倍伤害、3.0 速度、1.65 倍体型压缩追踪弹） | 长时间打高弹幕阶段或试炼连战时：画面没有越来越乱，而是突然变成一枚又大又慢的高伤害追踪弹，节奏从“刷屏”转为“单点压力” | `BossSpectacleGlobalNPC.HostileProjectileSoftCap` 等常量 / `FireCompressedBolt` |
+| 四流派核心定义 + Tooltip/引导（织幕守卫 / 针翼游猎 / 星织共鸣 / 蛾群织令） | 第一次捡到防具/饰品/武器或打开 `织机入门` 时：Tooltip 直接写出“你玩的是什么流派、核心装备是什么、该带哪瓶药”，准备行按阶段推荐不同流派 | `VeilwardSchools` / `WeaponRoleGlobalItem` / `SchoolIdentityGlobalItem` / `Guide.Prep.*` |
+| 织卫反击扣（近战格挡/反击） | 手持近战武器被击中瞬间：伤害数字明显变小（约 -30%），同时自己向攻击者方向弹出一道反击弹；之后 6 秒内不会再次触发 | `AccessoryPolishPlayer.PrepareIncomingHit` / `ResolveIncomingHit` |
+| 游猎印记（远程标记暴击） | 远程命中敌人时：敌人头顶出现粉色标记与尘粒；继续射击时伤害更高，暴击时额外飞出一枚追踪弹 | `HuntersSigil`、`HuntMarkBuff`、`AccessoryPolishPlayer.ModifyHitNPCWithProj` / `OnHitNPCWithProj` |
+| 溢魔披肩（魔力溢出转护盾） | 满蓝站桩/输出时：角色周围开始出现蓝色盾粒，约 4 秒叠满；被击中时伤害被削减且盾粒爆散，盾值下降 | `AccessoryPolishPlayer.UpdateManaOverflowShield` / `PrepareIncomingHit` / `ResolveIncomingHit` |
+| 织令哨（召唤集火指令，默认 G 键） | 带召唤物时按下 G：所有召唤物同时转向光标附近敌人并各射出一枚追踪弹，目标处爆出紫色尘环；4 秒后才能再次下令 | `Veilward.FocusCommandKeybind`、`AccessoryPolishPlayer.TryWeaversFocusVolley` |
+| 事件首通后续影响（丝暴线轴掉率/夜蛾、潮汐痕迹/潮蚀变体、天幕环境光/回响构装出现率） | 首通后再次进入对应群落或再次打同一个事件时：掉落更多、夜晚蛾更多、深处能遇到潮蚀变体、天幕更冷更亮、织机震荡第 3–4 波出现更多回响构装 | `EventAftermathGlobalNPC`、`TideEnemies`、`GossamerMoth`、`QuakeEnemies`、`LoomquakeSystem`、`WorldShiftSystem` |
+| 事件 HUD 结束提示“解锁内容 + 下一步” | 事件结束的那一秒：右下角波次条消失后出现约 12 秒的完成结算面板，两行分别写解锁内容与下一步；聊天栏首通消息同步写清去哪制作/挑战 | `EventProgressHudSystem.DrawCompletionSummary`、`Events.*.HudSummary` |
+| 世界状态变化与一次性提示（P4/H5/PM3） | 击败 Boss 后第一次重新踏入对应群落：聊天栏出现一次“世界变了”提示；天空/裂缝/织机裂纹光照与粒子持续存在，H5 后深处敌人带紫色微尘且更疼但不变多，PM3 后大织机核心出现基础光环 | `WorldShiftSystem`、`EventAftermathGlobalNPC` |
+| 配置开关（`EnableWorldStateChanges` / `EnableEventAftermath`） | 服务器管理员关闭开关后：上述视觉、生成变化和一次性提示全部消失，但 Boss/事件本体与奖励仍正常 | `VeilwardServerConfig` |
+| 礼盒 Tooltip 写明“其余装备需合成” | 打开任意 Boss 礼盒查看 Tooltip 时：1/3 武器概率后紧跟“其余武器、护甲与饰品需用主材料在制作站合成” | `Localization/*.hjson` 礼盒 Tooltip |
+| 准备清单升级为“为什么” | 每次使用 `织机入门/抄本`：第三行不再只有装备清单，而是直接点名推荐流派、9AC 新药水、功能型饰品，并附该 Boss 专属招/安全区提醒 | `VeilwardGuide.GetPreparationHintKey`、`Guide.Prep.*` |
+| 试炼阶梯与核心记录光环 | 通关试炼后回到大织机核心：光环比原来更密更快更亮；未通关任何阶但击败 PM3 时也能看到淡色基础环，明确提示“这里记录你的进度” | `WeftTrialSystem`、`WorldShiftSystem` |

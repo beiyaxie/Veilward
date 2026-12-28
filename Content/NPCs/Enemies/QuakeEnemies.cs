@@ -4,8 +4,12 @@ using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Veilward.Configs;
 using Veilward.Content.Items.Materials;
 using Veilward.Content.Projectiles;
+using Veilward.Systems.Biomes;
+using Veilward.Systems.Events;
+using Veilward.Systems.Progression;
 
 namespace Veilward.Content.NPCs.Enemies
 {
@@ -110,6 +114,25 @@ namespace Veilward.Content.NPCs.Enemies
 		{
 			Main.npcFrameCount[Type] = 1;
 			NPCID.Sets.MPAllowedEnemies[Type] = true;
+			SpawnModBiomes = new[] { ModContent.GetInstance<TapestryBiome>().Type };
+		}
+
+		public override float SpawnChance(NPCSpawnInfo spawnInfo)
+		{
+			// Loomquake first-clear aftermath: Loom Echo constructs start appearing naturally in The Tapestry.
+			if (!NPC.downedMoonlord || !spawnInfo.Player.InModBiome<TapestryBiome>())
+			{
+				return 0f;
+			}
+			if (!ModContent.GetInstance<VeilwardServerConfig>().EnableEventAftermath || !ModContent.GetInstance<VeilwardWorld>().LoomquakeCleared)
+			{
+				return 0f;
+			}
+			if (ModContent.GetInstance<LoomquakeSystem>().Active)
+			{
+				return 0f;
+			}
+			return 0.05f;
 		}
 
 		public override void SetDefaults()

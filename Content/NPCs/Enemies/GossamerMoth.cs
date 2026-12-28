@@ -3,9 +3,11 @@ using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Veilward.Configs;
 using Veilward.Content.Items.Materials;
 using Veilward.Systems.Biomes;
 using Veilward.Systems.Events;
+using Veilward.Systems.Progression;
 
 namespace Veilward.Content.NPCs.Enemies
 {
@@ -43,7 +45,13 @@ namespace Veilward.Content.NPCs.Enemies
 			{
 				return 0f;
 			}
-			return Main.dayTime ? 0.25f : 0.35f;
+			float chance = Main.dayTime ? 0.25f : 0.35f;
+			if (!Main.dayTime && ModContent.GetInstance<VeilwardServerConfig>().EnableWorldStateChanges && ModContent.GetInstance<VeilwardWorld>().DownedUnravelingHand)
+			{
+				// P4 world shift: slightly more night moths in Gossamer Reach (visible world change).
+				chance += 0.12f;
+			}
+			return chance;
 		}
 
 		public override void AI()
