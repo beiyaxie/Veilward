@@ -14,6 +14,10 @@ namespace Veilward.Content.Items.Weapons
 		public int NeedlefangRepeaterLanceCooldown;
 		public int StarspindleStaffBurstCooldown;
 		public int SummonCommandCooldown;
+		public int UnravelersEndHeavyCooldown;
+		public int LastThreadBowFanCooldown;
+		public int UnwovenArbalestLanceCooldown;
+		public int UnwovenCrownStaffBurstCooldown;
 
 		public override void PostUpdateEquips()
 		{
@@ -44,6 +48,22 @@ namespace Veilward.Content.Items.Weapons
 			if (SummonCommandCooldown > 0)
 			{
 				SummonCommandCooldown--;
+			}
+			if (UnravelersEndHeavyCooldown > 0)
+			{
+				UnravelersEndHeavyCooldown--;
+			}
+			if (LastThreadBowFanCooldown > 0)
+			{
+				LastThreadBowFanCooldown--;
+			}
+			if (UnwovenArbalestLanceCooldown > 0)
+			{
+				UnwovenArbalestLanceCooldown--;
+			}
+			if (UnwovenCrownStaffBurstCooldown > 0)
+			{
+				UnwovenCrownStaffBurstCooldown--;
 			}
 		}
 	}

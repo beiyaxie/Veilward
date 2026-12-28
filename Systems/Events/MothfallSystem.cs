@@ -158,6 +158,16 @@ namespace Veilward.Systems.Events
 			StartMothfall(forced: true);
 		}
 
+		public void ResetForTesting()
+		{
+			EndMothfall(silent: true);
+			CooldownDays = 0;
+			_dayCounter = 0;
+			_lastAttemptNight = -1;
+			_wasDay = false;
+			SyncState();
+		}
+
 		private void StartMothfall(bool forced = false)
 		{
 			Active = true;
@@ -200,9 +210,9 @@ namespace Veilward.Systems.Events
 							Item.NewItem(new EntitySource_WorldEvent(), player.getRect(), ModContent.ItemType<MothlightDust>(), 3);
 						}
 						if (markerX > 0 && markerY > 0
-							&& EventWorldMarkers.TryPlaceNear(EventMarkerKind.Mothfall, markerX, markerY, out _, out _))
+							&& EventWorldMarkers.TryPlaceNear(EventMarkerKind.Mothfall, markerX, markerY, out int placedX, out int placedY))
 						{
-							world.MarkMothfallRelicPlaced();
+							world.MarkMothfallRelicPlaced(placedX, placedY);
 						}
 						Notify("Mods.Veilward.Events.Mothfall.FirstClearReward", new Color(255, 232, 160));
 					}

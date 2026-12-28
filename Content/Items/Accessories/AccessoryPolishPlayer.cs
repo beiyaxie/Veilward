@@ -42,6 +42,8 @@ namespace Veilward.Content.Items.Accessories
 		public bool OracleSightAccessory;
 		public bool UnwovenCrownBandAccessory;
 		public bool FinalFrayCharmAccessory;
+		public bool VeilbloomCharmAccessory;
+		public bool DowsingLensAccessory;
 
 		public bool ArmorSetGuard;
 		public bool ArmorSetHunt;
@@ -88,6 +90,8 @@ namespace Veilward.Content.Items.Accessories
 		private int _oracleSightCritCounter;
 		private int _unwovenCrownCounter;
 		private int _finalFrayCharmCounter;
+		private int _veilbloomCooldown;
+		private int _dowsingLensCooldown;
 		private bool _counterArmed;
 		private bool _shieldArmed;
 		private bool _aegisArmed;
@@ -121,6 +125,8 @@ namespace Veilward.Content.Items.Accessories
 			OracleSightAccessory = false;
 			UnwovenCrownBandAccessory = false;
 			FinalFrayCharmAccessory = false;
+			VeilbloomCharmAccessory = false;
+			DowsingLensAccessory = false;
 			ArmorSetGuard = false;
 			ArmorSetHunt = false;
 			ArmorSetResonance = false;
@@ -185,6 +191,14 @@ namespace Veilward.Content.Items.Accessories
 			{
 				_ascendantAegisCooldown--;
 			}
+			if (_veilbloomCooldown > 0)
+			{
+				_veilbloomCooldown--;
+			}
+			if (_dowsingLensCooldown > 0)
+			{
+				_dowsingLensCooldown--;
+			}
 			if (ColossusBeltAccessory && _colossusBeltGuardTicks > 0)
 			{
 				Player.statDefense += 6;
@@ -215,6 +229,82 @@ namespace Veilward.Content.Items.Accessories
 						Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemAmethyst, offset.SafeNormalize(Vector2.Zero) * -1.2f, 110, default, 1f);
 						dust.noGravity = true;
 					}
+				}
+			}
+
+			if (DowsingLensAccessory && _dowsingLensCooldown <= 0 && Player.whoAmI == Main.myPlayer)
+			{
+				int pulseDamage = BestClassDamage(14f);
+				int fired = 0;
+				for (int i = 0; i < Main.maxNPCs && fired < 3; i++)
+				{
+					NPC npc = Main.npc[i];
+					if (npc == null || !npc.active || npc.friendly || npc.townNPC || npc.dontTakeDamage)
+					{
+						continue;
+					}
+					Vector2 delta = npc.Center - Player.Center;
+					if (delta.LengthSquared() > 700f * 700f)
+					{
+						continue;
+					}
+					Vector2 direction = delta.SafeNormalize(Vector2.UnitX * Player.direction);
+					int index = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, direction * 8.5f,
+						ModContent.ProjectileType<VeilPolishBolt>(), pulseDamage, 1f, Player.whoAmI, npc.whoAmI + 1);
+					if (index >= 0 && index < Main.maxProjectiles)
+					{
+						Main.projectile[index].DamageType = DamageClass.Generic;
+						Main.projectile[index].originalDamage = pulseDamage;
+					}
+					fired++;
+				}
+				if (fired > 0)
+				{
+					_dowsingLensCooldown = 15 * 60;
+					SoundEngine.PlaySound(SoundID.Item4, Player.Center);
+					for (int i = 0; i < 12; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 12f;
+						Vector2 offset = angle.ToRotationVector2() * 34f;
+						Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemSapphire, offset.SafeNormalize(Vector2.Zero) * -1.3f, 110, default, 1f);
+						dust.noGravity = true;
+					}
+				}
+			}
+
+			if (VeilbloomCharmAccessory && _veilbloomCooldown <= 0 && Player.whoAmI == Main.myPlayer
+				&& Player.statLife > 0 && Player.statLife <= Player.statLifeMax2 * 0.6f)
+			{
+				_veilbloomCooldown = 12 * 60;
+				int healAmount = Math.Min(10, Player.statLifeMax2 - Player.statLife);
+				if (healAmount > 0)
+				{
+					Player.statLife += healAmount;
+					Player.HealEffect(healAmount);
+				}
+				NPC bloomTarget = FindNearestEnemy(Player.Center, 620f);
+				Vector2 direction = bloomTarget != null
+					? (bloomTarget.Center - Player.Center).SafeNormalize(Vector2.UnitX * Player.direction)
+					: Vector2.UnitX * Player.direction;
+				int bloomDamage = BestClassDamage(12f);
+				for (int i = -1; i <= 1; i += 2)
+				{
+					int index = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, direction.RotatedBy(i * 0.35f) * 7.5f,
+						ModContent.ProjectileType<VeilPolishBolt>(), bloomDamage, 1f, Player.whoAmI, bloomTarget != null ? bloomTarget.whoAmI + 1 : 0f);
+					if (index >= 0 && index < Main.maxProjectiles)
+					{
+						Main.projectile[index].DamageType = DamageClass.Generic;
+						Main.projectile[index].originalDamage = bloomDamage;
+					}
+				}
+				SoundEngine.PlaySound(SoundID.Item29, Player.Center);
+				for (int i = 0; i < 12; i++)
+				{
+					float angle = MathHelper.TwoPi * i / 12f;
+					Vector2 offset = angle.ToRotationVector2() * 28f;
+					Dust dust = Dust.NewDustPerfect(Player.Center + offset, i % 2 == 0 ? DustID.GemTopaz : DustID.PinkTorch,
+						offset.SafeNormalize(Vector2.Zero) * -1.4f, 110, default, 1.05f);
+					dust.noGravity = true;
 				}
 			}
 

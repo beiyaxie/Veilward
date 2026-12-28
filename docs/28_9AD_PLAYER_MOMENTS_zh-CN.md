@@ -41,3 +41,9 @@
 | 更多武器第二操作（9AJ） | 守幕织刃右键重斩、针牙连射右键长矛、星纺法杖右键三连追踪星弹；任意召唤法杖右键让全部召唤物立刻集火一轮 | `WardensLoomblade`、`NeedlefangRepeater`、`StarspindleWeapons`、`SummonWeaponBase`、`WeaponRoleGlobalItem` |
 | Mothfall 首通完成体验（9AJ） | 第一次自然结束蛾落之夜后，聊天栏广播并发放 5 蛾落之翼+3 蛾光粉，右下角弹出结算面板，附近留下可右键的暖金「蛾落信标」；之后夜晚游丝原偶遇稀有提灯蛾 | `MothfallSystem`、`MothfallRelicTile`、`EventProgressHudSystem`、`GossamerMoth`、`WorldShiftSystem` |
 | 调试命令继续补齐（9AJ） | `/vtest cycle` 直接查看当前 Boss 的固定循环与下一招倒计时；`/vtest markers` 一次摆出 7 种地标；`/vtest pity` 查看/设置礼盒保底计数 | `VeilwardTestCommand`、`BossSpectacleGlobalNPC` |
+| 归线者引路烛（9AK） | 在归线者商店看到专属的暖金色引路烛，点用后同时获得 4 分钟耐力与生命之力，补齐全五名城镇 NPC 的独家消耗品 | `ReturnedsWaylight`、`Returned.AddShops`、`ShopExclusiveConsumables.cs` |
+| 最后两件 9C 配饰机制（9AK） | 低血时幕花护符自动绽放回血+两枚追踪花弹；寻脉镜每隔一段时间向附近敌人放出寻脉追踪弹，同时保留探宝/探敌视觉 | `AccessoryPolishPlayer`、`ExtendedAccessories` |
+| 四把后期武器右键（9AK） | 终末断刃右键大范围断界斩；终末线弓右键三线扇形箭；未织之王弩炮右键王冠长矛；未织王冠法杖右键四枚追踪星弹 | `UnravelerWeapons.cs`、`UnwovenKingWeapons.cs`、`WeaponSecondaryPlayer` |
+| 织机抄本 Boss 循环小抄（9AK） | 使用织机入门/抄本后直接在聊天栏看到当前或下一个 Boss 的固定循环、下一招倒计时，以及 H2 共享血量 / PM5 分身 / PM7 收拢织幕等规则提醒；BossChecklist 条目中也写着同样规则 | `VeilwardGuide.SendBossLoopHint`、`LoomPrimer`、`LoomCodex`、`BossChecklistIntegration` |
+| 蛾落信标光柱与提示（9AK） | 通关蛾落后回到游丝原，远远能看到暖金色尘柱和地面光环；走近时弹出信标提示，旧存档补建后也会出现 | `VeilwardWorld.MothfallMarkerX/Y`、`WorldShiftSystem.UpdateEventMarker`、`MothfallSystem` |
+| 一键重置事件测试（9AK） | `/vtest resetevents` 后事件首通、冷却、地标坐标和试炼记录清空，可立刻重新测试首通奖励/信标/HUD；已有地标方块不会删除 | `MothfallSystem.ResetForTesting` 等事件系统、`VeilwardWorld.ResetEventProgressForTesting`、`VeilwardTestCommand` |

@@ -102,6 +102,8 @@ DownedEchoOfTheUnraveler
 DownedUnwovenKing
 DownedUnraveler
 MothfallActive / MothfallTimeLeft / MothfallCooldownDays
+MothfallCleared / MothfallRelicPlaced / MothfallMarkerX / MothfallMarkerY
+SilkstormMarkerX/Y / TideMarkerX/Y / LoomquakeMarkerX/Y / GossamerRelicPlaced / DepthsRelicPlaced / TapestryRelicPlaced（地标坐标随 `NetSend/NetReceive` 传输）
 SilkstormActive / SilkstormWave / SilkstormWaveTimeLeft / SilkstormCooldownDays
 UnravelingTideActive / UnravelingTideWave / UnravelingTideWaveTimeLeft / UnravelingTideCooldownDays
 LoomquakeActive / LoomquakeWave / LoomquakeWaveTimeLeft / LoomquakeCooldownDays

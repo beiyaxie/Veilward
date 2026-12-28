@@ -43,11 +43,11 @@ dotnet build Veilward.csproj -c Debug -v:minimal -nologo
 -> 0 warnings, 0 errors
 
 hjsoncheck (en-US / zh-Hans)
--> OK en-US_Mods.Veilward.hjson keys=1277
--> OK zh-Hans_Mods.Veilward.hjson keys=1277
+-> OK en-US_Mods.Veilward.hjson keys=1292
+-> OK zh-Hans_Mods.Veilward.hjson keys=1292
 
 tools/qa_check.ps1
--> QA_RESULT=PASS (content classes=583, PNG files=668, localization 1277/1277, items 334)
+-> QA_RESULT=PASS (content classes=584, PNG files=669, localization 1292/1292, items 335)
 
 Dedicated server + BossChecklist 2.2.4 smoke
 -> Veilward v0.8.0 + Boss Checklist v2.2.4 constructed/finalized, no integration failure (9Y HUD version re-verified)
@@ -65,13 +65,14 @@ Dedicated server compatibility smoke (2026-12-25, M7 9D)
 - [x] `build.txt` 版本号合法（当前 `0.8.0`）；
 - [x] `description.txt` / `description_workshop.txt` 非模板占位；
 - [x] `icon.png` / `icon_small.png` 存在且非空；
-- [x] `en-US` 与 `zh-Hans` HJSON 键集合完全一致（1277 键，差异 0；9AJ 新增 9 键：MothfallRelicTile 2、Mothfall 首通/HUD 2、WeaponRoles.SummonCommandTip 1、BossPatterns 4）；
+- [x] `en-US` 与 `zh-Hans` HJSON 键集合完全一致（1292 键，差异 0；9AK 新增 15 键：ReturnedsWaylight 2、Guide.BossLoop 12、WorldShift.MothfallMarker 1）；
 - [x] 所有 `ModItem` / `ModNPC` / `ModTile` 均有中英文条目；
 - [x] 所有内容类贴图存在，所有 `[AutoloadBossHead]` Boss 均有 `_Head_Boss.png`；
 - [x] 所有 `[AutoloadEquip]` 护甲/时装有对应 `_Head/_Body/_Legs.png`，且 Armor 目录下所有 `Item.defense` 装备均已标记 AutoloadEquip；
 - [x] 全部 `Content/**/*.png` PNG 签名有效，护甲/时装装备图集尺寸符合标准（Head/Legs 40×1120，Body 360×224）；
 - [x] 中英文本地化格式参数 `{0}` / `{1}` 数量与差异完全一致（9F 新增校验）；
-- [x] 代码与发布文本中无 `TODO` / `FIXME` / `TBD-Test` / 模板占位。
+- [x] 代码与发布文本中无 `TODO` / `FIXME` / `TBD-Test` / 模板占位；
+- [x] 9AK 新增校验：`BossPatternCycles` 固定循环表 16 条、`EventMarkerKind` 地标枚举 7 项、`BossChecklist` 16 个 Boss 的 SpawnInfo 均含中英文规则摘要、`Guide.BossLoop` 12 个本地化键齐全、`docs/25` 已勾选基线不低于 185 且 1.x 章节不重复/包含 1.20 未勾选复测。
 
 ### 实机验收记录（2026-12-27）
 

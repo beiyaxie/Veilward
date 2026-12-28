@@ -29,6 +29,7 @@ namespace Veilward.Content.Items.Consumables
 				Main.NewText(Language.GetTextValue("Mods.Veilward.Items.LoomPrimer.ReadMessage"), new Color(180, 220, 214));
 				Main.NewText(Language.GetTextValue(VeilwardGuide.GetProgressionHintKey()), new Color(255, 232, 160));
 				VeilwardGuide.SendPreparationHint();
+				VeilwardGuide.SendBossLoopHint();
 			}
 			return true;
 		}

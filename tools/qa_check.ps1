@@ -321,6 +321,74 @@ if ((Test-Path $guideDocPath) -and (Test-Path $indexDocPath)) {
     }
 }
 
+# 7. Boss loop table and event marker constant checks
+$spectaclePath = Join-Path $RepoRoot 'Content\NPCs\Bosses\BossSpectacleGlobalNPC.cs'
+if (Test-Path $spectaclePath) {
+    $spectacleText = [IO.File]::ReadAllText($spectaclePath)
+    $cycleBlock = [regex]::Match($spectacleText, 'BossPatternCycles\s*=\s*\{(?<body>[\s\S]*?)\};')
+    $patternCount = if ($cycleBlock.Success) { [regex]::Matches($cycleBlock.Groups['body'].Value, 'new byte\[\]').Count } else { 0 }
+    if ($patternCount -ne 16) {
+        Add-Failure "Boss pattern cycle table has $patternCount entries (expected 16)"
+    }
+    else {
+        Add-Check 'Boss pattern cycles' '16 boss pattern cycles present'
+    }
+}
+$markerEnumPath = Join-Path $RepoRoot 'Systems\Events\EventWorldMarkers.cs'
+if (Test-Path $markerEnumPath) {
+    $markerText = [IO.File]::ReadAllText($markerEnumPath)
+    $enumBlock = [regex]::Match($markerText, 'public enum EventMarkerKind\s*\{(?<body>[\s\S]*?)\}')
+    $markerCount = if ($enumBlock.Success) { [regex]::Matches($enumBlock.Groups['body'].Value, '\b[A-Za-z]+\s*=\s*\d+').Count } else { 0 }
+    if ($markerCount -ne 7) {
+        Add-Failure "EventMarkerKind enum has $markerCount entries (expected 7)"
+    }
+    else {
+        Add-Check 'Event marker kinds' '7 marker kinds present'
+    }
+}
+
+# 8. BossChecklist rule summaries and Guide BossLoop keys
+$enText = [IO.File]::ReadAllText($enPath)
+$zhText = [IO.File]::ReadAllText($zhPath)
+$enRuleCount = [regex]::Matches($enText, '(?m)^\t[A-Za-z]+\.SpawnInfo: .*Rule:').Count
+$zhRuleCount = [regex]::Matches($zhText, '(?m)^\t[A-Za-z]+\.SpawnInfo: .*\u89c4\u5219\uff1a').Count
+if ($enRuleCount -ne 16 -or $zhRuleCount -ne 16) {
+    Add-Failure "BossChecklist rule summaries incomplete (en=$enRuleCount, zh=$zhRuleCount, expected 16 each)"
+}
+else {
+    Add-Check 'BossChecklist rule summaries' 'all 16 bosses have en-US and zh-Hans rule notes'
+}
+$loopKeys = @('Guide.BossLoop.Header','Guide.BossLoop.ActiveBoss','Guide.BossLoop.NextMove','Guide.BossLoop.Loop','Guide.BossLoop.NextBoss','Guide.BossLoop.Endgame','Guide.BossLoop.HardmodeNote','Guide.BossLoop.PhaseNote','Guide.BossLoop.RuleGeneral','Guide.BossLoop.RuleH2','Guide.BossLoop.RulePM5','Guide.BossLoop.RulePM7')
+$missingLoopKeys = @($loopKeys | Where-Object { -not $enKeys.Contains($_) -or -not $zhKeys.Contains($_) })
+if ($missingLoopKeys.Count -gt 0) {
+    Add-Failure "Missing Guide.BossLoop localization keys: $($missingLoopKeys -join ', ')"
+}
+else {
+    Add-Check 'Guide BossLoop keys' '12 loop cheat-sheet keys present in en-US and zh-Hans'
+}
+
+# 9. Test plan integrity
+$testPlanPath = Join-Path $RepoRoot 'docs\25_TEST_PLAN_zh-CN.md'
+if (Test-Path $testPlanPath) {
+    $planText = [IO.File]::ReadAllText($testPlanPath)
+    $checkedCount = [regex]::Matches($planText, '(?m)^\s*-\s*\[x\]').Count
+    $uncheckedCount = [regex]::Matches($planText, '(?m)^\s*-\s*\[ \]').Count
+    $sectionIds = [regex]::Matches($planText, '(?m)^###\s+(1\.\d+)\b') | ForEach-Object { $_.Groups[1].Value }
+    $duplicateSections = @($sectionIds | Group-Object | Where-Object { $_.Count -gt 1 } | ForEach-Object { $_.Name })
+    if ($checkedCount -lt 185) {
+        Add-Failure "Test plan checked baseline dropped below 185 (found $checkedCount)"
+    }
+    elseif ($duplicateSections.Count -gt 0) {
+        Add-Failure "Test plan has duplicate section headings: $($duplicateSections -join ', ')"
+    }
+    elseif ($uncheckedCount -lt 1 -or -not ($sectionIds -contains '1.20')) {
+        Add-Failure 'Test plan missing 1.20 retest section or unchecked items'
+    }
+    else {
+        Add-Check 'Test plan integrity' "$checkedCount checked / $uncheckedCount unchecked; section headings unique; 1.20 present"
+    }
+}
+
 # Summary
 Write-Output '=== Veilward QA Check ==='
 foreach ($line in $script:CheckResults) {

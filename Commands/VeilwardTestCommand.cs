@@ -28,7 +28,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|pity|cycle|markers|rules|craft|site|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|pity|cycle|markers|rules|resetevents|craft|site|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -55,6 +55,7 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<MothkeepersLantern>(), 5);
 					GiveItem(player, ModContent.ItemType<SpindlewrightsWhetstone>(), 5);
 					GiveItem(player, ModContent.ItemType<ArchivistsFieldLens>(), 5);
+					GiveItem(player, ModContent.ItemType<ReturnedsWaylight>(), 5);
 					GiveItem(player, ModContent.ItemType<GossamerLure>(), 5);
 					GiveItem(player, ModContent.ItemType<SerratedLure>(), 5);
 					GiveItem(player, ModContent.ItemType<GossamerSilk>(), 30);
@@ -633,6 +634,7 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<AscendantAegis>(), 1);
 					GiveItem(player, ModContent.ItemType<MothqueenVeil>(), 1);
 					GiveItem(player, ModContent.ItemType<StarspindleFocus>(), 1);
+					GiveItem(player, ModContent.ItemType<ReturnedsWaylight>(), 5);
 					GiveItem(player, ModContent.ItemType<OracleSight>(), 1);
 					GiveItem(player, ModContent.ItemType<UnwovenCrownBand>(), 1);
 					GiveItem(player, ModContent.ItemType<FinalFrayCharm>(), 1);
@@ -823,6 +825,25 @@ namespace Veilward.Commands
 					caller.Reply(modified > 0
 						? $"Pushed {modified} active rule boss(es) to just below their trigger threshold (H2 50% / PM5 55% / PM7 30%)."
 						: "No active rule boss found (summon H2/PM5/PM7 first).", modified > 0 ? Color.LightGreen : Color.Orange);
+					break;
+				}
+
+				case "resetevents":
+				{
+					if (Main.netMode == NetmodeID.MultiplayerClient)
+					{
+						caller.Reply("Run /vtest resetevents in singleplayer or on the server.", Color.Orange);
+						break;
+					}
+					ModContent.GetInstance<MothfallSystem>().ResetForTesting();
+					ModContent.GetInstance<SilkstormSystem>().ResetForTesting();
+					ModContent.GetInstance<UnravelingTideSystem>().ResetForTesting();
+					ModContent.GetInstance<LoomquakeSystem>().ResetForTesting();
+					ModContent.GetInstance<WeftTrialSystem>().ResetForTesting();
+					ModContent.GetInstance<EventProgressHudSystem>().ResetForTesting();
+					ModContent.GetInstance<VeilwardWorld>().ResetEventProgressForTesting();
+					ModContent.GetInstance<WorldShiftSystem>().ResetEventTrackingForTesting();
+					caller.Reply("Event states, cooldowns, first-clear flags, marker coordinates and Weft Trials records reset. Existing marker tiles remain in the world.", Color.LightGreen);
 					break;
 				}
 

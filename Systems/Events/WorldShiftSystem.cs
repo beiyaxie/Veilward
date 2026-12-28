@@ -34,6 +34,7 @@ namespace Veilward.Systems.Events
 		private bool _markerHintSilkstorm;
 		private bool _markerHintTide;
 		private bool _markerHintLoomquake;
+		private bool _markerHintMothfall;
 		private bool _checkedSilkMarker;
 		private bool _checkedTideMarker;
 		private bool _checkedLoomMarker;
@@ -55,6 +56,7 @@ namespace Veilward.Systems.Events
 			_markerHintSilkstorm = false;
 			_markerHintTide = false;
 			_markerHintLoomquake = false;
+			_markerHintMothfall = false;
 			_checkedSilkMarker = false;
 			_checkedTideMarker = false;
 			_checkedLoomMarker = false;
@@ -340,7 +342,7 @@ namespace Veilward.Systems.Events
 			}
 			int tx = (int)(anchor.Center.X / 16f);
 			int ty = (int)(anchor.Center.Y / 16f);
-			if (EventWorldMarkers.TryPlaceNear(kind, tx, ty, out _, out _, 16, 80))
+			if (EventWorldMarkers.TryPlaceNear(kind, tx, ty, out int placedX, out int placedY, 16, 80))
 			{
 				if (kind == EventMarkerKind.GossamerShift)
 				{
@@ -356,7 +358,7 @@ namespace Veilward.Systems.Events
 				}
 				else if (kind == EventMarkerKind.Mothfall)
 				{
-					world.MarkMothfallRelicPlaced();
+					world.MarkMothfallRelicPlaced(placedX, placedY);
 				}
 			}
 			checkedFlag = true;
@@ -427,6 +429,30 @@ namespace Veilward.Systems.Events
 					DustID.GemTopaz, DustID.GemAmethyst, new Color(255, 232, 160), new Vector3(0.65f, 0.5f, 0.25f),
 					"Mods.Veilward.WorldShift.LoomquakeMarker", ref _markerHintLoomquake);
 			}
+			if (world.MothfallCleared && world.MothfallRelicPlaced && world.MothfallMarkerX > 0 && world.MothfallMarkerY > 0)
+			{
+				UpdateEventMarker(player, world.MothfallMarkerX, world.MothfallMarkerY,
+					DustID.GemTopaz, DustID.Torch, new Color(255, 224, 150), new Vector3(0.72f, 0.58f, 0.28f),
+					"Mods.Veilward.WorldShift.MothfallMarker", ref _markerHintMothfall);
+			}
+		}
+
+		public void ResetEventTrackingForTesting()
+		{
+			_markerHintSilkstorm = false;
+			_markerHintTide = false;
+			_markerHintLoomquake = false;
+			_markerHintMothfall = false;
+			_checkedSilkMarker = false;
+			_checkedTideMarker = false;
+			_checkedLoomMarker = false;
+			_checkedGossamerRelic = false;
+			_checkedDepthsRelic = false;
+			_checkedTapestryRelic = false;
+			_checkedMothfallRelic = false;
+			_hintGossamerShown = false;
+			_hintDepthsShown = false;
+			_hintTapestryShown = false;
 		}
 
 		private void UpdateEventMarker(Player player, int tileX, int tileY, int dustBase, int dustAccent, Color hintColor, Vector3 lightColor, string hintKey, ref bool hintShown)

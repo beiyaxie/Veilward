@@ -647,3 +647,40 @@ TileID.Sets.Ore[Type] = true;
 - `/vtest markers` 改为 7 种地标并回复 `/7`；新增 `/vtest cycle` 显示活跃 Veilward Boss 的槽位、阶段、循环索引、下一招与倒计时、完整循环表（`BossSpectacleGlobalNPC.GetBossPatternCycleLength/Entry` 公共只读接口）；新增 `/vtest pity [0-2]` 查看/设置保底未中次数；Usage 与 `/vtest help` 同步；
 - 修正 9AJ 本地化：补齐 `en-US` 的 `Events.Mothfall.FirstClearReward/HudSummary`、`WeaponRoles.SummonCommandTip` 与 `BossPatterns` 4 键，礼盒/配饰/武器 Tooltip 同步；
 - 校验通过：QA 583 内容类 / 1277 本地化键 / 668 PNG / 334 物品；`docs/25` 仅追加 1.19 的 12 条未勾选复测项（既有 185 条勾选与 1.11–1.18 未勾选未改）。
+
+---
+
+## 25. 追加优化（9AK：归线者专属、9C 配饰补完、后期武器右键、循环小抄、光柱与重置命令）
+
+### 25.1 归线者专属消耗品
+- 新增 `ReturnedsWaylight`（归线者引路烛）于 `ShopExclusiveConsumables.cs`：堆叠 30，4 分钟 `BuffID.Endurance` + `BuffID.Lifeforce`，售价 1 金 50 银，独立 20×20 PNG；
+- `Returned.AddShops` 上架；`/vtest kit` 与 `/vtest extra` 各发放 5 个；中英文 `DisplayName/Tooltip` 同步（“仅在归线者商店出售”）。
+
+### 25.2 9C 配饰补完（15/15）
+- `VeilbloomCharm`：新增 `VeilbloomCharmAccessory` 标记；`PostUpdateEquips` 在生命 ≤60% 且冷却就绪时每 12 秒回复 10 生命并放出 2 枚追踪 `VeilPolishBolt`（基础 12 通用伤害），带金色/粉色粒子与音效；
+- `DowsingLens`：新增 `DowsingLensAccessory` 标记；每 15 秒向 700px 内最多 3 个敌人各发射 1 枚锁定目标的追踪寻脉弹（基础 14 通用伤害），无敌人时不进入冷却；保留 `findTreasure`/`detectCreature` 与 +2 防御。
+
+### 25.3 4 把后期武器右键
+- `WeaponSecondaryPlayer` 新增并递减 4 个冷却字段；
+- `UnravelersEnd`：右键终末断界斩（`ai` 无依赖，1.45 倍伤害、穿透 8、scale 1.55、timeLeft 26、90 tick 冷却）；
+- `LastThreadBow`：右键终末三线（3 枚 `LastThreadArrowProjectile` 各 65% 伤害、穿透 5、scale 1.15、速度 ×1.1、72 tick 冷却）；左键保留原本直接发射；
+- `UnwovenKingsArbalest`：右键王冠长矛（1.5 倍伤害、穿透 5、scale 1.3、速度 ×1.25、60 tick 冷却）；左键保留；
+- `UnwovenCrownStaff`：右键未织星环（4 枚 `VeilPolishBolt` 各 55% 伤害、魔法伤害、扇形 0.26 rad、84 tick 冷却）；左键保留原有 3 枚追踪王冠弹；
+- 四把武器中英文 Tooltip 均写入右键说明。
+
+### 25.4 Boss 循环小抄与 BossChecklist 规则摘要
+- `VeilwardGuide.SendBossLoopHint()`：扫描活跃 Veilward Boss，输出槽位、阶段、循环索引、下一招与倒计时、完整固定循环和规则提示；无活跃 Boss 时按世界进度给出下一主线 Boss 的循环与规则，P4 后未进困难模式提示先打血肉墙；`LoomPrimer`/`LoomCodex` 使用时调用；
+- `BossSpectacleGlobalNPC.GetBossNpcType(int slot)` 提供槽位到 NPC 类型映射；
+- `BossChecklist` 16 个 Boss 的 `SpawnInfo` 中英文均追加规则摘要：固定 4 段循环/0.5 秒预告、60%/30% 转场与 30% 专属招；H2 追加共享血量双蛇、PM5 追加回声分身 50% 减伤、PM7 追加 30% 收拢织幕且不加速；
+- 新增 `Guide.BossLoop.*` 12 个本地化键（Header/ActiveBoss/NextMove/Loop/NextBoss/Endgame/HardmodeNote/PhaseNote/RuleGeneral/RuleH2/RulePM5/RulePM7）。
+
+### 25.5 Mothfall 信标坐标与光柱
+- `VeilwardWorld` 新增 `MothfallMarkerX/Y`（默认 -1），完整接入 `SaveWorldData/LoadWorldData`、`NetSend/NetReceive`（在 LoomquakeMarkerY 后追加两个 int32）、`OnWorldUnload` 与 `MarkMothfallRelicPlaced(tileX, tileY)`；
+- `MothfallSystem` 首通放置与 `WorldShiftSystem.EnsureShiftRelic` 补建均回填坐标；
+- `WorldShiftSystem.UpdateEventMarkers` 增加 Mothfall 光柱（`GemTopaz` + `Torch` 尘粒、暖金颜色/光照、`Mods.Veilward.WorldShift.MothfallMarker` 首次发现提示），新增 `_markerHintMothfall` 与 `ResetEventTrackingForTesting()`；
+- 新增 `WorldShift.MothfallMarker` 中英文键。
+
+### 25.6 `/vtest resetevents` 与 QA 扩展
+- 四个事件系统新增 `ResetForTesting()`：静默结束当前事件、清空冷却/波次/计时与日计数并同步；`WeftTrialSystem.ResetForTesting()` 结束当前试炼并清空最高通关记录与最佳用时；`EventProgressHudSystem.ResetForTesting()` 清空摘要与追踪；`VeilwardWorld.ResetEventProgressForTesting()` 清空事件首通/地标标志与坐标；`WorldShiftSystem.ResetEventTrackingForTesting()` 清空提示/检查标记；命令在多人客户端拒绝执行；Usage 与玩家指南同步；
+- `qa_check.ps1` 新增 5 类检查：`BossPatternCycles` 16 条、`EventMarkerKind` 7 项、`BossChecklist` SpawnInfo 中英文各 16 条含规则摘要、`Guide.BossLoop` 12 键齐全、`docs/25` 已勾选 ≥185 + 1.x 标题不重复 + 含 1.20；
+- 9AK 本地化补齐后 QA 通过：584 内容类 / 1292 本地化键 / 669 PNG / 335 物品；`docs/25` 仅追加 1.20 的 11 条未勾选复测项（既有 185 条已勾选与 1.11–1.19 未勾选未改）。

@@ -147,6 +147,15 @@ namespace Veilward.Systems.Events
 			}
 		}
 
+		public void ResetForTesting()
+		{
+			EndLoomquake(silent: true);
+			CooldownDays = 0;
+			_spawnTimer = 0;
+			_wasDay = false;
+			SyncState();
+		}
+
 		public void StartLoomquake()
 		{
 			if (Active)

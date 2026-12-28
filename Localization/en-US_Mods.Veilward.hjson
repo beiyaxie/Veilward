@@ -54,7 +54,7 @@ Items: {
 
 	LoomPrimer: {
 		DisplayName: Loom Primer
-		Tooltip: Use to read exploration tips.
+		Tooltip: Use to read exploration tips, preparation checklist and the Boss loop cheat sheet.
 		ReadMessage: Gather Gossamer Silk and Moth Amber in Gossamer Reach, then craft a Gossamer Lure (3 Gossamer Silk + 1 Moth Amber + 1 Cobweb). Use it in Gossamer Reach to summon the Mothlight Matron and craft P1 gear from Mothlight Dust.
 	}
 
@@ -661,7 +661,7 @@ Items: {
 
 	LoomCodex: {
 		DisplayName: Loom Codex
-		Tooltip: Use to read the Archivist's notes.
+		Tooltip: Use to read advanced guidance, preparation checklist and the Boss loop cheat sheet.
 		ReadMessage: The Unwoven Depths answer to the Loom. Seek Spoolstone, Frayed Crystal and Frayed Silk there. After the Frayed Choir falls, the Archivist can point you toward the Stitchbound Knight.
 	}
 
@@ -1025,12 +1025,12 @@ Items: {
 
 	UnwovenKingsArbalest: {
 		DisplayName: Unwoven King's Arbalest
-		Tooltip: Fires a heavy high-velocity arbalest bolt.
+		Tooltip: Fires piercing Unwoven bolts. Right-click: Crown Lance - 1s cooldown, fast lance bolt with 1.5x damage and 5 pierce.
 	}
 
 	UnwovenCrownStaff: {
 		DisplayName: Unwoven Crown Staff
-		Tooltip: Fires a fan of three homing crown bolts.
+		Tooltip: Fires 3 homing Unwoven Crown bolts in a fan. Right-click: Unwoven Ring - 1.4s cooldown, fires 4 homing crown bolts at 55% damage each.
 	}
 
 	UnwovenKingsCourt: {
@@ -1070,12 +1070,12 @@ Items: {
 
 	UnravelersEnd: {
 		DisplayName: Unraveler's End
-		Tooltip: A colossal final blade that releases a wide unraveling slash.
+		Tooltip: Swing releases an End Slash (70% damage). Right-click: End-Severing Slash - 1.5s cooldown, wide slash with 1.45x damage and 8 pierce.
 	}
 
 	LastThreadBow: {
 		DisplayName: Last Thread Bow
-		Tooltip: Fires a high-velocity piercing final thread arrow.
+		Tooltip: Fires piercing Last Thread arrows. Right-click: Final Thread Fan - 1.2s cooldown, fires 3 piercing arrows at 65% damage each (5 pierce).
 	}
 
 	TheUnravelersStaff: {
@@ -1261,7 +1261,7 @@ Items: {
 
 	VeilbloomCharm: {
 		DisplayName: Veilbloom Charm
-		Tooltip: Increases defense by 2, maximum life by 20 and life regeneration by 1.
+		Tooltip: Increases defense by 2, maximum life by 20 and life regeneration by 1; when life is at or below 60%, every 12s blooms to heal 10 life and fire 2 homing Veilbloom bolts (12 base generic damage).
 	}
 
 	SpoolstoneGuard: {
@@ -1331,7 +1331,7 @@ Items: {
 
 	DowsingLens: {
 		DisplayName: Dowsing Lens
-		Tooltip: Reveals treasure and nearby creatures. Increases defense by 2.
+		Tooltip: Reveals treasures and nearby creatures, increases defense by 2; every 15s fires 1 homing dowsing bolt at up to 3 enemies within 700px (14 base generic damage); stays ready when no enemy is nearby.
 	}
 
 	GossamerLongbow: {
@@ -1672,6 +1672,11 @@ Items: {
 	WeaversTraceChalk: {
 		DisplayName: Weaver's Trace Chalk
 		Tooltip: Sold only by The Weaver. Grants 4 minutes of Spelunker and Builder.
+	}
+
+	ReturnedsWaylight: {
+		DisplayName: Returned's Waylight
+		Tooltip: Sold only by The Returned. Grants 4 minutes of Endurance and Lifeforce.
 	}
 
 	MothkeepersLantern: {
@@ -2354,22 +2359,22 @@ WorldGen: {
 }
 
 BossChecklist: {
-	MothlightMatron.SpawnInfo: Use a Gossamer Lure in Gossamer Reach.
-	TheNeedlefang.SpawnInfo: Use a Serrated Lure underground or in the cavern layer.
-	Loomwarden.SpawnInfo: Use a Loom Seal near a Loom Altar in the Loom Sanctum.
-	TheUnravelingHand.SpawnInfo: Use a Frayed Offering in Gossamer Reach.
-	SpindleWraith.SpawnInfo: Use a Wraith Spindle underground or in the cavern layer.
-	TheSpoolwyrm.SpawnInfo: Use Spoolwyrm Bait in the Unwoven Depths.
-	TheFrayedChoir.SpawnInfo: Use the Hymnal of Fraying in the Unwoven Depths.
-	StitchworkColossus.SpawnInfo: Use a Stitchwork Idol in the Unwoven Depths.
-	TheUnravelingHerald.SpawnInfo: Use a Herald Token near a Loom Altar in the Loom Sanctum.
-	LoomguardAscendant.SpawnInfo: Defeat the Moon Lord, then use an Ascendant Sigil near a Loom Altar in the Loom Sanctum.
-	MothqueenAscendant.SpawnInfo: After defeating the Loomguard Ascendant, use the Mothqueen Crown near a Loom Altar in the Loom Sanctum.
-	TheSpindleOfStars.SpawnInfo: After defeating the Mothqueen Ascendant, use the Star Spindle Key near a Loom Altar in the Loom Sanctum.
-	TheFrayedOracle.SpawnInfo: After defeating The Spindle of Stars, use the Frayed Eye near a Loom Altar in the Loom Sanctum.
-	EchoOfTheUnraveler.SpawnInfo: After defeating The Frayed Oracle, use the Echo Chime near a Loom Altar in the Loom Sanctum.
-	TheUnwovenKing.SpawnInfo: After defeating Echo of the Unraveler, use the Unwoven Crown near a Loom Altar in the Loom Sanctum.
-	TheUnraveler.SpawnInfo: After defeating The Unwoven King, use the Last Spindle near a Loom Altar in the Loom Sanctum.
+	MothlightMatron.SpawnInfo: Use a Gossamer Lure in Gossamer Reach. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	TheNeedlefang.SpawnInfo: Use a Serrated Lure underground or in the cavern layer. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	Loomwarden.SpawnInfo: Use a Loom Seal near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	TheUnravelingHand.SpawnInfo: Use a Frayed Offering in Gossamer Reach. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	SpindleWraith.SpawnInfo: Use a Wraith Spindle underground or in the cavern layer. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	TheSpoolwyrm.SpawnInfo: Use Spoolwyrm Bait in the Unwoven Depths. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature. At 50% it splits into twin bodies sharing one HP pool; both die together.
+	TheFrayedChoir.SpawnInfo: Use the Hymnal of Fraying in the Unwoven Depths. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	StitchworkColossus.SpawnInfo: Use a Stitchwork Idol in the Unwoven Depths. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	TheUnravelingHerald.SpawnInfo: Use a Herald Token near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	LoomguardAscendant.SpawnInfo: Defeat the Moon Lord, then use an Ascendant Sigil near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	MothqueenAscendant.SpawnInfo: After defeating the Loomguard Ascendant, use the Mothqueen Crown near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	TheSpindleOfStars.SpawnInfo: After defeating the Mothqueen Ascendant, use the Star Spindle Key near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	TheFrayedOracle.SpawnInfo: After defeating The Spindle of Stars, use the Frayed Eye near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	EchoOfTheUnraveler.SpawnInfo: After defeating The Frayed Oracle, use the Echo Chime near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature. At 55%/30% an Echo Mirage is summoned; while alive the boss takes 50% damage.
+	TheUnwovenKing.SpawnInfo: After defeating Echo of the Unraveler, use the Unwoven Crown near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	TheUnraveler.SpawnInfo: After defeating The Unwoven King, use the Last Spindle near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature. At 30% the Tapestry closes from radius 900 to 420; attack speed does not increase.
 }
 
 WeaponRoles: {
@@ -2402,6 +2407,21 @@ ShopConditions: {
 }
 
 Guide: {
+	BossLoop: {
+		Header: Boss Loop Cheat Sheet
+		ActiveBoss: Active boss: {0} (slot {1}, phase {2}, loop index {3})
+		NextMove: Next move: {0} in about {1}s (shape telegraph appears in the last 0.5s).
+		Loop: Fixed loop: {0}
+		NextBoss: Next main boss: {0} (slot {1})
+		Endgame: All main bosses are defeated. Challenge the 5-tier Weft Trials at the Great Loom Core.
+		HardmodeNote: Next step: defeat the Wall of Flesh to enter Hardmode before challenging H1.
+		PhaseNote: Phase rule: 60% / 30% transitions pause and switch the pattern pool; the 30% finale always casts the boss signature.
+		RuleGeneral: Rule note: no extra HP rule; use the 0.5s telegraph to learn the loop and save mobility for the 30% finale.
+		RuleH2: Rule note: at 50% H2 splits into twin bodies sharing one HP pool; damage transfers and both die together.
+		RulePM5: Rule note: at 55% / 30% PM5 summons an Echo Mirage; while it lives the boss takes 50% damage - destroy the mirage first.
+		RulePM7: Rule note: at 30% PM7 closes the Tapestry (radius 900 to 420); stay inside the ring, attack cadence does not speed up.
+	}
+
 	Steps: {
 		P1: Gather Gossamer Silk, Moth Amber and Cobweb, then craft a Gossamer Lure (3 Gossamer Silk + 1 Moth Amber + 1 Cobweb at a Work Bench) and use it in Gossamer Reach to summon the Mothlight Matron.
 		P2: Craft a Serrated Lure (1 Mothlight Dust + 5 Bones + 1 Cobweb at an Anvil) and use it underground or in the cavern layer to summon The Needlefang.
@@ -2499,6 +2519,7 @@ WorldShift: {
 	SilkstormMarker: You find the wreckage left by the Silkstorm - it still glows with silk and moth light.
 	TideMarker: A tidal rift still glows blue here; the sound of the tide has not faded.
 	LoomquakeMarker: A pillar of loom embers glows in the wind, recording that quake.
+	MothfallMarker: The Mothfall Beacon still glows warmly - the moths of that night once gathered here.
 }
 
 BossMechanics: {

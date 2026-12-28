@@ -5,7 +5,7 @@ using Terraria.ModLoader;
 namespace Veilward.Content.Items.Consumables
 {
 	/// <summary>
-	/// Four shop-exclusive utility consumables (9AG) so each main vendor has unique, thematic stock
+	/// Five shop-exclusive utility consumables (9AG/9AK) so each main vendor has unique, thematic stock
 	/// instead of only vanilla items. Sold only by their respective NPCs.
 	/// </summary>
 	public class WeaversTraceChalk : ModItem
@@ -108,6 +108,32 @@ namespace Veilward.Content.Items.Consumables
 		{
 			player.AddBuff(BuffID.Hunter, 60 * 60 * 4);
 			player.AddBuff(BuffID.Dangersense, 60 * 60 * 4);
+			return true;
+		}
+	}
+
+	public class ReturnedsWaylight : ModItem
+	{
+		public override void SetDefaults()
+		{
+			Item.width = 20;
+			Item.height = 20;
+			Item.maxStack = 30;
+			Item.consumable = true;
+			Item.useStyle = ItemUseStyleID.HoldUp;
+			Item.useAnimation = 17;
+			Item.useTime = 17;
+			Item.UseSound = SoundID.Item4;
+			Item.buffType = BuffID.Endurance;
+			Item.buffTime = 60 * 60 * 4;
+			Item.rare = ItemRarityID.Orange;
+			Item.value = Item.buyPrice(gold: 1, silver: 50);
+		}
+
+		public override bool? UseItem(Player player)
+		{
+			player.AddBuff(BuffID.Endurance, 60 * 60 * 4);
+			player.AddBuff(BuffID.Lifeforce, 60 * 60 * 4);
 			return true;
 		}
 	}

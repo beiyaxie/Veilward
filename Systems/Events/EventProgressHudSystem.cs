@@ -46,6 +46,21 @@ namespace Veilward.Systems.Events
 			_summaryTicks = 0;
 		}
 
+		public void ResetForTesting()
+		{
+			_prevMothfallActive = false;
+			_prevSilkstormActive = false;
+			_prevTideActive = false;
+			_prevLoomquakeActive = false;
+			_pendingMothfallTicks = 0;
+			_pendingSilkstormTicks = 0;
+			_pendingTideTicks = 0;
+			_pendingLoomquakeTicks = 0;
+			_summaryTitleKey = null;
+			_summaryDetailKey = null;
+			_summaryTicks = 0;
+		}
+
 		public override void PostUpdateEverything()
 		{
 			if (Main.gameMenu || Main.dedServ || Main.netMode == NetmodeID.Server)

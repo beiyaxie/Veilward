@@ -18,6 +18,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().VeilbloomCharmAccessory = true;
 			player.statDefense += 2;
 			player.statLifeMax2 += 20;
 			player.lifeRegen += 1;
@@ -450,6 +451,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().DowsingLensAccessory = true;
 			player.findTreasure = true;
 			player.detectCreature = true;
 			player.statDefense += 2;

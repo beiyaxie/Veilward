@@ -35,6 +35,8 @@ namespace Veilward.Systems.Progression
 		public int TideMarkerY { get; set; } = -1;
 		public int LoomquakeMarkerX { get; set; } = -1;
 		public int LoomquakeMarkerY { get; set; } = -1;
+		public int MothfallMarkerX { get; set; } = -1;
+		public int MothfallMarkerY { get; set; } = -1;
 		public bool MothfallCleared { get; set; }
 		public bool MothfallRelicPlaced { get; set; }
 		public bool GossamerRelicPlaced { get; set; }
@@ -69,6 +71,8 @@ namespace Veilward.Systems.Progression
 			TideMarkerY = -1;
 			LoomquakeMarkerX = -1;
 			LoomquakeMarkerY = -1;
+			MothfallMarkerX = -1;
+			MothfallMarkerY = -1;
 			MothfallCleared = false;
 			MothfallRelicPlaced = false;
 			GossamerRelicPlaced = false;
@@ -173,6 +177,11 @@ namespace Veilward.Systems.Progression
 				tag["loomquakeMarkerX"] = LoomquakeMarkerX;
 				tag["loomquakeMarkerY"] = LoomquakeMarkerY;
 			}
+			if (MothfallMarkerX > 0 && MothfallMarkerY > 0)
+			{
+				tag["mothfallMarkerX"] = MothfallMarkerX;
+				tag["mothfallMarkerY"] = MothfallMarkerY;
+			}
 			if (MothfallCleared)
 			{
 				tag["mothfallCleared"] = true;
@@ -223,6 +232,8 @@ namespace Veilward.Systems.Progression
 			TideMarkerY = tag.ContainsKey("tideMarkerY") ? tag.GetInt("tideMarkerY") : -1;
 			LoomquakeMarkerX = tag.ContainsKey("loomquakeMarkerX") ? tag.GetInt("loomquakeMarkerX") : -1;
 			LoomquakeMarkerY = tag.ContainsKey("loomquakeMarkerY") ? tag.GetInt("loomquakeMarkerY") : -1;
+			MothfallMarkerX = tag.ContainsKey("mothfallMarkerX") ? tag.GetInt("mothfallMarkerX") : -1;
+			MothfallMarkerY = tag.ContainsKey("mothfallMarkerY") ? tag.GetInt("mothfallMarkerY") : -1;
 			MothfallCleared = tag.GetBool("mothfallCleared");
 			MothfallRelicPlaced = tag.GetBool("mothfallRelicPlaced");
 			GossamerRelicPlaced = tag.GetBool("gossamerRelicPlaced");
@@ -340,6 +351,8 @@ namespace Veilward.Systems.Progression
 			writer.Write(TideMarkerY);
 			writer.Write(LoomquakeMarkerX);
 			writer.Write(LoomquakeMarkerY);
+			writer.Write(MothfallMarkerX);
+			writer.Write(MothfallMarkerY);
 		}
 
 		public override void NetReceive(BinaryReader reader)
@@ -376,6 +389,8 @@ namespace Veilward.Systems.Progression
 			TideMarkerY = reader.ReadInt32();
 			LoomquakeMarkerX = reader.ReadInt32();
 			LoomquakeMarkerY = reader.ReadInt32();
+			MothfallMarkerX = reader.ReadInt32();
+			MothfallMarkerY = reader.ReadInt32();
 		}
 
 		public void MarkMothlightMatronDefeated()
@@ -519,9 +534,35 @@ namespace Veilward.Systems.Progression
 			SyncWorldData();
 		}
 
-		public void MarkMothfallRelicPlaced()
+		public void MarkMothfallRelicPlaced(int tileX = -1, int tileY = -1)
 		{
 			MothfallRelicPlaced = true;
+			if (tileX > 0 && tileY > 0)
+			{
+				MothfallMarkerX = tileX;
+				MothfallMarkerY = tileY;
+			}
+			SyncWorldData();
+		}
+
+		public void ResetEventProgressForTesting()
+		{
+			SilkstormCleared = false;
+			UnravelingTideCleared = false;
+			LoomquakeCleared = false;
+			SilkstormMarkerX = -1;
+			SilkstormMarkerY = -1;
+			TideMarkerX = -1;
+			TideMarkerY = -1;
+			LoomquakeMarkerX = -1;
+			LoomquakeMarkerY = -1;
+			MothfallCleared = false;
+			MothfallRelicPlaced = false;
+			MothfallMarkerX = -1;
+			MothfallMarkerY = -1;
+			GossamerRelicPlaced = false;
+			DepthsRelicPlaced = false;
+			TapestryRelicPlaced = false;
 			SyncWorldData();
 		}
 

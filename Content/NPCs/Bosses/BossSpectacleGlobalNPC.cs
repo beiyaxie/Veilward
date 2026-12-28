@@ -1180,6 +1180,30 @@ namespace Veilward.Content.NPCs.Bosses
 			return 0;
 		}
 
+		public static int GetBossNpcType(int slot)
+		{
+			return slot switch
+			{
+				1 => ModContent.NPCType<MothlightMatron>(),
+				2 => ModContent.NPCType<TheNeedlefang>(),
+				3 => ModContent.NPCType<Loomwarden>(),
+				4 => ModContent.NPCType<TheUnravelingHand>(),
+				5 => ModContent.NPCType<SpindleWraith>(),
+				6 => ModContent.NPCType<TheSpoolwyrm>(),
+				7 => ModContent.NPCType<TheFrayedChoir>(),
+				8 => ModContent.NPCType<StitchworkColossus>(),
+				9 => ModContent.NPCType<TheUnravelingHerald>(),
+				10 => ModContent.NPCType<LoomguardAscendant>(),
+				11 => ModContent.NPCType<MothqueenAscendant>(),
+				12 => ModContent.NPCType<TheSpindleOfStars>(),
+				13 => ModContent.NPCType<TheFrayedOracle>(),
+				14 => ModContent.NPCType<EchoOfTheUnraveler>(),
+				15 => ModContent.NPCType<TheUnwovenKing>(),
+				16 => ModContent.NPCType<TheUnraveler>(),
+				_ => 0
+			};
+		}
+
 		private static int GetBossDamage(int slot)
 		{
 			int damage = 12 + slot * 2;

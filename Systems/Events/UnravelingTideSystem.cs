@@ -147,6 +147,15 @@ namespace Veilward.Systems.Events
 			}
 		}
 
+		public void ResetForTesting()
+		{
+			EndTide(silent: true);
+			CooldownDays = 0;
+			_spawnTimer = 0;
+			_wasDay = false;
+			SyncState();
+		}
+
 		public void StartTide()
 		{
 			if (Active)

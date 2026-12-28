@@ -700,6 +700,16 @@
 - [x] **测试命令扩展**：`/vtest markers` 扩展为 7 种地标；新增 `/vtest cycle`（输出活跃 Boss 槽位/阶段/循环索引/下一招/倒计时/完整循环）；`/vtest help` 与 Usage 更新 `pity|cycle`；
 - [x] 文档/测试同步：`docs/25` 仅追加 1.19 的 12 条未勾选复测项（既有 185 勾选与 1.11–1.18 未勾选未改）；QA：583 内容类 / 1277 本地化键 / 668 PNG / 334 物品；同步 `docs/00/13/14/17/19/22/23/24/26/27/28`。
 
+### 9.35 M7 优化（9AK，归线者专属、15/15 9C 配饰、后期武器右键、Boss 循环小抄与地标光柱）
+
+- [x] **归线者专属商店消耗品**：新增 `ReturnedsWaylight`（归线者引路烛，20×20 独立图标），归线者商店 1 金 50 银出售，4 分钟耐力 + 生命之力；`/vtest kit` 与 `/vtest extra` 各发放 5 个；中英文 Tooltip 同步；
+- [x] **9C 配饰 15/15 机制化**：`VeilbloomCharm` 生命 ≤60% 每 12 秒回复 10 并放出 2 枚 12 基础追踪幕花弹；`DowsingLens` 每 15 秒向 700px 内最多 3 个敌人各发射 1 枚 14 基础追踪寻脉弹（无敌人不进入冷却）；保留原有效果；
+- [x] **4 把后期武器右键**：`UnravelersEnd` 终末断界斩（1.45 倍/穿透 8/90 tick）、`LastThreadBow` 终末三线（3×0.65 倍/穿透 5/72 tick）、`UnwovenKingsArbalest` 王冠长矛（1.5 倍/穿透 5/60 tick）、`UnwovenCrownStaff` 未织星环（4×0.55 倍追踪/84 tick）；`WeaponSecondaryPlayer` 冷却与 Tooltip 同步；
+- [x] **Boss 循环小抄与 BossChecklist 规则**：`VeilwardGuide.SendBossLoopHint` 输出活跃 Boss 槽位/阶段/循环索引/下一招倒计时/完整循环与规则，或下一主线 Boss 固定循环；`LoomPrimer`/`LoomCodex` 调用；`BossChecklistIntegration` 对应 16 个 Boss 的 SpawnInfo 追加中英文规则摘要（通用转场/循环 + H2/PM5/PM7 规则）；`BossSpectacleGlobalNPC.GetBossNpcType` 提供槽位映射；
+- [x] **Mothfall 信标光柱**：`VeilwardWorld` 记录 `MothfallMarkerX/Y`（存档 + 网络 int32），`WorldShiftSystem` 在 2600px 内显示暖金地面光环与尘柱、靠近 300px 首次提示；旧存档补建同步记录坐标；
+- [x] **测试命令与 QA 扩展**：新增 `/vtest resetevents`（重置四事件状态/冷却/首通与地标坐标、Weft Trials 记录、HUD 摘要与追踪标记；不删除已有地标方块；多人客户端提示到单人/服务端执行）；`qa_check.ps1` 新增固定循环表 16 条、地标枚举 7 项、BossChecklist 规则摘要 16×2、Guide.BossLoop 12 键、测试清单完整性（已勾选 ≥185、章节不重复、含 1.20）校验；QA：584 内容类 / 1292 本地化键 / 669 PNG / 335 物品；
+- [x] 文档/测试同步：`docs/25` 仅追加 1.20 的 11 条未勾选复测项（既有 185 勾选与 1.11–1.19 未勾选未改）；同步 `docs/00/14/17/19/22/23/24/26/27/28`。
+
 ---
 
 ## 10. M8：1.0.0 发布

@@ -169,6 +169,23 @@ namespace Veilward.Systems.Events
 			}
 		}
 
+		public void ResetForTesting()
+		{
+			if (Active)
+			{
+				EndTrial(silent: true);
+			}
+			Tier = 0;
+			Step = 0;
+			HighestClearedTier = 0;
+			Array.Clear(_bestTicks, 0, _bestTicks.Length);
+			_sequence = Array.Empty<int>();
+			_currentNpcIndex = -1;
+			_elapsedTicks = 0;
+			_spawnDelay = 0;
+			SyncState();
+		}
+
 		public void ForceStart(int tier)
 		{
 			if (Active)

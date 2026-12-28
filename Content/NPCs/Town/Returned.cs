@@ -134,6 +134,10 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(gold: 1)
 			});
+			shop.Add(new Item(ModContent.ItemType<ReturnedsWaylight>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1, silver: 50)
+			});
 			shop.Add(new Item(ItemID.TopHat)
 			{
 				shopCustomPrice = Item.buyPrice(gold: 2)
