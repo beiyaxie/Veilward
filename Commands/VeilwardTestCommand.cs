@@ -50,6 +50,10 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<LastStandTonic>(), 5);
 					GiveItem(player, ModContent.ItemType<ResonantCallTonic>(), 5);
 					GiveItem(player, ModContent.ItemType<EventFocusTonic>(), 5);
+					GiveItem(player, ModContent.ItemType<WeaversTraceChalk>(), 5);
+					GiveItem(player, ModContent.ItemType<MothkeepersLantern>(), 5);
+					GiveItem(player, ModContent.ItemType<SpindlewrightsWhetstone>(), 5);
+					GiveItem(player, ModContent.ItemType<ArchivistsFieldLens>(), 5);
 					GiveItem(player, ModContent.ItemType<GossamerLure>(), 5);
 					GiveItem(player, ModContent.ItemType<SerratedLure>(), 5);
 					GiveItem(player, ModContent.ItemType<GossamerSilk>(), 30);

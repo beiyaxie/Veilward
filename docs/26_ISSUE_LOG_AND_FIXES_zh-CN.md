@@ -577,3 +577,18 @@ TileID.Sets.Ore[Type] = true;
 ### 21.4 文档与数据
 - 修复 `docs/24` 物品总数 326→330；新增 1.16 未勾选复测项 10 条；`docs/28` 追加 9AG 玩家时刻；`docs/29` 追加落地说明；
 - QA：572 内容类 / 1260 本地化键 / 663 PNG / 330 物品（新增 6 张地标 PNG、11 个地标/套装等本地化键）；构建 0 错 0 警。
+
+---
+
+## 22. 追加优化（9AH：稳定性收尾、商店专属与引导排版）
+
+### 22.1 稳定性修复
+- **PM7 场地生命周期**：`TapestryClosingField.SetDefaults` 将 `Projectile.timeLeft` 设为 `60 * 60 * 20` 并移除 AI 中每 tick 的 `Projectile.timeLeft = 5`；仍然只在 Boss 不存在时 `Projectile.Kill()`，避免多人同步下生命周期抖動/消失；
+- **H2 分裂体死亡保护**：`SpoolwyrmTwin.CheckDead` 在本体存活时把 `NPC.life` 拉回 `max(1, main.life)` 并返回 `false`，防止客户端/服务器时序导致分裂体被单独击杀。
+
+### 22.2 引导与商店专属
+- **准备清单分页**：`VeilwardGuide.SendPreparationHint` 按 `|` 与 `｜` 拆分本地化字符串，标题行金色、各要点一行、含 `注意`/`Note` 的行用 `⚠` 与琥珀色；`LoomCodex`/`LoomPrimer` 改用它，英文/中文均适配；
+- **4 件商店专属消耗品**：`ShopExclusiveConsumables.cs` 新增 `WeaversTraceChalk`（织者）、`MothkeepersLantern`（守蛾人）、`SpindlewrightsWhetstone`（纺锤匠）、`ArchivistsFieldLens`（记线人）；各自 2 个 4 分钟原版 Buff、独立图标与专属 Tooltip，仅对应 NPC 商店有售（无配方），并加入 `/vtest extra` 各 5 个。
+
+### 22.3 数据
+- QA：576 内容类 / 1268 本地化键 / 667 PNG / 334 物品；`docs/25` 仅追加 1.17 的 5 条未勾选复测项；`docs/00/17/19/20/22/23/24/27/28/29` 同步 9AH。

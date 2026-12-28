@@ -34,3 +34,4 @@
 | 9C 配饰机制升级（9AG） | 线轴石护符静止 1 秒后防御提升并免疫击退；唱诗共鸣/蛾后帷幕/星纺聚焦每 5–6 次对应命中触发额外回响/追踪蛾弹/星弹并回蓝 | `AccessoryPolishPlayer`、`ExtendedAccessories` |
 | 武器右键第二操作（9AG） | 张力丝/守望经线右键可引爆已布置/飞行中的弹幕；纺锤连射右键变为 3 发高伤穿透集束 | `TensionWire`、`WardensWarp`、`SpindleVolley`、`WeaponSecondaryPlayer` |
 | 真实地标方块与旧存档迁移（9AG） | 首通事件与 P4/H5/PM3 后地表出现真正可右键、地图可见、发光且不可破坏的方碑；旧存档进入群落自动补建；关闭世界状态开关则不生成 | `Content/Tiles/EventMarkerTiles.cs`、`EventWorldMarkers`、`WorldShiftSystem.EnsureWorldMarkersServerSide` |
+| 引导分页与商店专属（9AH） | 使用织机入门/抄本时准备清单变成多行标题+要点+⚠注意，不再挤成一行；四个城镇 NPC 商店出现各自专属的消耗品（粉笔/提灯/磨刀石/透镜），用完获得两种实用 Buff | `VeilwardGuide.SendPreparationHint`、`ShopExclusiveConsumables.cs`、各 NPC `AddShops` |

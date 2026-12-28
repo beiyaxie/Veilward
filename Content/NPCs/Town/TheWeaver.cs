@@ -95,6 +95,10 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(gold: 1)
 			});
+			shop.Add(new Item(ModContent.ItemType<WeaversTraceChalk>())
+			{
+				shopCustomPrice = Item.buyPrice(silver: 90)
+			});
 			shop.Add(new Item(ModContent.ItemType<WeaversThread>())
 			{
 				shopCustomPrice = Item.buyPrice(silver: 2)

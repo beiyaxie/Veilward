@@ -1668,6 +1668,26 @@ Items: {
 		DisplayName: Weavers Command Whistle
 		Tooltip: +6% summon damage. Equip and press Focus Command (default G) to order all minions to fire a homing volley at the enemy near the cursor (4s cooldown); after the order all minions gain +20% attack speed for 3s.
 	}
+
+	WeaversTraceChalk: {
+		DisplayName: Weaver's Trace Chalk
+		Tooltip: Sold only by The Weaver. Grants 4 minutes of Spelunker and Builder.
+	}
+
+	MothkeepersLantern: {
+		DisplayName: Mothkeeper's Lantern
+		Tooltip: Sold only by The Mothkeeper. Grants 4 minutes of Night Owl and Shine.
+	}
+
+	SpindlewrightsWhetstone: {
+		DisplayName: Spindlewright's Whetstone
+		Tooltip: Sold only by The Spindlewright. Grants 4 minutes of Sharpened and Mining.
+	}
+
+	ArchivistsFieldLens: {
+		DisplayName: Archivist's Field Lens
+		Tooltip: Sold only by The Archivist. Grants 4 minutes of Hunter and Dangersense.
+	}
 }
 
 Projectiles: {

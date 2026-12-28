@@ -29,7 +29,9 @@ namespace Veilward.Content.Projectiles
 			Projectile.friendly = false;
 			Projectile.hostile = false;
 			Projectile.penetrate = -1;
-			Projectile.timeLeft = 120;
+			// Long safety lifetime; the AI kills the field as soon as the boss dies instead of
+			// refreshing timeLeft every tick (which could desync clients).
+			Projectile.timeLeft = 60 * 60 * 20;
 			Projectile.tileCollide = false;
 			Projectile.ignoreWater = true;
 			Projectile.netImportant = true;
@@ -55,9 +57,6 @@ namespace Veilward.Content.Projectiles
 				Projectile.Kill();
 				return;
 			}
-			// Keep the field alive until the boss dies; the contract comes from the shrinking radius.
-			Projectile.timeLeft = 5;
-
 			float duration = Math.Max(60f, Projectile.ai[0] > 0f ? Projectile.ai[0] : ShrinkDurationTicks);
 			float startRadius = Projectile.ai[1] > 0f ? Projectile.ai[1] : StartRadius;
 			float endRadius = Projectile.ai[2] > 0f ? Projectile.ai[2] : EndRadius;

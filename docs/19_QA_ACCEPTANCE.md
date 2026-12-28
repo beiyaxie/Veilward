@@ -43,11 +43,11 @@ dotnet build Veilward.csproj -c Debug -v:minimal -nologo
 -> 0 warnings, 0 errors
 
 hjsoncheck (en-US / zh-Hans)
--> OK en-US_Mods.Veilward.hjson keys=1260
--> OK zh-Hans_Mods.Veilward.hjson keys=1260
+-> OK en-US_Mods.Veilward.hjson keys=1268
+-> OK zh-Hans_Mods.Veilward.hjson keys=1268
 
 tools/qa_check.ps1
--> QA_RESULT=PASS (content classes=572, PNG files=663)
+-> QA_RESULT=PASS (content classes=576, PNG files=667)
 
 Dedicated server + BossChecklist 2.2.4 smoke
 -> Veilward v0.8.0 + Boss Checklist v2.2.4 constructed/finalized, no integration failure (9Y HUD version re-verified)
@@ -65,7 +65,7 @@ Dedicated server compatibility smoke (2026-12-25, M7 9D)
 - [x] `build.txt` 版本号合法（当前 `0.8.0`）；
 - [x] `description.txt` / `description_workshop.txt` 非模板占位；
 - [x] `icon.png` / `icon_small.png` 存在且非空；
-- [x] `en-US` 与 `zh-Hans` HJSON 键集合完全一致（1260 键，差异 0；9AG 新增 13 键）；
+- [x] `en-US` 与 `zh-Hans` HJSON 键集合完全一致（1268 键，差异 0；9AH 新增 8 键）；
 - [x] 所有 `ModItem` / `ModNPC` / `ModTile` 均有中英文条目；
 - [x] 所有内容类贴图存在，所有 `[AutoloadBossHead]` Boss 均有 `_Head_Boss.png`；
 - [x] 所有 `[AutoloadEquip]` 护甲/时装有对应 `_Head/_Body/_Legs.png`，且 Armor 目录下所有 `Item.defense` 装备均已标记 AutoloadEquip；

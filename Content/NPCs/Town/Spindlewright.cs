@@ -108,6 +108,10 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(gold: 1)
 			});
+			shop.Add(new Item(ModContent.ItemType<SpindlewrightsWhetstone>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			});
 			shop.Add(new Item(ModContent.ItemType<StitchworkTonic>())
 			{
 				shopCustomPrice = Item.buyPrice(gold: 1)

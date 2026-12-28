@@ -1668,6 +1668,26 @@ Items: {
 		DisplayName: 织令哨
 		Tooltip: 召唤伤害 +6%。装备后按集火键（默认 G）命令所有召唤物立即向光标附近敌人齐射一轮追踪弹（4 秒冷却）；下令后 3 秒内所有召唤物攻击速度 +20%。
 	}
+
+	WeaversTraceChalk: {
+		DisplayName: 织者探线粉笔
+		Tooltip: 织者商店专属。使用后获得 4 分钟洞穴探险与建筑工效果。
+	}
+
+	MothkeepersLantern: {
+		DisplayName: 守蛾人提灯
+		Tooltip: 守蛾人商店专属。使用后获得 4 分钟夜猫子与光芒效果。
+	}
+
+	SpindlewrightsWhetstone: {
+		DisplayName: 纺锤匠磨刀石
+		Tooltip: 纺锤匠商店专属。使用后获得 4 分钟锋利与挖矿效果。
+	}
+
+	ArchivistsFieldLens: {
+		DisplayName: 记线人野外透镜
+		Tooltip: 记线人商店专属。使用后获得 4 分钟猎人与危险感效果。
+	}
 }
 
 Projectiles: {

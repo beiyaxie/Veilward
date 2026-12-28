@@ -111,6 +111,17 @@ namespace Veilward.Content.NPCs.Enemies
 			}
 		}
 
+		public override bool CheckDead()
+		{
+			NPC main = FindMain();
+			if (main != null && main.life > 0)
+			{
+				NPC.life = Math.Max(1, main.life);
+				return false;
+			}
+			return true;
+		}
+
 		private static NPC FindMain()
 		{
 			for (int i = 0; i < Main.maxNPCs; i++)

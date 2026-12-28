@@ -105,6 +105,10 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(gold: 2)
 			});
+			shop.Add(new Item(ModContent.ItemType<ArchivistsFieldLens>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1, silver: 20)
+			});
 			shop.Add(new Item(ModContent.ItemType<ArchivistLens>())
 			{
 				shopCustomPrice = Item.buyPrice(gold: 3)

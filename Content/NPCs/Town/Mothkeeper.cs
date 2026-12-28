@@ -100,6 +100,10 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(silver: 5)
 			});
+			shop.Add(new Item(ModContent.ItemType<MothkeepersLantern>())
+			{
+				shopCustomPrice = Item.buyPrice(silver: 90)
+			});
 			shop.Add(new Item(ModContent.ItemType<MothlightBrew>())
 			{
 				shopCustomPrice = Item.buyPrice(silver: 80)
