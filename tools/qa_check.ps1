@@ -358,13 +358,21 @@ if ($enRuleCount -ne 16 -or $zhRuleCount -ne 16) {
 else {
     Add-Check 'BossChecklist rule summaries' 'all 16 bosses have en-US and zh-Hans rule notes'
 }
-$loopKeys = @('Guide.BossLoop.Header','Guide.BossLoop.ActiveBoss','Guide.BossLoop.NextMove','Guide.BossLoop.Loop','Guide.BossLoop.NextBoss','Guide.BossLoop.Endgame','Guide.BossLoop.HardmodeNote','Guide.BossLoop.PhaseNote','Guide.BossLoop.RuleGeneral','Guide.BossLoop.RuleH2','Guide.BossLoop.RulePM5','Guide.BossLoop.RulePM7')
+$loopKeys = @('Guide.BossLoop.Header','Guide.BossLoop.ActiveBoss','Guide.BossLoop.NextMove','Guide.BossLoop.Loop','Guide.BossLoop.NextBoss','Guide.BossLoop.Endgame','Guide.BossLoop.HardmodeNote','Guide.BossLoop.PhaseNote','Guide.BossLoop.RuleGeneral','Guide.BossLoop.RuleH2','Guide.BossLoop.RuleH3','Guide.BossLoop.RuleH4','Guide.BossLoop.RuleP4','Guide.BossLoop.RulePM5','Guide.BossLoop.RulePM7')
 $missingLoopKeys = @($loopKeys | Where-Object { -not $enKeys.Contains($_) -or -not $zhKeys.Contains($_) })
 if ($missingLoopKeys.Count -gt 0) {
     Add-Failure "Missing Guide.BossLoop localization keys: $($missingLoopKeys -join ', ')"
 }
 else {
-    Add-Check 'Guide BossLoop keys' '12 loop cheat-sheet keys present in en-US and zh-Hans'
+    Add-Check 'Guide BossLoop keys' '15 loop cheat-sheet keys present in en-US and zh-Hans'
+}
+$choiceKeys = @('BossChoice.Title','BossChoice.Hint','BossChoice.Pick','BossChoice.Footer','BossChoice.NoToken')
+$missingChoiceKeys = @($choiceKeys | Where-Object { -not $enKeys.Contains($_) -or -not $zhKeys.Contains($_) })
+if ($missingChoiceKeys.Count -gt 0) {
+    Add-Failure "Missing BossChoice UI localization keys: $($missingChoiceKeys -join ', ')"
+}
+else {
+    Add-Check 'BossChoice UI keys' '5 three-choice UI keys present in en-US and zh-Hans'
 }
 
 # 9. Test plan integrity
@@ -381,11 +389,11 @@ if (Test-Path $testPlanPath) {
     elseif ($duplicateSections.Count -gt 0) {
         Add-Failure "Test plan has duplicate section headings: $($duplicateSections -join ', ')"
     }
-    elseif ($uncheckedCount -lt 1 -or -not ($sectionIds -contains '1.20')) {
-        Add-Failure 'Test plan missing 1.20 retest section or unchecked items'
+    elseif ($uncheckedCount -lt 1 -or -not ($sectionIds -contains '1.21')) {
+        Add-Failure 'Test plan missing 1.21 retest section or unchecked items'
     }
     else {
-        Add-Check 'Test plan integrity' "$checkedCount checked / $uncheckedCount unchecked; section headings unique; 1.20 present"
+        Add-Check 'Test plan integrity' "$checkedCount checked / $uncheckedCount unchecked; section headings unique; 1.21 present"
     }
 }
 

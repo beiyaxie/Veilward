@@ -28,7 +28,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|pity|cycle|markers|rules|resetevents|craft|site|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|pity|token|cycle|markers|rules|resetevents|craft|site|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -702,7 +702,7 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<EchoOfTheUnravelerBag>(), 1);
 					GiveItem(player, ModContent.ItemType<TheUnwovenKingBag>(), 1);
 					GiveItem(player, ModContent.ItemType<TheUnravelerBag>(), 1);
-					caller.Reply("All 16 boss treasure bags granted (right-click to open). Each bag guarantees its main material (4 Classic / 6 Expert, PM7 6/8); bonus weapon 1/3 with 2-miss pity; trophy 10%, mask 1/7 (~14.3%) per bag.", Color.LightGreen);
+					caller.Reply("All 16 boss treasure bags granted (right-click to open). Each bag guarantees its main material (4 Classic / 6 Expert, PM7 6/8); bonus weapon rolls 1/3 with 2-miss pity and drops a Boss Weapon Pattern (3-way choice incl. summon staff); trophy 10%, mask 1/7 (~14.3%) per bag.", Color.LightGreen);
 					WarnIfInventoryFull(player, caller);
 					break;
 
@@ -721,6 +721,23 @@ namespace Veilward.Commands
 					{
 						caller.Reply($"Bag pity miss streak: {pity.WeaponMissStreak}/{PityWeaponDropRule.PityMissesBeforeGuarantee} (bonus weapon 1/3; guaranteed when streak reaches {PityWeaponDropRule.PityMissesBeforeGuarantee}). Use /vtest pity <0-2> to set it.", Color.LightYellow);
 					}
+					break;
+				}
+
+				case "token":
+				{
+					int tokenSlot = 1;
+					if (args.Length >= 2 && int.TryParse(args[1], out int parsedSlot))
+					{
+						tokenSlot = Math.Clamp(parsedSlot, 1, 16);
+					}
+					Item token = new Item(ModContent.ItemType<BossWeaponToken>());
+					if (token.ModItem is BossWeaponToken bossToken)
+					{
+						bossToken.BossSlot = tokenSlot;
+					}
+					player.QuickSpawnItem(player.GetSource_FromThis(), token);
+					caller.Reply($"Granted a Boss Weapon Pattern for slot {tokenSlot}. Right-click it to choose 1 of 3 weapons.", Color.LightGreen);
 					break;
 				}
 
@@ -810,6 +827,12 @@ namespace Veilward.Commands
 						{
 							ratio = 0.29f;
 						}
+						else if (npc.type == ModContent.NPCType<TheUnravelingHand>()
+							|| npc.type == ModContent.NPCType<TheFrayedChoir>()
+							|| npc.type == ModContent.NPCType<StitchworkColossus>())
+						{
+							ratio = 0.49f;
+						}
 						if (ratio <= 0f)
 						{
 							continue;
@@ -823,8 +846,8 @@ namespace Veilward.Commands
 						modified++;
 					}
 					caller.Reply(modified > 0
-						? $"Pushed {modified} active rule boss(es) to just below their trigger threshold (H2 50% / PM5 55% / PM7 30%)."
-						: "No active rule boss found (summon H2/PM5/PM7 first).", modified > 0 ? Color.LightGreen : Color.Orange);
+						? $"Pushed {modified} active rule boss(es) to just below their trigger threshold (H4/P4/H3/H2 50% / PM5 55% / PM7 30%)."
+						: "No active rule boss found (summon H4/P4/H3/H2/PM5/PM7 first).", modified > 0 ? Color.LightGreen : Color.Orange);
 					break;
 				}
 

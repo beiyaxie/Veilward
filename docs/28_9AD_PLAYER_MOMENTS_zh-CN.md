@@ -47,3 +47,8 @@
 | 织机抄本 Boss 循环小抄（9AK） | 使用织机入门/抄本后直接在聊天栏看到当前或下一个 Boss 的固定循环、下一招倒计时，以及 H2 共享血量 / PM5 分身 / PM7 收拢织幕等规则提醒；BossChecklist 条目中也写着同样规则 | `VeilwardGuide.SendBossLoopHint`、`LoomPrimer`、`LoomCodex`、`BossChecklistIntegration` |
 | 蛾落信标光柱与提示（9AK） | 通关蛾落后回到游丝原，远远能看到暖金色尘柱和地面光环；走近时弹出信标提示，旧存档补建后也会出现 | `VeilwardWorld.MothfallMarkerX/Y`、`WorldShiftSystem.UpdateEventMarker`、`MothfallSystem` |
 | 一键重置事件测试（9AK） | `/vtest resetevents` 后事件首通、冷却、地标坐标和试炼记录清空，可立刻重新测试首通奖励/信标/HUD；已有地标方块不会删除 | `MothfallSystem.ResetForTesting` 等事件系统、`VeilwardWorld.ResetEventProgressForTesting`、`VeilwardTestCommand` |
+| 礼盒三选一（9AL） | 礼盒保底/1/3 成功时掉落「Boss 武器织样」，右键弹出三张武器卡片（原二选一武器 + 对应召唤法杖），左键选中心仪武器并消耗织样，点外部/X 可反悔不消耗 | `BossWeaponToken`、`BossChoiceUIState`、`BossWeaponChoices`、`PityWeaponDropRule` |
+| H4 缝线核心（9AL） | 巨像半血后身边浮出 3 枚金线核心，不拆核心打本体明显变慢；拆完核心后巨像短暂罚站并更脆，适合集火 | `BossRuleGlobalNPC`、`StitchCore`、`BossMechanics.H4*` |
+| P4 左右手弱点（9AL） | 散线之手半血后左右两侧每 8 秒轮换金色弱点，从弱侧打伤害更高，打错侧明显刮痧 | `BossRuleGlobalNPC`、`BossMechanics.HandWeakStart` |
+| H3 合唱音符（9AL） | 唱诗班半血后召出 3 枚紫色音符并倒计时：12 秒内全拆可打断合唱并让 Boss 破防；超时则吃一圈音符爆发 | `BossRuleGlobalNPC`、`ChoirNote`、`ChoirNoteProjectile` |
+| 4 个召唤物新形态（9AL） | H2 线轴蠕虫双叉弹、PM1 织卫哨兵贯穿光矛、PM3 星灵五连星弹、PM6 未织王庭双发重弹，蓄力发光与弹道明显不同 | `MinionCombatHelper`、各 `*MinionProjectile` |

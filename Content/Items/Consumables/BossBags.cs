@@ -27,7 +27,7 @@ namespace Veilward.Content.Items.Consumables
 			loot.Add(ItemDropRule.ByCondition(new Conditions.IsExpert(), material, 1, expertAmount, expertAmount));
 			loot.Add(ItemDropRule.Common(trophy, 10));
 			loot.Add(ItemDropRule.Common(mask, 7));
-			loot.Add(new PityWeaponDropRule(weaponA, weaponB));
+			loot.Add(new PityWeaponDropRule(BossWeaponChoices.GetBossSlotForMaterial(material)));
 		}
 	}
 

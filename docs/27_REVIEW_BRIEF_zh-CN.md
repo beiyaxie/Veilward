@@ -22,14 +22,23 @@
 | 城镇 NPC | 5 | 织者、守蛾人、纺锤匠、记线人、归线者 |
 | 区域 / 结构 | 3 区域 + 圣所/竞技场 | 游丝原、散织深境、命织天幕；织机圣所（Loom Altar）与大织机核心竞技场 |
 | 事件 / 挑战 | 5 | Mothfall（蛾落之夜）、Silkstorm（丝暴 3 波）、Unraveling Tide（散线潮汐 5 波）、Loomquake（织机震荡 4 波）、Weft Trials（5 阶 15 场 Boss 回响） |
-| 物品 | **335 ModItem** | 基础 305 + 16 Boss 礼盒 + 5 特色药水 + 4 件 9AD 功能配饰 + 5 件 9AH/9AK 商店专属消耗品；目标区间 300–400 |
-| 内容类 | 584 | ModItem / NPC / Projectile / Tile / Buff（其中 7 个派生地标 ModTile 由 `EventMarkerTiles.cs` 提供） |
-| 贴图 PNG | 669 | 全部通过签名与尺寸校验，主要为程序化像素图 |
-| 本地化 | **1292 / 1292 键** | `en-US` 与 `zh-Hans` 对齐，差异 0 |
+| 物品 | **336 ModItem** | 基础 305 + 16 Boss 礼盒 + 5 特色药水 + 4 件 9AD 功能配饰 + 5 件 9AH/9AK 商店专属消耗品 + 1 件 9AL Boss 武器织样；目标区间 300–400 |
+| 内容类 | 587 | ModItem / NPC / Projectile / Tile / Buff（其中 7 个派生地标 ModTile 由 `EventMarkerTiles.cs` 提供；9AL 新增 StitchCore/ChoirNote 两个规则 NPC） |
+| 贴图 PNG | 672 | 全部通过签名与尺寸校验，主要为程序化像素图 |
+| 本地化 | **1310 / 1310 键** | `en-US` 与 `zh-Hans` 对齐，差异 0 |
 
-## 3. 最近多轮优化（9AB → … → 9AI → 9AJ → 9AK）重点
+## 3. 最近多轮优化（9AB → … → 9AJ → 9AK → 9AL）重点
 
-### 3.0aaaaaa 9AK 本轮（归线者专属、15/15 9C 配饰、后期武器右键、Boss 循环小抄与地标光柱）
+### 3.0aaaaaaa 9AL 本轮（礼盒三选一、H4/P4/H3 规则质变与 4 个召唤物新形态）
+
+- **礼盒三选一**：1/3 保底判定成功（或 2 次未中保底）时礼盒不再直接掉随机武器，而是掉落 `Boss 武器织样`（单物品通用 `BossWeaponToken`，按实例保存/同步 `BossSlot`，maxStack 1、不自动消耗）；右键织样弹出全屏卡片选择界面，展示对应 Boss 的 3 件武器（原二选一礼盒武器 + 同阶段召唤法杖）的图标/名称，左键确认获得 1 把并消耗织样，点击外部/X 关闭不消耗；无织样提示取消；16 个礼盒 Tooltip 全部同步；
+- **H4 缝线巨像规则质变**：≤50% 生成 3 枚环绕的 `StitchCore`（生命 max(700, 5% Boss 生命)）；任一核心存活时本体受伤 ×0.5；全部击破后巨像进入 150 tick 破防停顿，停顿期间受伤 ×1.5；Boss 死亡后核心自动清理；
+- **P4 散线之手规则质变**：≤50% 激活左右手弱点，每 8 秒在左/右轮换；从弱点侧（按玩家/弹幕中心相对 Boss 中心）攻击 ×1.3，另一侧 ×0.75；单机下弱点侧有金色尘粒提示；`SendExtraAI/ReceiveExtraAI` 同步状态与侧向；
+- **H3 散线唱诗班规则质变**：≤50% 生成 3 枚环绕的 `ChoirNote` 并开始 12 秒倒计时；倒计时内全破则打断合唱、Boss 进入 150 tick 破防停顿且期间受伤 ×1.5；超时则触发 12 枚 `ChoirNoteProjectile` 环形爆发并清除剩余音符；Boss 死亡后音符自动清理；
+- **4 个召唤物新形态**：H2 线轴蠕虫双发窄叉穿透弹、PM1 织卫哨兵重型穿透光矛、PM3 星灵五连扇形星弹、PM6 未织王庭双发重弹；前摇/弹道/粒子/伤害分化，特殊召唤物总数 8/16；
+- **引导/清单/QA**：`Guide.BossLoop` 增加 RuleP4/RuleH3/RuleH4，BossChecklist P4/H3/H4 追加规则；`/vtest rules` 覆盖 H4/P4/H3/H2/PM5/PM7；新增 `/vtest token [1-16]`；`qa_check.ps1` 检查 Guide 15 键 + BossChoice 5 键 + 1.21；`docs/25` 仅追加 1.21 的 9 条未勾选复测项（累计未勾选 100 项）；QA 587 内容类 / 1310 本地化键 / 672 PNG / 336 物品。
+
+### 3.0aaaaaa 9AK 上一轮（归线者专属、15/15 9C 配饰、后期武器右键、Boss 循环小抄与地标光柱）
 
 - **归线者专属消耗品**：新增 `ReturnedsWaylight`（归线者引路烛），归线者商店 1 金 50 银出售，4 分钟耐力 + 生命之力，独立 20×20 图标，`/vtest kit` 与 `/vtest extra` 各 5 个；至此五名城镇 NPC 均有独家消耗品；
 - **9C 配饰 15/15 机制化**：`幕花护符` 生命 ≤60% 每 12 秒回复 10 并放出 2 枚 12 基础追踪幕花弹；`寻脉镜` 保留探宝/探敌与 +2 防御，每 15 秒向 700px 内最多 3 个敌人各放 1 枚 14 基础追踪弹（无敌人不进入冷却）；
@@ -173,9 +182,10 @@
 ### 3.4 Boss 礼盒与武器掉落
 核心文件：`Content/Items/Consumables/BossBags.cs`。
 
-每个主线 Boss 礼盒现在包含（9AC 改为 1/3 概率；9AJ 追加保底）：
+每个主线 Boss 礼盒现在包含（9AC 改为 1/3 概率；9AJ 追加保底；9AL 升级为三选一织样）：
 - 必得主材料：普通 4 / 专家（含大师）6；PM7 为 6 / 8；
-- **有 1/3 概率额外获得 1 把当期随机武器（二选一）；连续 2 个礼盒未出随机武器时，下一个礼盒必出保底武器**（`BagPityPlayer` 按玩家存档，`PityWeaponDropRule` 执行；`/vtest pity [0-2]` 可验证）；
+- **有 1/3 概率额外掉落 1 枚 `Boss 武器织样`；连续 2 个礼盒未出织样时，下一个礼盒必出保底织样**（`BagPityPlayer` 按玩家存档，`PityWeaponDropRule` 执行；`/vtest pity [0-2]` 可验证）；
+- 右键织样打开三选一卡片界面：**原二选一礼盒武器 + 该 Boss 对应召唤法杖** 中任选 1 把；左键选择后消耗织样并直接放入背包，点击外部/X 关闭不消耗；
 - 10% 奖杯、1/7（约 14.3%）面具判定。
 
 礼盒随机武器表：
@@ -199,7 +209,7 @@
 | PM6 未织之王 | 未织弩 / 未织王冠杖 |
 | PM7 散线者·织末 | 终焉断刃 / 终末线弓 |
 
-其余武器/护甲/饰品仍保留主材料合成路线；礼盒 Tooltip 已同步说明。
+其余武器/护甲/饰品仍保留主材料合成路线；礼盒 Tooltip 已同步说明。9AL 三选一第三选项（同阶段召唤法杖）按槽位为：P1 `MothlingStaff`、P2 `BurrowFangStaff`、P3 `LoomSentinelStaff`、P4 `HandshardSummon`、H1 `SpindleWispStaff`、H2 `SpoolwormStaff`、H3 `ChoirlingStaff`、H4 `StitchedGuardianStaff`、H5 `HeraldsEnvoyStaff`、PM1 `LoomguardSentinelStaff`、PM2 `MothqueenBroodStaff`、PM3 `StarlingStaff`、PM4 `OraclesEchoStaff`、PM5 `EchoingSummons`、PM6 `UnwovenKingsCourt`、PM7 `FinalTapestryStaff`。
 
 ### 3.5 代表性配饰特色化（7 件）
 核心文件：`Content/Items/Accessories/AccessoryPolishPlayer.cs` 与对应 7 个饰品文件。
@@ -229,10 +239,10 @@
 ## 4. 测试与验证状态
 
 - 构建：`dotnet build Veilward.csproj -c Debug`，**0 错误 0 警告**。
-- `tools/qa_check.ps1`：**QA_RESULT=PASS**（584 内容类 / 1292 键对齐 / 669 PNG / 装备图集尺寸 / 占位扫描 / 文档物品数一致 335 / 固定循环 16 / 地标 7 / BossChecklist 16×2 规则 / Guide.BossLoop 12 键 / 测试清单完整性）。
-- 专用服务器 `-server -nosteam` + BossChecklist 2.2.4 加载冒烟：正常加载，0 报错（9AD/9AE/9AF/9AG/9AH/9AI/9AJ/9AK 均按要求不做实机测试）。
+- `tools/qa_check.ps1`：**QA_RESULT=PASS**（587 内容类 / 1310 键对齐 / 672 PNG / 装备图集尺寸 / 占位扫描 / 文档物品数一致 336 / 固定循环 16 / 地标 7 / BossChecklist 16×2 规则 / Guide.BossLoop 15 键 / BossChoice 5 键 / 测试清单完整性含 1.21）。
+- 专用服务器 `-server -nosteam` + BossChecklist 2.2.4 加载冒烟：正常加载，0 报错（9AD/9AE/9AF/9AG/9AH/9AI/9AJ/9AK/9AL 均按要求不做实机测试）。
 - 玩家实机验收：`docs/25_TEST_PLAN_zh-CN.md` 之前已有 **185/185** 项勾选通过（单机为主），覆盖 P1–PM7、6 Mini、5 NPC、3 区域、5 事件/试炼、礼盒、事件 HUD、全部测试命令与合成流程。
-- 9AA–9AK 新内容新增未勾选复测项（1.11 4 项、1.12 6 项、1.13 14 项、1.14 13 项、1.15 10 项、1.16 10 项、1.17 5 项、1.18 6 项、1.19 12 项、1.20 11 项，共 91 项），等待后续验证：
+- 9AA–9AL 新内容新增未勾选复测项（1.11 4 项、1.12 6 项、1.13 14 项、1.14 13 项、1.15 10 项、1.16 10 项、1.17 5 项、1.18 6 项、1.19 12 项、1.20 11 项、1.21 9 项，共 100 项），等待后续验证：
   - 白天强制 Mothfall、HUD 图标/避让；
   - 9AB：Boss 新体积/阶段/补充弹幕、武器新机制、商店条件商品、礼盒随机武器、7 件饰品新机制、2 种新药水；
   - 9AC：Boss 受击框与视觉分离、阶段无敌停顿/清弹、6 个专属记忆招、通用弹幕配色与同屏上限、武器定位标签/月牙剑气缩放、4 个召唤物形态、礼盒 1/3 概率、世界光照与微粒、事件首通奖励、3 件功能配饰、3 种新药水、准备清单、试炼倍率与核心记录光环；
@@ -242,7 +252,8 @@
   - 9AH：PM7 场地固定长寿命与 H2 分裂体 `CheckDead` 保护、织机入门/抄本准备清单分页排版、四件商店专属消耗品与独立图标、数据同步 334 物品；
   - 9AI：散线晶戒指受击 3 晶弹（6 秒冷却）、针牙指环每 5 次远程命中 16 针爆、纺锤幽影护符每 4 秒 2 枚 16 追踪弹、`/vtest markers`（6 地标）与 `/vtest rules`（H2/PM5/PM7 阈值）、QA 6 个派生地标类与文档物品数一致性；
   - 9AJ：礼盒 2 次未中保底与 `/vtest pity`、剩余 6 件 9C 配饰、守幕织刃/针牙连射/星纺法杖右键与全部召唤法杖集火、Mothfall 首通/第 7 地标/旧存档补建/HUD 结算/夜间提灯蛾、`/vtest cycle` 与 7 地标 `/vtest markers`、QA 583 内容类 / 1277 键 / 668 PNG；
-  - 9AK：归线者引路烛与五 NPC 独家消耗品补齐、幕花护符/寻脉镜机制补完（15/15 9C 配饰）、终末断刃/终末线弓/未织之王弩炮/未织王冠法杖右键、织机入门/抄本 Boss 循环小抄与 BossChecklist 16 Boss 规则摘要、Mothfall 信标坐标/尘柱/发现提示、`/vtest resetevents`、QA 584 内容类 / 1292 键 / 669 PNG / 335 物品。
+  - 9AK：归线者引路烛与五 NPC 独家消耗品补齐、幕花护符/寻脉镜机制补完（15/15 9C 配饰）、终末断刃/终末线弓/未织之王弩炮/未织王冠法杖右键、织机入门/抄本 Boss 循环小抄与 BossChecklist 16 Boss 规则摘要、Mothfall 信标坐标/尘柱/发现提示、`/vtest resetevents`、QA 584 内容类 / 1292 键 / 669 PNG / 335 物品；
+  - 9AL：礼盒 1/3 保底改掉 `Boss 武器织样` + 右键三卡片三选一（原二选一 + 召唤法杖）、`/vtest token [1-16]`、H4 缝线核心（存活减伤 50%/全破破防 +50%）、P4 左右手弱点（每 8 秒轮换 +30%/-25%）、H3 合唱音符（12 秒内 3 音符打断/超时 12 弹爆发）、4 个新召唤物形态（H2/PM1/PM3/PM6）、Guide/BossChecklist 规则同步、QA 587 内容类 / 1310 键 / 672 PNG / 336 物品。
 - 未做：多人 2–4 人完整流程、专用服务器实机进服、常用模组客户端交互抽测、性能/帧率实测。
 
 ## 5. 已知限制 / 建议重点评审
@@ -252,17 +263,18 @@
 3. **Boss 手感数值**：受击框比例（0.70–0.80）、转场停顿（1.3–1.5 秒）、普通终盘加速（-20%/-18%）、同屏上限（60 枚 / 1500px）、压缩弹参数与固定循环表均为显式常量/表，便于后续实机微调。
 4. **流派平衡**：四流派为引导 + 配饰/药水操作机制的方向；9AK 后 9C 全部 15/15 件带触发或主动机制，尚未经过完整 Boss 曲线实机验证“没有任何流派在所有 Boss 最优”；新配饰强度与触发频率需后续抽测。
 5. **事件后续影响、HUD 结算与世界标记**：丝暴掉落/夜蛾、潮蚀变体、回响构装、天幕冷光、Mothfall 首通奖励/第 7 地标/通关后提灯蛾/信标坐标与尘柱、HUD 12 秒结算、一次性世界提示、地标坐标存档/网络同步和服务器配置开关已代码落地，待后续实机确认视觉位置与节奏。
-6. **武器与召唤物改造范围**：9AG/9AJ/9AK 已为 11 把/类武器补右键第二操作（张力丝/守望经线引爆、纺锤连射集束、守幕织刃重斩、针牙连射长矛、星纺法杖连珠、全部召唤法杖集火、终末断刃断界斩、终末线弓三线、未织之王弩炮长矛、未织王冠法杖星环），4 个代表召唤物保留独立形态；仍有大量武器走既有弹幕机制，未逐一重做。
+6. **武器与召唤物改造范围**：9AG/9AJ/9AK 已为 11 把/类武器补右键第二操作（张力丝/守望经线引爆、纺锤连射集束、守幕织刃重斩、针牙连射长矛、星纺法杖连珠、全部召唤法杖集火、终末断刃断界斩、终末线弓三线、未织之王弩炮长矛、未织王冠法杖星环）；9AL 后 16 个召唤物中有 8 个拥有独立攻击形态（P1/H1/PM2/PM7 + H2/PM1/PM3/PM6）；仍有大量武器走既有弹幕机制，未逐一重做。
 7. **美术/音效**：仍为程序化像素占位素材；无原创 BGM/音效；这是 1.0.0 前最大剩余工作。
 8. **多人/兼容**：事件首通奖励/后续影响/世界标记同步、HUD 结算、Boss 终盘 `SendExtraAI`、H2/PM5 附加体与 PM7 场地同步、新配饰/礼盒保底/召唤集火/4 把新右键武器/`/vtest resetevents` 与键位 `FocusCommand` 尚未做多人实机与客户端模组交互验证；专用服务器配置开关同步也需复核。
-9. **测试状态**：9AD/9AE/9AF/9AG/9AH/9AI/9AJ/9AK 按要求不做实机测试，仅完成编译、QA 与服务器加载冒烟；1.14–1.20 的 67 项复测项全部未勾选（累计未勾选 91 项）。
+9. **测试状态**：9AD/9AE/9AF/9AG/9AH/9AI/9AJ/9AK/9AL 按要求不做实机测试，仅完成编译、QA 与服务器加载冒烟；1.14–1.21 的 76 项复测项全部未勾选（累计未勾选 100 项）。
 10. **9AK 新风险**：`ReturnedsWaylight` 商店条件/价格与 20×20 图标需实机确认；`VeilbloomCharm`/`DowsingLens` 触发频率与效果需实机；4 把后期武器右键输入/冷却/伤害与 `WeaponSecondaryPlayer` 冷却同步需实机；`SendBossLoopHint` 的活跃 Boss 判断/文案/换行与 BossChecklist SpawnInfo 文本长度需客户端确认；Mothfall 信标坐标新增网络 int32 与旧存档迁移、光柱/首次提示需多人复核；`/vtest resetevents` 清空事件/试炼记录且保留旧地标方块，需实机确认不残留敌怪/异常 HUD。
-11. **未做/保留项**：礼盒“三选一”未实现（当前为 1/3 二选一 + 2 次未中保底）；正式美术/原创音频未替换；无实机/多人/帧率验收。
+11. **9AL 新风险**：`BossWeaponToken` 的 ModItem 实例 `SaveData/LoadData/NetSend/NetReceive` 在保存重进、多人掉落/拾取时是否正确保留 `BossSlot` 需实机验证；`BossChoiceUIState` 为纯代码新增 UI，卡片点击命中、背景吞噬、窗口缩放、关闭不消耗、多人奖励发放需客户端复测；`PityWeaponDropRule` 客户端生成物品与 `SyncItem` 流程需多人验证；H4 核心/P4 弱点/H3 音符的 `SendExtraAI/ReceiveExtraAI` 位同步、Boss 破防窗口、试炼内表现与 `/vtest rules` 需实机；4 个新召唤物形态前摇/弹道/伤害与召唤集火兼容需测试。
+12. **未做/保留项**：礼盒三选一与保底已完成；正式美术/原创音频未替换；无实机/多人/帧率验收；后续可选扩展为更多 Boss 规则质变、更多召唤物形态/武器右键与第 3 方模组交互抽测。
 
 ## 6. 测试命令速查
 
 ```text
-/vtest kit / extra / armor / bags / pity [0-2] / cycle / markers / rules / resetevents / craft / site <1-16> / testblade
+/vtest kit / extra / armor / bags / pity [0-2] / token [1-16] / cycle / markers / rules / resetevents / craft / site <1-16> / testblade
 /vtest boss / boss2..boss16 / gear / gear2..gear16 / progress / progress2..progress16
 /vtest stalker | mimic | knight | matriarch | echo | prime
 /vtest weaver | mothkeeper | spindlewright | archivist | returned

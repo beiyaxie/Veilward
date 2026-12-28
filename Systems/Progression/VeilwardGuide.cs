@@ -110,7 +110,10 @@ namespace Veilward.Systems.Progression
 			{
 				string ruleKey = slot switch
 				{
+					4 => "RuleP4",
 					6 => "RuleH2",
+					7 => "RuleH3",
+					8 => "RuleH4",
 					14 => "RulePM5",
 					16 => "RulePM7",
 					_ => "RuleGeneral"

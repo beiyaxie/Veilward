@@ -1,3 +1,4 @@
+using System.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Chat;
@@ -5,6 +6,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 using Veilward.Content.NPCs.Enemies;
 using Veilward.Content.Projectiles;
 using Veilward.Systems.Events;
@@ -12,10 +14,13 @@ using Veilward.Systems.Events;
 namespace Veilward.Content.NPCs.Bosses
 {
 	/// <summary>
-	/// Calamity-inspired phase rule changes for three representative bosses (9AE/9AF):
-	/// - H2 Spoolwyrm: splits off SpoolwyrmTwin at 50%; killing the split fractures 20% of boss max life.
+	/// Phase rule changes for representative bosses:
+	/// - H2 Spoolwyrm: splits into twin sharing one HP pool at 50% (9AE/9AF/9AG).
 	/// - PM5 Echo of the Unraveler: EchoMirage at 55% (and 30% if absent); while alive boss takes 50% less damage.
 	/// - PM7 The Unraveler: below 30% a shrinking TapestryClosingField compresses the arena; attack cadence unchanged.
+	/// - H4 Stitchwork Colossus (9AL): 3 stitch cores at 50%; while alive boss takes 50% damage; breaking all staggers.
+	/// - P4 The Unraveling Hand (9AL): below 50% left/right weak hand swaps every 8s; weak side +30%, wrong side -25%.
+	/// - H3 Frayed Choir (9AL): 12s note check at 50%; break 3 notes to interrupt and stagger, failure bursts notes.
 	/// </summary>
 	public class BossRuleGlobalNPC : GlobalNPC
 	{
@@ -24,6 +29,16 @@ namespace Veilward.Content.NPCs.Bosses
 		public bool SpoolwyrmSplitDone;
 		public int EchoMirageWave;
 		public bool UnravelerFieldStarted;
+		public bool H4CoresSpawned;
+		public bool H4CoresBroken;
+		public bool H4BrokenWindow;
+		public bool HandWeakActive;
+		public int HandWeakSide = 1;
+		public int HandWeakTimer;
+		public bool ChoirNotesSpawned;
+		public bool ChoirNotesDone;
+		public bool ChoirWeakWindow;
+		public int ChoirNoteTimer;
 
 		public override GlobalNPC Clone(NPC from, NPC to)
 		{
@@ -32,14 +47,66 @@ namespace Veilward.Content.NPCs.Bosses
 			{
 				SpoolwyrmSplitDone = source.SpoolwyrmSplitDone,
 				EchoMirageWave = source.EchoMirageWave,
-				UnravelerFieldStarted = source.UnravelerFieldStarted
+				UnravelerFieldStarted = source.UnravelerFieldStarted,
+				H4CoresSpawned = source.H4CoresSpawned,
+				H4CoresBroken = source.H4CoresBroken,
+				H4BrokenWindow = source.H4BrokenWindow,
+				HandWeakActive = source.HandWeakActive,
+				HandWeakSide = source.HandWeakSide,
+				HandWeakTimer = source.HandWeakTimer,
+				ChoirNotesSpawned = source.ChoirNotesSpawned,
+				ChoirNotesDone = source.ChoirNotesDone,
+				ChoirWeakWindow = source.ChoirWeakWindow,
+				ChoirNoteTimer = source.ChoirNoteTimer
 			};
+		}
+
+		public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+		{
+			bitWriter.WriteBit(H4CoresSpawned);
+			bitWriter.WriteBit(H4CoresBroken);
+			bitWriter.WriteBit(H4BrokenWindow);
+			bitWriter.WriteBit(HandWeakActive);
+			bitWriter.WriteBit(HandWeakSide > 0);
+			bitWriter.WriteBit(ChoirNotesSpawned);
+			bitWriter.WriteBit(ChoirNotesDone);
+			bitWriter.WriteBit(ChoirWeakWindow);
+		}
+
+		public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+		{
+			H4CoresSpawned = bitReader.ReadBit();
+			H4CoresBroken = bitReader.ReadBit();
+			H4BrokenWindow = bitReader.ReadBit();
+			HandWeakActive = bitReader.ReadBit();
+			HandWeakSide = bitReader.ReadBit() ? 1 : -1;
+			ChoirNotesSpawned = bitReader.ReadBit();
+			ChoirNotesDone = bitReader.ReadBit();
+			ChoirWeakWindow = bitReader.ReadBit();
 		}
 
 		public override void PostAI(NPC npc)
 		{
 			if (Main.netMode == NetmodeID.MultiplayerClient || npc == null || !npc.active)
 			{
+				return;
+			}
+			if (npc.type == ModContent.NPCType<StitchCore>())
+			{
+				if (!AnyNPCEntityAlive(ModContent.NPCType<StitchworkColossus>()))
+				{
+					npc.active = false;
+					npc.netUpdate = true;
+				}
+				return;
+			}
+			if (npc.type == ModContent.NPCType<ChoirNote>())
+			{
+				if (!AnyNPCEntityAlive(ModContent.NPCType<TheFrayedChoir>()))
+				{
+					npc.active = false;
+					npc.netUpdate = true;
+				}
 				return;
 			}
 			if (npc.type == ModContent.NPCType<SpoolwyrmTwin>())
@@ -90,16 +157,108 @@ namespace Veilward.Content.NPCs.Bosses
 				UnravelerFieldStarted = true;
 				SpawnClosingField(npc);
 			}
+			else if (npc.type == ModContent.NPCType<StitchworkColossus>() && npc.life > 0)
+			{
+				if (H4CoresBroken && H4BrokenWindow && npc.ai[0] != 7f)
+				{
+					H4BrokenWindow = false;
+					npc.netUpdate = true;
+				}
+				if (!H4CoresSpawned && npc.life <= npc.lifeMax * 0.50f)
+				{
+					H4CoresSpawned = true;
+					SpawnStitchCores(npc);
+					npc.netUpdate = true;
+				}
+				else if (H4CoresSpawned && !H4CoresBroken && !AnyNPCEntityAlive(ModContent.NPCType<StitchCore>()))
+				{
+					H4CoresBroken = true;
+					H4BrokenWindow = true;
+					StaggerBoss(npc);
+					Notify("Mods.Veilward.BossMechanics.H4CoresBroken", new Color(255, 224, 150));
+				}
+			}
+			else if (npc.type == ModContent.NPCType<TheUnravelingHand>() && npc.life > 0)
+			{
+				if (!HandWeakActive && npc.life <= npc.lifeMax * 0.50f)
+				{
+					HandWeakActive = true;
+					HandWeakSide = Main.rand.NextBool(2) ? 1 : -1;
+					HandWeakTimer = 8 * 60;
+					npc.netUpdate = true;
+					Notify("Mods.Veilward.BossMechanics.HandWeakStart", new Color(255, 214, 150));
+				}
+				if (HandWeakActive)
+				{
+					if (!Main.dedServ && Main.rand.NextBool(3))
+					{
+						Vector2 weakPoint = npc.Center + new Vector2(HandWeakSide * npc.width * 0.38f, Main.rand.NextFloat(-20f, 20f));
+						Dust dust = Dust.NewDustPerfect(weakPoint, DustID.GemTopaz, new Vector2(-HandWeakSide * 0.4f, Main.rand.NextFloat(-0.4f, 0.4f)), 100, default, 1.15f);
+						dust.noGravity = true;
+					}
+					if (HandWeakTimer > 0)
+					{
+						HandWeakTimer--;
+					}
+					if (HandWeakTimer <= 0)
+					{
+						HandWeakSide = -HandWeakSide;
+						HandWeakTimer = 8 * 60;
+						npc.netUpdate = true;
+					}
+				}
+			}
+			else if (npc.type == ModContent.NPCType<TheFrayedChoir>() && npc.life > 0)
+			{
+				if (ChoirWeakWindow && npc.ai[0] != 7f)
+				{
+					ChoirWeakWindow = false;
+					npc.netUpdate = true;
+				}
+				if (!ChoirNotesSpawned && npc.life <= npc.lifeMax * 0.50f)
+				{
+					ChoirNotesSpawned = true;
+					ChoirNotesDone = false;
+					ChoirWeakWindow = false;
+					ChoirNoteTimer = 12 * 60;
+					SpawnChoirNotes(npc);
+					npc.netUpdate = true;
+				}
+				else if (ChoirNotesSpawned && !ChoirNotesDone)
+				{
+					if (!AnyNPCEntityAlive(ModContent.NPCType<ChoirNote>()))
+					{
+						ChoirNotesDone = true;
+						ChoirWeakWindow = true;
+						StaggerBoss(npc);
+						Notify("Mods.Veilward.BossMechanics.ChoirInterrupted", new Color(214, 170, 255));
+					}
+					else if (ChoirNoteTimer > 0)
+					{
+						ChoirNoteTimer--;
+						if (ChoirNoteTimer <= 0)
+						{
+							ChoirNotesDone = true;
+							ChoirWeakWindow = false;
+							PunishChoir(npc);
+							npc.netUpdate = true;
+							Notify("Mods.Veilward.BossMechanics.ChoirBacklash", new Color(255, 140, 170));
+						}
+					}
+				}
+			}
 		}
 
 		public override void ModifyHitByItem(NPC npc, Player player, Item item, ref NPC.HitModifiers modifiers)
 		{
 			ApplyEchoMirageReduction(npc, ref modifiers);
+			ApplyRuleHitModifiers(npc, player.Center.X, ref modifiers);
 		}
 
 		public override void ModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
 		{
 			ApplyEchoMirageReduction(npc, ref modifiers);
+			ApplyRuleHitModifiers(npc, projectile.Center.X, ref modifiers);
 		}
 
 		public override void OnHitByItem(NPC npc, Player player, Item item, NPC.HitInfo hit, int damageDone)
@@ -154,6 +313,129 @@ namespace Veilward.Content.NPCs.Bosses
 			if (npc.type == ModContent.NPCType<EchoOfTheUnraveler>() && AnyEchoMirageAlive())
 			{
 				modifiers.FinalDamage *= 0.5f;
+			}
+		}
+
+		private static void ApplyRuleHitModifiers(NPC npc, float sourceX, ref NPC.HitModifiers modifiers)
+		{
+			BossRuleGlobalNPC rule = npc.GetGlobalNPC<BossRuleGlobalNPC>();
+			if (npc.type == ModContent.NPCType<StitchworkColossus>())
+			{
+				if (rule.H4CoresSpawned && !rule.H4CoresBroken && AnyNPCEntityAlive(ModContent.NPCType<StitchCore>()))
+				{
+					modifiers.FinalDamage *= 0.5f;
+				}
+				else if (rule.H4BrokenWindow && npc.ai[0] == 7f)
+				{
+					modifiers.FinalDamage *= 1.5f;
+				}
+			}
+			else if (npc.type == ModContent.NPCType<TheUnravelingHand>() && rule.HandWeakActive)
+			{
+				bool fromLeft = sourceX < npc.Center.X;
+				bool weakLeft = rule.HandWeakSide < 0;
+				modifiers.FinalDamage *= fromLeft == weakLeft ? 1.30f : 0.75f;
+			}
+			else if (npc.type == ModContent.NPCType<TheFrayedChoir>() && rule.ChoirWeakWindow && npc.ai[0] == 7f)
+			{
+				modifiers.FinalDamage *= 1.5f;
+			}
+		}
+
+		private static bool AnyNPCEntityAlive(int npcType)
+		{
+			for (int i = 0; i < Main.maxNPCs; i++)
+			{
+				NPC npc = Main.npc[i];
+				if (npc != null && npc.active && npc.life > 0 && npc.type == npcType)
+				{
+					return true;
+				}
+			}
+			return false;
+		}
+
+		private static void StaggerBoss(NPC boss)
+		{
+			boss.ai[0] = 7f;
+			boss.ai[1] = 0f;
+			boss.netUpdate = true;
+		}
+
+		private static void SpawnStitchCores(NPC boss)
+		{
+			int coreCount = 3;
+			for (int i = 0; i < coreCount; i++)
+			{
+				float angle = i * MathHelper.TwoPi / coreCount;
+				Vector2 spawn = boss.Center + angle.ToRotationVector2() * 138f;
+				int index = NPC.NewNPC(boss.GetSource_FromAI(), (int)spawn.X, (int)spawn.Y, ModContent.NPCType<StitchCore>());
+				if (index >= 0 && index < Main.maxNPCs)
+				{
+					NPC core = Main.npc[index];
+					core.ai[0] = angle;
+					core.ai[1] = 0f;
+					core.ai[2] = 0f;
+					core.ai[3] = 0f;
+					core.lifeMax = System.Math.Max(700, (int)(boss.lifeMax * 0.05f));
+					core.life = core.lifeMax;
+					core.damage = 0;
+					core.netUpdate = true;
+					if (Main.netMode == NetmodeID.Server)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, index);
+					}
+				}
+			}
+			Notify("Mods.Veilward.BossMechanics.H4CoresSpawn", new Color(255, 224, 150));
+		}
+
+		private static void SpawnChoirNotes(NPC boss)
+		{
+			int noteCount = 3;
+			for (int i = 0; i < noteCount; i++)
+			{
+				float angle = i * MathHelper.TwoPi / noteCount;
+				Vector2 spawn = boss.Center + angle.ToRotationVector2() * 160f;
+				int index = NPC.NewNPC(boss.GetSource_FromAI(), (int)spawn.X, (int)spawn.Y, ModContent.NPCType<ChoirNote>());
+				if (index >= 0 && index < Main.maxNPCs)
+				{
+					NPC note = Main.npc[index];
+					note.ai[0] = angle;
+					note.ai[1] = 0f;
+					note.ai[2] = 0f;
+					note.ai[3] = 0f;
+					note.lifeMax = System.Math.Max(650, (int)(boss.lifeMax * 0.045f));
+					note.life = note.lifeMax;
+					note.damage = 0;
+					note.netUpdate = true;
+					if (Main.netMode == NetmodeID.Server)
+					{
+						NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, index);
+					}
+				}
+			}
+			Notify("Mods.Veilward.BossMechanics.ChoirNotesSpawn", new Color(214, 170, 255));
+		}
+
+		private static void PunishChoir(NPC boss)
+		{
+			int projectileType = ModContent.ProjectileType<ChoirNoteProjectile>();
+			int damage = System.Math.Max(1, (int)(boss.damage * 0.75f));
+			float offset = Main.rand.NextFloat(MathHelper.TwoPi);
+			for (int i = 0; i < 12; i++)
+			{
+				float angle = offset + MathHelper.TwoPi * i / 12f;
+				Projectile.NewProjectile(boss.GetSource_FromAI(), boss.Center, angle.ToRotationVector2() * 6.5f, projectileType, damage, 0f);
+			}
+			for (int i = 0; i < Main.maxNPCs; i++)
+			{
+				NPC note = Main.npc[i];
+				if (note != null && note.active && note.type == ModContent.NPCType<ChoirNote>())
+				{
+					note.active = false;
+					note.netUpdate = true;
+				}
 			}
 		}
 

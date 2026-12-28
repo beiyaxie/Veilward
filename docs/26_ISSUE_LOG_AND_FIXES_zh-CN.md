@@ -683,4 +683,39 @@ TileID.Sets.Ore[Type] = true;
 ### 25.6 `/vtest resetevents` 与 QA 扩展
 - 四个事件系统新增 `ResetForTesting()`：静默结束当前事件、清空冷却/波次/计时与日计数并同步；`WeftTrialSystem.ResetForTesting()` 结束当前试炼并清空最高通关记录与最佳用时；`EventProgressHudSystem.ResetForTesting()` 清空摘要与追踪；`VeilwardWorld.ResetEventProgressForTesting()` 清空事件首通/地标标志与坐标；`WorldShiftSystem.ResetEventTrackingForTesting()` 清空提示/检查标记；命令在多人客户端拒绝执行；Usage 与玩家指南同步；
 - `qa_check.ps1` 新增 5 类检查：`BossPatternCycles` 16 条、`EventMarkerKind` 7 项、`BossChecklist` SpawnInfo 中英文各 16 条含规则摘要、`Guide.BossLoop` 12 键齐全、`docs/25` 已勾选 ≥185 + 1.x 标题不重复 + 含 1.20；
-- 9AK 本地化补齐后 QA 通过：584 内容类 / 1292 本地化键 / 669 PNG / 335 物品；`docs/25` 仅追加 1.20 的 11 条未勾选复测项（既有 185 条已勾选与 1.11–1.19 未勾选未改）。
+- 9AK 本地化补齐后 QA 通过：584 内容类 / 1292 本地化键 / 669 PNG / 335 物品；`docs/25` 仅追加 1.20 的 11 条未勾选复测条目（既有 185 条已勾选与 1.11–1.19 未勾选未改）。
+
+---
+
+## 26. 追加优化（9AL：礼盒三选一、H4/P4/H3 规则质变与 4 个召唤物新形态）
+
+### 26.1 礼盒三选一
+- 新增 `BossWeaponChoiceSystem.cs`：
+  - `BossWeaponChoices.GetOptions(slot)`：16 个 Boss 槽位各给出 3 件武器（原二选一礼盒武器 + 同阶段召唤法杖）；`GetBossSlotForMaterial` 由礼盒主材料反查槽位，避免改动 16 个 `AddStandardLoot` 调用点；`GetBossName` 复用 `BossSpectacleGlobalNPC.GetBossNpcType` 与 NPC 名称；
+  - `BossWeaponToken`：新增 ModItem（1 个通用物品，`BossSlot` 通过 `SaveData/LoadData` 与 `NetSend/NetReceive` 按实例保存/同步；`maxStack=1`、`consumable=false`，`ConsumeItem` 覆写返回 false 防止右键打开界面时自动消耗；`CanRightClick` 仅槽位 1–16 为 true；右键调用 UI 系统）；
+  - `BossChoiceUISystem`：`ModSystem` 持有 `UserInterface`，`Load/Unload/UpdateUI/ModifyInterfaceLayers` 插入 `Veilward: Boss Weapon Choice` UI 层；`Open` 防 dedicated server；
+  - `BossChoiceUIState`：全屏半透明背景（点击外部关闭）+ 居中面板 + 标题/提示/底栏/关闭按钮 + 3 张武器卡片（`TextureAssets.Item` 图标、本地化物品名、点击选择）；选择时扫描背包消耗匹配 `BossSlot` 的织样并 `QuickSpawnItem` 发放所选武器；无织样提示并取消；关闭不消耗织样；
+- `PityWeaponDropRule`：改为 `PityWeaponDropRule(bossSlot)`，从三选一表取 `_dropIds` 用于掉率预览；`TryDroppingItem` 成功时不再随机直接掉武器，而是在非模拟模式下生成带槽位的 `BossWeaponToken`（`Item.NewItem` + 多人 `MessageID.SyncItem`），计数清零；`AddStandardLoot` 仍保持原签名、用材料反查槽位；
+- 礼盒 16 个 Tooltip 中英文全部改为“1/3 概率掉落 Boss 武器织样（右键三选一：原二选一武器 + 对应召唤法杖）+ 2 次未中保底”；`/vtest bags` 提示与新增 `/vtest token [1-16]` 同步；新增 `BossWeaponToken` 26×26 图标。
+
+### 26.2 H4/P4/H3 三个规则质变
+- `BossRuleGlobalNPC` 扩展：
+  - 新增字段 `H4CoresSpawned/H4CoresBroken/H4BrokenWindow/HandWeakActive/HandWeakSide/HandWeakTimer/ChoirNotesSpawned/ChoirNotesDone/ChoirWeakWindow/ChoirNoteTimer`，完整加入 `Clone`；新增 `SendExtraAI/ReceiveExtraAI` 用 `BitWriter/BitReader` 同步 8 个布尔/侧向位（服务端更新 `netUpdate`）；
+  - **H4**：≤50% 生成 3 枚 `StitchCore`（`max(700, boss.lifeMax*0.05)`）；任一核心存活时 `ModifyHitByItem/Projectile` 使 Boss 受伤 ×0.5；全破后 `H4CoresBroken/H4BrokenWindow`，Boss `ai[0]=7, ai[1]=0` 进入原 150 tick 破防停顿，停顿期间受伤 ×1.5；停顿结束清窗口；
+  - **P4**：≤50% 激活 `HandWeakActive`，随机初始左/右侧，每 8 秒（480 tick）左右互换并 `netUpdate`；`ModifyHit` 以玩家/弹幕中心 X 相对 Boss 中心判断来源侧，弱点侧 ×1.3、另一侧 ×0.75；单机弱点侧生成金色尘粒提示；
+  - **H3**：≤50% 生成 3 枚 `ChoirNote`（`max(650, boss.lifeMax*0.045)`）并开始 12 秒倒计时；倒计时内全部击破 → `ChoirWeakWindow` + Boss 破防停顿（停顿期间受伤 ×1.5）；超时 → 12 枚 `ChoirNoteProjectile` 环形爆发（Boss 接触伤害 ×0.75）并清除剩余音符；
+  - 新增 `RuleMechanicNPCs.cs`：`StitchCore`（30×30 金线核心，环绕 Boss 半径 138px、微光/尘粒）与 `ChoirNote`（26×26 紫色音符，环绕半径 160px、微光/尘粒）；Boss 死亡时在 `PostAI` 自动清理；
+- `/vtest rules` 新增 H4/P4/H3 压到 49% 触发；提示文本更新为 H4/P4/H3/H2/PM5/PM7；`VeilwardGuide` 的 `BossLoop` 规则映射新增 4/7/8 槽位；`BossChecklist` P4/H3/H4 `SpawnInfo` 中英文追加对应规则说明。
+
+### 26.3 4 个召唤物新攻击形态
+- `MinionCombatHelper` 特殊列表扩展为 8 个：
+  - H2 `SpoolwormMinionProjectile`：双发窄叉弹，每发 48% 基础伤害、穿透 2、scale 1.1、前摇 8 tick；
+  - PM1 `LoomguardSentinelMinionProjectile`：单发重型穿透光矛，95% 基础伤害、scale 1.4、穿透 4、timeLeft 70、前摇 16 tick；
+  - PM3 `StarlingMinionProjectile`：五连扇形星弹，每发 30% 基础伤害、±0.36 rad、前摇 8 tick；
+  - PM6 `UnwovenCourtMinionProjectile`：双发重弹，每发 58% 基础伤害、scale 1.35、穿透 3、前摇 12 tick；
+- 前摇和发射均带对应色尘粒（高斯蓝/钻石/紫晶/琥珀）；原有 4 个特殊召唤物（P1 小蛾、H1 纺锤灵、PM2 蛾后幼虫、PM7 终织守卫）与其余通用召唤物保持不变。
+
+### 26.4 本地化、QA 与文档
+- 本地化新增 18 键：`BossWeaponToken` 2、`BossChoice` 5、`StitchCore/ChoirNote` 2、`BossMechanics` 6、`Guide.BossLoop.RuleP4/H3/H4` 3；礼盒 16 Tooltip 与 BossChecklist 规则同步；
+- `qa_check.ps1`：`Guide.BossLoop` 必需键扩为 15，新增 `BossChoice` 5 键校验，测试清单完整性改为必须含 1.21；
+- QA 通过：**587 内容类 / 1310 本地化键 / 672 PNG / 336 物品**；`docs/25` 仅追加 1.21 的 9 条未勾选复测项（既有 185 条已勾选与 1.11–1.20 未勾选未改）；同步 `docs/00/17/19/20/22/23/24/27/28`。

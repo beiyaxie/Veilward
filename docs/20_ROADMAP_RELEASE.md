@@ -710,6 +710,15 @@
 - [x] **测试命令与 QA 扩展**：新增 `/vtest resetevents`（重置四事件状态/冷却/首通与地标坐标、Weft Trials 记录、HUD 摘要与追踪标记；不删除已有地标方块；多人客户端提示到单人/服务端执行）；`qa_check.ps1` 新增固定循环表 16 条、地标枚举 7 项、BossChecklist 规则摘要 16×2、Guide.BossLoop 12 键、测试清单完整性（已勾选 ≥185、章节不重复、含 1.20）校验；QA：584 内容类 / 1292 本地化键 / 669 PNG / 335 物品；
 - [x] 文档/测试同步：`docs/25` 仅追加 1.20 的 11 条未勾选复测项（既有 185 勾选与 1.11–1.19 未勾选未改）；同步 `docs/00/14/17/19/22/23/24/26/27/28`。
 
+### 9.36 M7 优化（9AL，礼盒三选一、H4/P4/H3 规则质变与 4 个召唤物新形态）
+
+- [x] **礼盒三选一**：新增 `BossWeaponToken`（单物品实例保存/同步 `BossSlot`，maxStack 1、不自动消耗）与 `BossChoiceUISystem`/`BossChoiceUIState` 自定义卡片选择面板（3 张武器卡片 + 关闭/外部点击不消耗 + 选择后消耗织样并发放对应武器）；`BossWeaponChoices` 按槽位 1–16 提供“原二选一武器 + 对应召唤法杖”三选一表；`PityWeaponDropRule` 保底判定成功改为掉落织样；16 个礼盒 Tooltip 与 `/vtest bags` 更新；新增 `/vtest token [1-16]`；
+- [x] **H4 缝线巨像规则**：≤50% 生成 3 枚 `StitchCore`（生命 max(700, 5% Boss 生命)）；任意核心存活时本体受伤 ×0.5；全部击破后进入破防停顿且期间受伤 ×1.5；Boss 死亡自动清核心；新增 `StitchCore` NPC 与贴图/本地化；
+- [x] **P4 散线之手规则**：≤50% 激活左右弱点，每 8 秒轮换；弱点侧 +30%，另一侧 -25%；单机弱点侧金色尘粒；`SendExtraAI/ReceiveExtraAI` 同步规则状态；
+- [x] **H3 散线唱诗班规则**：≤50% 生成 3 枚 `ChoirNote` 并开始 12 秒倒计时；全破则打断、Boss 破防停顿且期间受伤 ×1.5；超时则 12 枚 `ChoirNoteProjectile` 环形爆发并清除剩余音符；新增 `ChoirNote` NPC 与贴图/本地化；
+- [x] **4 个召唤物新形态**：H2 线轴蠕虫双发窄叉穿透弹、PM1 织卫哨兵重型穿透光矛、PM3 星灵五连扇形星弹、PM6 未织王庭双发重弹；`MinionCombatHelper` 前摇/弹道/粒子分化；`/vtest rules` 覆盖 H4/P4/H3/H2/PM5/PM7；
+- [x] **引导/清单/文档**：`Guide.BossLoop` 新增 RuleP4/RuleH3/RuleH4；BossChecklist 的 P4/H3/H4 SpawnInfo 追加对应规则；QA 新增 `BossChoice` 5 键校验与 1.21 检查；`docs/25` 仅追加 1.21 的 9 条未勾选复测项（既有 185 勾选与 1.11–1.20 未勾选未改）；QA：587 内容类 / 1310 本地化键 / 672 PNG / 336 物品；同步 `docs/00/17/19/22/23/24/26/27/28`。
+
 ---
 
 ## 10. M8：1.0.0 发布
