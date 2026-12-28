@@ -18,6 +18,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().NeedlefangPendant = true;
 			player.GetCritChance(DamageClass.Melee) += 6;
 			player.GetCritChance(DamageClass.Ranged) += 6;
 		}

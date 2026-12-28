@@ -26,6 +26,8 @@ namespace Veilward.Content.Items.Weapons
 			Item.UseSound = SoundID.Item1;
 			Item.rare = ItemRarityID.LightRed;
 			Item.value = Item.buyPrice(gold: 4);
+			Item.shoot = ModContent.ProjectileType<VeilPolishCrescent>();
+			Item.shootSpeed = 12f;
 		}
 
 		public override void AddRecipes()

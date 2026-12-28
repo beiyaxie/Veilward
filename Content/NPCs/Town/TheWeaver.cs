@@ -107,6 +107,34 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(silver: 60)
 			});
+			shop.Add(new Item(ItemID.Book)
+			{
+				shopCustomPrice = Item.buyPrice(silver: 50)
+			});
+			shop.Add(new Item(ItemID.ClayPot)
+			{
+				shopCustomPrice = Item.buyPrice(silver: 40)
+			});
+			shop.Add(new Item(ItemID.BugNet)
+			{
+				shopCustomPrice = Item.buyPrice(silver: 60)
+			});
+			shop.Add(new Item(ItemID.Silk)
+			{
+				shopCustomPrice = Item.buyPrice(silver: 30)
+			});
+			shop.Add(new Item(ItemID.Robe)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			});
+			shop.Add(new Item(ItemID.Compass)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			}, VeilwardShopConditions.P2);
+			shop.Add(new Item(ItemID.Loom)
+			{
+				shopCustomPrice = Item.buyPrice(silver: 2)
+			}, VeilwardShopConditions.P2);
 			shop.Add(ItemID.LesserHealingPotion);
 			shop.Add(ItemID.Torch);
 			shop.Register();

@@ -18,6 +18,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().MothlightCharm = true;
 			player.statLifeMax2 += 20;
 			player.statDefense += 2;
 		}

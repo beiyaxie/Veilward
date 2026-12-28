@@ -5,6 +5,7 @@ using Terraria.ModLoader;
 using Veilward.Content.Items.Materials;
 using Veilward.Content.Items.Placeables;
 using Veilward.Content.Items.Vanity;
+using Veilward.Content.Items.Weapons;
 
 namespace Veilward.Content.Items.Consumables
 {
@@ -20,12 +21,13 @@ namespace Veilward.Content.Items.Consumables
 			item.expert = true;
 		}
 
-		public static void AddStandardLoot(ItemLoot loot, int material, int classicAmount, int expertAmount, int trophy, int mask)
+		public static void AddStandardLoot(ItemLoot loot, int material, int classicAmount, int expertAmount, int trophy, int mask, int weaponA, int weaponB)
 		{
 			loot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), material, 1, classicAmount, classicAmount));
 			loot.Add(ItemDropRule.ByCondition(new Conditions.IsExpert(), material, 1, expertAmount, expertAmount));
 			loot.Add(ItemDropRule.Common(trophy, 10));
 			loot.Add(ItemDropRule.Common(mask, 7));
+			loot.Add(ItemDropRule.OneFromOptions(1, weaponA, weaponB));
 		}
 	}
 
@@ -51,7 +53,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<MothlightDust>(), 4, 6,
-				ModContent.ItemType<MothlightMatronTrophy>(), ModContent.ItemType<MothlightMatronMask>());
+				ModContent.ItemType<MothlightMatronTrophy>(), ModContent.ItemType<MothlightMatronMask>(),
+				ModContent.ItemType<MothlightBlade>(), ModContent.ItemType<LuminousCocoon>());
 		}
 	}
 
@@ -77,7 +80,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<NeedleFang>(), 4, 6,
-				ModContent.ItemType<NeedlefangTrophy>(), ModContent.ItemType<TheNeedlefangMask>());
+				ModContent.ItemType<NeedlefangTrophy>(), ModContent.ItemType<TheNeedlefangMask>(),
+				ModContent.ItemType<Fangpiercer>(), ModContent.ItemType<NeedleShardStaff>());
 		}
 	}
 
@@ -103,7 +107,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<WardensWeft>(), 4, 6,
-				ModContent.ItemType<LoomwardenTrophy>(), ModContent.ItemType<LoomwardenMask>());
+				ModContent.ItemType<LoomwardenTrophy>(), ModContent.ItemType<LoomwardenMask>(),
+				ModContent.ItemType<WardensLoomblade>(), ModContent.ItemType<WardensWarp>());
 		}
 	}
 
@@ -129,7 +134,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<UnraveledKnot>(), 4, 6,
-				ModContent.ItemType<UnravelingHandTrophy>(), ModContent.ItemType<UnravelingHandMask>());
+				ModContent.ItemType<UnravelingHandTrophy>(), ModContent.ItemType<UnravelingHandMask>(),
+				ModContent.ItemType<HandOfSeverance>(), ModContent.ItemType<UnravelingRay>());
 		}
 	}
 
@@ -154,7 +160,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<SpindleWraithCore>(), 4, 6,
-				ModContent.ItemType<SpindleWraithTrophy>(), ModContent.ItemType<SpindleWraithBossMask>());
+				ModContent.ItemType<SpindleWraithTrophy>(), ModContent.ItemType<SpindleWraithBossMask>(),
+				ModContent.ItemType<WraithSpindleblade>(), ModContent.ItemType<WraithSpindleStaff>());
 		}
 	}
 
@@ -179,7 +186,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<SpoolwyrmScale>(), 4, 6,
-				ModContent.ItemType<SpoolwyrmTrophy>(), ModContent.ItemType<SpoolwyrmMask>());
+				ModContent.ItemType<SpoolwyrmTrophy>(), ModContent.ItemType<SpoolwyrmMask>(),
+				ModContent.ItemType<SpoolCannon>(), ModContent.ItemType<SpoolwyrmCoilStaff>());
 		}
 	}
 
@@ -204,7 +212,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<ChoirShard>(), 4, 6,
-				ModContent.ItemType<FrayedChoirTrophy>(), ModContent.ItemType<FrayedChoirMask>());
+				ModContent.ItemType<FrayedChoirTrophy>(), ModContent.ItemType<FrayedChoirMask>(),
+				ModContent.ItemType<ChoirbreakerBlade>(), ModContent.ItemType<Hymnbow>());
 		}
 	}
 
@@ -229,7 +238,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<ColossusStitch>(), 4, 6,
-				ModContent.ItemType<ColossusTrophy>(), ModContent.ItemType<ColossusMask>());
+				ModContent.ItemType<ColossusTrophy>(), ModContent.ItemType<ColossusMask>(),
+				ModContent.ItemType<StitchworkCannon>(), ModContent.ItemType<StitchworkSigilStaff>());
 		}
 	}
 
@@ -254,7 +264,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<HeraldsFray>(), 4, 6,
-				ModContent.ItemType<HeraldTrophy>(), ModContent.ItemType<HeraldMask>());
+				ModContent.ItemType<HeraldTrophy>(), ModContent.ItemType<HeraldMask>(),
+				ModContent.ItemType<HeraldsLongbow>(), ModContent.ItemType<HeraldsWarp>());
 		}
 	}
 
@@ -279,7 +290,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<AscendantLoomcore>(), 4, 6,
-				ModContent.ItemType<AscendantTrophy>(), ModContent.ItemType<AscendantMask>());
+				ModContent.ItemType<AscendantTrophy>(), ModContent.ItemType<AscendantMask>(),
+				ModContent.ItemType<AscendantLoomblade>(), ModContent.ItemType<AscendantWarpStaff>());
 		}
 	}
 
@@ -304,7 +316,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<MothqueenScale>(), 4, 6,
-				ModContent.ItemType<MothqueenTrophy>(), ModContent.ItemType<MothqueenMask>());
+				ModContent.ItemType<MothqueenTrophy>(), ModContent.ItemType<MothqueenMask>(),
+				ModContent.ItemType<MothqueenNeedlebow>(), ModContent.ItemType<MothqueenWingStaff>());
 		}
 	}
 
@@ -329,7 +342,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<StarSpindleCore>(), 4, 6,
-				ModContent.ItemType<StarspindleTrophy>(), ModContent.ItemType<StarspindleMask>());
+				ModContent.ItemType<StarspindleTrophy>(), ModContent.ItemType<StarspindleMask>(),
+				ModContent.ItemType<StarspindleBlade>(), ModContent.ItemType<StarweftBow>());
 		}
 	}
 
@@ -354,7 +368,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<OraclesEye>(), 4, 6,
-				ModContent.ItemType<OracleTrophy>(), ModContent.ItemType<OracleMask>());
+				ModContent.ItemType<OracleTrophy>(), ModContent.ItemType<OracleMask>(),
+				ModContent.ItemType<OraclesSeveringEdge>(), ModContent.ItemType<OraclesProphecyStaff>());
 		}
 	}
 
@@ -379,7 +394,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<EchoingFray>(), 4, 6,
-				ModContent.ItemType<EchoTrophy>(), ModContent.ItemType<EchoMask>());
+				ModContent.ItemType<EchoTrophy>(), ModContent.ItemType<EchoMask>(),
+				ModContent.ItemType<EchoingVolley>(), ModContent.ItemType<EchoingThreadStaff>());
 		}
 	}
 
@@ -404,7 +420,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<UnwovenCrownShard>(), 4, 6,
-				ModContent.ItemType<UnwovenKingTrophy>(), ModContent.ItemType<UnwovenKingMask>());
+				ModContent.ItemType<UnwovenKingTrophy>(), ModContent.ItemType<UnwovenKingMask>(),
+				ModContent.ItemType<UnwovenKingsArbalest>(), ModContent.ItemType<UnwovenCrownStaff>());
 		}
 	}
 
@@ -429,7 +446,8 @@ namespace Veilward.Content.Items.Consumables
 		public override void ModifyItemLoot(ItemLoot itemLoot)
 		{
 			BossBagHelper.AddStandardLoot(itemLoot, ModContent.ItemType<TheFinalFray>(), 6, 8,
-				ModContent.ItemType<UnravelerTrophy>(), ModContent.ItemType<UnravelerMask>());
+				ModContent.ItemType<UnravelerTrophy>(), ModContent.ItemType<UnravelerMask>(),
+				ModContent.ItemType<UnravelersEnd>(), ModContent.ItemType<LastThreadBow>());
 		}
 	}
 }

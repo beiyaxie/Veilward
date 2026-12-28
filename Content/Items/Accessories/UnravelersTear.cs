@@ -18,6 +18,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().UnravelersTear = true;
 			player.GetDamage(DamageClass.Melee) += 0.10f;
 			player.GetDamage(DamageClass.Ranged) += 0.10f;
 			player.GetDamage(DamageClass.Magic) += 0.10f;

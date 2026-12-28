@@ -45,6 +45,8 @@ namespace Veilward.Commands
 			switch (sub)
 			{
 				case "kit":
+					GiveItem(player, ModContent.ItemType<MothswarmElixir>(), 5);
+					GiveItem(player, ModContent.ItemType<LoomResonanceTonic>(), 5);
 					GiveItem(player, ModContent.ItemType<GossamerLure>(), 5);
 					GiveItem(player, ModContent.ItemType<SerratedLure>(), 5);
 					GiveItem(player, ModContent.ItemType<GossamerSilk>(), 30);

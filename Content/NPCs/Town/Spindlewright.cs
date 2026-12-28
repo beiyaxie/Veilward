@@ -124,6 +124,34 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(gold: 1)
 			});
+			shop.Add(new Item(ItemID.Wrench)
+			{
+				shopCustomPrice = Item.buyPrice(silver: 80)
+			});
+			shop.Add(new Item(ItemID.WireCutter)
+			{
+				shopCustomPrice = Item.buyPrice(silver: 80)
+			});
+			shop.Add(new Item(ItemID.Toolbelt)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			});
+			shop.Add(new Item(ItemID.Toolbox)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			});
+			shop.Add(new Item(ItemID.MechanicalLens)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			}, VeilwardShopConditions.H2);
+			shop.Add(new Item(ItemID.LaserRuler)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			}, VeilwardShopConditions.H2);
+			shop.Add(new Item(ItemID.TinkerersWorkshop)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1)
+			}, VeilwardShopConditions.H3);
 			shop.Add(ItemID.Torch);
 			shop.Add(ItemID.Rope);
 

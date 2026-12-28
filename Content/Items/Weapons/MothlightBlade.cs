@@ -2,6 +2,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Veilward.Content.Items.Materials;
+using Veilward.Content.Projectiles;
 
 namespace Veilward.Content.Items.Weapons
 {
@@ -22,6 +23,8 @@ namespace Veilward.Content.Items.Weapons
 			Item.UseSound = SoundID.Item1;
 			Item.rare = ItemRarityID.Blue;
 			Item.value = Item.buyPrice(silver: 60);
+			Item.shoot = ModContent.ProjectileType<VeilPolishCrescent>();
+			Item.shootSpeed = 9f;
 		}
 
 		public override void AddRecipes()

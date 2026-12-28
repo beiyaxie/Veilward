@@ -60,12 +60,12 @@ Items: {
 
 	MothlightBlade: {
 		DisplayName: 蛾光刃
-		Tooltip: 轻快的短剑，挥砍速度较快。
+		Tooltip: 挥砍时释放可穿透的蛾光月牙剑气。
 	}
 
 	MatronsSpindle: {
 		DisplayName: 母蛾纺锤
-		Tooltip: 小幅扇形连发三枚轨迹稳定的纺锤。
+		Tooltip: 每次射出 3 枚纺锤弹；飞行后回旋返回持有者。
 	}
 
 	LuminousCocoon: {
@@ -80,12 +80,12 @@ Items: {
 
 	ThreadOfDawn: {
 		DisplayName: 晨线
-		Tooltip: 发射可穿透多个敌人的晨光丝弹。
+		Tooltip: 飞行一段距离后分裂成 2 枚追踪晨光弹。
 	}
 
 	MothlightCharm: {
 		DisplayName: 蛾光护符
-		Tooltip: 最大生命 +20，防御 +2。
+		Tooltip: 最大生命 +20，防御 +2。 生命低于 50% 时防御 +4、生命再生 +2；每 5 秒自动放出追踪蛾光弹。
 	}
 
 	GossamerHood: {
@@ -131,7 +131,7 @@ Items: {
 
 	Fangpiercer: {
 		DisplayName: 穿牙剑
-		Tooltip: 沉重而强力的阔剑，击退较高。
+		Tooltip: 挥砍时释放可穿透的月牙剑气。
 	}
 
 	NeedlefangRepeater: {
@@ -141,7 +141,7 @@ Items: {
 
 	NeedleShardStaff: {
 		DisplayName: 针晶法杖
-		Tooltip: 扇形连发三枚针晶碎片。
+		Tooltip: 每次散射 3 枚针晶；可在地形上弹射 2 次。
 	}
 
 	BurrowFangStaff: {
@@ -156,7 +156,7 @@ Items: {
 
 	NeedlefangPendant: {
 		DisplayName: 针牙坠饰
-		Tooltip: 近战与远程暴击率 +6%。
+		Tooltip: 近战与远程暴击率 +6%。 每第 4 次近战/远程命中射出 3 枚穿透针弹。
 	}
 
 	NeedlefangMask: {
@@ -232,7 +232,7 @@ Items: {
 
 	WardensLoomblade: {
 		DisplayName: 守幕织刃
-		Tooltip: 织机锻造的沉重织刃，击退较高。
+		Tooltip: 挥砍时释放可穿透的月牙剑气。
 	}
 
 	SpindleVolley: {
@@ -242,7 +242,7 @@ Items: {
 
 	WardensWarp: {
 		DisplayName: 守望经线
-		Tooltip: 发射可穿透的经线能量束。
+		Tooltip: 折跃射线飞行途中分裂成 2 枚追踪折跃弹。
 	}
 
 	LoomSentinelStaff: {
@@ -252,7 +252,7 @@ Items: {
 
 	LoomwardensThread: {
 		DisplayName: 守望之线
-		Tooltip: 发射可穿透多个敌人的大型旋转丝线。
+		Tooltip: 旋转丝线会缓慢追踪附近敌人。
 	}
 
 	OathAnchor: {
@@ -293,12 +293,12 @@ Items: {
 
 	FrayedBoltLauncher: {
 		DisplayName: 散线弩
-		Tooltip: 每次发射两枚散线弹。
+		Tooltip: 双发散线弹命中后弹射至附近另一名敌人。
 	}
 
 	UnravelingRay: {
 		DisplayName: 散线射线
-		Tooltip: 发射可穿透的高速散线射线。
+		Tooltip: 穿透射线消散时引发延迟回响爆裂。
 	}
 
 	HandshardSummon: {
@@ -348,12 +348,12 @@ Items: {
 
 	WraithSpindleblade: {
 		DisplayName: 幽影纺刃
-		Tooltip: 迅捷的幽影利刃，击退较强。
+		Tooltip: 挥砍时释放可穿透的月牙剑气。
 	}
 
 	SpindleWraithBow: {
 		DisplayName: 幽影弓
-		Tooltip: 每次射出两支幽影箭。
+		Tooltip: 箭矢轻微追踪附近敌人并穿透 3 个目标。
 	}
 
 	WraithSpindleStaff: {
@@ -373,7 +373,7 @@ Items: {
 
 	WraithsTension: {
 		DisplayName: 幽影张力
-		Tooltip: 近战与远程暴击率 +8%，移动速度 +5%。
+		Tooltip: 近战与远程暴击率 +8%，移动速度 +5%。 每第 4 次近战/远程命中放出 2 枚追踪幽影弹。
 	}
 
 	SpindleWraithMask: {
@@ -580,7 +580,7 @@ Items: {
 
 	ColossusCarapace: {
 		DisplayName: 巨像甲壳
-		Tooltip: 防御 +8，伤害减免 +5%。
+		Tooltip: 防御 +8，伤害减免 +5%。 免疫击退；生命低于 40% 时防御 +5、减伤 +6%。
 	}
 
 	ColossusTrophy: {
@@ -1095,7 +1095,7 @@ Items: {
 
 	UnravelersTear: {
 		DisplayName: 散线者之泪
-		Tooltip: 全职业伤害 +10%，全职业暴击率 +6%，防御 +6，最大生命 +20。
+		Tooltip: 全职业伤害 +10%，全职业暴击率 +6%，防御 +6，最大生命 +20。 每 90 秒可抵挡一次致命伤害（保留 1 生命并放出追踪弹）。
 	}
 
 	UnravelerHood: {
@@ -1161,7 +1161,7 @@ Items: {
 
 	EchoCoreBand: {
 		DisplayName: 残响核心指环
-		Tooltip: 全职业伤害 +8%，防御 +4，移动速度 +8%。
+		Tooltip: 全职业伤害 +8%，防御 +4，移动速度 +8%。 每第 5 次武器命中在目标处引发回响爆裂。
 	}
 
 	PrimeLoomKey: {
@@ -1221,7 +1221,7 @@ Items: {
 
 	WeftboundEmblem: {
 		DisplayName: 纬缚徽记
-		Tooltip: 全职业伤害 +12%，防御 +6，移动速度 +10%。
+		Tooltip: 全职业伤害 +12%，防御 +6，移动速度 +10%。 任意 Veilward 事件或纬线试炼进行中时，全职业伤害 +8%、防御 +4。
 	}
 
 	SpoolsteelBar: {
@@ -1546,82 +1546,92 @@ Items: {
 
 	MothlightMatronBag: {
 		DisplayName: 蛾光之母礼盒
-		Tooltip: 右键打开：必得蛾光粉（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得蛾光粉（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	TheNeedlefangBag: {
 		DisplayName: 针牙礼盒
-		Tooltip: 右键打开：必得针牙（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得针牙（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	LoomwardenBag: {
 		DisplayName: 织机守望者礼盒
-		Tooltip: 右键打开：必得守望纬线（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得守望纬线（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	TheUnravelingHandBag: {
 		DisplayName: 散线之手礼盒
-		Tooltip: 右键打开：必得散线结（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得散线结（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	SpindleWraithBag: {
 		DisplayName: 纺锤幽影礼盒
-		Tooltip: 右键打开：必得纺锤幽核（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得纺锤幽核（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	TheSpoolwyrmBag: {
 		DisplayName: 线轴蠕蛇礼盒
-		Tooltip: 右键打开：必得线轴蠕鳞（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得线轴蠕鳞（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	TheFrayedChoirBag: {
 		DisplayName: 散线唱诗班礼盒
-		Tooltip: 右键打开：必得唱诗碎片（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得唱诗碎片（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	StitchworkColossusBag: {
 		DisplayName: 缝线巨像礼盒
-		Tooltip: 右键打开：必得巨像缝线（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得巨像缝线（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	TheUnravelingHeraldBag: {
 		DisplayName: 散线先驱礼盒
-		Tooltip: 右键打开：必得先驱散线（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得先驱散线（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	LoomguardAscendantBag: {
 		DisplayName: 升格织机守卫礼盒
-		Tooltip: 右键打开：必得升格织核（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得升格织核（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	MothqueenAscendantBag: {
 		DisplayName: 升格蛾后礼盒
-		Tooltip: 右键打开：必得蛾后鳞粉（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得蛾后鳞粉（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	TheSpindleOfStarsBag: {
 		DisplayName: 星纺锤礼盒
-		Tooltip: 右键打开：必得星纺核（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得星纺核（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	TheFrayedOracleBag: {
 		DisplayName: 散线先知礼盒
-		Tooltip: 右键打开：必得先知之眼（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得先知之眼（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	EchoOfTheUnravelerBag: {
 		DisplayName: 散线者回声礼盒
-		Tooltip: 右键打开：必得回响散线（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得回响散线（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	TheUnwovenKingBag: {
 		DisplayName: 未织之王礼盒
-		Tooltip: 右键打开：必得未织王冠碎片（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得未织王冠碎片（普通 4 / 专家 6），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
 	}
 
 	TheUnravelerBag: {
 		DisplayName: 散线者·织末礼盒
-		Tooltip: 右键打开：必得终末散线（普通 6 / 专家 8），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。
+		Tooltip: 右键打开：必得终末散线（普通 6 / 专家 8），10% 奖杯，1/7（约 14.3%）面具。请预留主背包空位。 另随机附赠 1 把武器（二选一）。
+	}
+
+	MothswarmElixir: {
+		DisplayName: 蛾群药剂
+		Tooltip: 饮用后 4 分钟内，每第 3 次武器命中放出两只追踪蛾光弹。
+	}
+
+	LoomResonanceTonic: {
+		DisplayName: 织机共鸣药剂
+		Tooltip: 饮用后 4 分钟内最大魔力 +20、魔力再生 +1；每第 4 次武器命中在目标处引发回响爆裂。
 	}
 }
 
@@ -1753,6 +1763,14 @@ Projectiles: {
 	EndOfTapestryProjectile.DisplayName: 织末之线
 	FinalTapestryMinionProjectile.DisplayName: 终织守卫
 	MinionBoltProjectile.DisplayName: 召唤弹
+	VeilSpiralBolt.DisplayName: 旋织弹
+	VeilHomingMote.DisplayName: 逐光蛾
+	VeilSnakeBolt.DisplayName: 蛇形织弹
+	VeilThreadMine.DisplayName: 丝线地雷
+	VeilPolishBolt.DisplayName: 蛾光追弹
+	VeilPolishNeedle.DisplayName: 针晶弹
+	VeilPolishEchoBurst.DisplayName: 回响爆裂
+	VeilPolishCrescent.DisplayName: 月牙剑气
 }
 
 NPCs: {
@@ -2002,6 +2020,16 @@ Buffs: {
 		DisplayName: 终织守卫
 		Description: 一尊终织守卫与你并肩作战。
 	}
+
+	MothswarmBuff: {
+		DisplayName: 蛾群共鸣
+		Description: 每第 3 次武器命中放出两只追踪蛾光弹。
+	}
+
+	LoomResonanceBuff: {
+		DisplayName: 织机共鸣
+		Description: 最大魔力 +20、魔力再生 +1；每第 4 次武器命中引发回响爆裂。
+	}
 }
 
 Tiles: {
@@ -2204,6 +2232,19 @@ BossChecklist: {
 	EchoOfTheUnraveler.SpawnInfo: 击败散线先知后，在织机圣所的织机祭坛附近使用回声铃。
 	TheUnwovenKing.SpawnInfo: 击败散线者回声后，在织机圣所的织机祭坛附近使用未织王冠。
 	TheUnraveler.SpawnInfo: 击败未织之王后，在织机圣所的织机祭坛附近使用终焉纺锤。
+}
+
+ShopConditions: {
+	P1: 击败蛾光之母后解锁
+	P2: 击败针牙后解锁
+	P3: 击败织机守望者后解锁
+	H1: 击败纺锤幽影后解锁
+	H2: 击败线轴蠕蛇后解锁
+	H3: 击败散线唱诗班后解锁
+	H4: 击败缝线巨像后解锁
+	H5: 击败散线先驱后解锁
+	PM5: 击败散线者回声后解锁
+	PM7: 击败散线者·织末后解锁
 }
 
 Guide: {

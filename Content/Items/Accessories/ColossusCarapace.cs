@@ -18,6 +18,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().ColossusCarapace = true;
 			player.statDefense += 8;
 			player.endurance += 0.05f;
 		}

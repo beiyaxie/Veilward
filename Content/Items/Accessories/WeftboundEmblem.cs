@@ -18,6 +18,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().WeftboundEmblem = true;
 			player.GetDamage(DamageClass.Melee) += 0.12f;
 			player.GetDamage(DamageClass.Ranged) += 0.12f;
 			player.GetDamage(DamageClass.Magic) += 0.12f;

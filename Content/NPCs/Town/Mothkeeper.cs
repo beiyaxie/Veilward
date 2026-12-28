@@ -112,6 +112,22 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(silver: 80)
 			});
+			shop.Add(new Item(ModContent.ItemType<MothswarmElixir>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 1, silver: 20)
+			});
+			shop.Add(new Item(ItemID.Bottle)
+			{
+				shopCustomPrice = Item.buyPrice(silver: 10)
+			});
+			shop.Add(new Item(ItemID.Campfire)
+			{
+				shopCustomPrice = Item.buyPrice(silver: 60)
+			});
+			shop.Add(new Item(ItemID.FireflyinaBottle)
+			{
+				shopCustomPrice = Item.buyPrice(silver: 75)
+			}, VeilwardShopConditions.P2);
 			shop.Add(ItemID.Torch);
 			shop.Add(ItemID.Rope);
 

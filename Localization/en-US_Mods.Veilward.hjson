@@ -60,12 +60,12 @@ Items: {
 
 	MothlightBlade: {
 		DisplayName: Mothlight Blade
-		Tooltip: A swift shortsword with quick swings.
+		Tooltip: Releases a piercing Mothlight crescent slash on swing.
 	}
 
 	MatronsSpindle: {
 		DisplayName: Matron's Spindle
-		Tooltip: Fires three stable spindles in a narrow spread.
+		Tooltip: Fires 3 spindle bolts that boomerang back to the wielder.
 	}
 
 	LuminousCocoon: {
@@ -80,12 +80,12 @@ Items: {
 
 	ThreadOfDawn: {
 		DisplayName: Thread of Dawn
-		Tooltip: Fires a piercing thread of dawn that hits multiple enemies.
+		Tooltip: Splits into 2 homing dawn bolts after a short flight.
 	}
 
 	MothlightCharm: {
 		DisplayName: Mothlight Charm
-		Tooltip: Increases maximum life by 20 and defense by 2.
+		Tooltip: Increases maximum life by 20 and defense by 2. Below 50% life: +4 defense and +2 life regen; fires a homing moth bolt every 5 seconds.
 	}
 
 	GossamerHood: {
@@ -131,7 +131,7 @@ Items: {
 
 	Fangpiercer: {
 		DisplayName: Fangpiercer
-		Tooltip: A heavy broadsword with strong knockback.
+		Tooltip: Releases a piercing crescent slash on swing.
 	}
 
 	NeedlefangRepeater: {
@@ -141,7 +141,7 @@ Items: {
 
 	NeedleShardStaff: {
 		DisplayName: Needle Shard Staff
-		Tooltip: Fires three crystal shards in a narrow spread.
+		Tooltip: Fires 3 needle shards in a spread; ricochets off terrain twice.
 	}
 
 	BurrowFangStaff: {
@@ -156,7 +156,7 @@ Items: {
 
 	NeedlefangPendant: {
 		DisplayName: Needlefang Pendant
-		Tooltip: Increases melee and ranged critical strike chance by 6%.
+		Tooltip: Increases melee and ranged critical strike chance by 6%. Every 4th melee/ranged hit fires 3 piercing needles.
 	}
 
 	NeedlefangMask: {
@@ -232,7 +232,7 @@ Items: {
 
 	WardensLoomblade: {
 		DisplayName: Warden's Loomblade
-		Tooltip: A heavy loom-forged blade with strong knockback.
+		Tooltip: Releases a piercing crescent slash on swing.
 	}
 
 	SpindleVolley: {
@@ -242,7 +242,7 @@ Items: {
 
 	WardensWarp: {
 		DisplayName: Warden's Warp
-		Tooltip: Fires a piercing beam of warp energy.
+		Tooltip: Warp lances split into 2 homing bolts in flight.
 	}
 
 	LoomSentinelStaff: {
@@ -252,7 +252,7 @@ Items: {
 
 	LoomwardensThread: {
 		DisplayName: Loomwarden's Thread
-		Tooltip: Fires a large spinning thread that pierces multiple enemies.
+		Tooltip: Spinning thread slowly homes in on nearby enemies.
 	}
 
 	OathAnchor: {
@@ -293,12 +293,12 @@ Items: {
 
 	FrayedBoltLauncher: {
 		DisplayName: Frayed Bolt Launcher
-		Tooltip: Fires a pair of frayed bolts.
+		Tooltip: Twin frayed bolts chain to another nearby enemy on hit.
 	}
 
 	UnravelingRay: {
 		DisplayName: Unraveling Ray
-		Tooltip: Fires a fast piercing ray of unraveling energy.
+		Tooltip: Piercing rays leave a delayed echo burst where they fade.
 	}
 
 	HandshardSummon: {
@@ -348,12 +348,12 @@ Items: {
 
 	WraithSpindleblade: {
 		DisplayName: Wraith Spindleblade
-		Tooltip: A fast spectral blade with strong knockback.
+		Tooltip: Releases a piercing crescent slash on swing.
 	}
 
 	SpindleWraithBow: {
 		DisplayName: Spindle Wraith Bow
-		Tooltip: Fires a pair of spectral arrows.
+		Tooltip: Arrows home slightly and pierce up to 3 targets.
 	}
 
 	WraithSpindleStaff: {
@@ -373,7 +373,7 @@ Items: {
 
 	WraithsTension: {
 		DisplayName: Wraith's Tension
-		Tooltip: Increases melee and ranged critical strike chance by 8% and movement speed by 5%.
+		Tooltip: Increases melee and ranged critical strike chance by 8% and movement speed by 5%. Every 4th melee/ranged hit releases 2 homing wraith bolts.
 	}
 
 	SpindleWraithMask: {
@@ -580,7 +580,7 @@ Items: {
 
 	ColossusCarapace: {
 		DisplayName: Colossus Carapace
-		Tooltip: Increases defense by 8 and damage reduction by 5%.
+		Tooltip: Increases defense by 8 and damage reduction by 5%. Immune to knockback; below 40% life: +5 defense and +6% damage reduction.
 	}
 
 	ColossusTrophy: {
@@ -1095,7 +1095,7 @@ Items: {
 
 	UnravelersTear: {
 		DisplayName: Unraveler's Tear
-		Tooltip: Increases all class damage by 10%, all class critical strike chance by 6%, defense by 6 and maximum life by 20.
+		Tooltip: Increases all class damage by 10%, all class critical strike chance by 6%, defense by 6 and maximum life by 20. Once every 90 seconds, survive lethal damage at 1 life and release homing bolts.
 	}
 
 	UnravelerHood: {
@@ -1161,7 +1161,7 @@ Items: {
 
 	EchoCoreBand: {
 		DisplayName: Echo Core Band
-		Tooltip: Increases all class damage by 8%, defense by 4 and movement speed by 8%.
+		Tooltip: Increases all class damage by 8%, defense by 4 and movement speed by 8%. Every 5th weapon hit triggers an echo burst at the target.
 	}
 
 	PrimeLoomKey: {
@@ -1221,7 +1221,7 @@ Items: {
 
 	WeftboundEmblem: {
 		DisplayName: Weftbound Emblem
-		Tooltip: Increases all class damage by 12%, defense by 6 and movement speed by 10%.
+		Tooltip: Increases all class damage by 12%, defense by 6 and movement speed by 10%. During any Veilward event or Weft Trial: +8% all-class damage and +4 defense.
 	}
 
 	SpoolsteelBar: {
@@ -1546,82 +1546,92 @@ Items: {
 
 	MothlightMatronBag: {
 		DisplayName: Mothlight Matron Bag
-		Tooltip: Right-click to open: guaranteed Mothlight Dust (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Mothlight Dust (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	TheNeedlefangBag: {
 		DisplayName: The Needlefang Bag
-		Tooltip: Right-click to open: guaranteed Needle Fangs (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Needle Fangs (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	LoomwardenBag: {
 		DisplayName: Loomwarden Bag
-		Tooltip: Right-click to open: guaranteed Warden's Weft (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Warden's Weft (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	TheUnravelingHandBag: {
 		DisplayName: The Unraveling Hand Bag
-		Tooltip: Right-click to open: guaranteed Unraveled Knot (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Unraveled Knot (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	SpindleWraithBag: {
 		DisplayName: Spindle Wraith Bag
-		Tooltip: Right-click to open: guaranteed Spindle Wraith Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Spindle Wraith Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	TheSpoolwyrmBag: {
 		DisplayName: The Spoolwyrm Bag
-		Tooltip: Right-click to open: guaranteed Spoolwyrm Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Spoolwyrm Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	TheFrayedChoirBag: {
 		DisplayName: The Frayed Choir Bag
-		Tooltip: Right-click to open: guaranteed Choir Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Choir Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	StitchworkColossusBag: {
 		DisplayName: Stitchwork Colossus Bag
-		Tooltip: Right-click to open: guaranteed Colossus Stitches (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Colossus Stitches (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	TheUnravelingHeraldBag: {
 		DisplayName: The Unraveling Herald Bag
-		Tooltip: Right-click to open: guaranteed Herald's Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Herald's Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	LoomguardAscendantBag: {
 		DisplayName: Loomguard Ascendant Bag
-		Tooltip: Right-click to open: guaranteed Ascendant Loomcore (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Ascendant Loomcore (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	MothqueenAscendantBag: {
 		DisplayName: Mothqueen Ascendant Bag
-		Tooltip: Right-click to open: guaranteed Mothqueen Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Mothqueen Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	TheSpindleOfStarsBag: {
 		DisplayName: The Spindle of Stars Bag
-		Tooltip: Right-click to open: guaranteed Star Spindle Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Star Spindle Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	TheFrayedOracleBag: {
 		DisplayName: The Frayed Oracle Bag
-		Tooltip: Right-click to open: guaranteed Oracle's Eyes (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Oracle's Eyes (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	EchoOfTheUnravelerBag: {
 		DisplayName: Echo of the Unraveler Bag
-		Tooltip: Right-click to open: guaranteed Echoing Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Echoing Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	TheUnwovenKingBag: {
 		DisplayName: The Unwoven King Bag
-		Tooltip: Right-click to open: guaranteed Unwoven Crown Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed Unwoven Crown Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
 	}
 
 	TheUnravelerBag: {
 		DisplayName: The Unraveler Bag
-		Tooltip: Right-click to open: guaranteed The Final Fray (Classic 6 / Expert 8), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free.
+		Tooltip: Right-click to open: guaranteed The Final Fray (Classic 6 / Expert 8), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. Also grants 1 random weapon (1 of 2).
+	}
+
+	MothswarmElixir: {
+		DisplayName: Mothswarm Elixir
+		Tooltip: For 4 minutes, every 3rd weapon hit releases two homing moth bolts.
+	}
+
+	LoomResonanceTonic: {
+		DisplayName: Loom Resonance Tonic
+		Tooltip: For 4 minutes: +20 max mana, +1 mana regen; every 4th weapon hit triggers an echo burst at the target.
 	}
 }
 
@@ -1753,6 +1763,14 @@ Projectiles: {
 	EndOfTapestryProjectile.DisplayName: End of the Tapestry
 	FinalTapestryMinionProjectile.DisplayName: Final Tapestry Guardian
 	MinionBoltProjectile.DisplayName: Minion Bolt
+	VeilSpiralBolt.DisplayName: Spiral Weft Bolt
+	VeilHomingMote.DisplayName: Homing Moth Mote
+	VeilSnakeBolt.DisplayName: Serpent Weft Bolt
+	VeilThreadMine.DisplayName: Thread Mine
+	VeilPolishBolt.DisplayName: Mothlight Homing Bolt
+	VeilPolishNeedle.DisplayName: Needle Shard
+	VeilPolishEchoBurst.DisplayName: Echo Burst
+	VeilPolishCrescent.DisplayName: Crescent Slash
 }
 
 NPCs: {
@@ -2002,6 +2020,16 @@ Buffs: {
 		DisplayName: Final Tapestry Guardian
 		Description: A Final Tapestry Guardian fights alongside you.
 	}
+
+	MothswarmBuff: {
+		DisplayName: Mothswarm Resonance
+		Description: Every 3rd weapon hit releases two homing moth bolts.
+	}
+
+	LoomResonanceBuff: {
+		DisplayName: Loom Resonance
+		Description: +20 max mana, +1 mana regen; every 4th weapon hit triggers an echo burst.
+	}
 }
 
 Tiles: {
@@ -2204,6 +2232,19 @@ BossChecklist: {
 	EchoOfTheUnraveler.SpawnInfo: After defeating The Frayed Oracle, use the Echo Chime near a Loom Altar in the Loom Sanctum.
 	TheUnwovenKing.SpawnInfo: After defeating Echo of the Unraveler, use the Unwoven Crown near a Loom Altar in the Loom Sanctum.
 	TheUnraveler.SpawnInfo: After defeating The Unwoven King, use the Last Spindle near a Loom Altar in the Loom Sanctum.
+}
+
+ShopConditions: {
+	P1: Unlocks after defeating the Mothlight Matron
+	P2: Unlocks after defeating The Needlefang
+	P3: Unlocks after defeating the Loomwarden
+	H1: Unlocks after defeating the Spindle Wraith
+	H2: Unlocks after defeating The Spoolwyrm
+	H3: Unlocks after defeating The Frayed Choir
+	H4: Unlocks after defeating the Stitchwork Colossus
+	H5: Unlocks after defeating The Unraveling Herald
+	PM5: Unlocks after defeating Echo of the Unraveler
+	PM7: Unlocks after defeating The Unraveler
 }
 
 Guide: {

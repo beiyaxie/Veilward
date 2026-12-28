@@ -58,8 +58,8 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - [x] `description_workshop.txt`：Steam 页面 BBCode，已移除模板占位
 - [x] `icon.png`：80×80 正式模组图标
 - [x] `icon_small.png`：30×30 小图标
-- [x] `tools/qa_check.ps1`：静态 QA 通过（本地化 1119/1119、格式参数一致、628 PNG 校验、装备图集尺寸、资源覆盖）
-- [x] 本地中英文本地化：1119 键对齐
+- [x] `tools/qa_check.ps1`：静态 QA 通过（本地化 1145/1145、格式参数一致、640 PNG 校验、装备图集尺寸、资源覆盖）
+- [x] 本地中英文本地化：1145 键对齐
 - [x] 多模组专用服务器兼容冒烟：BossChecklist / RecipeBrowser / MagicStorage / ImproveGame(QoT) / OreExcavator / SilkyUI / SerousCommonLib（9D 通过）
 - [x] 玩家完整指南：`docs/24_PLAYER_GUIDE_zh-CN.md`
 - [x] 代表美术精修（9H）：P1 蛾光之母、P3 织机守望者、PM1 升格织机守卫、PM7 散线者·织末 Boss 与头部图标，以及 `Unraveler's End`、`Tapestry Breaker` 图标
@@ -79,7 +79,7 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - 新增 `tools/qa_check.ps1` 自动化静态 QA：版本号、发布文件、本地化键对齐、内容本地化覆盖、贴图/Boss 头部图标与占位标记检查；
 - 同步更新 `docs/17_BALANCE_NUMBERS.md`、`docs/19_QA_ACCEPTANCE.md`、`docs/20_ROADMAP_RELEASE.md`、`docs/22_DEV_STATUS.md`；
 - M0–M6 全部内容原型已完成：16 主线 Boss、6 Mini、5 城镇 NPC、3 区域/结构、5 事件/挑战；
-- 9C 内容补全：ModItem 总量 305（9V 后 321，含 16 个主线 Boss 礼盒），新增 4 材料、15 饰品、16 额外武器、14 药水、12 时装、3 工具/鱼饵；修复 35 件护甲的 AutoloadEquip 与装备贴图、16 个 Boss 面具标准头图尺寸；
+- 9C 内容补全：ModItem 总量 305（9V 后 321，9AB 后 323，含 16 个主线 Boss 礼盒与 2 种特色药水），新增 4 材料、15 饰品、16 额外武器、14 药水、12 时装、3 工具/鱼饵；修复 35 件护甲的 AutoloadEquip 与装备贴图、16 个 Boss 面具标准头图尺寸；
 - 9D 验收命令与兼容：新增 `/vtest extra`、`/vtest armor`；完成 BossChecklist / RecipeBrowser / MagicStorage / Quality of Terraria / Ore Excavator 联合加载冒烟；
 - 9E 平衡与资源登记：微调 5 件 9C 新物品，QA 增加 PNG 签名与装备图集尺寸校验，资源来源/许可登记完整；
 - 9F 商店与氛围：5 个城镇 NPC 接入 18 个新商品，三个群落绑定原版氛围音乐，QA 增加本地化格式参数一致性校验；
@@ -88,7 +88,7 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - 9I 完整实机测试支持：新增 `/vtest hardmode`、`/vtest moonlord`、`/vtest allprogress`，并加入 `docs/25_TEST_PLAN_zh-CN.md` 完整实机测试清单；
 - 9J 测试加速：新增 `/vtest cheat`（5 倍移速、快速挖矿/放置、+5000 生命上限、约 0.5 秒复活、无摔落伤害）。
 
-### 0.8.0 Beta 后续更新（9K–9AA）
+### 0.8.0 Beta 后续更新（9K–9AB）
 - 9K–9S：修复游丝原/散织深境/命织天幕生成与传送落点、矿石高亮与名称、核心/守卫柱保护（移除导致栈溢出的 KillTile 覆写并保护脚下命织石）；新增 `/vtest testblade`、`/vtest fixarena`、`/vtest house`；
 - 9T：修复 16 把召唤法杖的召唤物伤害为 0 与无攻击逻辑问题（追踪召唤弹 + 本体伤害）；
 - 9U–9X：Boss 掉落改为 16 个可右键打开的 Boss 礼盒（必得主材料，10% 奖杯、1/7 约 14.3% 面具），补充满背包提示并修正 Tooltip/文档概率说明；
@@ -96,6 +96,7 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - 9Y：全部事件新增右下角进度 HUD（波数/剩余时间/整场进度/试炼回响进度）与带编号波次提示，`/vtest status` 显示事件波数与剩余时间；
 - 9Z：玩家完成 `docs/25_TEST_PLAN_zh-CN.md` 全部 **185/185** 项实机验收，归档最新 QA 数据（321 物品、1119 本地化键、628 PNG、543 内容类）；单机实机验收通过，多人/兼容/正式美术音效与 Workshop 上传仍待完成。
 - 9AA：打磨 Mothfall 强制测试与事件 HUD——白天 `/vtest mothfall` 也能完整持续 3 分钟并标注 `forced`；HUD 增加事件图标、侧边条、进度条高光/边框，并在原版入侵进度条出现时自动上移避让。
+- 9AB 内容差异化优化：全部 16 个主线 Boss 体积放大（1.2～1.47 倍，按 60%/30% 血量进入三阶段）、阶段光环/爆发与 4 类新增弹幕模式（螺旋环、追踪光蛾扇、蛇形弹波、丝线地雷）；早期/代表武器加入月牙剑气、回旋、分裂、弹射、连锁、延迟回响、追踪等差异化机制；5 个城镇 NPC 商店新增工具/时装/装饰/信息类与阶段解锁商品；Boss 礼盒改为必得主材料 + 随机 1 把当期武器（二选一）+ 奖杯/面具判定；7 件代表饰品增加连击触发/低血强化/致命保护/事件联动等机制；新增 2 种自定义效果药水（蛾群药剂、织机共鸣药剂）。
 
 ### M0–M6 摘要
 - M1–M2：模组框架、配置、世界进度、测试命令、BossChecklist 接入，移除实验性 Weave/Oath/Sigil 机制；

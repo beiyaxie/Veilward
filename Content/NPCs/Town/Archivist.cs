@@ -129,6 +129,34 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(gold: 1)
 			});
+			shop.Add(new Item(ModContent.ItemType<LoomResonanceTonic>())
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			});
+			shop.Add(new Item(ItemID.RecallPotion)
+			{
+				shopCustomPrice = Item.buyPrice(silver: 60)
+			});
+			shop.Add(new Item(ItemID.SpelunkerGlowstick)
+			{
+				shopCustomPrice = Item.buyPrice(silver: 20)
+			});
+			shop.Add(new Item(ItemID.WizardHat)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			});
+			shop.Add(new Item(ItemID.DepthMeter)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			}, VeilwardShopConditions.H3);
+			shop.Add(new Item(ItemID.Radar)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			}, VeilwardShopConditions.H4);
+			shop.Add(new Item(ItemID.Stopwatch)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			}, VeilwardShopConditions.H4);
 			shop.Add(ItemID.Book);
 			shop.Add(ItemID.Torch);
 

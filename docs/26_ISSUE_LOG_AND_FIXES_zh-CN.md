@@ -427,3 +427,35 @@ TileID.Sets.Ore[Type] = true;
 ### 16.3 文档
 - 同步 `docs/20_ROADMAP_RELEASE.md`、`docs/22_DEV_STATUS.md`、`docs/23_WORKSHOP_PAGE.md`、`docs/24_PLAYER_GUIDE_zh-CN.md`；
 - `docs/25_TEST_PLAN_zh-CN.md` 仅追加 1.11 未勾选复测项，保留既有全部勾选记录不变。
+---
+
+## 17. 追加优化（9AB：内容差异化打磨：Boss / 武器 / 商店 / 礼盒 / 饰品 / 药水）
+
+### 17.1 Boss 战表现
+- 新增 `BossSpectacleGlobalNPC`（全部 16 个主线 Boss 生效）：
+  - 体积按 Boss 序号放大到 1.2～1.47 倍（同步放大受击框并保持中心），进入 60% / 30% 血量阶段时视觉继续增大；
+  - 每个 Boss 对应色系的光环粒子；阶段切换时播放尘环与音效，并释放一圈缓慢螺旋弹；
+  - 在原有招式之外循环追加 4 类补充攻击：螺旋环、追踪光蛾扇、蛇形弹波、丝线地雷（延迟环形爆发）；
+  - 弹速与数量保持可读、留出反应空间。
+- 新增敌对投射物：`VeilSpiralBolt`、`VeilHomingMote`、`VeilSnakeBolt`、`VeilThreadMine`（含贴图）。
+
+### 17.2 武器差异化
+- 新增 `WeaponPolishGlobalProjectile` 与 `VeilPolishCrescent` 等友好投射物：
+  - `MothlightBlade` / `Fangpiercer` / `WardensLoomblade` / `WraithSpindleblade` 挥砍放出月牙剑气；
+  - `MatronSpindleProjectile` 回旋返回持有者；`ThreadOfDawnProjectile` 延时分裂 2 枚追踪弹；`NeedleShardProjectile` 可弹射地形 2 次；`WardensWarpProjectile` 飞行中分裂追踪弹；`FrayedBoltProjectile` 命中连锁；`UnravelingRayProjectile` 消散引发回响爆裂；`WraithArrowProjectile` 追踪并穿透；`LoomThreadProjectile` 旋转丝线追踪；
+- 更新上述武器中英文 Tooltip。
+
+### 17.3 NPC 商店与特色药水
+- 5 个城镇 NPC 商店新增工具/时装/装饰/信息/彩蛋与阶段解锁商品（`VeilwardShopConditions` 基于世界 Boss 进度条件），并新增 2 个自定义效果药水与 Buff：
+  - `MothswarmElixir / 蛾群药剂`：每第 3 次武器命中放出 2 枚追踪蛾光弹；
+  - `LoomResonanceTonic / 织机共鸣药剂`：+20 最大魔力、+1 魔力再生，每第 4 次武器命中引发回响爆裂；
+- `/vtest kit` 追加发放 2 种新药水；配方所需材料均已在 `/vtest craft` 材料箱中。
+
+### 17.4 Boss 礼盒与配饰
+- `BossBagHelper.AddStandardLoot` 新增 `ItemDropRule.OneFromOptions(1, weaponA, weaponB)`：16 个礼盒必得 1 把当期随机武器（二选一），其余装备仍用主材料合成；礼盒 Tooltip 同步。
+- 7 件代表性配饰增加独特机制（`AccessoryPolishPlayer`）：`MothlightCharm` 低血防御/再生 + 自动追踪弹；`NeedlefangPendant` 每 4 次近战/远程命中射 3 针；`WraithsTension` 每 4 次命中放出 2 追踪弹；`EchoCoreBand` 每 5 次命中引发回响爆裂；`ColossusCarapace` 免疫击退 + 低血减伤/防御；`UnravelersTear` 每 90 秒抵挡一次致命伤害；`WeftboundEmblem` 事件/试炼期间额外伤害与防御；Tooltip 同步。
+
+### 17.5 数据与文档
+- 内容类 543 → 555；本地化键 1119 → 1145（新增 8 投射物名、2 药水、2 Buff、10 商店条件描述等）；PNG 628 → 640；ModItem 321 → 323；
+- 同步 `docs/19_QA_ACCEPTANCE.md`、`docs/20_ROADMAP_RELEASE.md`、`docs/21_CREDITS_LICENSES.md`（若需）、`docs/22_DEV_STATUS.md`、`docs/23_WORKSHOP_PAGE.md`、`docs/24_PLAYER_GUIDE_zh-CN.md`、`docs/25_TEST_PLAN_zh-CN.md`（仅追加 1.12 未勾选复测项，不改既有已勾选记录）；
+- 已知限制：Boss 追加弹幕为通用 4 类模式（各 Boss 原专属招式仍保留），美术/音效仍为程序化/占位素材；多人实机与客户端模组交互仍待验证。

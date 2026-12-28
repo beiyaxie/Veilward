@@ -134,6 +134,34 @@ namespace Veilward.Content.NPCs.Town
 			{
 				shopCustomPrice = Item.buyPrice(gold: 1)
 			});
+			shop.Add(new Item(ItemID.TopHat)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			});
+			shop.Add(new Item(ItemID.TuxedoShirt)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			});
+			shop.Add(new Item(ItemID.TuxedoPants)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 2)
+			});
+			shop.Add(new Item(ItemID.GoldenFishingRod)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 5)
+			}, VeilwardShopConditions.PM5);
+			shop.Add(new Item(ItemID.SuperAbsorbantSponge)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 4)
+			}, VeilwardShopConditions.PM5);
+			shop.Add(new Item(ItemID.CellPhone)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 15)
+			}, VeilwardShopConditions.PM5);
+			shop.Add(new Item(ItemID.RodofDiscord)
+			{
+				shopCustomPrice = Item.buyPrice(gold: 25)
+			}, VeilwardShopConditions.PM7);
 			shop.Add(ItemID.GreaterHealingPotion);
 			shop.Add(ItemID.Torch);
 

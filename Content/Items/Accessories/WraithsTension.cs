@@ -18,6 +18,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().WraithsTension = true;
 			player.GetCritChance(DamageClass.Melee) += 8;
 			player.GetCritChance(DamageClass.Ranged) += 8;
 			player.moveSpeed += 0.05f;
