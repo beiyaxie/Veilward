@@ -18,6 +18,10 @@ namespace Veilward.Content.Items.Weapons
 		public int LastThreadBowFanCooldown;
 		public int UnwovenArbalestLanceCooldown;
 		public int UnwovenCrownStaffBurstCooldown;
+		public int ChoirbreakerBladeHarmonicCooldown;
+		public int StitchworkCannonHeavyCooldown;
+		public int OraclesSeveringFateCooldown;
+		public int EchoingVolleyFanCooldown;
 
 		public override void PostUpdateEquips()
 		{
@@ -64,6 +68,22 @@ namespace Veilward.Content.Items.Weapons
 			if (UnwovenCrownStaffBurstCooldown > 0)
 			{
 				UnwovenCrownStaffBurstCooldown--;
+			}
+			if (ChoirbreakerBladeHarmonicCooldown > 0)
+			{
+				ChoirbreakerBladeHarmonicCooldown--;
+			}
+			if (StitchworkCannonHeavyCooldown > 0)
+			{
+				StitchworkCannonHeavyCooldown--;
+			}
+			if (OraclesSeveringFateCooldown > 0)
+			{
+				OraclesSeveringFateCooldown--;
+			}
+			if (EchoingVolleyFanCooldown > 0)
+			{
+				EchoingVolleyFanCooldown--;
 			}
 		}
 	}

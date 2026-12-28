@@ -21,6 +21,9 @@ namespace Veilward.Content.NPCs.Bosses
 	/// - H4 Stitchwork Colossus (9AL): 3 stitch cores at 50%; while alive boss takes 50% damage; breaking all staggers.
 	/// - P4 The Unraveling Hand (9AL): below 50% left/right weak hand swaps every 8s; weak side +30%, wrong side -25%.
 	/// - H3 Frayed Choir (9AL): 12s note check at 50%; break 3 notes to interrupt and stagger, failure bursts notes.
+	/// - PM1 Loomguard Ascendant (9AM): below 50% periodic golden verdict pillars with 1s telegraph.
+	/// - PM4 Frayed Oracle (9AM): below 50% periodic predicted mirror strike with 1.2s telegraph.
+	/// - H5 Unraveling Herald (9AM): below 50% periodic left/right tide crossfire with a vertical dodge lane.
 	/// </summary>
 	public class BossRuleGlobalNPC : GlobalNPC
 	{
@@ -39,6 +42,12 @@ namespace Veilward.Content.NPCs.Bosses
 		public bool ChoirNotesDone;
 		public bool ChoirWeakWindow;
 		public int ChoirNoteTimer;
+		public bool Pm1RuleActive;
+		public int Pm1RuleTimer;
+		public bool Pm4RuleActive;
+		public int Pm4RuleTimer;
+		public bool H5RuleActive;
+		public int H5RuleTimer;
 
 		public override GlobalNPC Clone(NPC from, NPC to)
 		{
@@ -57,7 +66,13 @@ namespace Veilward.Content.NPCs.Bosses
 				ChoirNotesSpawned = source.ChoirNotesSpawned,
 				ChoirNotesDone = source.ChoirNotesDone,
 				ChoirWeakWindow = source.ChoirWeakWindow,
-				ChoirNoteTimer = source.ChoirNoteTimer
+				ChoirNoteTimer = source.ChoirNoteTimer,
+				Pm1RuleActive = source.Pm1RuleActive,
+				Pm1RuleTimer = source.Pm1RuleTimer,
+				Pm4RuleActive = source.Pm4RuleActive,
+				Pm4RuleTimer = source.Pm4RuleTimer,
+				H5RuleActive = source.H5RuleActive,
+				H5RuleTimer = source.H5RuleTimer
 			};
 		}
 
@@ -71,6 +86,9 @@ namespace Veilward.Content.NPCs.Bosses
 			bitWriter.WriteBit(ChoirNotesSpawned);
 			bitWriter.WriteBit(ChoirNotesDone);
 			bitWriter.WriteBit(ChoirWeakWindow);
+			bitWriter.WriteBit(Pm1RuleActive);
+			bitWriter.WriteBit(Pm4RuleActive);
+			bitWriter.WriteBit(H5RuleActive);
 		}
 
 		public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
@@ -83,6 +101,9 @@ namespace Veilward.Content.NPCs.Bosses
 			ChoirNotesSpawned = bitReader.ReadBit();
 			ChoirNotesDone = bitReader.ReadBit();
 			ChoirWeakWindow = bitReader.ReadBit();
+			Pm1RuleActive = bitReader.ReadBit();
+			Pm4RuleActive = bitReader.ReadBit();
+			H5RuleActive = bitReader.ReadBit();
 		}
 
 		public override void PostAI(NPC npc)
@@ -244,6 +265,75 @@ namespace Veilward.Content.NPCs.Bosses
 							npc.netUpdate = true;
 							Notify("Mods.Veilward.BossMechanics.ChoirBacklash", new Color(255, 140, 170));
 						}
+					}
+				}
+			}
+			else if (npc.type == ModContent.NPCType<LoomguardAscendant>() && npc.life > 0)
+			{
+				if (!Pm1RuleActive && npc.life <= npc.lifeMax * 0.50f)
+				{
+					Pm1RuleActive = true;
+					Pm1RuleTimer = 9 * 60;
+					SpawnPm1Pillars(npc);
+					npc.netUpdate = true;
+					Notify("Mods.Veilward.BossMechanics.Pm1RuleStart", new Color(255, 224, 150));
+				}
+				else if (Pm1RuleActive)
+				{
+					if (Pm1RuleTimer > 0)
+					{
+						Pm1RuleTimer--;
+					}
+					if (Pm1RuleTimer <= 0)
+					{
+						Pm1RuleTimer = 9 * 60;
+						SpawnPm1Pillars(npc);
+					}
+				}
+			}
+			else if (npc.type == ModContent.NPCType<TheFrayedOracle>() && npc.life > 0)
+			{
+				if (!Pm4RuleActive && npc.life <= npc.lifeMax * 0.50f)
+				{
+					Pm4RuleActive = true;
+					Pm4RuleTimer = 10 * 60;
+					SpawnPm4MirrorMark(npc);
+					npc.netUpdate = true;
+					Notify("Mods.Veilward.BossMechanics.Pm4RuleStart", new Color(255, 170, 220));
+				}
+				else if (Pm4RuleActive)
+				{
+					if (Pm4RuleTimer > 0)
+					{
+						Pm4RuleTimer--;
+					}
+					if (Pm4RuleTimer <= 0)
+					{
+						Pm4RuleTimer = 10 * 60;
+						SpawnPm4MirrorMark(npc);
+					}
+				}
+			}
+			else if (npc.type == ModContent.NPCType<TheUnravelingHerald>() && npc.life > 0)
+			{
+				if (!H5RuleActive && npc.life <= npc.lifeMax * 0.50f)
+				{
+					H5RuleActive = true;
+					H5RuleTimer = 10 * 60;
+					SpawnH5TideCross(npc);
+					npc.netUpdate = true;
+					Notify("Mods.Veilward.BossMechanics.H5RuleStart", new Color(214, 170, 255));
+				}
+				else if (H5RuleActive)
+				{
+					if (H5RuleTimer > 0)
+					{
+						H5RuleTimer--;
+					}
+					if (H5RuleTimer <= 0)
+					{
+						H5RuleTimer = 10 * 60;
+						SpawnH5TideCross(npc);
 					}
 				}
 			}
@@ -527,6 +617,82 @@ namespace Veilward.Content.NPCs.Bosses
 			Notify("Mods.Veilward.BossMechanics.UnravelerClosing", new Color(214, 170, 255));
 			// Explicit clarity: PM7 is the one boss whose final phase does NOT speed up attacks.
 			Notify("Mods.Veilward.BossMechanics.UnravelerClosingClarity", new Color(255, 224, 150));
+		}
+
+		private static int ScaleRuleDamage(int baseDamage)
+		{
+			if (Main.masterMode)
+			{
+				return baseDamage * 3;
+			}
+			if (Main.expertMode)
+			{
+				return baseDamage * 2;
+			}
+			return baseDamage;
+		}
+
+		private static void SpawnPm1Pillars(NPC boss)
+		{
+			Player target = FindPlayer(boss);
+			if (target == null)
+			{
+				return;
+			}
+			int type = ModContent.ProjectileType<RuleStrikeProjectile>();
+			int damage = ScaleRuleDamage(58);
+			Vector2 first = target.Center;
+			Vector2 second = target.Center + target.velocity * 14f;
+			if (Vector2.DistanceSquared(second, first) < 70f * 70f)
+			{
+				second = first + new Vector2(target.direction * 150f, 0f);
+			}
+			Projectile.NewProjectile(boss.GetSource_FromAI(), first, Vector2.Zero, type, damage, 0f, 255, 60f, 78f, 0f);
+			Projectile.NewProjectile(boss.GetSource_FromAI(), second, Vector2.Zero, type, damage, 0f, 255, 60f, 78f, 0f);
+		}
+
+		private static void SpawnPm4MirrorMark(NPC boss)
+		{
+			Player target = FindPlayer(boss);
+			if (target == null)
+			{
+				return;
+			}
+			int type = ModContent.ProjectileType<RuleStrikeProjectile>();
+			int damage = ScaleRuleDamage(50);
+			Vector2 lead = target.velocity * 16f;
+			if (lead.Length() > 220f)
+			{
+				lead = lead.SafeNormalize(Vector2.Zero) * 220f;
+			}
+			Vector2 point = target.Center + lead;
+			Projectile.NewProjectile(boss.GetSource_FromAI(), point, Vector2.Zero, type, damage, 0f, 255, 72f, 96f, 1f);
+		}
+
+		private static void SpawnH5TideCross(NPC boss)
+		{
+			Player target = FindPlayer(boss);
+			if (target == null)
+			{
+				return;
+			}
+			int type = ModContent.ProjectileType<HeraldTideProjectile>();
+			int damage = ScaleRuleDamage(42);
+			Vector2 leftSpawn = target.Center + new Vector2(-560f, 0f);
+			Vector2 rightSpawn = target.Center + new Vector2(560f, 0f);
+			Projectile.NewProjectile(boss.GetSource_FromAI(), leftSpawn, new Vector2(8.2f, 0f), type, damage, 0f);
+			Projectile.NewProjectile(boss.GetSource_FromAI(), rightSpawn, new Vector2(-8.2f, 0f), type, damage, 0f);
+			if (!Main.dedServ)
+			{
+				for (int i = 0; i < 8; i++)
+				{
+					Vector2 offset = Main.rand.NextVector2Circular(26f, 26f);
+					Dust leftDust = Dust.NewDustPerfect(leftSpawn + offset, DustID.GemAmethyst, Vector2.Zero, 100, default, 1.1f);
+					leftDust.noGravity = true;
+					Dust rightDust = Dust.NewDustPerfect(rightSpawn + offset, DustID.GemAmethyst, Vector2.Zero, 100, default, 1.1f);
+					rightDust.noGravity = true;
+				}
+			}
 		}
 
 		private static Player FindPlayer(NPC npc)

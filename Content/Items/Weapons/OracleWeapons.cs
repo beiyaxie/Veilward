@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -30,9 +31,47 @@ namespace Veilward.Content.Items.Weapons
 			Item.value = Item.buyPrice(gold: 22);
 		}
 
+		public override bool AltFunctionUse(Player player)
+		{
+			return true;
+		}
+
+		public override bool CanUseItem(Player player)
+		{
+			if (player.altFunctionUse == 2)
+			{
+				return player.GetModPlayer<WeaponSecondaryPlayer>().OraclesSeveringFateCooldown <= 0;
+			}
+			return true;
+		}
+
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
 			Vector2 direction = velocity.SafeNormalize(Vector2.UnitX * player.direction);
+			if (player.altFunctionUse == 2)
+			{
+				// Right-click Foreseen Edge: 1.55x damage, wider, pierces 10 (1.4s cooldown).
+				player.GetModPlayer<WeaponSecondaryPlayer>().OraclesSeveringFateCooldown = 84;
+				int heavyDamage = System.Math.Max(1, (int)(damage * 1.55f));
+				int index = Projectile.NewProjectile(source, position, direction * 18f, ModContent.ProjectileType<OracleSeveringSlashProjectile>(), heavyDamage, knockback, player.whoAmI);
+				if (index >= 0 && index < Main.maxProjectiles)
+				{
+					Main.projectile[index].scale = 1.6f;
+					Main.projectile[index].penetrate = 10;
+					Main.projectile[index].timeLeft = 24;
+					Main.projectile[index].originalDamage = heavyDamage;
+				}
+				SoundEngine.PlaySound(SoundID.Item1, player.Center);
+				for (int i = 0; i < 12; i++)
+				{
+					float angle = MathHelper.TwoPi * i / 12f;
+					Vector2 offset = angle.ToRotationVector2() * 28f;
+					Dust dust = Dust.NewDustPerfect(player.Center + offset, i % 2 == 0 ? DustID.PinkTorch : DustID.GemAmethyst,
+						offset.SafeNormalize(Vector2.Zero) * -1.5f, 110, default, 1.05f);
+					dust.noGravity = true;
+				}
+				return false;
+			}
 			Projectile.NewProjectile(source, position, direction * 15f, ModContent.ProjectileType<OracleSeveringSlashProjectile>(), (int)(damage * 0.7f), knockback, player.whoAmI);
 			return false;
 		}

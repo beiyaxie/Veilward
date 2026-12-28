@@ -156,6 +156,17 @@ namespace Veilward.Systems.Events
 			SyncState();
 		}
 
+		public void SetWaveForTesting(int wave)
+		{
+			if (!Active)
+			{
+				return;
+			}
+			Wave = Math.Clamp(wave, 1, WaveCount);
+			WaveTimeLeft = WaveDurationTicks;
+			SyncState();
+		}
+
 		public void StartTide()
 		{
 			if (Active)

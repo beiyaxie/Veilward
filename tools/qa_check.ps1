@@ -68,14 +68,14 @@ function Parse-HjsonKeys([string]$path) {
 
 $contentRoot = Join-Path $RepoRoot 'Content'
 $csFiles = Get-ChildItem $contentRoot -Recurse -Filter '*.cs'
-$classRegex = [regex]'public\s+(?:(abstract)\s+|sealed\s+)?class\s+(\w+)\s*:\s*(ModItem|ModNPC|ModProjectile|ModTile|ModBuff|VeilwardSummonWeapon|VeilwardRelicTile)'
+$classRegex = [regex]'public\s+(?:(abstract)\s+|sealed\s+)?class\s+(\w+)\s*:\s*(ModItem|ModNPC|ModProjectile|ModTile|ModBuff|VeilwardSummonWeapon|VeilwardRelicTile|TrialSigilBase)'
 $classes = New-Object System.Collections.Generic.List[object]
 foreach ($file in $csFiles) {
     $text = [IO.File]::ReadAllText($file.FullName)
     foreach ($m in $classRegex.Matches($text)) {
         if ($m.Groups[1].Success) { continue }
         $kind = $m.Groups[3].Value
-        if ($kind -eq 'VeilwardSummonWeapon') { $kind = 'ModItem' }
+        if ($kind -eq 'VeilwardSummonWeapon' -or $kind -eq 'TrialSigilBase') { $kind = 'ModItem' }
         if ($kind -eq 'VeilwardRelicTile') { $kind = 'ModTile' }
         $classes.Add([pscustomobject]@{
             Name = $m.Groups[2].Value
@@ -305,9 +305,10 @@ else {
     Add-Check 'Placeholder scan' 'no TODO/FIXME/TBD-Test/template placeholders'
 }
 
-# 6. Documentation item count consistency (docs/24 player guide vs docs/00 index)
+# 6. Documentation item count consistency (actual ModItem classes vs docs/24 vs docs/00)
 $guideDocPath = Join-Path $RepoRoot 'docs\24_PLAYER_GUIDE_zh-CN.md'
 $indexDocPath = Join-Path $RepoRoot 'docs\00_INDEX.md'
+$modItemCount = @($classes | Where-Object { $_.Kind -eq 'ModItem' }).Count
 if ((Test-Path $guideDocPath) -and (Test-Path $indexDocPath)) {
     $guideDoc = [IO.File]::ReadAllText($guideDocPath)
     $indexDoc = [IO.File]::ReadAllText($indexDocPath)
@@ -316,8 +317,11 @@ if ((Test-Path $guideDocPath) -and (Test-Path $indexDocPath)) {
     if (-not $guideMatch.Success -or -not $indexMatch.Success -or $guideMatch.Groups[1].Value -ne $indexMatch.Groups[1].Value) {
         Add-Failure "Documentation item count mismatch between docs/24 and docs/00_INDEX"
     }
+    elseif ($guideMatch.Groups[1].Value -ne "$modItemCount") {
+        Add-Failure "Documentation item count does not match actual ModItem count ($modItemCount)"
+    }
     else {
-        Add-Check 'Documentation item count' "docs/24 and docs/00 both list $($guideMatch.Groups[1].Value) items"
+        Add-Check 'Documentation item count' "docs/24 and docs/00 both list $modItemCount items (matches actual ModItem classes)"
     }
 }
 
@@ -358,13 +362,13 @@ if ($enRuleCount -ne 16 -or $zhRuleCount -ne 16) {
 else {
     Add-Check 'BossChecklist rule summaries' 'all 16 bosses have en-US and zh-Hans rule notes'
 }
-$loopKeys = @('Guide.BossLoop.Header','Guide.BossLoop.ActiveBoss','Guide.BossLoop.NextMove','Guide.BossLoop.Loop','Guide.BossLoop.NextBoss','Guide.BossLoop.Endgame','Guide.BossLoop.HardmodeNote','Guide.BossLoop.PhaseNote','Guide.BossLoop.RuleGeneral','Guide.BossLoop.RuleH2','Guide.BossLoop.RuleH3','Guide.BossLoop.RuleH4','Guide.BossLoop.RuleP4','Guide.BossLoop.RulePM5','Guide.BossLoop.RulePM7')
+$loopKeys = @('Guide.BossLoop.Header','Guide.BossLoop.ActiveBoss','Guide.BossLoop.NextMove','Guide.BossLoop.Loop','Guide.BossLoop.NextBoss','Guide.BossLoop.Endgame','Guide.BossLoop.HardmodeNote','Guide.BossLoop.PhaseNote','Guide.BossLoop.RuleGeneral','Guide.BossLoop.RuleH2','Guide.BossLoop.RuleH3','Guide.BossLoop.RuleH4','Guide.BossLoop.RuleH5','Guide.BossLoop.RuleP4','Guide.BossLoop.RulePM1','Guide.BossLoop.RulePM4','Guide.BossLoop.RulePM5','Guide.BossLoop.RulePM7')
 $missingLoopKeys = @($loopKeys | Where-Object { -not $enKeys.Contains($_) -or -not $zhKeys.Contains($_) })
 if ($missingLoopKeys.Count -gt 0) {
     Add-Failure "Missing Guide.BossLoop localization keys: $($missingLoopKeys -join ', ')"
 }
 else {
-    Add-Check 'Guide BossLoop keys' '15 loop cheat-sheet keys present in en-US and zh-Hans'
+    Add-Check 'Guide BossLoop keys' '18 loop cheat-sheet keys present in en-US and zh-Hans'
 }
 $choiceKeys = @('BossChoice.Title','BossChoice.Hint','BossChoice.Pick','BossChoice.Footer','BossChoice.NoToken')
 $missingChoiceKeys = @($choiceKeys | Where-Object { -not $enKeys.Contains($_) -or -not $zhKeys.Contains($_) })
@@ -389,11 +393,11 @@ if (Test-Path $testPlanPath) {
     elseif ($duplicateSections.Count -gt 0) {
         Add-Failure "Test plan has duplicate section headings: $($duplicateSections -join ', ')"
     }
-    elseif ($uncheckedCount -lt 1 -or -not ($sectionIds -contains '1.21')) {
-        Add-Failure 'Test plan missing 1.21 retest section or unchecked items'
+    elseif ($uncheckedCount -lt 1 -or -not ($sectionIds -contains '1.22')) {
+        Add-Failure 'Test plan missing 1.22 retest section or unchecked items'
     }
     else {
-        Add-Check 'Test plan integrity' "$checkedCount checked / $uncheckedCount unchecked; section headings unique; 1.21 present"
+        Add-Check 'Test plan integrity' "$checkedCount checked / $uncheckedCount unchecked; section headings unique; 1.22 present"
     }
 }
 

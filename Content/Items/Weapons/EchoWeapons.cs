@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -69,10 +70,50 @@ namespace Veilward.Content.Items.Weapons
 			Item.value = Item.buyPrice(gold: 25);
 		}
 
+		public override bool AltFunctionUse(Player player)
+		{
+			return true;
+		}
+
+		public override bool CanUseItem(Player player)
+		{
+			if (player.altFunctionUse == 2)
+			{
+				return player.GetModPlayer<WeaponSecondaryPlayer>().EchoingVolleyFanCooldown <= 0;
+			}
+			return true;
+		}
+
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
 			Vector2 direction = velocity.SafeNormalize(Vector2.UnitX * player.direction);
 			float baseAngle = direction.ToRotation();
+			if (player.altFunctionUse == 2)
+			{
+				// Right-click Echo Fan: 5 bolts at 46% damage each, wider fan (1.2s cooldown).
+				player.GetModPlayer<WeaponSecondaryPlayer>().EchoingVolleyFanCooldown = 72;
+				int fanDamage = System.Math.Max(1, (int)(damage * 0.46f));
+				for (int i = -2; i <= 2; i++)
+				{
+					int index = Projectile.NewProjectile(source, position, (baseAngle + i * 0.14f).ToRotationVector2() * velocity.Length() * 1.08f,
+						ModContent.ProjectileType<EchoVolleyProjectile>(), fanDamage, knockback, player.whoAmI);
+					if (index >= 0 && index < Main.maxProjectiles)
+					{
+						Main.projectile[index].scale = 1.25f;
+						Main.projectile[index].penetrate = 4;
+						Main.projectile[index].originalDamage = fanDamage;
+					}
+				}
+				SoundEngine.PlaySound(SoundID.Item5, player.Center);
+				for (int i = 0; i < 10; i++)
+				{
+					float angle = baseAngle + (i - 4.5f) * 0.07f;
+					Vector2 offset = angle.ToRotationVector2() * 24f;
+					Dust dust = Dust.NewDustPerfect(player.Center + offset, DustID.GemAmethyst, -direction * 1.2f, 110, default, 0.95f);
+					dust.noGravity = true;
+				}
+				return false;
+			}
 			for (int i = -1; i <= 1; i++)
 			{
 				Projectile.NewProjectile(source, position, (baseAngle + i * 0.12f).ToRotationVector2() * velocity.Length(), ModContent.ProjectileType<EchoVolleyProjectile>(), (int)(damage * 0.7f), knockback, player.whoAmI);

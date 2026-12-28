@@ -58,8 +58,8 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - [x] `description_workshop.txt`：Steam 页面 BBCode，已移除模板占位
 - [x] `icon.png`：80×80 正式模组图标
 - [x] `icon_small.png`：30×30 小图标
-- [x] `tools/qa_check.ps1`：静态 QA 通过（本地化 1310/1310、格式参数一致、672 PNG 校验、装备图集尺寸、资源覆盖、文档物品数一致 336、固定循环表/地标枚举/BossChecklist 规则/Guide 键/BossChoice 键/测试清单自检）
-- [x] 本地中英文本地化：1310 键对齐
+- [x] `tools/qa_check.ps1`：静态 QA 通过（本地化 1315/1315、格式参数一致、673 PNG 校验、装备图集尺寸、资源覆盖、文档物品数与实际 ModItem 类精确一致 337、固定循环表/地标枚举/BossChecklist 规则/Guide 键/BossChoice 键/测试清单自检）
+- [x] 本地中英文本地化：1315 键对齐
 - [x] 多模组专用服务器兼容冒烟：BossChecklist / RecipeBrowser / MagicStorage / ImproveGame(QoT) / OreExcavator / SilkyUI / SerousCommonLib（9D 通过）
 - [x] 玩家完整指南：`docs/24_PLAYER_GUIDE_zh-CN.md`
 - [x] 代表美术精修（9H）：P1 蛾光之母、P3 织机守望者、PM1 升格织机守卫、PM7 散线者·织末 Boss 与头部图标，以及 `Unraveler's End`、`Tapestry Breaker` 图标
@@ -106,6 +106,7 @@ Created by beiyaxie. Built with tModLoader. Terraria is a trademark of Re-Logic;
 - 9AJ 收尾体验：礼盒随机武器保底（1/3 概率，连续 2 次未中后下一盒必出，按玩家存档）；剩余 6 件 9C 配饰机制化（巨像腰带/先驱徽章/升格壁垒/先知视界/未织王冠指环/终末散线护符）；守幕织刃重斩、针牙连射长矛、星纺法杖连珠与全部召唤法杖右键集火指令；Mothfall 首通奖励（5 蛾落之翼 + 3 蛾光粉）、第 7 个永久可右键地标「蛾落信标」、HUD 结算与通关后夜晚稀有提灯蛾；新增 `/vtest pity`、`/vtest cycle`，地标命令扩为 7 种；QA 583 内容类 / 1277 键 / 668 PNG / 334 物品。
 - 9AK 内容补完与引导：归线者新增专属消耗品「归线者引路烛」（耐力+生命之力）；补完最后 2 件 9C 配饰（幕花护符低血绽放、寻脉镜寻脉脉冲）；4 把后期武器右键（终末断刃/终末线弓/未织之王弩炮/未织王冠法杖）；织机入门/抄本追加 Boss 循环小抄，BossChecklist 16 Boss 条目补充规则摘要；Mothfall 信标记录坐标并显示暖金尘柱/首次发现提示；新增 `/vtest resetevents`；QA 584 内容类 / 1292 键 / 669 PNG / 335 物品。
 - 9AL 礼盒三选一与规则质变：Boss 礼盒 1/3 保底判定改为掉落「Boss 武器织样」，右键打开三选一卡片面板（原二选一武器 + 对应召唤法杖）；H4 缝线核心（存活减伤 50%、全破破防 +50%）、P4 左右手弱点（每 8 秒轮换，弱侧 +30%/另一侧 -25%）、H3 合唱音符（12 秒内击破打断，失败触发环形音符爆发）；4 个召唤物新增独立形态（H2 线轴蠕虫/PM1 织卫哨兵/PM3 星灵/PM6 未织王庭）；Guide/BossChecklist/QA 同步；QA 587 内容类 / 1310 键 / 672 PNG / 336 物品。
+- 9AM 规则质变与召唤物补完：再补 4 个召唤物独立形态（P2 掘牙者/ H3 唱诗幼虫/ H5 先驱使者/ PM5 回声召唤，特殊总数 12/16）；PM1 裁决光柱（每 9 秒 2 道 1 秒预警光柱）、PM4 预知镜爆（每 10 秒预测落点 1.2 秒预警）、H5 双侧潮汐（每 10 秒左右夹击、上下躲避）；4 把武器右键（碎唱刃/缝线炮/先知断刃/回响齐射）；新增 `/vtest bossphase`、`/vtest eventwave`；QA 纳入 5 枚试炼印记并精确校验实际 ModItem 数（593 内容类 / 1315 键 / 673 PNG / 337 物品）。
 
 ### M0–M6 摘要
 - M1–M2：模组框架、配置、世界进度、测试命令、BossChecklist 接入，移除实验性 Weave/Oath/Sigil 机制；

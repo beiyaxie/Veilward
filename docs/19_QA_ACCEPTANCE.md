@@ -43,11 +43,11 @@ dotnet build Veilward.csproj -c Debug -v:minimal -nologo
 -> 0 warnings, 0 errors
 
 hjsoncheck (en-US / zh-Hans)
--> OK en-US_Mods.Veilward.hjson keys=1310
--> OK zh-Hans_Mods.Veilward.hjson keys=1310
+-> OK en-US_Mods.Veilward.hjson keys=1315
+-> OK zh-Hans_Mods.Veilward.hjson keys=1315
 
 tools/qa_check.ps1
--> QA_RESULT=PASS (content classes=587, PNG files=672, localization 1310/1310, items 336)
+-> QA_RESULT=PASS (content classes=593, PNG files=673, localization 1315/1315, items 337)
 
 Dedicated server + BossChecklist 2.2.4 smoke
 -> Veilward v0.8.0 + Boss Checklist v2.2.4 constructed/finalized, no integration failure (9Y HUD version re-verified)
@@ -65,7 +65,7 @@ Dedicated server compatibility smoke (2026-12-25, M7 9D)
 - [x] `build.txt` 版本号合法（当前 `0.8.0`）；
 - [x] `description.txt` / `description_workshop.txt` 非模板占位；
 - [x] `icon.png` / `icon_small.png` 存在且非空；
-- [x] `en-US` 与 `zh-Hans` HJSON 键集合完全一致（1310 键，差异 0；9AL 新增 18 键：BossWeaponToken 2、BossChoice 5、StitchCore/ChoirNote 2、BossMechanics 6、Guide.BossLoop 3）；
+- [x] `en-US` 与 `zh-Hans` HJSON 键集合完全一致（1315 键，差异 0；9AM 净增 5 键：BossMechanics PM1/PM4/H5 3、Guide.BossLoop PM1/PM4/H5 3，并删除死键 SpoolwyrmTwinBreak 1）；
 - [x] 所有 `ModItem` / `ModNPC` / `ModTile` 均有中英文条目；
 - [x] 所有内容类贴图存在，所有 `[AutoloadBossHead]` Boss 均有 `_Head_Boss.png`；
 - [x] 所有 `[AutoloadEquip]` 护甲/时装有对应 `_Head/_Body/_Legs.png`，且 Armor 目录下所有 `Item.defense` 装备均已标记 AutoloadEquip；
@@ -73,7 +73,8 @@ Dedicated server compatibility smoke (2026-12-25, M7 9D)
 - [x] 中英文本地化格式参数 `{0}` / `{1}` 数量与差异完全一致（9F 新增校验）；
 - [x] 代码与发布文本中无 `TODO` / `FIXME` / `TBD-Test` / 模板占位；
 - [x] 9AK 新增校验：`BossPatternCycles` 固定循环表 16 条、`EventMarkerKind` 地标枚举 7 项、`BossChecklist` 16 个 Boss 的 SpawnInfo 均含中英文规则摘要、`Guide.BossLoop` 12 个本地化键齐全、`docs/25` 已勾选基线不低于 185 且 1.x 章节不重复/包含未勾选复测；
-- [x] 9AL 更新校验：`Guide.BossLoop` 扩至 15 个键（新增 RuleP4/RuleH3/RuleH4）、新增 `BossChoice` 5 个 UI 键校验、`docs/25` 必须包含 1.21 未勾选复测。
+- [x] 9AL 更新校验：`Guide.BossLoop` 扩至 15 个键（新增 RuleP4/RuleH3/RuleH4）、新增 `BossChoice` 5 个 UI 键校验、`docs/25` 必须包含 1.21 未勾选复测；
+- [x] 9AM 更新校验：`TrialSigilBase` 派生的 5 个试炼印记纳入 ModItem 统计（内容类 593 / 实际 ModItem 337），文档物品数与实际类数精确比对；`Guide.BossLoop` 扩至 18 键；`docs/25` 必须包含 1.22 未勾选复测。
 
 ### 实机验收记录（2026-12-27）
 

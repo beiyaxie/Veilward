@@ -52,3 +52,9 @@
 | P4 左右手弱点（9AL） | 散线之手半血后左右两侧每 8 秒轮换金色弱点，从弱侧打伤害更高，打错侧明显刮痧 | `BossRuleGlobalNPC`、`BossMechanics.HandWeakStart` |
 | H3 合唱音符（9AL） | 唱诗班半血后召出 3 枚紫色音符并倒计时：12 秒内全拆可打断合唱并让 Boss 破防；超时则吃一圈音符爆发 | `BossRuleGlobalNPC`、`ChoirNote`、`ChoirNoteProjectile` |
 | 4 个召唤物新形态（9AL） | H2 线轴蠕虫双叉弹、PM1 织卫哨兵贯穿光矛、PM3 星灵五连星弹、PM6 未织王庭双发重弹，蓄力发光与弹道明显不同 | `MinionCombatHelper`、各 `*MinionProjectile` |
+| 又 4 个召唤物新形态（9AM） | P2 掘牙者双发弧形咬、H3 唱诗幼虫穿透音波、H5 先驱使者两侧裂隙双弹、PM5 回声召唤高速弹+大号回声弹；特殊形态召唤物累计 12/16 | `MinionCombatHelper`、各 `*MinionProjectile` |
+| PM1 裁决光柱（9AM） | 升格织机守卫半血后，脚下与预测位置每隔约 9 秒出现金色光圈，1 秒后光柱落下；看到光圈走出即可 | `BossRuleGlobalNPC`、`RuleStrikeProjectile`、`BossMechanics.Pm1RuleStart` |
+| PM4 预知镜爆（9AM） | 散线先知半血后每隔约 10 秒在预测位置留下粉色镜爆标记，1.2 秒后炸开；保持移动可躲 | `BossRuleGlobalNPC`、`RuleStrikeProjectile`、`BossMechanics.Pm4RuleStart` |
+| H5 双侧潮汐（9AM） | 散线先驱半血后每隔约 10 秒从左右各推来一道紫色潮墙；上下移动穿过中间安全带即可 | `BossRuleGlobalNPC`、`HeraldTideProjectile`、`BossMechanics.H5RuleStart` |
+| 再 4 把武器右键（9AM） | 碎唱刃右键和声大斩、缝线炮右键重型炮弹、先知断刃右键预知大斩、回响齐射右键五连宽扇面 | `ChoirWeapons`、`ColossusWeapons`、`OracleWeapons`、`EchoWeapons`、`WeaponSecondaryPlayer` |
+| 快速阶段/波次测试（9AM） | `/vtest bossphase 30` 把活跃 Boss 直接压到 30% 终盘；`/vtest eventwave 3` 把当前事件跳到第 3 波，便于反复测转场与波次 | `VeilwardTestCommand`、事件系统 `SetWaveForTesting` |

@@ -719,6 +719,15 @@
 - [x] **4 个召唤物新形态**：H2 线轴蠕虫双发窄叉穿透弹、PM1 织卫哨兵重型穿透光矛、PM3 星灵五连扇形星弹、PM6 未织王庭双发重弹；`MinionCombatHelper` 前摇/弹道/粒子分化；`/vtest rules` 覆盖 H4/P4/H3/H2/PM5/PM7；
 - [x] **引导/清单/文档**：`Guide.BossLoop` 新增 RuleP4/RuleH3/RuleH4；BossChecklist 的 P4/H3/H4 SpawnInfo 追加对应规则；QA 新增 `BossChoice` 5 键校验与 1.21 检查；`docs/25` 仅追加 1.21 的 9 条未勾选复测项（既有 185 勾选与 1.11–1.20 未勾选未改）；QA：587 内容类 / 1310 本地化键 / 672 PNG / 336 物品；同步 `docs/00/17/19/22/23/24/26/27/28`。
 
+### 9.37 M7 优化（9AM，4 个召唤物新形态、PM1/PM4/H5 规则质变、4 把武器右键与工程收口）
+
+- [x] **4 个召唤物新形态**：P2 掘牙者双发弧形咬击（0.44×/scale 1.15/前摇 10 tick）、H3 唱诗幼虫穿透音波（0.85×/scale 1.18/穿透 4/前摇 10 tick）、H5 先驱使者两侧裂隙双弹（0.46×/前摇 14 tick）、PM5 回声召唤高速 + 回声弹（0.50×/0.56×/scale 1.3/穿透 2/前摇 16 tick）；特殊召唤物总数 12/16；
+- [x] **PM1 升格织机守卫规则**：≤50% 每 9 秒在当前位置与预测位置落下 2 道金色裁决光柱（1 秒预警、半径 78px、基础 58×难度倍率）；新增 `RuleStrikeProjectile` 与贴图；`RuleStrikeProjectile` 同时支持 PM4 镜爆样式；
+- [x] **PM4 散线先知规则**：≤50% 每 10 秒在玩家预测位置标记粉色镜爆（1.2 秒预警、半径 96px、基础 50×难度倍率）；
+- [x] **H5 散线先驱规则**：≤50% 每 10 秒从左右 560px 各发射一道 `HeraldTideProjectile` 相向潮汐墙（基础 42×难度倍率）；
+- [x] **4 把武器右键（9AM）**：`ChoirbreakerBlade` 和声震爆（1.4×/穿透 7/72 tick）、`StitchworkCannon` 缝合重炮（1.65×/穿透 4/速度 ×0.9/78 tick）、`OraclesSeveringEdge` 预知斩（1.55×/穿透 10/84 tick）、`EchoingVolley` 回声扇射（5×0.46×/穿透 4/72 tick）；Tooltip 同步；
+- [x] **测试命令与 QA 收口**：新增 `/vtest bossphase [30]`、`/vtest eventwave [wave]`；`/vtest rules` 扩展到 PM1/PM4/H5；`qa_check.ps1` 将 `TrialSigilBase` 派生的 5 个试炼印记计入 ModItem（内容类 593 / 实际 ModItem 337）并精确校验 `docs/24`/`docs/00`；`Guide.BossLoop` 18 键；删除死键 `SpoolwyrmTwinBreak`；BossChecklist 的 PM1/PM4/H5 SpawnInfo 追加规则；`docs/25` 仅追加 1.22 的 9 条未勾选复测项（既有 185 勾选与 1.11–1.21 未勾选未改）；QA：593 内容类 / 1315 本地化键 / 673 PNG / 337 物品；同步 `docs/00/17/19/22/23/24/26/27/28`。
+
 ---
 
 ## 10. M8：1.0.0 发布

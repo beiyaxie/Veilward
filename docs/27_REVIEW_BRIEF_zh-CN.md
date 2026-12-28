@@ -22,14 +22,23 @@
 | 城镇 NPC | 5 | 织者、守蛾人、纺锤匠、记线人、归线者 |
 | 区域 / 结构 | 3 区域 + 圣所/竞技场 | 游丝原、散织深境、命织天幕；织机圣所（Loom Altar）与大织机核心竞技场 |
 | 事件 / 挑战 | 5 | Mothfall（蛾落之夜）、Silkstorm（丝暴 3 波）、Unraveling Tide（散线潮汐 5 波）、Loomquake（织机震荡 4 波）、Weft Trials（5 阶 15 场 Boss 回响） |
-| 物品 | **336 ModItem** | 基础 305 + 16 Boss 礼盒 + 5 特色药水 + 4 件 9AD 功能配饰 + 5 件 9AH/9AK 商店专属消耗品 + 1 件 9AL Boss 武器织样；目标区间 300–400 |
-| 内容类 | 587 | ModItem / NPC / Projectile / Tile / Buff（其中 7 个派生地标 ModTile 由 `EventMarkerTiles.cs` 提供；9AL 新增 StitchCore/ChoirNote 两个规则 NPC） |
-| 贴图 PNG | 672 | 全部通过签名与尺寸校验，主要为程序化像素图 |
-| 本地化 | **1310 / 1310 键** | `en-US` 与 `zh-Hans` 对齐，差异 0 |
+| 物品 | **337 ModItem** | 基础 305（含 5 枚 `TrialSigilBase` 试炼印记）+ 16 Boss 礼盒 + 5 特色药水 + 4 件 9AD 功能配饰 + 5 件 9AH/9AK 商店专属消耗品 + 1 件 9AL Boss 武器织样；目标区间 300–400 |
+| 内容类 | 593 | ModItem / NPC / Projectile / Tile / Buff（其中 7 个派生地标 ModTile 由 `EventMarkerTiles.cs` 提供；9AL 新增 StitchCore/ChoirNote 两个规则 NPC；9AM 新增 RuleStrikeProjectile） |
+| 贴图 PNG | 673 | 全部通过签名与尺寸校验，主要为程序化像素图 |
+| 本地化 | **1315 / 1315 键** | `en-US` 与 `zh-Hans` 对齐，差异 0 |
 
-## 3. 最近多轮优化（9AB → … → 9AJ → 9AK → 9AL）重点
+## 3. 最近多轮优化（9AB → … → 9AK → 9AL → 9AM）重点
 
-### 3.0aaaaaaa 9AL 本轮（礼盒三选一、H4/P4/H3 规则质变与 4 个召唤物新形态）
+### 3.0aaaaaaaa 9AM 本轮（4 个召唤物新形态、PM1/PM4/H5 规则质变、4 把武器右键与工程收口）
+
+- **4 个召唤物新形态**：P2 掘牙者双发弧形咬击（每发 44% 基础、scale 1.15、前摇 10 tick）、H3 唱诗幼虫穿透音波（85% 基础、scale 1.18、穿透 4、前摇 10 tick）、H5 先驱使者两侧裂隙双弹（每发 46% 基础、前摇 14 tick）、PM5 回声召唤高速弹 + 较慢大号回声弹（50% / 56% 基础、回声弹 scale 1.3/穿透 2、前摇 16 tick）；特殊召唤物总数 **12/16**；
+- **PM1 升格织机守卫规则**：≤50% 每 9 秒在当前位置与预测位置落下 2 道金色裁决光柱（1 秒预警、半径 78px、基础伤害 58×难度倍率）；新增 `RuleStrikeProjectile`（style 0 光柱垂直尘柱/环形预警）；
+- **PM4 散线先知规则**：≤50% 每 10 秒在玩家预测位置标记粉色镜爆（1.2 秒预警、半径 96px、基础伤害 50×难度倍率）；复用 `RuleStrikeProjectile`（style 1 镜面环）；
+- **H5 散线先驱规则**：≤50% 每 10 秒从左右 560px 各发射一道 `HeraldTideProjectile` 相向潮汐墙（基础伤害 42×难度倍率）；上下移动穿过中间安全带；
+- **4 把武器右键**：`ChoirbreakerBlade` 和声震爆（1.4×/穿透 7/72 tick）、`StitchworkCannon` 缝合重炮（1.65×/穿透 4/速度 ×0.9/78 tick）、`OraclesSeveringEdge` 预知斩（1.55×/穿透 10/84 tick）、`EchoingVolley` 回声扇射（5×0.46×/穿透 4/72 tick）；Tooltip 同步；
+- **测试命令/QA**：新增 `/vtest bossphase [30]` 与 `/vtest eventwave [wave]`，`/vtest rules` 覆盖 PM1/PM4/H5；`qa_check.ps1` 纳入 `TrialSigilBase` 5 个试炼印记并把文档物品数与实际 ModItem 类精确比对；`Guide.BossLoop` 扩至 18 键；删除死键 `SpoolwyrmTwinBreak`；`docs/25` 仅追加 1.22 的 9 条未勾选复测项（累计未勾选 109 项）；QA **593 内容类 / 1315 本地化键 / 673 PNG / 337 物品**。
+
+### 3.0aaaaaaa 9AL 上一轮（礼盒三选一、H4/P4/H3 规则质变与 4 个召唤物新形态）
 
 - **礼盒三选一**：1/3 保底判定成功（或 2 次未中保底）时礼盒不再直接掉随机武器，而是掉落 `Boss 武器织样`（单物品通用 `BossWeaponToken`，按实例保存/同步 `BossSlot`，maxStack 1、不自动消耗）；右键织样弹出全屏卡片选择界面，展示对应 Boss 的 3 件武器（原二选一礼盒武器 + 同阶段召唤法杖）的图标/名称，左键确认获得 1 把并消耗织样，点击外部/X 关闭不消耗；无织样提示取消；16 个礼盒 Tooltip 全部同步；
 - **H4 缝线巨像规则质变**：≤50% 生成 3 枚环绕的 `StitchCore`（生命 max(700, 5% Boss 生命)）；任一核心存活时本体受伤 ×0.5；全部击破后巨像进入 150 tick 破防停顿，停顿期间受伤 ×1.5；Boss 死亡后核心自动清理；
@@ -239,10 +248,10 @@
 ## 4. 测试与验证状态
 
 - 构建：`dotnet build Veilward.csproj -c Debug`，**0 错误 0 警告**。
-- `tools/qa_check.ps1`：**QA_RESULT=PASS**（587 内容类 / 1310 键对齐 / 672 PNG / 装备图集尺寸 / 占位扫描 / 文档物品数一致 336 / 固定循环 16 / 地标 7 / BossChecklist 16×2 规则 / Guide.BossLoop 15 键 / BossChoice 5 键 / 测试清单完整性含 1.21）。
-- 专用服务器 `-server -nosteam` + BossChecklist 2.2.4 加载冒烟：正常加载，0 报错（9AD/9AE/9AF/9AG/9AH/9AI/9AJ/9AK/9AL 均按要求不做实机测试）。
+- `tools/qa_check.ps1`：**QA_RESULT=PASS**（593 内容类 / 1315 键对齐 / 673 PNG / 装备图集尺寸 / 占位扫描 / 文档物品数与实际 ModItem 类一致 337 / 固定循环 16 / 地标 7 / BossChecklist 16×2 规则 / Guide.BossLoop 18 键 / BossChoice 5 键 / 测试清单完整性含 1.22）。
+- 专用服务器 `-server -nosteam` + BossChecklist 2.2.4 加载冒烟：正常加载，0 报错（9AD/9AE/9AF/9AG/9AH/9AI/9AJ/9AK/9AL/9AM 均按要求不做实机测试）。
 - 玩家实机验收：`docs/25_TEST_PLAN_zh-CN.md` 之前已有 **185/185** 项勾选通过（单机为主），覆盖 P1–PM7、6 Mini、5 NPC、3 区域、5 事件/试炼、礼盒、事件 HUD、全部测试命令与合成流程。
-- 9AA–9AL 新内容新增未勾选复测项（1.11 4 项、1.12 6 项、1.13 14 项、1.14 13 项、1.15 10 项、1.16 10 项、1.17 5 项、1.18 6 项、1.19 12 项、1.20 11 项、1.21 9 项，共 100 项），等待后续验证：
+- 9AA–9AM 新内容新增未勾选复测项（1.11 4 项、1.12 6 项、1.13 14 项、1.14 13 项、1.15 10 项、1.16 10 项、1.17 5 项、1.18 6 项、1.19 12 项、1.20 11 项、1.21 9 项、1.22 9 项，共 109 项），等待后续验证：
   - 白天强制 Mothfall、HUD 图标/避让；
   - 9AB：Boss 新体积/阶段/补充弹幕、武器新机制、商店条件商品、礼盒随机武器、7 件饰品新机制、2 种新药水；
   - 9AC：Boss 受击框与视觉分离、阶段无敌停顿/清弹、6 个专属记忆招、通用弹幕配色与同屏上限、武器定位标签/月牙剑气缩放、4 个召唤物形态、礼盒 1/3 概率、世界光照与微粒、事件首通奖励、3 件功能配饰、3 种新药水、准备清单、试炼倍率与核心记录光环；
@@ -253,7 +262,8 @@
   - 9AI：散线晶戒指受击 3 晶弹（6 秒冷却）、针牙指环每 5 次远程命中 16 针爆、纺锤幽影护符每 4 秒 2 枚 16 追踪弹、`/vtest markers`（6 地标）与 `/vtest rules`（H2/PM5/PM7 阈值）、QA 6 个派生地标类与文档物品数一致性；
   - 9AJ：礼盒 2 次未中保底与 `/vtest pity`、剩余 6 件 9C 配饰、守幕织刃/针牙连射/星纺法杖右键与全部召唤法杖集火、Mothfall 首通/第 7 地标/旧存档补建/HUD 结算/夜间提灯蛾、`/vtest cycle` 与 7 地标 `/vtest markers`、QA 583 内容类 / 1277 键 / 668 PNG；
   - 9AK：归线者引路烛与五 NPC 独家消耗品补齐、幕花护符/寻脉镜机制补完（15/15 9C 配饰）、终末断刃/终末线弓/未织之王弩炮/未织王冠法杖右键、织机入门/抄本 Boss 循环小抄与 BossChecklist 16 Boss 规则摘要、Mothfall 信标坐标/尘柱/发现提示、`/vtest resetevents`、QA 584 内容类 / 1292 键 / 669 PNG / 335 物品；
-  - 9AL：礼盒 1/3 保底改掉 `Boss 武器织样` + 右键三卡片三选一（原二选一 + 召唤法杖）、`/vtest token [1-16]`、H4 缝线核心（存活减伤 50%/全破破防 +50%）、P4 左右手弱点（每 8 秒轮换 +30%/-25%）、H3 合唱音符（12 秒内 3 音符打断/超时 12 弹爆发）、4 个新召唤物形态（H2/PM1/PM3/PM6）、Guide/BossChecklist 规则同步、QA 587 内容类 / 1310 键 / 672 PNG / 336 物品。
+  - 9AL：礼盒 1/3 保底改掉 `Boss 武器织样` + 右键三卡片三选一（原二选一 + 召唤法杖）、`/vtest token [1-16]`、H4 缝线核心（存活减伤 50%/全破破防 +50%）、P4 左右手弱点（每 8 秒轮换 +30%/-25%）、H3 合唱音符（12 秒内 3 音符打断/超时 12 弹爆发）、4 个新召唤物形态（H2/PM1/PM3/PM6）、Guide/BossChecklist 规则同步、QA 587 内容类 / 1310 键 / 672 PNG / 336 物品；
+  - 9AM：再 4 个召唤物形态（P2 双咬/H3 穿透音波/H5 裂隙双弹/PM5 回声双弹，特殊 12/16）、PM1 裁决光柱（9 秒/2 道/1 秒预警）、PM4 预知镜爆（10 秒/预测落点/1.2 秒预警）、H5 双侧潮汐（10 秒/左右夹击/上下躲避）、4 把武器右键（碎唱刃/缝线炮/先知断刃/回响齐射）、`/vtest bossphase` / `/vtest eventwave`、QA 精确 ModItem 数 337（纳入 5 枚试炼印记）、删除死键 `SpoolwyrmTwinBreak`、Guide 18 键。
 - 未做：多人 2–4 人完整流程、专用服务器实机进服、常用模组客户端交互抽测、性能/帧率实测。
 
 ## 5. 已知限制 / 建议重点评审
@@ -263,18 +273,19 @@
 3. **Boss 手感数值**：受击框比例（0.70–0.80）、转场停顿（1.3–1.5 秒）、普通终盘加速（-20%/-18%）、同屏上限（60 枚 / 1500px）、压缩弹参数与固定循环表均为显式常量/表，便于后续实机微调。
 4. **流派平衡**：四流派为引导 + 配饰/药水操作机制的方向；9AK 后 9C 全部 15/15 件带触发或主动机制，尚未经过完整 Boss 曲线实机验证“没有任何流派在所有 Boss 最优”；新配饰强度与触发频率需后续抽测。
 5. **事件后续影响、HUD 结算与世界标记**：丝暴掉落/夜蛾、潮蚀变体、回响构装、天幕冷光、Mothfall 首通奖励/第 7 地标/通关后提灯蛾/信标坐标与尘柱、HUD 12 秒结算、一次性世界提示、地标坐标存档/网络同步和服务器配置开关已代码落地，待后续实机确认视觉位置与节奏。
-6. **武器与召唤物改造范围**：9AG/9AJ/9AK 已为 11 把/类武器补右键第二操作（张力丝/守望经线引爆、纺锤连射集束、守幕织刃重斩、针牙连射长矛、星纺法杖连珠、全部召唤法杖集火、终末断刃断界斩、终末线弓三线、未织之王弩炮长矛、未织王冠法杖星环）；9AL 后 16 个召唤物中有 8 个拥有独立攻击形态（P1/H1/PM2/PM7 + H2/PM1/PM3/PM6）；仍有大量武器走既有弹幕机制，未逐一重做。
+6. **武器与召唤物改造范围**：9AG/9AJ/9AK/9AM 已为 15 把/类武器补右键第二操作（张力丝/守望经线引爆、纺锤连射集束、守幕织刃重斩、针牙连射长矛、星纺法杖连珠、全部召唤法杖集火、终末断刃断界斩、终末线弓三线、未织之王弩炮长矛、未织王冠法杖星环、碎唱刃和声震爆、缝线炮重炮、先知断刃预知斩、回响齐射回声扇射）；9AM 后 16 个召唤物中有 12 个拥有独立攻击形态（P1/H1/PM2/PM7 + H2/PM1/PM3/PM6 + P2/H3/H5/PM5）；仍有部分武器/召唤物走既有弹幕机制，未逐一重做。
 7. **美术/音效**：仍为程序化像素占位素材；无原创 BGM/音效；这是 1.0.0 前最大剩余工作。
 8. **多人/兼容**：事件首通奖励/后续影响/世界标记同步、HUD 结算、Boss 终盘 `SendExtraAI`、H2/PM5 附加体与 PM7 场地同步、新配饰/礼盒保底/召唤集火/4 把新右键武器/`/vtest resetevents` 与键位 `FocusCommand` 尚未做多人实机与客户端模组交互验证；专用服务器配置开关同步也需复核。
-9. **测试状态**：9AD/9AE/9AF/9AG/9AH/9AI/9AJ/9AK/9AL 按要求不做实机测试，仅完成编译、QA 与服务器加载冒烟；1.14–1.21 的 76 项复测项全部未勾选（累计未勾选 100 项）。
+9. **测试状态**：9AD/9AE/9AF/9AG/9AH/9AI/9AJ/9AK/9AL/9AM 按要求不做实机测试，仅完成编译、QA 与服务器加载冒烟；1.14–1.22 的 85 项复测项全部未勾选（累计未勾选 109 项）。
 10. **9AK 新风险**：`ReturnedsWaylight` 商店条件/价格与 20×20 图标需实机确认；`VeilbloomCharm`/`DowsingLens` 触发频率与效果需实机；4 把后期武器右键输入/冷却/伤害与 `WeaponSecondaryPlayer` 冷却同步需实机；`SendBossLoopHint` 的活跃 Boss 判断/文案/换行与 BossChecklist SpawnInfo 文本长度需客户端确认；Mothfall 信标坐标新增网络 int32 与旧存档迁移、光柱/首次提示需多人复核；`/vtest resetevents` 清空事件/试炼记录且保留旧地标方块，需实机确认不残留敌怪/异常 HUD。
 11. **9AL 新风险**：`BossWeaponToken` 的 ModItem 实例 `SaveData/LoadData/NetSend/NetReceive` 在保存重进、多人掉落/拾取时是否正确保留 `BossSlot` 需实机验证；`BossChoiceUIState` 为纯代码新增 UI，卡片点击命中、背景吞噬、窗口缩放、关闭不消耗、多人奖励发放需客户端复测；`PityWeaponDropRule` 客户端生成物品与 `SyncItem` 流程需多人验证；H4 核心/P4 弱点/H3 音符的 `SendExtraAI/ReceiveExtraAI` 位同步、Boss 破防窗口、试炼内表现与 `/vtest rules` 需实机；4 个新召唤物形态前摇/弹道/伤害与召唤集火兼容需测试。
-12. **未做/保留项**：礼盒三选一与保底已完成；正式美术/原创音频未替换；无实机/多人/帧率验收；后续可选扩展为更多 Boss 规则质变、更多召唤物形态/武器右键与第 3 方模组交互抽测。
+12. **9AM 新风险**：`RuleStrikeProjectile` 使用 `Player.Hurt` 手动结算范围伤害，需实机确认无敌帧/防御/多人同步表现；PM1/PM4/H5 每 9/10/10 秒周期生成是否过密或与 Boss 本体招式叠加过难；H5 双侧潮汐墙从左右 560px 生成在同 Y 的视觉/躲避窗口需确认；4 个新召唤物（P2/H3/H5/PM5）形态前摇/弹道与集火兼容需测试；`/vtest bossphase`/`eventwave` 与 3 个事件 `SetWaveForTesting` 同步需复核。
+13. **未做/保留项**：礼盒三选一与保底已完成；死键 `SpoolwyrmTwinBreak` 已清理；正式美术/原创音频未替换；无实机/多人/帧率验收；后续可选扩展为剩余 4 个召唤物形态、更多武器右键与第 3 方模组交互抽测。
 
 ## 6. 测试命令速查
 
 ```text
-/vtest kit / extra / armor / bags / pity [0-2] / token [1-16] / cycle / markers / rules / resetevents / craft / site <1-16> / testblade
+/vtest kit / extra / armor / bags / pity [0-2] / token [1-16] / cycle / markers / rules / bossphase [30] / eventwave [wave] / resetevents / craft / site <1-16> / testblade
 /vtest boss / boss2..boss16 / gear / gear2..gear16 / progress / progress2..progress16
 /vtest stalker | mimic | knight | matriarch | echo | prime
 /vtest weaver | mothkeeper | spindlewright | archivist | returned

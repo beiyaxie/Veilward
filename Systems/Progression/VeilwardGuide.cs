@@ -114,6 +114,9 @@ namespace Veilward.Systems.Progression
 					6 => "RuleH2",
 					7 => "RuleH3",
 					8 => "RuleH4",
+					9 => "RuleH5",
+					10 => "RulePM1",
+					13 => "RulePM4",
 					14 => "RulePM5",
 					16 => "RulePM7",
 					_ => "RuleGeneral"

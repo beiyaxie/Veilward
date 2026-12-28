@@ -28,7 +28,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|pity|token|cycle|markers|rules|resetevents|craft|site|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|pity|token|cycle|markers|rules|bossphase|eventwave|resetevents|craft|site|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -829,7 +829,10 @@ namespace Veilward.Commands
 						}
 						else if (npc.type == ModContent.NPCType<TheUnravelingHand>()
 							|| npc.type == ModContent.NPCType<TheFrayedChoir>()
-							|| npc.type == ModContent.NPCType<StitchworkColossus>())
+							|| npc.type == ModContent.NPCType<StitchworkColossus>()
+							|| npc.type == ModContent.NPCType<LoomguardAscendant>()
+							|| npc.type == ModContent.NPCType<TheFrayedOracle>()
+							|| npc.type == ModContent.NPCType<TheUnravelingHerald>())
 						{
 							ratio = 0.49f;
 						}
@@ -846,8 +849,70 @@ namespace Veilward.Commands
 						modified++;
 					}
 					caller.Reply(modified > 0
-						? $"Pushed {modified} active rule boss(es) to just below their trigger threshold (H4/P4/H3/H2 50% / PM5 55% / PM7 30%)."
-						: "No active rule boss found (summon H4/P4/H3/H2/PM5/PM7 first).", modified > 0 ? Color.LightGreen : Color.Orange);
+						? $"Pushed {modified} active rule boss(es) to just below their trigger threshold (H4/P4/H3/H2/PM1/PM4/H5 50% / PM5 55% / PM7 30%)."
+						: "No active rule boss found (summon H4/P4/H3/H2/PM1/PM4/H5/PM5/PM7 first).", modified > 0 ? Color.LightGreen : Color.Orange);
+					break;
+				}
+
+				case "bossphase":
+				{
+					float ratio = args.Length >= 2 && args[1] == "30" ? 0.29f : 0.59f;
+					int modified = 0;
+					for (int i = 0; i < Main.maxNPCs; i++)
+					{
+						NPC npc = Main.npc[i];
+						if (npc == null || !npc.active || npc.life <= 0)
+						{
+							continue;
+						}
+						BossSpectacleGlobalNPC spectacle = npc.GetGlobalNPC<BossSpectacleGlobalNPC>();
+						if (spectacle == null || spectacle.BossSlot <= 0 || spectacle.BossSlot > 16)
+						{
+							continue;
+						}
+						npc.life = Math.Max(1, (int)(npc.lifeMax * ratio));
+						npc.netUpdate = true;
+						if (Main.netMode == NetmodeID.Server)
+						{
+							NetMessage.SendData(MessageID.SyncNPC, -1, -1, null, i);
+						}
+						modified++;
+					}
+					caller.Reply(modified > 0
+						? $"Pushed {modified} active Veilward boss(es) to {ratio * 100f:0}% life (60%/30% phase test; use /vtest bossphase 30 for the 30% finale)."
+						: "No active Veilward boss found.", modified > 0 ? Color.LightGreen : Color.Orange);
+					break;
+				}
+
+				case "eventwave":
+				{
+					int wave = 2;
+					if (args.Length >= 2 && int.TryParse(args[1], out int parsedWave))
+					{
+						wave = parsedWave;
+					}
+					SilkstormSystem silk = ModContent.GetInstance<SilkstormSystem>();
+					UnravelingTideSystem tide = ModContent.GetInstance<UnravelingTideSystem>();
+					LoomquakeSystem loom = ModContent.GetInstance<LoomquakeSystem>();
+					if (silk.Active)
+					{
+						silk.SetWaveForTesting(wave);
+						caller.Reply($"Silkstorm wave set to {Math.Clamp(wave, 1, SilkstormSystem.WaveCount)}/{SilkstormSystem.WaveCount}.", Color.LightGreen);
+					}
+					else if (tide.Active)
+					{
+						tide.SetWaveForTesting(wave);
+						caller.Reply($"Unraveling Tide wave set to {Math.Clamp(wave, 1, UnravelingTideSystem.WaveCount)}/{UnravelingTideSystem.WaveCount}.", Color.LightGreen);
+					}
+					else if (loom.Active)
+					{
+						loom.SetWaveForTesting(wave);
+						caller.Reply($"Loomquake wave set to {Math.Clamp(wave, 1, LoomquakeSystem.WaveCount)}/{LoomquakeSystem.WaveCount}.", Color.LightGreen);
+					}
+					else
+					{
+						caller.Reply("No wave event is active. Start Silkstorm, Unraveling Tide or Loomquake first.", Color.Orange);
+					}
 					break;
 				}
 

@@ -719,3 +719,37 @@ TileID.Sets.Ore[Type] = true;
 - 本地化新增 18 键：`BossWeaponToken` 2、`BossChoice` 5、`StitchCore/ChoirNote` 2、`BossMechanics` 6、`Guide.BossLoop.RuleP4/H3/H4` 3；礼盒 16 Tooltip 与 BossChecklist 规则同步；
 - `qa_check.ps1`：`Guide.BossLoop` 必需键扩为 15，新增 `BossChoice` 5 键校验，测试清单完整性改为必须含 1.21；
 - QA 通过：**587 内容类 / 1310 本地化键 / 672 PNG / 336 物品**；`docs/25` 仅追加 1.21 的 9 条未勾选复测项（既有 185 条已勾选与 1.11–1.20 未勾选未改）；同步 `docs/00/17/19/20/22/23/24/27/28`。
+
+---
+
+## 27. 追加优化（9AM：4 个召唤物新形态、PM1/PM4/H5 规则质变、4 把武器右键与工程收口）
+
+### 27.1 4 个召唤物新形态（特殊总数 12/16）
+- `MinionCombatHelper` 特殊列表扩展：
+  - P2 `BurrowFangMinionProjectile`：双发弧形咬击，每发 44% 基础、scale 1.15、±0.20 rad 分叉，前摇 10 tick；
+  - H3 `ChoirlingMinionProjectile`：单发穿透音波，85% 基础、scale 1.18、穿透 4、timeLeft 70，前摇 10 tick；
+  - H5 `HeraldEnvoyMinionProjectile`：两侧裂隙双弹，每发 46% 基础、从左右 26px 处各自瞄准目标，前摇 14 tick；
+  - PM5 `EchoSummonMinionProjectile`：高速弹 50% 基础（scale 0.95）+ 更慢大号回声弹 56% 基础（scale 1.3、穿透 2、速度 8.2），前摇 16 tick；
+- 前摇/发射均带对应色尘粒；原有 8 个特殊与 4 个通用召唤物保持。
+
+### 27.2 PM1/PM4/H5 三个规则质变
+- `BossRuleGlobalNPC` 新增字段 `Pm1RuleActive/Pm1RuleTimer/Pm4RuleActive/Pm4RuleTimer/H5RuleActive/H5RuleTimer`，加入 `Clone` 与 `SendExtraAI/ReceiveExtraAI`（+3 位）；新增 `ScaleRuleDamage`（Expert ×2 / Master ×3）与生成器：
+  - **PM1**：≤50% 激活，每 9 秒（540 tick）在目标当前位置与预测位置落下 2 道 `RuleStrikeProjectile`（style 0 金色光柱，1 秒预警、半径 78px、基础伤害 58）；若两点过近第二点偏移 150px；
+  - **PM4**：≤50% 激活，每 10 秒在目标预测位置落下 1 道 `RuleStrikeProjectile`（style 1 粉色镜爆，1.2 秒预警、半径 96px、基础伤害 50，预测位移上限 220px）；
+  - **H5**：≤50% 激活，每 10 秒从目标左右 560px 各发射一道 `HeraldTideProjectile` 相向 8.2 速度潮汐墙（基础伤害 42）；
+- 新增 `Content/Projectiles/RuleStrikeProjectile.cs` 与 32×32 图标：`ai[0]` 预警 tick、`ai[1]` 半径、`ai[2]` 样式（0 光柱垂直尘柱/1 镜爆环形尘粒），结束时对范围内未无敌玩家调用 `Player.Hurt(PlayerDeathReason.ByProjectile(...), damage, 0)`，并播放音效/爆发尘粒；
+- `/vtest rules` 将 PM1/PM4/H5 也压到 49%；`VeilwardGuide` 的 `BossLoop` 规则映射新增 9/10/13 槽位；BossChecklist 对应三项追加规则。
+
+### 27.3 4 把武器右键（9AM）
+- `WeaponSecondaryPlayer` 新增并递减 4 个冷却字段；
+- `ChoirbreakerBlade`：右键和声震爆（1.4× 伤害、穿透 7、scale 1.5、timeLeft 22、72 tick 冷却）；
+- `StitchworkCannon`：右键缝合重炮（1.65× 伤害、穿透 4、scale 1.45、速度 ×0.9、78 tick 冷却）；左键保留原直接发射；
+- `OraclesSeveringEdge`：右键预知斩（1.55× 伤害、穿透 10、scale 1.6、timeLeft 24、84 tick 冷却）；
+- `EchoingVolley`：右键回声扇射（5 枚 ×0.46 伤害、穿透 4、scale 1.25、±0.28 rad、72 tick 冷却）；左键保留 3 枚原扇面；
+- 四把武器中英文 Tooltip 同步。
+
+### 27.4 测试命令、QA 精确统计与清理
+- 新增 `/vtest bossphase [30]`：把所有活跃 Veilward Boss 压到 59% 生命（传 `30` 时 29%）并同步 NPC；新增 `/vtest eventwave [wave]`：对当前激活的 Silkstorm / Unraveling Tide / Loomquake 调用新增 `SetWaveForTesting(wave)` 设置波次并重置波计时；Usage 与玩家指南同步；
+- `qa_check.ps1`：`$classRegex` 加入 `TrialSigilBase` 并映射为 `ModItem`（5 个试炼印记计入内容类，内容类 593 / 实际 ModItem 337）；文档物品数检查改为同时比对 `docs/24`、`docs/00` 与实际 `ModItem` 数量；`Guide.BossLoop` 必需键扩至 18（新增 RulePM1/RulePM4/RuleH5）；测试清单完整性改为必须含 1.22；
+- 清理死键 `BossMechanics.SpoolwyrmTwinBreak`（中英文各删除 1 行）；新增 6 个本地化键（BossMechanics 3 + Guide 3），净增 5 键至 1315；
+- QA 通过：**593 内容类 / 1315 本地化键 / 673 PNG / 337 物品**；`docs/25` 仅追加 1.22 的 9 条未勾选复测项（既有 185 条已勾选与 1.11–1.21 未勾选未改）；同步 `docs/00/17/19/20/22/23/24/27/28`。

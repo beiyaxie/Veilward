@@ -34,9 +34,14 @@ namespace Veilward.Content.Projectiles
 			bool isSentinel = minionType == ModContent.ProjectileType<LoomguardSentinelMinionProjectile>();
 			bool isStarling = minionType == ModContent.ProjectileType<StarlingMinionProjectile>();
 			bool isCourt = minionType == ModContent.ProjectileType<UnwovenCourtMinionProjectile>();
-			bool special = isMothling || isWisp || isBrood || isTapestry || isSpoolworm || isSentinel || isStarling || isCourt;
-			int windup = isMothling ? 6 : isWisp ? 10 : isBrood ? 12 : isTapestry ? 20 : isSpoolworm ? 8 : isSentinel ? 16 : isStarling ? 8 : isCourt ? 12 : 0;
-			int noiseDust = isTapestry || isBrood ? DustID.GemAmethyst : isSentinel ? DustID.GemDiamond : isStarling ? DustID.GemSapphire : DustID.GemTopaz;
+			bool isBurrowFang = minionType == ModContent.ProjectileType<BurrowFangMinionProjectile>();
+			bool isChoirling = minionType == ModContent.ProjectileType<ChoirlingMinionProjectile>();
+			bool isEnvoy = minionType == ModContent.ProjectileType<HeraldEnvoyMinionProjectile>();
+			bool isEchoSummon = minionType == ModContent.ProjectileType<EchoSummonMinionProjectile>();
+			bool special = isMothling || isWisp || isBrood || isTapestry || isSpoolworm || isSentinel || isStarling || isCourt
+				|| isBurrowFang || isChoirling || isEnvoy || isEchoSummon;
+			int windup = isMothling ? 6 : isWisp ? 10 : isBrood ? 12 : isTapestry ? 20 : isSpoolworm ? 8 : isSentinel ? 16 : isStarling ? 8 : isCourt ? 12 : isBurrowFang ? 10 : isChoirling ? 10 : isEnvoy ? 14 : isEchoSummon ? 16 : 0;
+			int noiseDust = isTapestry || isBrood || isChoirling || isEnvoy || isEchoSummon ? DustID.GemAmethyst : isSentinel || isBurrowFang ? DustID.GemDiamond : isStarling ? DustID.GemSapphire : DustID.GemTopaz;
 
 			if (special && minion.localAI[1] > 0f)
 			{
@@ -53,7 +58,7 @@ namespace Veilward.Content.Projectiles
 				if (minion.localAI[1] <= 0f)
 				{
 					minion.scale = 1f;
-					FireSpecialAttack(minion, target, isMothling, isWisp, isBrood, isTapestry, isSpoolworm, isSentinel, isStarling, isCourt);
+					FireSpecialAttack(minion, target, isMothling, isWisp, isBrood, isTapestry, isSpoolworm, isSentinel, isStarling, isCourt, isBurrowFang, isChoirling, isEnvoy, isEchoSummon);
 				}
 				return;
 			}
@@ -97,7 +102,7 @@ namespace Veilward.Content.Projectiles
 			SpawnMinionBolt(minion, target, spawnPosition, direction * 11f, shotDamage);
 		}
 
-		private static void FireSpecialAttack(Projectile minion, NPC target, bool isMothling, bool isWisp, bool isBrood, bool isTapestry, bool isSpoolworm, bool isSentinel, bool isStarling, bool isCourt)
+		private static void FireSpecialAttack(Projectile minion, NPC target, bool isMothling, bool isWisp, bool isBrood, bool isTapestry, bool isSpoolworm, bool isSentinel, bool isStarling, bool isCourt, bool isBurrowFang, bool isChoirling, bool isEnvoy, bool isEchoSummon)
 		{
 			int baseDamage = GetBaseDamage(minion);
 			if (baseDamage <= 0)
@@ -239,6 +244,99 @@ namespace Veilward.Content.Projectiles
 				{
 					float angle = MathHelper.TwoPi * i / 8f;
 					Dust dust = Dust.NewDustPerfect(minion.Center + angle.ToRotationVector2() * 16f, DustID.GoldCoin, angle.ToRotationVector2() * 1.8f, 100, default, 1.0f);
+					dust.noGravity = true;
+				}
+				return;
+			}
+
+			if (isBurrowFang)
+			{
+				// P2 Burrow Fang: double bite in an S-curved fork.
+				int damage = Math.Max(1, (int)(baseDamage * 0.44f));
+				for (int i = -1; i <= 1; i += 2)
+				{
+					Vector2 side = direction.RotatedBy(MathHelper.PiOver2) * (i * 10f);
+					int index = SpawnMinionBolt(minion, target, minion.Center + side + direction * 8f, direction.RotatedBy(i * 0.20f) * 11f, damage);
+					if (index >= 0 && index < Main.maxProjectiles)
+					{
+						Main.projectile[index].scale = 1.15f;
+					}
+				}
+				for (int i = 0; i < 6; i++)
+				{
+					float angle = MathHelper.TwoPi * i / 6f;
+					Dust dust = Dust.NewDustPerfect(minion.Center + angle.ToRotationVector2() * 14f, DustID.GemDiamond, angle.ToRotationVector2() * 1.8f, 100, default, 0.95f);
+					dust.noGravity = true;
+				}
+				return;
+			}
+
+			if (isChoirling)
+			{
+				// H3 Choirling: one piercing sound lance.
+				int damage = Math.Max(1, (int)(baseDamage * 0.85f));
+				int index = SpawnMinionBolt(minion, target, minion.Center + direction * 10f, direction * 14f, damage);
+				if (index >= 0 && index < Main.maxProjectiles)
+				{
+					Projectile bolt = Main.projectile[index];
+					bolt.scale = 1.18f;
+					bolt.penetrate = 4;
+					bolt.timeLeft = 70;
+					bolt.originalDamage = damage;
+				}
+				for (int i = 0; i < 8; i++)
+				{
+					float angle = MathHelper.TwoPi * i / 8f;
+					Dust dust = Dust.NewDustPerfect(minion.Center + angle.ToRotationVector2() * 16f, DustID.GemAmethyst, angle.ToRotationVector2() * 1.8f, 100, default, 0.95f);
+					dust.noGravity = true;
+				}
+				return;
+			}
+
+			if (isEnvoy)
+			{
+				// H5 Herald Envoy: twin bolts from two opposite rift points.
+				int damage = Math.Max(1, (int)(baseDamage * 0.46f));
+				Vector2 side = direction.RotatedBy(MathHelper.PiOver2) * 26f;
+				for (int i = -1; i <= 1; i += 2)
+				{
+					Vector2 from = minion.Center + side * i;
+					Vector2 aim = (target.Center - from).SafeNormalize(direction);
+					SpawnMinionBolt(minion, target, from, aim * 10.5f, damage);
+				}
+				for (int i = 0; i < 6; i++)
+				{
+					float angle = MathHelper.TwoPi * i / 6f;
+					Dust dust = Dust.NewDustPerfect(minion.Center + angle.ToRotationVector2() * 18f, DustID.GemAmethyst, angle.ToRotationVector2() * 1.7f, 100, default, 0.95f);
+					dust.noGravity = true;
+				}
+				return;
+			}
+
+			if (isEchoSummon)
+			{
+				// PM5 Echo Summon: fast shot followed by a slower larger echo shot.
+				int fastDamage = Math.Max(1, (int)(baseDamage * 0.50f));
+				int echoDamage = Math.Max(1, (int)(baseDamage * 0.56f));
+				int fastIndex = SpawnMinionBolt(minion, target, minion.Center + direction * 10f, direction * 13f, fastDamage);
+				if (fastIndex >= 0 && fastIndex < Main.maxProjectiles)
+				{
+					Main.projectile[fastIndex].scale = 0.95f;
+				}
+				Vector2 echoOrigin = minion.Center - direction * 22f;
+				Vector2 echoAim = (target.Center - echoOrigin).SafeNormalize(direction);
+				int echoIndex = SpawnMinionBolt(minion, target, echoOrigin, echoAim * 8.2f, echoDamage);
+				if (echoIndex >= 0 && echoIndex < Main.maxProjectiles)
+				{
+					Projectile bolt = Main.projectile[echoIndex];
+					bolt.scale = 1.3f;
+					bolt.penetrate = 2;
+					bolt.originalDamage = echoDamage;
+				}
+				for (int i = 0; i < 8; i++)
+				{
+					float angle = MathHelper.TwoPi * i / 8f;
+					Dust dust = Dust.NewDustPerfect(minion.Center + angle.ToRotationVector2() * 17f, DustID.PurpleTorch, angle.ToRotationVector2() * 1.6f, 100, default, 1.0f);
 					dust.noGravity = true;
 				}
 			}

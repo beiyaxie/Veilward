@@ -484,7 +484,7 @@ Items: {
 
 	ChoirbreakerBlade: {
 		DisplayName: Choirbreaker Blade
-		Tooltip: A broad blade that releases a sweeping slash wave.
+		Tooltip: Swing releases a piercing Choir Slash (70% damage). Right-click: Harmonic Shatter - 1.2s cooldown, wide slash with 1.4x damage and 7 pierce.
 	}
 
 	Hymnbow: {
@@ -560,7 +560,7 @@ Items: {
 
 	StitchworkCannon: {
 		DisplayName: Stitchwork Cannon
-		Tooltip: Fires a heavy piercing stitchwork shell.
+		Tooltip: Fires a spinning, dropping stitch shell. Right-click: Seam Heavy Shell - 1.3s cooldown, heavy shell with 1.65x damage and 4 pierce.
 	}
 
 	StitchworkSigilStaff: {
@@ -920,7 +920,7 @@ Items: {
 
 	OraclesSeveringEdge: {
 		DisplayName: Oracle's Severing Edge
-		Tooltip: A heavy oracle blade that releases a wide severing slash.
+		Tooltip: Swing releases a piercing Oracle Slash (70% damage). Right-click: Foreseen Edge - 1.4s cooldown, wide slash with 1.55x damage and 10 pierce.
 	}
 
 	OraclesGaze: {
@@ -975,7 +975,7 @@ Items: {
 
 	EchoingVolley: {
 		DisplayName: Echoing Volley
-		Tooltip: Fires a triple echoing volley.
+		Tooltip: Fires a 3-bolt Echo Volley (70% damage each). Right-click: Echo Fan - 1.2s cooldown, fires 5 wider bolts at 46% damage each with 4 pierce.
 	}
 
 	EchoingThreadStaff: {
@@ -1837,6 +1837,7 @@ Projectiles: {
 	VeilPolishEchoBurst.DisplayName: Echo Burst
 	VeilPolishCrescent.DisplayName: Crescent Slash
 	TapestryClosingField.DisplayName: Tapestry Closing Field
+	RuleStrikeProjectile.DisplayName: Rule Strike Projectile
 }
 
 NPCs: {
@@ -2374,11 +2375,11 @@ BossChecklist: {
 	TheSpoolwyrm.SpawnInfo: Use Spoolwyrm Bait in the Unwoven Depths. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature. At 50% it splits into twin bodies sharing one HP pool; both die together.
 	TheFrayedChoir.SpawnInfo: Use the Hymnal of Fraying in the Unwoven Depths. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature. Below 50% break 3 Choir Notes within 12s to interrupt the Choir and stagger it (+50% damage); failure triggers a note burst.
 	StitchworkColossus.SpawnInfo: Use a Stitchwork Idol in the Unwoven Depths. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature. Below 50% 3 Stitch Cores orbit the boss; while any core lives it takes 50% damage; breaking all cores staggers it and grants +50% damage.
-	TheUnravelingHerald.SpawnInfo: Use a Herald Token near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
-	LoomguardAscendant.SpawnInfo: Defeat the Moon Lord, then use an Ascendant Sigil near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	TheUnravelingHerald.SpawnInfo: Use a Herald Token near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature. Below 50% fires a twin tide from left and right every 10s (dodge vertically through the center lane).
+	LoomguardAscendant.SpawnInfo: Defeat the Moon Lord, then use an Ascendant Sigil near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature. Below 50% drops 2 verdict pillars at your current and predicted positions every 9s (1s telegraph; step out of the ring).
 	MothqueenAscendant.SpawnInfo: After defeating the Loomguard Ascendant, use the Mothqueen Crown near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
 	TheSpindleOfStars.SpawnInfo: After defeating the Mothqueen Ascendant, use the Star Spindle Key near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
-	TheFrayedOracle.SpawnInfo: After defeating The Spindle of Stars, use the Frayed Eye near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
+	TheFrayedOracle.SpawnInfo: After defeating The Spindle of Stars, use the Frayed Eye near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature. Below 50% marks your predicted position every 10s with a mirror burst (1.2s telegraph; keep moving).
 	EchoOfTheUnraveler.SpawnInfo: After defeating The Frayed Oracle, use the Echo Chime near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature. At 55%/30% an Echo Mirage is summoned; while alive the boss takes 50% damage.
 	TheUnwovenKing.SpawnInfo: After defeating Echo of the Unraveler, use the Unwoven Crown near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature.
 	TheUnraveler.SpawnInfo: After defeating The Unwoven King, use the Last Spindle near a Loom Altar in the Loom Sanctum. Rule: fixed 4-step loop with 0.5s telegraphs; 60%/30% phase transitions switch the pool and the 30% finale always casts the signature. At 30% the Tapestry closes from radius 900 to 420; attack speed does not increase.
@@ -2438,6 +2439,9 @@ Guide: {
 		RuleP4: Rule note: below 50% P4 swaps its left/right weak side every 8s; attacks from the weak side deal +30% damage, the other side -25%.
 		RuleH3: Rule note: below 50% H3 starts a 12s hymn check; break all 3 Choir Notes to stagger it, failure triggers a note burst.
 		RuleH4: Rule note: below 50% H4 summons 3 Stitch Cores; while any lives the boss takes 50% damage; break all to stagger it and deal +50% damage.
+		RulePM1: Rule note: below 50% PM1 drops 2 verdict pillars every 9s at your current and predicted spots (1s telegraph, 78px radius); step out.
+		RulePM4: Rule note: below 50% PM4 marks your predicted position every 10s with a mirror burst (1.2s telegraph, 96px radius); keep moving.
+		RuleH5: Rule note: below 50% H5 fires a twin tide from the left and right every 10s; move vertically to dodge through the center lane.
 	}
 
 	Steps: {
@@ -2542,7 +2546,6 @@ WorldShift: {
 
 BossMechanics: {
 	SpoolwyrmSplit: The Spoolwyrm splits! The second body attacks independently; destroying the split fractures 20% of the boss's max life.
-	SpoolwyrmTwinBreak: The split collapses - the Spoolwyrm loses 20% of its max life!
 	EchoMirageSpawn: An Echo Mirage appears! The boss takes 50% less damage while the mirage lives - destroy it first!
 	UnravelerClosing: The Tapestry begins to close! Stay away from the purple dust edge; your arena keeps shrinking.
 	H4CoresSpawn: The Stitchwork Colossus summons 3 Stitch Cores! While any core lives the boss takes only 50% damage - break all cores first.
@@ -2551,6 +2554,9 @@ BossMechanics: {
 	ChoirNotesSpawn: The Frayed Choir begins its hymn! Break all 3 Choir Notes within 12s to interrupt it.
 	ChoirInterrupted: The hymn is interrupted! The Choir is staggered and takes +50% damage during the opening.
 	ChoirBacklash: The hymn completes! A dissonant burst erupts and the Choir steadies itself.
+	Pm1RuleStart: The Loomguard Ascendant calls verdict pillars! Golden marks burst after 1 second - step out of the rings.
+	Pm4RuleStart: The Frayed Oracle marks your predicted position! Pink mirror bursts after 1.2 seconds - keep moving.
+	H5RuleStart: The Unraveling Herald raises a twin tide! Purple walls converge from left and right - dodge vertically through the center lane.
 }
 
 DeathMessages.TapestryClosing: Consumed by the closing Tapestry

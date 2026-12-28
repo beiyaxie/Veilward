@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -67,6 +68,48 @@ namespace Veilward.Content.Items.Weapons
 			Item.UseSound = SoundID.Item11;
 			Item.rare = ItemRarityID.Pink;
 			Item.value = Item.buyPrice(gold: 10);
+		}
+
+		public override bool AltFunctionUse(Player player)
+		{
+			return true;
+		}
+
+		public override bool CanUseItem(Player player)
+		{
+			if (player.altFunctionUse == 2)
+			{
+				return player.GetModPlayer<WeaponSecondaryPlayer>().StitchworkCannonHeavyCooldown <= 0;
+			}
+			return true;
+		}
+
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+		{
+			Vector2 direction = velocity.SafeNormalize(Vector2.UnitX * player.direction);
+			if (player.altFunctionUse == 2)
+			{
+				// Right-click Seam Heavy Shell: 1.65x damage, slower, pierces 4 (1.3s cooldown).
+				player.GetModPlayer<WeaponSecondaryPlayer>().StitchworkCannonHeavyCooldown = 78;
+				int heavyDamage = System.Math.Max(1, (int)(damage * 1.65f));
+				int index = Projectile.NewProjectile(source, position, direction * velocity.Length() * 0.9f, type, heavyDamage, knockback + 2f, player.whoAmI);
+				if (index >= 0 && index < Main.maxProjectiles)
+				{
+					Main.projectile[index].scale = 1.45f;
+					Main.projectile[index].penetrate = 4;
+					Main.projectile[index].originalDamage = heavyDamage;
+				}
+				SoundEngine.PlaySound(SoundID.Item11, player.Center);
+				for (int i = 0; i < 8; i++)
+				{
+					Vector2 offset = direction.RotatedBy((i - 3.5f) * 0.12f) * 24f;
+					Dust dust = Dust.NewDustPerfect(player.Center + offset, DustID.GemTopaz, -direction * 1.2f, 110, default, 1.0f);
+					dust.noGravity = true;
+				}
+				return false;
+			}
+			Projectile.NewProjectile(source, position, direction * velocity.Length(), type, damage, knockback, player.whoAmI);
+			return false;
 		}
 
 		public override void AddRecipes()

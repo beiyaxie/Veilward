@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -30,9 +31,47 @@ namespace Veilward.Content.Items.Weapons
 			Item.value = Item.buyPrice(gold: 8);
 		}
 
+		public override bool AltFunctionUse(Player player)
+		{
+			return true;
+		}
+
+		public override bool CanUseItem(Player player)
+		{
+			if (player.altFunctionUse == 2)
+			{
+				return player.GetModPlayer<WeaponSecondaryPlayer>().ChoirbreakerBladeHarmonicCooldown <= 0;
+			}
+			return true;
+		}
+
 		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
 			Vector2 direction = velocity.SafeNormalize(Vector2.UnitX * player.direction);
+			if (player.altFunctionUse == 2)
+			{
+				// Right-click Harmonic Shatter: 1.4x damage, wider, pierces 7 (1.2s cooldown).
+				player.GetModPlayer<WeaponSecondaryPlayer>().ChoirbreakerBladeHarmonicCooldown = 72;
+				int heavyDamage = System.Math.Max(1, (int)(damage * 1.4f));
+				int index = Projectile.NewProjectile(source, position, direction * 14f, ModContent.ProjectileType<ChoirSlashProjectile>(), heavyDamage, knockback, player.whoAmI);
+				if (index >= 0 && index < Main.maxProjectiles)
+				{
+					Main.projectile[index].scale = 1.5f;
+					Main.projectile[index].penetrate = 7;
+					Main.projectile[index].timeLeft = 22;
+					Main.projectile[index].originalDamage = heavyDamage;
+				}
+				SoundEngine.PlaySound(SoundID.Item1, player.Center);
+				for (int i = 0; i < 10; i++)
+				{
+					float angle = MathHelper.TwoPi * i / 10f;
+					Vector2 offset = angle.ToRotationVector2() * 26f;
+					Dust dust = Dust.NewDustPerfect(player.Center + offset, i % 2 == 0 ? DustID.GemAmethyst : DustID.GoldCoin,
+						offset.SafeNormalize(Vector2.Zero) * -1.4f, 110, default, 1.05f);
+					dust.noGravity = true;
+				}
+				return false;
+			}
 			Projectile.NewProjectile(source, position, direction * 12f, ModContent.ProjectileType<ChoirSlashProjectile>(), (int)(damage * 0.7f), knockback, player.whoAmI);
 			return false;
 		}
