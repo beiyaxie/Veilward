@@ -153,10 +153,11 @@ namespace Veilward.Content.Projectiles
 
 		public override void AI()
 		{
-			if (Projectile.localAI[0] == 0f)
+			if (Projectile.localAI[0] == 0f && Projectile.ai[0] != 1f)
 			{
 				// Crescent slashes are the crowd-clear add-on for these four melee weapons,
-				// so their damage is kept at 68% to preserve single-target weapon niches.
+				// so normal slashes are kept at 68% to preserve single-target weapon niches.
+				// Heavy right-click slashes (ai[0] = 1) keep their explicit 1.5x damage.
 				Projectile.damage = Math.Max(1, (int)(Projectile.damage * 0.68f));
 				Projectile.originalDamage = Math.Max(1, (int)(Projectile.originalDamage * 0.68f));
 			}

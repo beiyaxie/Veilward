@@ -18,9 +18,11 @@ namespace Veilward.Systems.Events
 	{
 		private const int SummaryDurationTicks = 12 * 60;
 
+		private bool _prevMothfallActive;
 		private bool _prevSilkstormActive;
 		private bool _prevTideActive;
 		private bool _prevLoomquakeActive;
+		private int _pendingMothfallTicks;
 		private int _pendingSilkstormTicks;
 		private int _pendingTideTicks;
 		private int _pendingLoomquakeTicks;
@@ -31,9 +33,11 @@ namespace Veilward.Systems.Events
 
 		public override void OnWorldUnload()
 		{
+			_prevMothfallActive = false;
 			_prevSilkstormActive = false;
 			_prevTideActive = false;
 			_prevLoomquakeActive = false;
+			_pendingMothfallTicks = 0;
 			_pendingSilkstormTicks = 0;
 			_pendingTideTicks = 0;
 			_pendingLoomquakeTicks = 0;
@@ -54,6 +58,22 @@ namespace Veilward.Systems.Events
 			}
 
 			VeilwardWorld world = ModContent.GetInstance<VeilwardWorld>();
+			bool mothActive = ModContent.GetInstance<MothfallSystem>().Active;
+			if (_prevMothfallActive && !mothActive)
+			{
+				_pendingMothfallTicks = 120;
+			}
+			if (_pendingMothfallTicks > 0)
+			{
+				_pendingMothfallTicks--;
+				if (world.MothfallCleared)
+				{
+					ShowSummary("Mods.Veilward.Events.EventHud.Mothfall", "Mods.Veilward.Events.Mothfall.HudSummary", new Color(237, 205, 108));
+					_pendingMothfallTicks = 0;
+				}
+			}
+			_prevMothfallActive = mothActive;
+
 			bool silkActive = ModContent.GetInstance<SilkstormSystem>().Active;
 			if (_prevSilkstormActive && !silkActive)
 			{

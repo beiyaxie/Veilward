@@ -39,6 +39,16 @@ namespace Veilward.Content.Items.Weapons
 					OverrideColor = new Color(255, 224, 150)
 				};
 				tooltips.Insert(insertIndex, schoolLine);
+				insertIndex++;
+			}
+			if (item.DamageType == DamageClass.Summon && item.ModItem is VeilwardSummonWeapon)
+			{
+				TooltipLine commandLine = new TooltipLine(Mod, "VeilwardSummonCommand",
+					Language.GetTextValue("Mods.Veilward.WeaponRoles.SummonCommandTip"))
+				{
+					OverrideColor = new Color(170, 225, 235)
+				};
+				tooltips.Insert(insertIndex, commandLine);
 			}
 		}
 	}

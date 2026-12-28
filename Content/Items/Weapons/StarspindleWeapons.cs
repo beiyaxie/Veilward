@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -100,6 +101,46 @@ namespace Veilward.Content.Items.Weapons
 			Item.UseSound = SoundID.Item20;
 			Item.rare = ItemRarityID.Red;
 			Item.value = Item.buyPrice(gold: 20);
+		}
+
+		public override bool AltFunctionUse(Player player)
+		{
+			return true;
+		}
+
+		public override bool CanUseItem(Player player)
+		{
+			if (player.altFunctionUse == 2)
+			{
+				return player.GetModPlayer<WeaponSecondaryPlayer>().StarspindleStaffBurstCooldown <= 0;
+			}
+			return true;
+		}
+
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+		{
+			Vector2 direction = velocity.SafeNormalize(Vector2.UnitX * player.direction);
+			if (player.altFunctionUse == 2)
+			{
+				// Right-click Star Volley: 3 homing star bolts at 55% damage each (1s cooldown).
+				player.GetModPlayer<WeaponSecondaryPlayer>().StarspindleStaffBurstCooldown = 60;
+				int boltDamage = System.Math.Max(1, (int)(damage * 0.55f));
+				float baseAngle = direction.ToRotation();
+				for (int i = -1; i <= 1; i++)
+				{
+					int index = Projectile.NewProjectile(source, position, (baseAngle + i * 0.16f).ToRotationVector2() * 10f,
+						ModContent.ProjectileType<VeilPolishBolt>(), boltDamage, knockback, player.whoAmI);
+					if (index >= 0 && index < Main.maxProjectiles)
+					{
+						Main.projectile[index].DamageType = DamageClass.Magic;
+						Main.projectile[index].originalDamage = boltDamage;
+					}
+				}
+				SoundEngine.PlaySound(SoundID.Item20, player.Center);
+				return false;
+			}
+			Projectile.NewProjectile(source, position, direction * velocity.Length(), type, damage, knockback, player.whoAmI);
+			return false;
 		}
 
 		public override void AddRecipes()

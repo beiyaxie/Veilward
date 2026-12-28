@@ -2,6 +2,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Veilward.Content.Items.Accessories;
 using Veilward.Content.Items.Armor;
@@ -27,7 +28,7 @@ namespace Veilward.Commands
 
 		public override CommandType Type => CommandType.Chat;
 
-		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|markers|rules|craft|site|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
+		public override string Usage => "/vtest <kit|gear|gear2|gear3|gear4|gear5|gear6|gear7|gear8|gear9|gear10|gear11|gear12|gear13|gear14|gear15|gear16|boss|boss2|boss3|boss4|boss5|boss6|boss7|boss8|boss9|boss10|boss11|boss12|boss13|boss14|boss15|boss16|stalker|mimic|knight|matriarch|echo|prime|weaver|mothkeeper|spindlewright|archivist|returned|mothfall|silkstorm|tide|loomquake|weft|weft2|weft3|weft4|weft5|extra|armor|bags|pity|cycle|markers|rules|craft|site|cheat|testblade|house|fixarena|hardmode|moonlord|allprogress|worldcheck|spawn|status|progress|progress2|progress3|progress4|progress5|progress6|progress7|progress8|progress9|progress10|progress11|progress12|progress13|progress14|progress15|progress16|reach|sanctum|depths|tapestry|help>";
 
 		public override string Description => "Veilward developer testing commands.";
 
@@ -699,9 +700,63 @@ namespace Veilward.Commands
 					GiveItem(player, ModContent.ItemType<EchoOfTheUnravelerBag>(), 1);
 					GiveItem(player, ModContent.ItemType<TheUnwovenKingBag>(), 1);
 					GiveItem(player, ModContent.ItemType<TheUnravelerBag>(), 1);
-					caller.Reply("All 16 boss treasure bags granted (right-click to open). Each bag guarantees its main material (4 Classic / 6 Expert, PM7 6/8); trophy 10%, mask 1/7 (~14.3%) per bag.", Color.LightGreen);
+					caller.Reply("All 16 boss treasure bags granted (right-click to open). Each bag guarantees its main material (4 Classic / 6 Expert, PM7 6/8); bonus weapon 1/3 with 2-miss pity; trophy 10%, mask 1/7 (~14.3%) per bag.", Color.LightGreen);
 					WarnIfInventoryFull(player, caller);
 					break;
+
+				case "pity":
+				{
+					BagPityPlayer pity = player.GetModPlayer<BagPityPlayer>();
+					if (args.Length >= 2 && int.TryParse(args[1], out int streak))
+					{
+						streak = Math.Clamp(streak, 0, PityWeaponDropRule.PityMissesBeforeGuarantee);
+						pity.WeaponMissStreak = streak;
+						caller.Reply(streak >= PityWeaponDropRule.PityMissesBeforeGuarantee
+							? $"Bag pity miss streak set to {streak}/{PityWeaponDropRule.PityMissesBeforeGuarantee}: the next opened boss bag is guaranteed to drop a bonus weapon."
+							: $"Bag pity miss streak set to {streak}/{PityWeaponDropRule.PityMissesBeforeGuarantee}.", Color.LightGreen);
+					}
+					else
+					{
+						caller.Reply($"Bag pity miss streak: {pity.WeaponMissStreak}/{PityWeaponDropRule.PityMissesBeforeGuarantee} (bonus weapon 1/3; guaranteed when streak reaches {PityWeaponDropRule.PityMissesBeforeGuarantee}). Use /vtest pity <0-2> to set it.", Color.LightYellow);
+					}
+					break;
+				}
+
+				case "cycle":
+				{
+					int listed = 0;
+					for (int i = 0; i < Main.maxNPCs; i++)
+					{
+						NPC npc = Main.npc[i];
+						if (npc == null || !npc.active)
+						{
+							continue;
+						}
+						BossSpectacleGlobalNPC spectacle = npc.GetGlobalNPC<BossSpectacleGlobalNPC>();
+						if (spectacle == null || spectacle.BossSlot <= 0 || spectacle.BossSlot > 16)
+						{
+							continue;
+						}
+						int slot = spectacle.BossSlot;
+						int phase = Math.Clamp(spectacle.LastPhase, 0, 2);
+						int nextPattern = BossSpectacleGlobalNPC.GetPatternForPhase(slot, phase, spectacle.PatternIndex);
+						int cycleLength = BossSpectacleGlobalNPC.GetBossPatternCycleLength(slot);
+						string[] cycleParts = new string[cycleLength];
+						for (int c = 0; c < cycleLength; c++)
+						{
+							cycleParts[c] = PatternDisplayName(BossSpectacleGlobalNPC.GetBossPatternCycleEntry(slot, c));
+						}
+						string bossName = Lang.GetNPCNameValue(npc.type);
+						float seconds = Math.Max(0f, spectacle.PatternTimer / 60f);
+						caller.Reply($"{bossName} (slot {slot}, phase {phase + 1}, phase loop index {spectacle.PatternIndex}): next = {PatternDisplayName(nextPattern)} in {seconds:0.0}s (telegraph at {BossSpectacleGlobalNPC.PatternTelegraphTicks / 60f:0.0}s) | loop: {string.Join(" > ", cycleParts)}", Color.LightGreen);
+						listed++;
+					}
+					if (listed == 0)
+					{
+						caller.Reply("No active Veilward boss found. Summon a boss first to inspect its fixed pattern loop.", Color.Orange);
+					}
+					break;
+				}
 
 				case "markers":
 				{
@@ -710,6 +765,7 @@ namespace Veilward.Commands
 						EventMarkerKind.Silkstorm,
 						EventMarkerKind.Tide,
 						EventMarkerKind.Loomquake,
+						EventMarkerKind.Mothfall,
 						EventMarkerKind.GossamerShift,
 						EventMarkerKind.DepthsShift,
 						EventMarkerKind.TapestryShift
@@ -719,13 +775,13 @@ namespace Veilward.Commands
 					int baseTileY = (int)(player.Center.Y / 16f);
 					for (int i = 0; i < kinds.Length; i++)
 					{
-						int tx = baseTileX + (i - 2) * 4;
+						int tx = baseTileX + (i - 3) * 4;
 						if (EventWorldMarkers.TryPlaceNear(kinds[i], tx, baseTileY, out _, out _, 12, 60))
 						{
 							placed++;
 						}
 					}
-					caller.Reply($"Placed {placed}/6 world marker tiles near you (right-click them to interact).", Color.LightGreen);
+					caller.Reply($"Placed {placed}/7 world marker tiles near you (right-click them to interact).", Color.LightGreen);
 					break;
 				}
 
@@ -1032,6 +1088,17 @@ namespace Veilward.Commands
 					caller.Reply(Usage, Color.Yellow);
 					break;
 			}
+		}
+
+		private static string PatternDisplayName(int pattern)
+		{
+			return pattern switch
+			{
+				0 => Language.GetTextValue("Mods.Veilward.BossPatterns.Spiral"),
+				1 => Language.GetTextValue("Mods.Veilward.BossPatterns.Fan"),
+				2 => Language.GetTextValue("Mods.Veilward.BossPatterns.Snake"),
+				_ => Language.GetTextValue("Mods.Veilward.BossPatterns.Mines")
+			};
 		}
 
 		private static void BuildCraftingStash(Player player, CommandCaller caller)

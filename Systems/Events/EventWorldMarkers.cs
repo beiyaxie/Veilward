@@ -13,7 +13,8 @@ namespace Veilward.Systems.Events
 		Loomquake = 2,
 		GossamerShift = 3,
 		DepthsShift = 4,
-		TapestryShift = 5
+		TapestryShift = 5,
+		Mothfall = 6
 	}
 
 	/// <summary>
@@ -30,7 +31,8 @@ namespace Veilward.Systems.Events
 				EventMarkerKind.Loomquake => ModContent.TileType<LoomEmberPillarTile>(),
 				EventMarkerKind.GossamerShift => ModContent.TileType<GossamerShiftRelic>(),
 				EventMarkerKind.DepthsShift => ModContent.TileType<DepthsShiftRelic>(),
-				_ => ModContent.TileType<TapestryShiftRelic>()
+				EventMarkerKind.TapestryShift => ModContent.TileType<TapestryShiftRelic>(),
+				_ => ModContent.TileType<MothfallRelicTile>()
 			};
 		}
 

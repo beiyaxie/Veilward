@@ -1143,6 +1143,17 @@ namespace Veilward.Content.NPCs.Bosses
 			return cycle[index % cycle.Length];
 		}
 
+		public static int GetBossPatternCycleLength(int slot)
+		{
+			return BossPatternCycles[Math.Clamp(slot, 1, 16) - 1].Length;
+		}
+
+		public static int GetBossPatternCycleEntry(int slot, int index)
+		{
+			byte[] cycle = BossPatternCycles[Math.Clamp(slot, 1, 16) - 1];
+			return cycle[((index % cycle.Length) + cycle.Length) % cycle.Length];
+		}
+
 		private static int PatternStep(NPC npc)
 		{
 			return npc.GetGlobalNPC<BossSpectacleGlobalNPC>().PatternIndex;

@@ -2,11 +2,13 @@ using System;
 using System.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Veilward.Configs;
+using Veilward.Content.Items.Materials;
 using Veilward.Systems.Progression;
 
 namespace Veilward.Systems.Events
@@ -174,6 +176,37 @@ namespace Veilward.Systems.Events
 			if (!silent)
 			{
 				Notify("Mods.Veilward.Events.Mothfall.End", new Color(180, 220, 214));
+				if (Main.netMode != NetmodeID.MultiplayerClient)
+				{
+					VeilwardWorld world = ModContent.GetInstance<VeilwardWorld>();
+					if (!world.MothfallCleared)
+					{
+						world.MarkMothfallCleared();
+						int markerX = -1;
+						int markerY = -1;
+						for (int i = 0; i < Main.maxPlayers; i++)
+						{
+							Player player = Main.player[i];
+							if (player == null || !player.active || player.dead)
+							{
+								continue;
+							}
+							if (markerX < 0)
+							{
+								markerX = (int)(player.Center.X / 16f);
+								markerY = (int)(player.Center.Y / 16f);
+							}
+							Item.NewItem(new EntitySource_WorldEvent(), player.getRect(), ModContent.ItemType<MothfallWing>(), 5);
+							Item.NewItem(new EntitySource_WorldEvent(), player.getRect(), ModContent.ItemType<MothlightDust>(), 3);
+						}
+						if (markerX > 0 && markerY > 0
+							&& EventWorldMarkers.TryPlaceNear(EventMarkerKind.Mothfall, markerX, markerY, out _, out _))
+						{
+							world.MarkMothfallRelicPlaced();
+						}
+						Notify("Mods.Veilward.Events.Mothfall.FirstClearReward", new Color(255, 232, 160));
+					}
+				}
 			}
 			SyncState();
 		}

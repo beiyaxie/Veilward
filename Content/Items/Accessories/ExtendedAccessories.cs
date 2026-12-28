@@ -198,6 +198,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().ColossusBeltAccessory = true;
 			player.statDefense += 8;
 			player.statLifeMax2 += 25;
 		}
@@ -225,6 +226,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().HeraldsEmblemAccessory = true;
 			player.GetDamage(DamageClass.Melee) += 0.06f;
 			player.GetDamage(DamageClass.Ranged) += 0.06f;
 			player.GetDamage(DamageClass.Magic) += 0.06f;
@@ -260,6 +262,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().AscendantAegisAccessory = true;
 			player.statDefense += 8;
 			player.endurance += 0.04f;
 			player.statLifeMax2 += 20;
@@ -349,6 +352,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().OracleSightAccessory = true;
 			player.GetCritChance(DamageClass.Melee) += 6;
 			player.GetCritChance(DamageClass.Ranged) += 6;
 			player.GetCritChance(DamageClass.Magic) += 6;
@@ -380,6 +384,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().UnwovenCrownBandAccessory = true;
 			player.GetDamage(DamageClass.Melee) += 0.10f;
 			player.GetDamage(DamageClass.Ranged) += 0.10f;
 			player.GetDamage(DamageClass.Magic) += 0.10f;
@@ -411,6 +416,7 @@ namespace Veilward.Content.Items.Accessories
 
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
+			player.GetModPlayer<AccessoryPolishPlayer>().FinalFrayCharmAccessory = true;
 			player.GetDamage(DamageClass.Melee) += 0.10f;
 			player.GetDamage(DamageClass.Ranged) += 0.10f;
 			player.GetDamage(DamageClass.Magic) += 0.10f;

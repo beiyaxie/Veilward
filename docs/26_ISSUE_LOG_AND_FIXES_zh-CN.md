@@ -612,3 +612,38 @@ TileID.Sets.Ore[Type] = true;
 - `tools/qa_check.ps1` 的 `$classRegex` 加入 `VeilwardRelicTile` 并在 kind 中映射为 `ModTile`，使 6 个派生地标被纳入内容类（582）、本地化覆盖与贴图检查；
 - 新增“文档物品数一致性”检查：从 `docs/24_PLAYER_GUIDE_zh-CN.md` 与 `docs/00_INDEX.md` 用 Unicode 转义正则提取物品总数并比较（当前 334），防止再次出现 326/330 漂移；
 - 校验通过：QA 582 内容类 / 1268 本地化键 / 667 PNG / 334 物品；`docs/25` 仅追加 1.18 的 6 条未勾选复测项。
+
+---
+
+## 24. 追加优化（9AJ：礼盒保底、全员 9C 配饰、武器第二操作、Mothfall 完成与测试命令）
+
+### 24.1 礼盒保底
+- 新增 `BagPityPlayer`（`SaveData`/`LoadData` 字段 `veilwardBagMissStreak`）与 `PityWeaponDropRule`（`TryDroppingItem` / `ReportDroprates`）；
+- 每个礼盒仍按 1/3 概率随机掉落 1 把当期武器（二选一）；连续 2 次未出后下一次必出保底；掉落成功重置计数；多人/非模拟 `DropAttemptInfo.player` 才累计；
+- `BossBags.cs` 的 `AddStandardLoot` 将 `ItemDropRule.OneFromOptions(3, ...)` 替换为 `new PityWeaponDropRule(weaponA, weaponB)`；16 个礼盒中英文 Tooltip 与 `/vtest bags` 提示同步说明保底。
+
+### 24.2 剩余 6 件 9C 配饰机制化
+- `ColossusBelt`：`ResolveIncomingHit` 累计有效受击，3 次后 `VeilPolishEchoBurst`（基础 24 近战）+ 4 秒 +6 防御，10 秒冷却；
+- `HeraldsEmblem`：`HandleHit` 接收 `crit`，每第 4 次暴击向目标追加 2 枚 `VeilPolishBolt`（18 通用，锁定目标）；
+- `AscendantAegis`：`PrepareIncomingHit` 在 18 秒冷却就绪时减伤 30%，`ResolveIncomingHit` 消耗壁垒并放出 24 魔法升格反击弹；
+- `OracleSight`：每第 5 次暴击追加 20 魔法先知裁决并回复 5 魔力（`ManaEffect` 本地反馈）；
+- `UnwovenCrownBand`：每第 6 次命中在目标处生成 26 通用 `VeilPolishEchoBurst`；
+- `FinalFrayCharm`：每第 8 次命中回复 6 生命（不超过最大生命）并追加 28 通用 `VeilPolishEchoBurst`；
+- 六件物品 `UpdateAccessory` 设置标记，中英文 Tooltip 同步；`OnHitNPCWithItem/Proj` 将 `hit.Crit` 传入 `HandleHit`，所有新生成弹幕均为 `IsPolishProjectile` 排除递归触发。
+
+### 24.3 武器第二操作（9AJ）
+- `WardensLoomblade`：右键生成 `VeilPolishCrescent`（`ai[0]=1` 标记重斩，跳过 68% 缩放，1.5 倍伤害、穿透 5、体型 1.65、1.5 秒冷却）；
+- `NeedlefangRepeater`：右键 `NeedleBoltProjectile`（1.35 倍伤害、穿透 3、速度 ×1.2、体型 1.4、0.75 秒冷却）；
+- `StarspindleStaff`：右键 3 枚 `VeilPolishBolt`（每枚 55% 伤害、魔法伤害、扇形 0.16 rad、1 秒冷却）；
+- `VeilwardSummonWeapon` 基类：所有 13 把召唤法杖继承右键集火指令，最多 8 个召唤物/召唤物弹各发 1 枚锁定目标的 `VeilPolishBolt`（12 基础召唤伤害、4 秒冷却）；`CanUseItem` 先检查冷却/敌人/活跃召唤物，避免无目标时耗蓝；`WeaponRoleGlobalItem` 统一追加 `WeaponRoles.SummonCommandTip` Tooltip 行。
+
+### 24.4 Mothfall 完成
+- `MothfallSystem.EndMothfall` 首次自然结束时（服务端/单机）标记 `VeilwardWorld.MothfallCleared`，向每位在线玩家发放 5 `MothfallWing` + 3 `MothlightDust`，尝试在锚点附近放置 `MothfallRelicTile` 并广播 `Events.Mothfall.FirstClearReward`；
+- 新增第 7 个 `VeilwardRelicTile` 派生地标 `MothfallRelicTile` 及 `MothfallRelicTile.png`（暖金/提灯外观、发光、右键文本）；
+- `VeilwardWorld` 新增 `MothfallRelicPlaced`（Tag `mothfallRelicPlaced`、网络位 `16777216`）；`WorldShiftSystem` 对只有通关记录或首次放置失败的存档在游丝原自动补建信标；
+- `EventProgressHudSystem` 新增 Mothfall 12 秒结算面板；`GossamerMoth.SpawnChance` 在通关后游丝原夜晚额外返回 0.05（受 `EnableEventAftermath` 控制）。
+
+### 24.5 测试命令与 QA
+- `/vtest markers` 改为 7 种地标并回复 `/7`；新增 `/vtest cycle` 显示活跃 Veilward Boss 的槽位、阶段、循环索引、下一招与倒计时、完整循环表（`BossSpectacleGlobalNPC.GetBossPatternCycleLength/Entry` 公共只读接口）；新增 `/vtest pity [0-2]` 查看/设置保底未中次数；Usage 与 `/vtest help` 同步；
+- 修正 9AJ 本地化：补齐 `en-US` 的 `Events.Mothfall.FirstClearReward/HudSummary`、`WeaponRoles.SummonCommandTip` 与 `BossPatterns` 4 键，礼盒/配饰/武器 Tooltip 同步；
+- 校验通过：QA 583 内容类 / 1277 本地化键 / 668 PNG / 334 物品；`docs/25` 仅追加 1.19 的 12 条未勾选复测项（既有 185 条勾选与 1.11–1.18 未勾选未改）。

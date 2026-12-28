@@ -86,6 +86,8 @@
 - 事件召唤物为消耗品，可重复合成；
 - 召唤物配方在 `11_RECIPES.md` 中定义；
 - 不允许“必须靠 Boss 低概率掉召唤物才能再次挑战 Boss”。
+- **Boss 礼盒随机武器保底（9AJ）**：每个礼盒仍为 1/3 概率额外掉落 1 把当期随机武器（二选一）；若连续 2 个礼盒未出随机武器，则下一个礼盒必出保底武器；未中次数按玩家存档并随 `SaveData/LoadData` 保留；`/vtest pity [0-2]` 可查看或设置未中次数；
+- **Mothfall 通关后夜间稀有生成（9AJ）**：`GossamerMoth` 在游丝原夜晚、已完成 Mothfall 且 `EnableEventAftermath` 开启时生成权重为 0.05；Mothfall 进行中仍为 0.6。
 
 ---
 

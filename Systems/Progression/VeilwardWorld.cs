@@ -35,6 +35,8 @@ namespace Veilward.Systems.Progression
 		public int TideMarkerY { get; set; } = -1;
 		public int LoomquakeMarkerX { get; set; } = -1;
 		public int LoomquakeMarkerY { get; set; } = -1;
+		public bool MothfallCleared { get; set; }
+		public bool MothfallRelicPlaced { get; set; }
 		public bool GossamerRelicPlaced { get; set; }
 		public bool DepthsRelicPlaced { get; set; }
 		public bool TapestryRelicPlaced { get; set; }
@@ -67,6 +69,8 @@ namespace Veilward.Systems.Progression
 			TideMarkerY = -1;
 			LoomquakeMarkerX = -1;
 			LoomquakeMarkerY = -1;
+			MothfallCleared = false;
+			MothfallRelicPlaced = false;
 			GossamerRelicPlaced = false;
 			DepthsRelicPlaced = false;
 			TapestryRelicPlaced = false;
@@ -169,6 +173,14 @@ namespace Veilward.Systems.Progression
 				tag["loomquakeMarkerX"] = LoomquakeMarkerX;
 				tag["loomquakeMarkerY"] = LoomquakeMarkerY;
 			}
+			if (MothfallCleared)
+			{
+				tag["mothfallCleared"] = true;
+			}
+			if (MothfallRelicPlaced)
+			{
+				tag["mothfallRelicPlaced"] = true;
+			}
 			if (GossamerRelicPlaced)
 			{
 				tag["gossamerRelicPlaced"] = true;
@@ -211,6 +223,8 @@ namespace Veilward.Systems.Progression
 			TideMarkerY = tag.ContainsKey("tideMarkerY") ? tag.GetInt("tideMarkerY") : -1;
 			LoomquakeMarkerX = tag.ContainsKey("loomquakeMarkerX") ? tag.GetInt("loomquakeMarkerX") : -1;
 			LoomquakeMarkerY = tag.ContainsKey("loomquakeMarkerY") ? tag.GetInt("loomquakeMarkerY") : -1;
+			MothfallCleared = tag.GetBool("mothfallCleared");
+			MothfallRelicPlaced = tag.GetBool("mothfallRelicPlaced");
 			GossamerRelicPlaced = tag.GetBool("gossamerRelicPlaced");
 			DepthsRelicPlaced = tag.GetBool("depthsRelicPlaced");
 			TapestryRelicPlaced = tag.GetBool("tapestryRelicPlaced");
@@ -311,6 +325,14 @@ namespace Veilward.Systems.Progression
 			{
 				flags |= 4194304;
 			}
+			if (MothfallCleared)
+			{
+				flags |= 8388608;
+			}
+			if (MothfallRelicPlaced)
+			{
+				flags |= 16777216;
+			}
 			writer.Write(flags);
 			writer.Write(SilkstormMarkerX);
 			writer.Write(SilkstormMarkerY);
@@ -346,6 +368,8 @@ namespace Veilward.Systems.Progression
 			GossamerRelicPlaced = (flags & 1048576) != 0;
 			DepthsRelicPlaced = (flags & 2097152) != 0;
 			TapestryRelicPlaced = (flags & 4194304) != 0;
+			MothfallCleared = (flags & 8388608) != 0;
+			MothfallRelicPlaced = (flags & 16777216) != 0;
 			SilkstormMarkerX = reader.ReadInt32();
 			SilkstormMarkerY = reader.ReadInt32();
 			TideMarkerX = reader.ReadInt32();
@@ -486,6 +510,18 @@ namespace Veilward.Systems.Progression
 				LoomquakeMarkerX = markerTileX;
 				LoomquakeMarkerY = markerTileY;
 			}
+			SyncWorldData();
+		}
+
+		public void MarkMothfallCleared()
+		{
+			MothfallCleared = true;
+			SyncWorldData();
+		}
+
+		public void MarkMothfallRelicPlaced()
+		{
+			MothfallRelicPlaced = true;
 			SyncWorldData();
 		}
 

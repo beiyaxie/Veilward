@@ -133,6 +133,13 @@
   - `EchoingLongbow` 伤害 170→145、使用时间 18→20，避免额外弓超过 PM7 主线远程武器；
   - `HeraldsRiftStaff` 伤害 95→88、`StarspindleWand` 伤害 150→140，回到与同阶段主线武器接近的档位；
   - `StarforgedPickaxe`（镐力 230）、`StarforgedHammer`（锤 115 / 斧 110）、`StarWeftLure`（鱼饵力 55%）作为终局工具/鱼饵合理。
+- 9AI 手调数值：`FrayedCrystalRing` 受击 3 枚追踪晶弹（18 通用/6 秒冷却）；`NeedlefangBand` 每 5 次远程命中针爆（16 远程）；`SpindleWraithCharm` 每 4 秒 2 枚追踪幽影弹（16 魔法，620px 索敌）；`WeaponSecondaryPlayer` 冷却：守幕织刃 90 tick、针牙连射 45 tick、星纺法杖 60 tick、召唤集火 240 tick。
+- 9AJ 手调数值：
+  - 礼盒保底：1/3 随机武器，连续 2 次未中后下一盒必出；`/vtest pity [0-2]`；16 个礼盒 Tooltip 同步；
+  - 6 件剩余 9C 配饰：`ColossusBelt` 3 次受击→震波 24 近战 + 4 秒 +6 防（10 秒冷却）；`HeraldsEmblem` 每 4 次暴击→2 枚追踪弹（18 通用）；`AscendantAegis` 18 秒壁垒→格挡 30% 并放 24 魔法反击弹；`OracleSight` 每 5 次暴击→20 魔法裁决 + 5 魔力；`UnwovenCrownBand` 每 6 次命中→26 通用新星；`FinalFrayCharm` 每 8 次命中→回复 6 生命 + 28 通用回响；
+  - 武器第二操作（9AJ）：守幕织刃 1.5 倍伤害/穿透 5/90 tick；针牙连射 1.35 倍/穿透 3/45 tick；星纺法杖 3×0.55 倍追踪弹/60 tick；全部召唤法杖集火 8 发×12 基础召唤/240 tick，无目标或无召唤物不触发；
+  - Mothfall 完成：首通 5 蛾落之翼 + 3 蛾光粉；`MothfallRelicTile` 1×1 地标；通关后 `GossamerMoth` 夜晚权重 0.05；HUD 结算 12 秒；
+  - 测试命令：`/vtest markers` 放置 7 种地标；`/vtest cycle` 输出活跃 Boss 循环/下一招/倒计时；`/vtest rules` 阈值仍为 H2 49% / PM5 54% / PM7 29%。
 
 ## 10. M7 待验证项
 

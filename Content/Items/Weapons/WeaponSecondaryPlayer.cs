@@ -10,6 +10,10 @@ namespace Veilward.Content.Items.Weapons
 		public int TensionWireDetonateCooldown;
 		public int WardensWarpDetonateCooldown;
 		public int SpindleVolleyBurstCooldown;
+		public int WardensLoombladeHeavyCooldown;
+		public int NeedlefangRepeaterLanceCooldown;
+		public int StarspindleStaffBurstCooldown;
+		public int SummonCommandCooldown;
 
 		public override void PostUpdateEquips()
 		{
@@ -24,6 +28,22 @@ namespace Veilward.Content.Items.Weapons
 			if (SpindleVolleyBurstCooldown > 0)
 			{
 				SpindleVolleyBurstCooldown--;
+			}
+			if (WardensLoombladeHeavyCooldown > 0)
+			{
+				WardensLoombladeHeavyCooldown--;
+			}
+			if (NeedlefangRepeaterLanceCooldown > 0)
+			{
+				NeedlefangRepeaterLanceCooldown--;
+			}
+			if (StarspindleStaffBurstCooldown > 0)
+			{
+				StarspindleStaffBurstCooldown--;
+			}
+			if (SummonCommandCooldown > 0)
+			{
+				SummonCommandCooldown--;
 			}
 		}
 	}

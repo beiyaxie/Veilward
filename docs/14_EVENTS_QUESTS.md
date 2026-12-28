@@ -30,6 +30,8 @@
 - 奖励：
   - 敌人掉落 `Moth Amber`、`Mothfall Wing`、时装材料；
   - 首次完成事件提示/记录；
+  - 首次自然结束（9AJ）：每位在线玩家获得 `5 Mothfall Wing + 3 Mothlight Dust`；在附近地面生成永久、地图可见、发光、可右键的 `MothfallRelicTile / 蛾落信标`（新贴图、无掉落）；聊天栏广播首通奖励；HUD 弹出约 12 秒完成结算面板（解锁内容 + 下一步）；旧存档/首次放置失败进入游丝原自动补建信标（`MothfallRelicPlaced` 存档/网络同步）；
+  - 通关后续（9AJ）：夜晚游丝原 `GossamerMoth` 稀有生成权重 0.05，受 `EnableEventAftermath` 控制；
 - 状态提示：
   - 开始：“蛾群正落向游丝原……（Mothfall begins in Gossamer Reach）”
   - 结束：“蛾落之夜平息了。”

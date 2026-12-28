@@ -36,3 +36,8 @@
 | 真实地标方块与旧存档迁移（9AG） | 首通事件与 P4/H5/PM3 后地表出现真正可右键、地图可见、发光且不可破坏的方碑；旧存档进入群落自动补建；关闭世界状态开关则不生成 | `Content/Tiles/EventMarkerTiles.cs`、`EventWorldMarkers`、`WorldShiftSystem.EnsureWorldMarkersServerSide` |
 | 引导分页与商店专属（9AH） | 使用织机入门/抄本时准备清单变成多行标题+要点+⚠注意，不再挤成一行；四个城镇 NPC 商店出现各自专属的消耗品（粉笔/提灯/磨刀石/透镜），用完获得两种实用 Buff | `VeilwardGuide.SendPreparationHint`、`ShopExclusiveConsumables.cs`、各 NPC `AddShops` |
 | 更多 9C 配饰机制与测试命令（9AI） | 散线晶戒指受击自动放晶弹；针牙指环每 5 次远程命中引爆针爆；纺锤幽影护符每 4 秒自动放出追踪幽影弹；`/vtest markers` 一次摆出 6 种地标，`/vtest rules` 直接把 H2/PM5/PM7 压到规则阈值 | `AccessoryPolishPlayer`、`ExtendedAccessories`、`VeilwardTestCommand` |
+| 礼盒武器保底（9AJ） | 连续两个礼盒都没出随机武器时，第三个礼盒右键必出当期随机武器；计数随角色存档保留，`/vtest pity 2` 可立刻验证 | `BagPitySystem.cs`、`BossBags.cs`、`VeilwardTestCommand.cs` |
+| 最后 6 件 9C 配饰机制化（9AJ） | 巨像腰带挨打 3 次自动震地；先驱徽章暴击四连追加追踪弹；升格壁垒定时充能挡伤反击；先知视界暴击回蓝+裁决；未织王冠指环命中六连引发新星；终末散线护符命中八连回血+回响 | `AccessoryPolishPlayer`、`ExtendedAccessories` |
+| 更多武器第二操作（9AJ） | 守幕织刃右键重斩、针牙连射右键长矛、星纺法杖右键三连追踪星弹；任意召唤法杖右键让全部召唤物立刻集火一轮 | `WardensLoomblade`、`NeedlefangRepeater`、`StarspindleWeapons`、`SummonWeaponBase`、`WeaponRoleGlobalItem` |
+| Mothfall 首通完成体验（9AJ） | 第一次自然结束蛾落之夜后，聊天栏广播并发放 5 蛾落之翼+3 蛾光粉，右下角弹出结算面板，附近留下可右键的暖金「蛾落信标」；之后夜晚游丝原偶遇稀有提灯蛾 | `MothfallSystem`、`MothfallRelicTile`、`EventProgressHudSystem`、`GossamerMoth`、`WorldShiftSystem` |
+| 调试命令继续补齐（9AJ） | `/vtest cycle` 直接查看当前 Boss 的固定循环与下一招倒计时；`/vtest markers` 一次摆出 7 种地标；`/vtest pity` 查看/设置礼盒保底计数 | `VeilwardTestCommand`、`BossSpectacleGlobalNPC` |

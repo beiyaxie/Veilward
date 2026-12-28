@@ -36,6 +36,12 @@ namespace Veilward.Content.Items.Accessories
 		public bool FrayedCrystalRingAccessory;
 		public bool NeedlefangBandAccessory;
 		public bool SpindleWraithCharmAccessory;
+		public bool ColossusBeltAccessory;
+		public bool HeraldsEmblemAccessory;
+		public bool AscendantAegisAccessory;
+		public bool OracleSightAccessory;
+		public bool UnwovenCrownBandAccessory;
+		public bool FinalFrayCharmAccessory;
 
 		public bool ArmorSetGuard;
 		public bool ArmorSetHunt;
@@ -74,8 +80,17 @@ namespace Veilward.Content.Items.Accessories
 		private int _crystalRingCooldown;
 		private int _needlefangBandCounter;
 		private int _spindleWraithCooldown;
+		private int _colossusBeltHits;
+		private int _colossusBeltCooldown;
+		private int _colossusBeltGuardTicks;
+		private int _heraldsEmblemCritCounter;
+		private int _ascendantAegisCooldown;
+		private int _oracleSightCritCounter;
+		private int _unwovenCrownCounter;
+		private int _finalFrayCharmCounter;
 		private bool _counterArmed;
 		private bool _shieldArmed;
+		private bool _aegisArmed;
 
 		public override void ResetEffects()
 		{
@@ -100,6 +115,12 @@ namespace Veilward.Content.Items.Accessories
 			FrayedCrystalRingAccessory = false;
 			NeedlefangBandAccessory = false;
 			SpindleWraithCharmAccessory = false;
+			ColossusBeltAccessory = false;
+			HeraldsEmblemAccessory = false;
+			AscendantAegisAccessory = false;
+			OracleSightAccessory = false;
+			UnwovenCrownBandAccessory = false;
+			FinalFrayCharmAccessory = false;
 			ArmorSetGuard = false;
 			ArmorSetHunt = false;
 			ArmorSetResonance = false;
@@ -151,6 +172,22 @@ namespace Veilward.Content.Items.Accessories
 			if (_spindleWraithCooldown > 0)
 			{
 				_spindleWraithCooldown--;
+			}
+			if (_colossusBeltCooldown > 0)
+			{
+				_colossusBeltCooldown--;
+			}
+			if (_colossusBeltGuardTicks > 0)
+			{
+				_colossusBeltGuardTicks--;
+			}
+			if (_ascendantAegisCooldown > 0)
+			{
+				_ascendantAegisCooldown--;
+			}
+			if (ColossusBeltAccessory && _colossusBeltGuardTicks > 0)
+			{
+				Player.statDefense += 6;
 			}
 
 			if (SpindleWraithCharmAccessory && _spindleWraithCooldown <= 0 && Player.whoAmI == Main.myPlayer)
@@ -339,7 +376,7 @@ namespace Veilward.Content.Items.Accessories
 		{
 			if (Player.whoAmI == Main.myPlayer)
 			{
-				HandleHit(target, item.DamageType, damageDone);
+				HandleHit(target, item.DamageType, damageDone, hit.Crit);
 			}
 		}
 
@@ -533,18 +570,25 @@ namespace Veilward.Content.Items.Accessories
 					}
 				}
 			}
-			HandleHit(target, proj.DamageType, damageDone);
+			HandleHit(target, proj.DamageType, damageDone, hit.Crit);
 		}
 
 		private void PrepareIncomingHit(Vector2 sourcePosition, ref Player.HurtModifiers modifiers)
 		{
 			_counterArmed = false;
 			_shieldArmed = false;
+			_aegisArmed = false;
 			if (LoomguardCounter && _counterCooldown <= 0 && IsHoldingMeleeWeapon())
 			{
 				// Guard school: face-agnostic 30% block + immediate counter slash on a 6s cooldown.
 				modifiers.FinalDamage *= 0.70f;
 				_counterArmed = true;
+			}
+			if (AscendantAegisAccessory && _ascendantAegisCooldown <= 0)
+			{
+				// Ascendant Aegis: one charged barrier absorbs 30% of a hit and answers with a tracking bolt.
+				modifiers.FinalDamage *= 0.70f;
+				_aegisArmed = true;
 			}
 			if ((ManaOverflowMantle || ArmorSetResonance) && _manaShield > 0)
 			{
@@ -561,7 +605,64 @@ namespace Veilward.Content.Items.Accessories
 			{
 				_counterArmed = false;
 				_shieldArmed = false;
+				_aegisArmed = false;
 				return;
+			}
+			if (ColossusBeltAccessory && _colossusBeltCooldown <= 0)
+			{
+				_colossusBeltHits++;
+				if (_colossusBeltHits >= 3)
+				{
+					_colossusBeltHits = 0;
+					_colossusBeltCooldown = 10 * 60;
+					_colossusBeltGuardTicks = 4 * 60;
+					int quakeDamage = BestClassDamage(24f);
+					int quakeIndex = SpawnProjectile(ModContent.ProjectileType<VeilPolishEchoBurst>(), Player.Center, Vector2.Zero, quakeDamage, 3f, DamageClass.Melee);
+					if (quakeIndex >= 0 && quakeIndex < Main.maxProjectiles)
+					{
+						Main.projectile[quakeIndex].scale = 1.4f;
+						Main.projectile[quakeIndex].originalDamage = quakeDamage;
+					}
+					if (Player.whoAmI == Main.myPlayer)
+					{
+						SoundEngine.PlaySound(SoundID.Item14, Player.Center);
+						for (int i = 0; i < 14; i++)
+						{
+							float angle = MathHelper.TwoPi * i / 14f;
+							Vector2 offset = angle.ToRotationVector2() * 34f;
+							Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemTopaz, offset.SafeNormalize(Vector2.Zero) * -1.7f, 110, default, 1.1f);
+							dust.noGravity = true;
+						}
+					}
+				}
+			}
+			if (_aegisArmed && AscendantAegisAccessory && _ascendantAegisCooldown <= 0)
+			{
+				_ascendantAegisCooldown = 18 * 60;
+				NPC aegisTarget = FindNearestEnemy(Player.Center, 700f);
+				Vector2 aegisDirection = aegisTarget != null
+					? (aegisTarget.Center - Player.Center).SafeNormalize(Vector2.UnitX * Player.direction)
+					: Vector2.UnitX * Player.direction;
+				int aegisDamage = BestClassDamage(24f);
+				int aegisIndex = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center + aegisDirection * 16f,
+					aegisDirection * 9f, ModContent.ProjectileType<VeilPolishBolt>(), aegisDamage, 1.5f, Player.whoAmI,
+					aegisTarget != null ? aegisTarget.whoAmI + 1 : 0f);
+				if (aegisIndex >= 0 && aegisIndex < Main.maxProjectiles)
+				{
+					Main.projectile[aegisIndex].DamageType = DamageClass.Magic;
+					Main.projectile[aegisIndex].originalDamage = aegisDamage;
+				}
+				if (Player.whoAmI == Main.myPlayer)
+				{
+					SoundEngine.PlaySound(SoundID.Item20, Player.Center);
+					for (int i = 0; i < 12; i++)
+					{
+						float angle = MathHelper.TwoPi * i / 12f;
+						Vector2 offset = angle.ToRotationVector2() * 30f;
+						Dust dust = Dust.NewDustPerfect(Player.Center + offset, DustID.GemDiamond, offset.SafeNormalize(Vector2.Zero) * -1.6f, 110, default, 1.05f);
+						dust.noGravity = true;
+					}
+				}
 			}
 			if (_counterArmed && LoomguardCounter && _counterCooldown <= 0)
 			{
@@ -655,6 +756,7 @@ namespace Veilward.Content.Items.Accessories
 			}
 			_counterArmed = false;
 			_shieldArmed = false;
+			_aegisArmed = false;
 		}
 
 		private void UpdateManaOverflowShield()
@@ -759,10 +861,129 @@ namespace Veilward.Content.Items.Accessories
 			}
 		}
 
-		private void HandleHit(NPC target, DamageClass damageClass, int damageDone)
+		private void HandleHit(NPC target, DamageClass damageClass, int damageDone, bool crit)
 		{
 			bool meleeOrRanged = damageClass == DamageClass.Melee || damageClass == DamageClass.Ranged;
 			int procDamage = BestClassDamage(18f);
+
+			if (HeraldsEmblemAccessory && crit)
+			{
+				_heraldsEmblemCritCounter++;
+				if (_heraldsEmblemCritCounter >= 4)
+				{
+					_heraldsEmblemCritCounter = 0;
+					int boltDamage = BestClassDamage(18f);
+					Vector2 direction = (target.Center - Player.Center).SafeNormalize(Vector2.UnitX);
+					for (int i = -1; i <= 1; i += 2)
+					{
+						int boltIndex = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, direction.RotatedBy(i * 0.22f) * 8f,
+							ModContent.ProjectileType<VeilPolishBolt>(), boltDamage, 1f, Player.whoAmI, target.whoAmI + 1);
+						if (boltIndex >= 0 && boltIndex < Main.maxProjectiles)
+						{
+							Main.projectile[boltIndex].DamageType = DamageClass.Generic;
+							Main.projectile[boltIndex].originalDamage = boltDamage;
+						}
+					}
+					if (Player.whoAmI == Main.myPlayer)
+					{
+						SoundEngine.PlaySound(SoundID.Item20, target.Center);
+						for (int i = 0; i < 10; i++)
+						{
+							float angle = MathHelper.TwoPi * i / 10f;
+							Vector2 offset = angle.ToRotationVector2() * 20f;
+							Dust dust = Dust.NewDustPerfect(target.Center + offset, DustID.PinkTorch, offset.SafeNormalize(Vector2.Zero) * -1.2f, 110, default, 0.95f);
+							dust.noGravity = true;
+						}
+					}
+				}
+			}
+
+			if (OracleSightAccessory && crit)
+			{
+				_oracleSightCritCounter++;
+				if (_oracleSightCritCounter >= 5)
+				{
+					_oracleSightCritCounter = 0;
+					Player.statMana = Math.Min(Player.statManaMax2, Player.statMana + 5);
+					if (Player.whoAmI == Main.myPlayer)
+					{
+						Player.ManaEffect(5);
+					}
+					int boltDamage = BestClassDamage(20f);
+					Vector2 direction = (target.Center - Player.Center).SafeNormalize(Vector2.UnitX);
+					int boltIndex = Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, direction * 10f,
+						ModContent.ProjectileType<VeilPolishBolt>(), boltDamage, 1f, Player.whoAmI, target.whoAmI + 1);
+					if (boltIndex >= 0 && boltIndex < Main.maxProjectiles)
+					{
+						Main.projectile[boltIndex].DamageType = DamageClass.Magic;
+						Main.projectile[boltIndex].originalDamage = boltDamage;
+					}
+					if (Player.whoAmI == Main.myPlayer)
+					{
+						SoundEngine.PlaySound(SoundID.Item29, Player.Center);
+					}
+				}
+			}
+
+			if (UnwovenCrownBandAccessory)
+			{
+				_unwovenCrownCounter++;
+				if (_unwovenCrownCounter >= 6)
+				{
+					_unwovenCrownCounter = 0;
+					int burstDamage = BestClassDamage(26f);
+					int burstIndex = SpawnProjectile(ModContent.ProjectileType<VeilPolishEchoBurst>(), target.Center, Vector2.Zero, burstDamage, 2f, DamageClass.Generic);
+					if (burstIndex >= 0 && burstIndex < Main.maxProjectiles)
+					{
+						Main.projectile[burstIndex].scale = 1.2f;
+						Main.projectile[burstIndex].originalDamage = burstDamage;
+					}
+					if (Player.whoAmI == Main.myPlayer)
+					{
+						SoundEngine.PlaySound(SoundID.Item14, target.Center);
+						for (int i = 0; i < 12; i++)
+						{
+							float angle = MathHelper.TwoPi * i / 12f;
+							Vector2 offset = angle.ToRotationVector2() * 26f;
+							Dust dust = Dust.NewDustPerfect(target.Center + offset, DustID.GemAmethyst, offset.SafeNormalize(Vector2.Zero) * -1.4f, 110, default, 1.05f);
+							dust.noGravity = true;
+						}
+					}
+				}
+			}
+
+			if (FinalFrayCharmAccessory)
+			{
+				_finalFrayCharmCounter++;
+				if (_finalFrayCharmCounter >= 8)
+				{
+					_finalFrayCharmCounter = 0;
+					int healAmount = Math.Min(6, Player.statLifeMax2 - Player.statLife);
+					if (healAmount > 0)
+					{
+						Player.statLife += healAmount;
+						Player.HealEffect(healAmount);
+					}
+					int burstDamage = BestClassDamage(28f);
+					int burstIndex = SpawnProjectile(ModContent.ProjectileType<VeilPolishEchoBurst>(), target.Center, Vector2.Zero, burstDamage, 2f, DamageClass.Generic);
+					if (burstIndex >= 0 && burstIndex < Main.maxProjectiles)
+					{
+						Main.projectile[burstIndex].scale = 1.3f;
+						Main.projectile[burstIndex].originalDamage = burstDamage;
+					}
+					if (Player.whoAmI == Main.myPlayer)
+					{
+						SoundEngine.PlaySound(SoundID.Item29, Player.Center);
+						for (int i = 0; i < 14; i++)
+						{
+							float angle = MathHelper.TwoPi * i / 14f;
+							Vector2 offset = angle.ToRotationVector2() * 30f;
+							Dust dust = Dust.NewDustPerfect(target.Center + offset, DustID.GemDiamond, offset.SafeNormalize(Vector2.Zero) * -1.5f, 110, default, 1.1f);
+							dust.noGravity = true;
+						}
+					}
+				}
+			}
 
 			if (StarspindleFocusAccessory && damageClass == DamageClass.Magic)
 			{

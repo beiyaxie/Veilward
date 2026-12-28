@@ -107,7 +107,7 @@ namespace Veilward.Content.NPCs.Enemies
 
 		public override float SpawnChance(NPCSpawnInfo spawnInfo)
 		{
-			if (!spawnInfo.Player.InModBiome<GossamerReachBiome>() || !ModContent.GetInstance<MothfallSystem>().Active)
+			if (!spawnInfo.Player.InModBiome<GossamerReachBiome>())
 			{
 				return 0f;
 			}
@@ -115,7 +115,16 @@ namespace Veilward.Content.NPCs.Enemies
 			{
 				return 0f;
 			}
-			return 0.6f;
+			if (ModContent.GetInstance<MothfallSystem>().Active)
+			{
+				return 0.6f;
+			}
+			if (!Main.dayTime && ModContent.GetInstance<VeilwardServerConfig>().EnableEventAftermath && ModContent.GetInstance<VeilwardWorld>().MothfallCleared)
+			{
+				// Mothfall first-clear aftermath: rare lantern moths remain in Gossamer Reach nights.
+				return 0.05f;
+			}
+			return 0f;
 		}
 
 		public override void AI()

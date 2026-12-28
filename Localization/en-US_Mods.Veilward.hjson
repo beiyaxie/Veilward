@@ -136,7 +136,7 @@ Items: {
 
 	NeedlefangRepeater: {
 		DisplayName: Needlefang Repeater
-		Tooltip: Rapidly fires piercing needle bolts.
+		Tooltip: Rapidly fires piercing needle bolts. Right-click: Needle Lance - 0.75s cooldown, fast bolt with 1.35x damage and 3 pierce.
 	}
 
 	NeedleShardStaff: {
@@ -232,7 +232,7 @@ Items: {
 
 	WardensLoomblade: {
 		DisplayName: Warden's Loomblade
-		Tooltip: Releases a piercing crescent slash on swing.
+		Tooltip: Releases a piercing crescent slash on swing. Right-click: Loom Heavy Slash - 1.5s cooldown, large crescent with 1.5x damage and 5 pierce.
 	}
 
 	SpindleVolley: {
@@ -864,7 +864,7 @@ Items: {
 
 	StarspindleStaff: {
 		DisplayName: Starspindle Staff
-		Tooltip: Fires a piercing stellar beam.
+		Tooltip: Fires a piercing stellar beam. Right-click: Star Volley - 1s cooldown, 3 homing star bolts at 55% damage each.
 	}
 
 	StarlingStaff: {
@@ -1291,17 +1291,17 @@ Items: {
 
 	ColossusBelt: {
 		DisplayName: Colossus Belt
-		Tooltip: Increases defense by 8 and maximum life by 25.
+		Tooltip: Increases defense by 8 and maximum life by 25; after taking 3 hits, releases a Colossus Quake (24 base melee damage) and gains +6 defense for 4s (10s cooldown).
 	}
 
 	HeraldsEmblem: {
 		DisplayName: Herald's Emblem
-		Tooltip: Increases all class damage by 6% and all class critical strike chance by 4%.
+		Tooltip: Increases all class damage by 6% and all class critical strike chance by 4%; every 4th critical hit fires 2 homing Herald bolts at the target (18 base generic damage).
 	}
 
 	AscendantAegis: {
 		DisplayName: Ascendant Aegis
-		Tooltip: Increases defense by 8, reduces damage taken by 4% and increases maximum life by 20.
+		Tooltip: Increases defense by 8, reduces damage taken by 4% and increases maximum life by 20; every 18s charges a barrier that blocks 30% of one hit and fires an Ascendant counter bolt (24 base magic damage).
 	}
 
 	MothqueenVeil: {
@@ -1316,17 +1316,17 @@ Items: {
 
 	OracleSight: {
 		DisplayName: Oracle Sight
-		Tooltip: Increases all class critical strike chance by 6% and defense by 4.
+		Tooltip: Increases all class critical strike chance by 6% and defense by 4; every 5th critical hit fires an Oracle Verdict at the target (20 base magic damage) and restores 5 mana.
 	}
 
 	UnwovenCrownBand: {
 		DisplayName: Unwoven Crown Band
-		Tooltip: Increases all class damage by 10% and defense by 4.
+		Tooltip: Increases all class damage by 10% and defense by 4; every 6th hit detonates an Unwoven Crown Nova at the target (26 base generic damage).
 	}
 
 	FinalFrayCharm: {
 		DisplayName: Final Fray Charm
-		Tooltip: Increases all class damage by 10%, attack speed by 6%, movement speed by 6% and defense by 4.
+		Tooltip: Increases all class damage by 10%, attack speed by 6%, movement speed by 6% and defense by 4; every 8th hit heals 6 life and detonates a Final Echo burst (28 base generic damage).
 	}
 
 	DowsingLens: {
@@ -1546,82 +1546,82 @@ Items: {
 
 	MothlightMatronBag: {
 		DisplayName: Mothlight Matron Bag
-		Tooltip: Right-click to open: guaranteed Mothlight Dust (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Mothlight Dust (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheNeedlefangBag: {
 		DisplayName: The Needlefang Bag
-		Tooltip: Right-click to open: guaranteed Needle Fangs (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Needle Fangs (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	LoomwardenBag: {
 		DisplayName: Loomwarden Bag
-		Tooltip: Right-click to open: guaranteed Warden's Weft (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Warden's Weft (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheUnravelingHandBag: {
 		DisplayName: The Unraveling Hand Bag
-		Tooltip: Right-click to open: guaranteed Unraveled Knot (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Unraveled Knot (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	SpindleWraithBag: {
 		DisplayName: Spindle Wraith Bag
-		Tooltip: Right-click to open: guaranteed Spindle Wraith Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Spindle Wraith Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheSpoolwyrmBag: {
 		DisplayName: The Spoolwyrm Bag
-		Tooltip: Right-click to open: guaranteed Spoolwyrm Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Spoolwyrm Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheFrayedChoirBag: {
 		DisplayName: The Frayed Choir Bag
-		Tooltip: Right-click to open: guaranteed Choir Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Choir Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	StitchworkColossusBag: {
 		DisplayName: Stitchwork Colossus Bag
-		Tooltip: Right-click to open: guaranteed Colossus Stitches (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Colossus Stitches (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheUnravelingHeraldBag: {
 		DisplayName: The Unraveling Herald Bag
-		Tooltip: Right-click to open: guaranteed Herald's Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Herald's Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	LoomguardAscendantBag: {
 		DisplayName: Loomguard Ascendant Bag
-		Tooltip: Right-click to open: guaranteed Ascendant Loomcore (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Ascendant Loomcore (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	MothqueenAscendantBag: {
 		DisplayName: Mothqueen Ascendant Bag
-		Tooltip: Right-click to open: guaranteed Mothqueen Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Mothqueen Scales (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheSpindleOfStarsBag: {
 		DisplayName: The Spindle of Stars Bag
-		Tooltip: Right-click to open: guaranteed Star Spindle Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Star Spindle Core (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheFrayedOracleBag: {
 		DisplayName: The Frayed Oracle Bag
-		Tooltip: Right-click to open: guaranteed Oracle's Eyes (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Oracle's Eyes (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	EchoOfTheUnravelerBag: {
 		DisplayName: Echo of the Unraveler Bag
-		Tooltip: Right-click to open: guaranteed Echoing Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Echoing Fray (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheUnwovenKingBag: {
 		DisplayName: The Unwoven King Bag
-		Tooltip: Right-click to open: guaranteed Unwoven Crown Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed Unwoven Crown Shards (Classic 4 / Expert 6), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	TheUnravelerBag: {
 		DisplayName: The Unraveler Bag
-		Tooltip: Right-click to open: guaranteed The Final Fray (Classic 6 / Expert 8), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance for 1 bonus random weapon (1 of 2); all other weapons, armor and accessories must be crafted from the boss material at the matching station.
+		Tooltip: Right-click to open: guaranteed The Final Fray (Classic 6 / Expert 8), 10% trophy, 1/7 (~14.3%) mask. Keep an inventory slot free. 33% chance per bag for 1 bonus random weapon (1 of 2); after 2 consecutive bags without a bonus weapon, the next bag is guaranteed to roll one; all other weapons, armor and accessories must be crafted from the boss material at the matching station.
 	}
 
 	MothswarmElixir: {
@@ -2203,6 +2203,11 @@ Tiles: {
 		MapEntry: Tapestry Crack Stele
 		Interact: A loom-crack stele of The Tapestry - starlight and loom embers meet here.
 	}
+
+	MothfallRelicTile: {
+		MapEntry: Mothfall Beacon
+		Interact: The beacon still carries that night's warm glow - Lantern Moths occasionally return to Gossamer Reach nights.
+	}
 }
 
 Biomes: {
@@ -2228,6 +2233,8 @@ Events: {
 	Mothfall: {
 		Start: Moths are falling over Gossamer Reach...
 		End: The Mothfall has settled.
+		FirstClearReward: First Mothfall clear! Granted 5 Mothfall Wings and 3 Mothlight Dust, and left a permanent Mothfall Beacon landmark nearby; rare Lantern Moths may now appear in Gossamer Reach nights.
+		HudSummary: Unlocked: Mothfall Beacon landmark, 5 Mothfall Wings + 3 Mothlight Dust; rare night Lantern Moths | Next: craft Weftfeather Potion and keep exploring Gossamer Reach
 	}
 
 	BossAlreadyActive: A boss is already active.
@@ -2371,6 +2378,14 @@ WeaponRoles: {
 	Homing: "[Role: Homing]"
 	Control: "[Role: Control]"
 	Summon: "[Role: Summon Support]"
+	SummonCommandTip: Right-click: Focus Command volley (4s cooldown)
+}
+
+BossPatterns: {
+	Spiral: Spiral Ring
+	Fan: Homing Fan
+	Snake: Snake Wave
+	Mines: Thread Mines
 }
 
 ShopConditions: {

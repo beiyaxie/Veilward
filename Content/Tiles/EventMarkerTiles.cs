@@ -126,4 +126,11 @@ namespace Veilward.Content.Tiles
 		protected override int MarkerDust => DustID.GemSapphire;
 		protected override float[] MarkerLight => new[] { 0.30f, 0.55f, 0.78f };
 	}
+
+	public class MothfallRelicTile : VeilwardRelicTile
+	{
+		protected override Color MarkerColor => new Color(255, 224, 150);
+		protected override int MarkerDust => DustID.GemTopaz;
+		protected override float[] MarkerLight => new[] { 0.72f, 0.60f, 0.30f };
+	}
 }

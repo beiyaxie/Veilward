@@ -691,6 +691,15 @@
 - [x] **QA 自检升级**：`tools/qa_check.ps1` 类正则加入 `VeilwardRelicTile`（6 个派生地标计入内容类 582，并校验本地化与贴图）；新增 `docs/24` 与 `docs/00` 物品数一致性检查；QA 输出 `Documentation item count : ... 334 items`；
 - [x] 文档/测试同步：`docs/25` 仅追加 1.18 的 6 条未勾选复测项（既有 185 勾选与 1.11–1.17 未勾选未改）；QA：582 内容类 / 1268 本地化键 / 667 PNG / 334 物品。
 
+### 9.34 M7 优化（9AJ，礼盒保底、全员 9C 配饰、武器第二操作、Mothfall 完成与测试命令）
+
+- [x] **礼盒保底**：新增 `BagPityPlayer` + `PityWeaponDropRule`；每盒 1/3 概率二选一，连续 2 个未出随机武器时下一盒必出保底；按玩家 `SaveData/LoadData` 持久化；16 个礼盒 Tooltip 与 `/vtest bags` 同步说明；新增 `/vtest pity [0-2]`；
+- [x] **剩余 6 件 9C 配饰机制化**：`ColossusBelt`（3 次受击→24 近战震波 + 4 秒 +6 防，10 秒冷却）、`HeraldsEmblem`（每 4 次暴击→2 枚 18 通用追踪弹）、`AscendantAegis`（18 秒壁垒，格挡 30% 并放 24 魔法反击弹）、`OracleSight`（每 5 次暴击→20 魔法裁决 + 回 5 魔力）、`UnwovenCrownBand`（每 6 次命中→26 通用新星）、`FinalFrayCharm`（每 8 次命中→回复 6 生命 + 28 通用回响）；中英文 Tooltip 同步；
+- [x] **4 类武器第二操作**：`WardensLoomblade` 右键 1.5 倍伤害/穿透 5 重斩（90 tick）；`NeedlefangRepeater` 右键 1.35 倍/穿透 3 高速针矛（45 tick）；`StarspindleStaff` 右键 3 枚 55% 追踪星弹（60 tick）；所有 `VeilwardSummonWeapon` 法杖右键集火指令（最多 8 发、12 基础召唤伤害、4 秒冷却，无目标/无召唤物不触发不耗蓝）；`WeaponRoleGlobalItem` 为召唤法杖统一追加指令 Tooltip；
+- [x] **Mothfall 完成**：首次自然结束发放 5 蛾落之翼 + 3 蛾光粉并广播；新增第 7 个派生地标 `MothfallRelicTile` 及 `MothfallRelicTile.png`，首通放置/旧存档补建（`VeilwardWorld.MothfallRelicPlaced` 位 16777216）；HUD 12 秒结算面板；通关后夜晚游丝原 `GossamerMoth` 权重 0.05（`EnableEventAftermath`）；
+- [x] **测试命令扩展**：`/vtest markers` 扩展为 7 种地标；新增 `/vtest cycle`（输出活跃 Boss 槽位/阶段/循环索引/下一招/倒计时/完整循环）；`/vtest help` 与 Usage 更新 `pity|cycle`；
+- [x] 文档/测试同步：`docs/25` 仅追加 1.19 的 12 条未勾选复测项（既有 185 勾选与 1.11–1.18 未勾选未改）；QA：583 内容类 / 1277 本地化键 / 668 PNG / 334 物品；同步 `docs/00/13/14/17/19/22/23/24/26/27/28`。
+
 ---
 
 ## 10. M8：1.0.0 发布

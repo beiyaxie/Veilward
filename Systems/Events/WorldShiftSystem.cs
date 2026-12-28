@@ -40,6 +40,7 @@ namespace Veilward.Systems.Events
 		private bool _checkedGossamerRelic;
 		private bool _checkedDepthsRelic;
 		private bool _checkedTapestryRelic;
+		private bool _checkedMothfallRelic;
 
 		public override void OnWorldUnload()
 		{
@@ -60,6 +61,7 @@ namespace Veilward.Systems.Events
 			_checkedGossamerRelic = false;
 			_checkedDepthsRelic = false;
 			_checkedTapestryRelic = false;
+			_checkedMothfallRelic = false;
 		}
 
 		public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor)
@@ -260,6 +262,10 @@ namespace Veilward.Systems.Events
 			{
 				EnsureEventMarkerTile(world, EventMarkerKind.Loomquake, ref _checkedLoomMarker);
 			}
+			if (world.MothfallCleared && !world.MothfallRelicPlaced && !_checkedMothfallRelic)
+			{
+				EnsureShiftRelic(world, EventMarkerKind.Mothfall, ref _checkedMothfallRelic);
+			}
 			if (config.EnableWorldStateChanges)
 			{
 				if (world.DownedUnravelingHand && !world.GossamerRelicPlaced && !_checkedGossamerRelic)
@@ -344,9 +350,13 @@ namespace Veilward.Systems.Events
 				{
 					world.MarkDepthsRelicPlaced();
 				}
-				else
+				else if (kind == EventMarkerKind.TapestryShift)
 				{
 					world.MarkTapestryRelicPlaced();
+				}
+				else if (kind == EventMarkerKind.Mothfall)
+				{
+					world.MarkMothfallRelicPlaced();
 				}
 			}
 			checkedFlag = true;
@@ -384,7 +394,7 @@ namespace Veilward.Systems.Events
 				}
 				bool inBiome = kind switch
 				{
-					EventMarkerKind.Silkstorm or EventMarkerKind.GossamerShift => player.InModBiome<GossamerReachBiome>(),
+					EventMarkerKind.Silkstorm or EventMarkerKind.GossamerShift or EventMarkerKind.Mothfall => player.InModBiome<GossamerReachBiome>(),
 					EventMarkerKind.Tide or EventMarkerKind.DepthsShift => player.InModBiome<UnwovenDepthsBiome>(),
 					EventMarkerKind.Loomquake or EventMarkerKind.TapestryShift => player.InModBiome<TapestryBiome>(),
 					_ => false

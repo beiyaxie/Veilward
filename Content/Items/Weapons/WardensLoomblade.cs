@@ -1,4 +1,7 @@
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Veilward.Content.Items.Materials;
@@ -25,6 +28,50 @@ namespace Veilward.Content.Items.Weapons
 			Item.value = Item.buyPrice(gold: 2);
 			Item.shoot = ModContent.ProjectileType<VeilPolishCrescent>();
 			Item.shootSpeed = 11f;
+		}
+
+		public override bool AltFunctionUse(Player player)
+		{
+			return true;
+		}
+
+		public override bool CanUseItem(Player player)
+		{
+			if (player.altFunctionUse == 2)
+			{
+				return player.GetModPlayer<WeaponSecondaryPlayer>().WardensLoombladeHeavyCooldown <= 0;
+			}
+			return true;
+		}
+
+		public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+		{
+			Vector2 direction = velocity.SafeNormalize(Vector2.UnitX * player.direction);
+			if (player.altFunctionUse == 2)
+			{
+				// Right-click heavy crescent: 1.5x damage, wider, pierces 5 (1.5s cooldown).
+				player.GetModPlayer<WeaponSecondaryPlayer>().WardensLoombladeHeavyCooldown = 90;
+				int heavyDamage = System.Math.Max(1, (int)(damage * 1.5f));
+				int index = Projectile.NewProjectile(source, position + direction * 18f, direction * velocity.Length() * 1.1f,
+					ModContent.ProjectileType<VeilPolishCrescent>(), heavyDamage, knockback, player.whoAmI, 1f);
+				if (index >= 0 && index < Main.maxProjectiles)
+				{
+					Main.projectile[index].scale = 1.65f;
+					Main.projectile[index].penetrate = 5;
+					Main.projectile[index].originalDamage = heavyDamage;
+				}
+				SoundEngine.PlaySound(SoundID.Item1, player.Center);
+				for (int i = 0; i < 10; i++)
+				{
+					float angle = MathHelper.TwoPi * i / 10f;
+					Vector2 offset = angle.ToRotationVector2() * 28f;
+					Dust dust = Dust.NewDustPerfect(player.Center + offset, DustID.GemDiamond, offset.SafeNormalize(Vector2.Zero) * -1.5f, 110, default, 1.1f);
+					dust.noGravity = true;
+				}
+				return false;
+			}
+			Projectile.NewProjectile(source, position + direction * 18f, direction * velocity.Length(), type, damage, knockback, player.whoAmI);
+			return false;
 		}
 
 		public override void AddRecipes()
